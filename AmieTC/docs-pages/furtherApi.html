@@ -1,0 +1,558 @@
+<body> 
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+    <div class="navbar-docs">
+        <ul class="remove-li-agent">
+        <li class="start-content-zero space1">
+                <a href="#cli-commands">
+                <button>
+                btn
+                </button>
+                </a>
+            </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button2
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button3
+                    </button>
+                    </a>
+                </li>
+                
+            <li class="start-content-zero space1">
+                <a href="#cli-commands">
+                <button>
+                btn2
+                </button>
+                </a>
+            </li>
+            <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button2
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button3
+                    </button>
+                    </a>
+                </li>
+        
+            <li class="start-content-zero space1">
+                <a href="#cli-commands">
+                <button>
+                btn3
+                </button>
+                </a>
+            </li>
+            <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button2
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button3
+                    </button>
+                    </a>
+                </li>
+            
+        </ul>
+    </div>
+    
+    
+        <div class="center-content inner-hero-padding">
+            <h1>Further API reading</h1>
+            <p>Every script on this page runs as it is in the sandbox: paste it into <code>main.kts</code>, press <strong>Run</strong> (⌘↵), read the console. The shorter versions are one click away in the app: the disk icon on the strip over the editor (templates) lists them as starter templates and <strong>Load</strong> puts one in the editor (your own script is kept under <code>AMP/pluginDir/backup/</code>). Nothing here needs an account; the one call that does, <code>saveState</code>, says so. They are ordered from the first thing to try to the things you will do once a model exists. The exact signatures are in the <a href="sandbox-scripting.md">Scripting API</a>; this page is about <em>what to type</em>.</p>
+
+<p>One habit that saves time: open a model or a database once at the top of the script and keep it open between runs (see <a href="sessions.md">Running sessions</a>). The first run loads, every later run is instant.</p>
+        </div>
+        
+        <div class="center-content inner-hero-padding">
+        <h2>Logging: four levels, four toggles</h2>
+        <pre><code>log("plain line")                       // info: the script's own output
+            info("same as log")
+            data("rows: 3, columns: text,label")    // data: what the script produced, kept apart from chatter
+            error("something is off")               // error: red, and the error toggle turns on by itself when a run fails
+            log("explicit", LogLevel.INTERNAL)      // internal: what the app itself says (sessions, builds, env); LogLevel is in scope</code></pre>
+
+            <ul>
+            <li>The console shows <strong>info</strong> only when the app starts; the other three toggles on the console strip have counts, so <code>error 1</code> means one line is waiting behind a toggle. <strong>all</strong> turns everything on.</li>
+            <li>Everything, whatever the toggles, goes to <code>AMP/logs.txt</code>.</li>
+            <li>Every <code>inference</code> of a model is also a <strong>data</strong> line (<code>dummy "sunny" -&gt; lights 0.671, weather 0.496, …</code>), so <code>data</code> is where to look when a model answers.</li>
+            </ul>
+        </div>
+    
+        <div class="center-content inner-hero-padding">
+            <h2>Ask a model: initMod and its interface</h2>
+            <p>Every fresh <code>AMP/</code> has a model called <strong>dummy</strong> (labels <code>greeting</code>, <code>lights</code>, <code>weather</code>), so this runs before anything is trained:</p>
+
+<pre><code>val m = initMod("dummy")                      // the model's session: opened now, or the one already open
+
+log(m.predict("turn the lights on"))          // lights            the label (the argmax)
+log(m.scores("turn the lights on").toString()) // {lights=0.67, weather=0.50, greeting=0.33}
+m.predictions("hello there").forEach { p -&gt; log("${p.label} ${p.score}") }
+m.inference("hello there").forEach { log(it) } // the raw lines: label:score, best first
+log(m.getStatus().toString())                 // the manifest: encoder, dims, labels, description
+
+// Leave it open while you iterate, or:
+// m.close()</code></pre>
+
+<p>What <code>initMod</code> gives you is an <code>InteractionModel</code>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Member</th>
+      <th>Returns</th>
+      <th>Use it for</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>predict(text)</code></td>
+      <td><code>String</code></td>
+      <td>The label. Throws when the model answers nothing</td>
+    </tr>
+    <tr>
+      <td><code>scores(text)</code></td>
+      <td><code>Map&lt;String, Float&gt;</code></td>
+      <td>Every label with its score, best first; a confidence check</td>
+    </tr>
+    <tr>
+      <td><code>predictions(text)</code></td>
+      <td><code>List&lt;Prediction&gt;</code></td>
+      <td><code>label</code> and <code>score</code> as values, in the model's order</td>
+    </tr>
+    <tr>
+      <td><code>inference(text)</code></td>
+      <td><code>List&lt;String&gt;</code></td>
+      <td>The raw answer: <code>label:score</code> for a classifier, a tag per token for NER, whatever <code>run(text)</code> returned for a package</td>
+    </tr>
+    <tr>
+      <td><code>getStatus()</code></td>
+      <td><code>Any</code></td>
+      <td>The manifest of a model, the metadata of the NER model, the status map of a package</td>
+    </tr>
+    <tr>
+      <td><code>close()</code></td>
+      <td></td>
+      <td>Frees the session; the Models page's Terminate does the same</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The three forms of <code>initMod</code>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Call</th>
+      <th>What it opens</th>
+      <th>How many</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>initMod("name")</code></td>
+      <td>A model exported to <code>AMP/models/intents/&lt;name&gt;</code></td>
+      <td><strong>One per model.</strong> A second call returns the open session</td>
+    </tr>
+    <tr>
+      <td><code>initMod("name.jar")</code></td>
+      <td>A package jar (env, <code>AMP/pluginDir</code>, a path, or fetched from the server)</td>
+      <td><strong>A new instance every call</strong>; close what you open</td>
+    </tr>
+    <tr>
+      <td><code>initMod()</code></td>
+      <td>The bundled BERT NER model</td>
+      <td>A plain object you own; close it yourself</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>A confidence gate, the most common thing to write around <code>scores</code>:</p>
+
+<pre><code>val m = initMod("dummy")
+listOf("turn the lights on", "what's the weather", "asdf qwerty").forEach { text -&gt;
+    val scores = m.scores(text)
+    val (label, score) = scores.entries.first()
+    if (score &lt; 0.5f) log("$text -&gt; not sure ($label ${"%.2f".format(score)})")
+    else log("$text -&gt; $label ${"%.2f".format(score)}")
+}</code></pre>
+        </div>
+    
+        <div class="center-content inner-hero-padding">
+            <h2>Train your own model from a csv</h2>
+            <p><code>AMP/sample-intents.csv</code> (45 rows, <code>text,label</code>) is written on first start; any csv with a text column and a label column works (the columns are found by their headers: <code>text</code>, <code>label</code>, <code>intent</code>, …).</p>
+
+<pre><code>val train = source("sample-intents.csv")           // looked up as given, then in AMP/, then AMP/pluginDir/
+relate(train, "intents-test.csv")                  // optional: validate on this file instead of a 20% split
+
+val built = modelBuilder("intents", train)         // cleans the rows, embeds them, tries four heads, keeps the best, exports ONNX
+built.modelStatus()                                // the validation table: precision, recall, F1 per label
+built.modelChart()                                 // the same as ASCII bars, the build history, the confusion matrix
+
+val m = initMod("intents")
+log(m.predict("switch off the kitchen light"))     // lights</code></pre>
+
+<p>Before building, <code>checkData(train)</code> prints what the preprocessor would clean, drop and refuse, and whether a build could start. The console tells you what the preprocessor did to the rows (what it dropped and why), how every candidate head scored, which one was kept, and what the validation says about it (a head that memorises, one that barely beats the majority label, labels it confuses). When the data cannot give a classifier the build stops with the reason in red (<code>label 'weather' has 3 rows after cleaning, at least 5 are needed…</code>); the reasons and what to do about each are in <a href="models.md#before-training-the-preprocessor">Models and metrics</a>. Your own heads instead of the four defaults:</p>
+
+<pre><code>val train = source("sample-intents.csv")
+val options = buildOptions(
+    candidates = listOf(
+        architecture(hidden = listOf(32, 16), epochs = 200, learningRate = 0.005),
+        architecture(hidden = emptyList(), epochs = 100),             // a linear head
+        architecture(hidden = listOf(64), activation = "Tanh"),
+    ),
+    pickBy = "accuracy",
+    balanceClasses = true,          // a rare label weighs as much as a frequent one
+    seed = 7,                       // the same data and seed always give the same model
+)
+val built = modelBuilder("intents-custom", train, options)
+built.modelStatus()</code></pre>
+
+<p>Later, without rebuilding:</p>
+
+<pre><code>validateMetrics("intents")                         // the stored validation
+metricsChart("intents", labels = listOf("lights")) // one label's bars
+metricsHistory("intents")                          // accuracy and macro F1 across builds
+confusionMatrix("intents")</code></pre>
+
+<p>The build's phases and progress show on the console strip; the Models page lists the model with its metrics as plots once it is exported. What happens inside: <a href="sandbox-scripting.md#what-modelbuilder-does">Building a model</a>.</p>
+        </div>
+        
+        <div class="center-content inner-hero-padding">
+            <h2>Named entities: initAmie and initMod()</h2>
+                <p>Both use the bundled BERT NER model (people, organisations, places, misc). <code>initAmie</code> opens and closes the model for one text, so it is the right call for a one-off; <code>initMod()</code> keeps it open for many texts.</p>
+
+<pre><code>val tags = initAmie("Angela Merkel met Tim Cook in Berlin")   // printed, and returned: one tag per token
+log(tags.joinToString(" "))                                    // O B-PER I-PER O B-PER I-PER O B-LOC O
+
+val ner = initMod()                                            // the same model, kept open
+listOf("Apple opened a store in Paris", "Marie Curie worked in Warsaw").forEach { text -&gt;
+    log("$text -&gt; ${ner.inference(text).joinToString(" ")}")
+}
+ner.close()                                                    // not listed on the Models page, so close it here</code></pre>
+
+<p>The tags line up with the tokenizer's tokens: <code>[CLS]</code> and <code>[SEP]</code> at the ends (always <code>O</code>) and one tag per word piece, so a name split into <code>Mer</code> and <code>##kel</code> gets <code>B-PER</code> and <code>I-PER</code>. The token ids of a text come from <code>forwardContext(text) { ids -&gt; … }</code> when you need to line them up yourself.</p> </div>
+        
+        <div class="center-content inner-hero-padding">
+            <h2>Embeddings: forwardContext</h2>
+            <p>Both use the bundled BERT NER model (people, organisations, places, misc). <code>initAmie</code> opens and closes the model for one text, so it is the right call for a one-off; <code>initMod()</code> keeps it open for many texts.</p>
+
+<pre><code>val tags = initAmie("Angela Merkel met Tim Cook in Berlin")   // printed, and returned: one tag per token
+log(tags.joinToString(" "))                                    // O B-PER I-PER O B-PER I-PER O B-LOC O
+
+val ner = initMod()                                            // the same model, kept open
+listOf("Apple opened a store in Paris", "Marie Curie worked in Warsaw").forEach { text -&gt;
+    log("$text -&gt; ${ner.inference(text).joinToString(" ")}")
+}
+ner.close()                                                    // not listed on the Models page, so close it here</code></pre>
+
+<p>The tags line up with the tokenizer's tokens: <code>[CLS]</code> and <code>[SEP]</code> at the ends (always <code>O</code>) and one tag per word piece, so a name split into <code>Mer</code> and <code>##kel</code> gets <code>B-PER</code> and <code>I-PER</code>. The token ids of a text come from <code>forwardContext(text) { ids -&gt; … }</code> when you need to line them up yourself.</p>
+        </div>
+        
+        <div class="center-content inner-hero-padding">
+            <h2>Any ONNX model: importModelOnnx</h2>
+            <p>A model file with the same <code>inference / getStatus / close</code> interface. A transformer (an <code>input_ids</code> input) needs <code>tokenizer.json</code> next to it; labels come from a <code>config.json</code> (<code>id2label</code>) next to it when there is one; a model with one float input takes the text as comma-separated numbers.</p>
+
+<pre><code>val m = importModelOnnx("/Users/me/models/sentiment/model.onnx")
+if (m == null) {
+    error("the model could not be opened; the console says why")
+} else {
+    log(m.getStatus().toString())                          // inputs, outputs, labels, producer
+    log(m.predict("what a great day"))                     // POSITIVE
+    m.scores("what a great day").forEach { (label, p) -&gt; log("$label ${"%.3f".format(p)}") }
+    m.close()
+}</code></pre>
+
+<p>Its session appears under ORT sessions (<code>sessions.print()</code>), not on the Models page.</p>
+        </div>
+        
+        <div class="center-content inner-hero-padding">
+            <h2>Sessions: see what is open, close what you don't need</h2>
+            <pre><code>sessions.print()                         // every ONNX Runtime session: name, inputs, outputs, runs, busy or not
+packages.print()                         // the open package instances
+ortSessions().forEach { log(it) }        // the same as sessions.print(), as a list
+
+sessions.cancel("module:dummy")          // ends that ORT session and what runs on it; the model opens it again on its next text
+packages.closeAll()                      // every package instance this or any script opened
+sessions.cancelAll()                     // everything, encoders included; open models load them again on their next text</code></pre>
+
+<p>A build, a fine-tune or texts to label running texts through an encoder stops at a cancel of it, also one that lands between two of its texts; one started after the cancel runs as usual.</p>
+
+<p>A model has one session at most, so running a script ten times does not pile up ten copies. Packages are the opposite: every <code>initMod("x.jar")</code> is a new instance, so a script that opens one should close it, or start with <code>packages.closeAll()</code>.</p>
+
+<p><code>sessionMod("name")</code> is a model to ask and nothing more, a snapshot of the head it has now: it can't train or change the model, writes nothing to its log, needs nothing else open and stays on that head through a fine-tune.</p>
+
+<pre><code>val m = sessionMod("dummy")             // goes when the run ends, or with m.close()
+log(m.predict("turn the lights on"))
+log("v${m.version}: ${m.labels}")
+
+val label = sessionMod("dummy") {       // for one block: the model's functions at hand, gone when it ends
+    log(scores("turn the lights on").toString())
+    predict("turn the lights on")        // what the call returns
+}
+log(label)</code></pre>
+
+<p>The Sessions tab lists it as a <em>Session model</em>, and over the sessions <strong>Scripts</strong>: what each script running holds and has used. More in <a href="sessions.md#ask-without-touching-the-model-sessionmod">Running sessions</a>.</p>
+        </div>
+        
+        <div class="center-content inner-hero-padding">
+            <h2>Packages: jars with run(text) and close()</h2>
+            <pre><code>packages.available().forEach { log("${it.name} ${it.version ?: ""}") }   // what the server offers
+packages.fetch("amie-demo-1.0.0.jar")                                     // into AMP/pluginDir; null if not there
+
+val echo = runCatching { initMod("amie-demo-1.0.0.jar") }      // a new instance in its own class loader
+    .onFailure { error("package not opened: ${it.message}") }   // not found anywhere, or no class with run(String)/close()
+    .getOrNull()
+if (echo != null) {
+    try {
+        echo.run("hello there").forEach { log(it) }   // echo.answer("...") is the first answer
+        log(echo.getStatus().toString())             // id, jar, class, source, url, page, runs
+    } finally {
+        echo.close()
+    }
+}</code></pre>
+
+<p>A jar that only has a static entry point (<code>run()</code> or <code>main</code>) is a <em>plugin</em>, run once with <code>importPlugin</code>; nothing is opened, nothing to close:</p>
+
+<pre><code>importPlugin("tools.jar")                    // never throws: what its run() returned, or the failure, is one console line</code></pre>
+
+<p>Building a package of your own: <a href="sandbox-scripting.md#building-a-package">Building a package</a>.</p>
+        </div>
+        
+        <div class="center-content inner-hero-padding">
+            <h2>A library from Maven Central</h2>
+            <p>Declare it at the top (the line is read before the script compiles), then import as usual. The Models page's <strong>Add → From Maven Central…</strong> does the same with a search box.</p>
+
+<pre><code>implementation("com.google.code.gson:gson:2.11.0")
+import com.google.gson.GsonBuilder
+
+val gson = GsonBuilder().setPrettyPrinting().create()
+val m = initMod("dummy")
+val answer = mapOf("text" to "turn the lights on", "scores" to m.scores("turn the lights on"))
+log(gson.toJson(answer))</code></pre>
+
+<p>The env keeps what was ever imported (<code>internalEnv()</code> prints it), so the second run downloads nothing. A <code>dependency("…")</code> is another name for <code>implementation</code>; <code>environment(SettingsEnv("name", "profile"))</code> selects another env.</p>
+        </div>
+        
+        <div class="center-content inner-hero-padding">
+            <h2>Remember something between runs: saveState and loadState</h2>
+            <p>The sandbox has no variables that outlive a run. <code>saveState</code> keeps a JSON text under a name <strong>on the Amie backend, per signed-in user</strong>, so it follows you to another machine and survives a fresh <code>AMP/</code>; think "the labels I settled on", "the last csv I used", "my serving port". A local file does the same thing without signing in.</p>
+
+<pre><code>// On the backend (signed in): one JSON document per name
+saveState("intents-config", """{"model": "intents", "threshold": 0.6}""")
+listStates().forEach { log(it) }                       // devices, intents-config, …
+val config = loadState("intents-config")               // the text, or null when there is none (or not signed in)
+log(config ?: "nothing saved yet")
+
+// Locally: a file of your own
+val file = java.io.File(System.getProperty("user.home"), "intents-config.json")
+file.writeText("""{"threshold": 0.6}""")
+log(file.readText())</code></pre>
+
+<p>A failure (a guest, an unreachable backend, a bad name) is one Error line and <code>loadState</code> returns null, so a script can fall back:</p>
+
+<pre><code>val threshold = loadState("intents-config")?.substringAfter("\"threshold\": ")?.substringBefore("}")?.toFloatOrNull() ?: 0.5f</code></pre>
+        </div>
+        
+        <div class="center-content inner-hero-padding">
+            <h2>Serve a model and call it over HTTP</h2>
+            <p>A served model answers <code>POST {"text": "…"}</code> (or a plain-text body) and <code>GET ?text=…</code> at its predict URL with <code>{"model": "intents", "predictions": [{"label": "lights", "score": 0.97}, …]}</code>. The Models page's <strong>Listen</strong> does it with a switch; a script does it with <code>serve</code>:</p>
+
+<pre><code>val url = serve("dummy", port = 8765)               // http://127.0.0.1:8765/models/dummy/predict; null if it could not start
+    ?: throw IllegalStateException("serve did not start; the console says why: port taken, path served already, model can't load")
+log("serving at $url")
+log(servingUrl("dummy") ?: "not serving")            // the same URL while it listens
+
+// Call it from the script, with the errors handled
+import java.net.URI
+import java.net.http.HttpClient
+import java.net.http.HttpRequest
+import java.net.http.HttpResponse
+
+val http = HttpClient.newHttpClient()
+fun ask(text: String): String {
+    val request = HttpRequest.newBuilder(URI.create(url))
+        .header("Content-Type", "application/json")
+        .POST(HttpRequest.BodyPublishers.ofString("""{"text": "$text"}"""))
+        .build()
+    return try {
+        val response = http.send(request, HttpResponse.BodyHandlers.ofString())
+        when (response.statusCode()) {
+            200 -&gt; response.body()
+            400 -&gt; "no text in the request: ${response.body()}"          // {"error": "send text as {\"text\": ...}"}
+            405 -&gt; "method not allowed: ${response.body()}"               // the methods list excludes it
+            500 -&gt; "the model failed: ${response.body()}"                 // inference threw; also counted as an error on the page
+            else -&gt; "unexpected ${response.statusCode()}: ${response.body()}"
+        }
+    } catch (e: java.net.ConnectException) {
+        "nothing listens at $url (${e.message})"
+    } catch (e: Exception) {
+        "request failed: ${e.message}"
+    }
+}
+
+log(ask("turn the lights on"))
+log(ask(""))                                        // 400
+stopServing("dummy")                                // and it stays off on the next start</code></pre>
+
+<p>Every request is appended to <code>AMP/models/intents/&lt;name&gt;/incoming.jsonl</code> and counted on the Models page. Host, port, path, methods and a min score passed to <code>serve</code> are saved to <code>serving.json</code>, so the page shows them; <code>serve("dummy")</code> with no arguments reuses whatever the page saved. The HTTP side is described in <a href="serving.md">Serving a model</a>.</p>
+
+<p>A client that sees a wrong answer can correct the model over the same port and have it retrained while it keeps answering, with the new head swapped in when it is ready:</p>
+
+<pre><code>val base = url.removeSuffix("/predict")
+fun send(method: String, route: String, body: String? = null): String {
+    val request = HttpRequest.newBuilder(URI.create("$base/$route")).header("Content-Type", "application/json")
+        .method(method, body?.let { HttpRequest.BodyPublishers.ofString(it) } ?: HttpRequest.BodyPublishers.noBody()).build()
+    return http.send(request, HttpResponse.BodyHandlers.ofString()).body()
+}
+log(send("POST", "teach", """{"text": "lamp please", "label": "lights"}"""))   // {"model": …, "label": "lights", "labeled": 1}
+log(send("DELETE", "teach", """{"text": "lamp please"}"""))                     // {"removed": true, …}
+log(send("POST", "teach", """{"text": "lamp please", "label": "lights"}"""))
+log(send("POST", "retrain?wait=true"))                                          // {"status": "done", "from": 1, "to": 2, "detail": "fine-tune v1 → v2 · …"}
+log(ask("lamp please"))                                                         // answered by v2: "version": 2</code></pre>
+
+<p><code>retrain</code> without <code>wait</code> answers <code>202</code> at once; <code>GET …/retrain</code> says <code>running</code>, <code>done</code> or <code>failed</code>. The rows go to the model's queue, <code>AMP/&lt;name&gt;-to-label.csv</code>, the same one <strong>Teach</strong> on the page fills, and the retrain is a fine-tune on it: <a href="serving.md#teaching-a-model-while-it-listens">Teaching a model while it listens</a>.</p>
+        </div>
+        
+        <div class="center-content inner-hero-padding">
+            <h2>Teach a model more: fine-tune, versions, rollback</h2>
+            <p>A trained model learns a new label, or a few corrections, without a new build. <code>fineTune</code> keeps the head it has, gives each new label an output of its own, and replays the rows it was trained on so it keeps what it knew (details in <a href="models.md#fine-tuning-teaching-a-model-more">Fine-tuning</a>). This one teaches "intents" from §3 a label it doesn't know:</p>
+
+<pre><code>val music = listOf(
+    "play some jazz" to "music",
+    "put on my running playlist" to "music",
+    "next song please" to "music",
+    "turn the music up" to "music",
+    "play the new album" to "music",
+    "pause the song" to "music",
+    "what is this song" to "music",
+    "shuffle my favourites" to "music",
+)
+val tuned = fineTune("intents", music)              // replays sample-intents.csv, so the old labels stay
+tuned.modelStatus()                                 // after, and the head before on the same rows
+
+val m = initMod("intents")                          // opens on the new head
+log(m.predict("play something relaxing"))           // music
+log(m.predict("switch off the kitchen light"))      // still lights
+
+versions("intents").forEach { log(it.describe()) }  // v2 · fine-tune of v1 …, v1 · build …</code></pre>
+
+<p>A correction is a row it gets wrong with the right label; the new row wins over the one it learned. The model it replaced is one call away:</p>
+
+<pre><code>fineTune("intents", listOf("is it bright outside" to "weather"), fineTuneOptions(epochs = 60))
+
+if (!rollback("intents", 1)) error("no v1 to go back to")   // v1's head again, as the next version
+log(initMod("intents").predict("play some jazz"))           // not music any more: v1 never learned it</code></pre>
+        </div>
+        
+        <div class="center-content inner-hero-padding">
+            <h2>Scores you can trust: cross-validation, calibration, mistakes</h2>
+            <p>A trained model learns a new label, or a few corrections, without a new build. <code>fineTune</code> keeps the head it has, gives each new label an output of its own, and replays the rows it was trained on so it keeps what it knew (details in <a href="models.md#fine-tuning-teaching-a-model-more">Fine-tuning</a>). This one teaches "intents" from §3 a label it doesn't know:</p>
+
+<pre><code>val music = listOf(
+    "play some jazz" to "music",
+    "put on my running playlist" to "music",
+    "next song please" to "music",
+    "turn the music up" to "music",
+    "play the new album" to "music",
+    "pause the song" to "music",
+    "what is this song" to "music",
+    "shuffle my favourites" to "music",
+)
+val tuned = fineTune("intents", music)              // replays sample-intents.csv, so the old labels stay
+tuned.modelStatus()                                 // after, and the head before on the same rows
+
+val m = initMod("intents")                          // opens on the new head
+log(m.predict("play something relaxing"))           // music
+log(m.predict("switch off the kitchen light"))      // still lights
+
+versions("intents").forEach { log(it.describe()) }  // v2 · fine-tune of v1 …, v1 · build …</code></pre>
+
+<p>A correction is a row it gets wrong with the right label; the new row wins over the one it learned. The model it replaced is one call away:</p>
+
+<pre><code>fineTune("intents", listOf("is it bright outside" to "weather"), fineTuneOptions(epochs = 60))
+
+if (!rollback("intents", 1)) error("no v1 to go back to")   // v1's head again, as the next version
+log(initMod("intents").predict("play some jazz"))           // not music any more: v1 never learned it</code></pre>
+        </div>
+        
+        <div class="center-content inner-hero-padding">
+            <h2>When something goes wrong</h2>
+            <ul>
+  <li>A script that throws stops with <code>Error: …</code> in red and <code>failed after 3s</code> on the console strip; the error level turns itself on. The tooltip of the status keeps the last error.</li>
+  <li>
+    A model that is not there: <code>initMod("nope")</code> throws <code>Module 'nope' not found in …/AMP/models/intents</code>. Wrap it when the script should go on:
+    <pre><code>val m = runCatching { initMod("intents") }.getOrElse { e -&gt;
+    error("no 'intents' model yet (${e.message}); building one")
+    modelBuilder("intents", source("sample-intents.csv"))
+    initMod("intents")
+}</code></pre>
+  </li>
+  <li>A terminated session: an <code>inference</code> on a session terminated from the Models page throws <code>Model intents (#2) is closed</code>; call <code>initMod</code> again to get a fresh one.</li>
+  <li>A second <strong>Run</strong> while a script runs only logs "Script is already running"; there is no stop. A script that loops forever is stopped by terminating the session it uses, or by closing the app.</li>
+  <li><code>importPlugin</code>, <code>saveState</code>, <code>loadState</code>, <code>listStates</code>, <code>packages.fetch</code> and <code>importModelOnnx</code> never throw: they log one Error line and return nothing (<code>null</code>, an empty list). Database calls and <code>initMod</code> do throw, so that the script does not go on with no data; the examples above show the <code>try</code>.</li>
+</ul>
+        </div>
+        
+        <div class="center-content inner-hero-padding">
+            <h2>Shell commands: look something up on the computer</h2>   
+            <p><code>shell</code> runs a command in your login shell and gives back what it printed. A command that fails is not an exception, so the script decides what it means. The console shows each command as an info line; turn on <strong>data</strong> and <strong>error</strong> to read its output there as it runs.</p>
+
+<pre><code>val du = shell("du -sh .", dir = "~/Documents", timeoutSeconds = 60)
+log("Documents: ${du.out}")
+
+val found = shell("grep -rl TODO ~/notes")
+when {
+    found.timedOut -&gt; error("grep took too long")
+    found.exit == 1 -&gt; log("nothing found")             // how grep says so
+    !found.ok -&gt; error("grep failed: ${found.err}")
+    else -&gt; found.lines.forEach { log(it) }
+}</code></pre>
+
+<p>A script file gets its arguments one by one, whatever is in them. Use it for text the script did not write itself, which in the command line of <code>shell</code> would be read as a command:</p>
+
+<pre><code>val text = queue("intents").firstOrNull()?.text ?: "nothing yet"
+val r = shellScript("~/bin/lookup.sh", listOf(text, "it's a second argument"))
+if (r.ok) log("$r") else error("lookup.sh: exit ${r.exit}: ${r.err}")</code></pre>
+
+<p>A template from someone else runs its commands with your rights, so read it before you press <strong>Run</strong>.</p>
+        </div>
+        
+    </div> 
+</body>
