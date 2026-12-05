@@ -1,0 +1,364 @@
+<body> 
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+    <div class="navbar-docs">
+        <ul class="remove-li-agent">
+        <li class="start-content-zero space1">
+                <a href="#cli-commands">
+                <button>
+                btn
+                </button>
+                </a>
+            </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button2
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button3
+                    </button>
+                    </a>
+                </li>
+                
+            <li class="start-content-zero space1">
+                <a href="#cli-commands">
+                <button>
+                btn2
+                </button>
+                </a>
+            </li>
+            <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button2
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button3
+                    </button>
+                    </a>
+                </li>
+        
+            <li class="start-content-zero space1">
+                <a href="#cli-commands">
+                <button>
+                btn3
+                </button>
+                </a>
+            </li>
+            <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button2
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button3
+                    </button>
+                    </a>
+                </li>
+            
+        </ul>
+    </div>
+    
+    
+    <div class="center-content inner-hero-padding">
+    <h1>1.2.0V</h1>
+    <h3>Exporting, and a platform picker</h3>
+    <ul>
+    <li><strong><code>template export</code> asks which platforms it is for.</strong> With a terminal and no <code>--platform</code>, a picker offers "this machine only" (the default, exports as before), each platform — <code>macos-arm64 + CoreML</code>, <code>linux-x64</code>, <code>linux-arm64</code>, <code>windows-x64</code> — and "all (CoreML too, on macOS)". <code>--platform &lt;names&gt;</code> (comma separated) answers without asking, and without a terminal the pick is never asked and the default is taken.</li>
+    <li><strong><code>--platform</code> on <code>template export</code>.</strong> The export keeps the native libraries of the platforms named, and the bundle's README and <code>bundle.json</code> say them; <code>macos-arm64</code> converts the aoti models it carries to CoreML (see below).</li>
+    <li><strong>Models a script opens with <code>initMod("name")</code> and <code>initMod("name", "aoti")</code> are exported.</strong> The bundle carries the compiled package, <code>AMP/aoti/&lt;name&gt;/model.pt2</code>, the labels <code>AMP/aoti/&lt;name&gt;/config.json</code>, and <code>AMP/aoti.json</code>, a map of each model name to its package and labels. <code>BundleRunner</code> opens the package from there, so no ONNX file is needed on the machine that runs the bundle. <code>initMod(name, "ort")</code> is not exported this way. A package that is not cached yet is compiled when the export runs.</li>
+    <li><strong>The package's <code>ExportedProgram</code> is saved before it is compiled</strong>, by <code>torch.export.save</code> in the onnx2pt compiler (<code>--program</code>). <code>macos-arm64</code> exports turn those programs into CoreML with <code>seqPipeline.sh</code> in <a href="https://github.com/samging/AmieConversion">AmieConversion</a>, writing <code>AMP/coreml/&lt;name&gt;.mlpackage</code>; a failed conversion leaves no bundle behind.</li>
+    </ul>
+    </div>
+    
+    <div class="center-content inner-hero-padding">
+    <h2>Next: projects of templates, and one name per command</h2>
+   <ul>
+  <li><strong><code>initMod("name", "aoti")</code>.</strong> A numeric-vector ONNX model (one float32 input, one float32 output) runs on the AOTInductor runtime of onnx2pt, the same <code>predict</code>, <code>answer</code> and <code>scores</code> as the ONNX Runtime session. <code>initMod("name", "ort")</code> is <code>initMod("name")</code>. Needs <code>AOTI_FFI_LIB</code>, <code>AOTI_PYTHON</code> and <code>AOTI_COMPILER_SCRIPT</code>; see <a href="aoti-runtime.md">The AOTI runtime</a>. amie now runs on JDK 25 with Kotlin 2.3.21, and <code>--enable-native-access</code> is set in the launcher.</li>
+  <li><strong>Projects group templates.</strong> <code>amie template new &lt;name&gt; [--project p]</code> makes a template and opens it in <code>$VISUAL</code> or <code>$EDITOR</code>. A project (<code>amie new p [templates]</code>) keeps an ordered list of templates in <code>AMP/projects/p/templates.txt</code>, and <code>amie run p</code> runs them one after another in the env <code>p</code>, then the project's <code>main.kts</code>, stopping at the first that fails. <code>amie project list</code>, <code>show</code>, <code>add</code> (<code>--at n</code> to place or move one), <code>remove</code>, <code>run</code> and <code>edit</code>. See <a href="cli.md#projects">Templates grouped into a project</a>.</li>
+  <li><strong>Every command is singular.</strong> <code>amie model</code>, <code>group</code>, <code>package</code>, <code>env</code>, <code>template</code>, <code>project</code>, <code>session</code> and <code>example</code>; at the prompt <code>:session</code>. The plural names are gone.</li>
+  <li><strong><code>amie model metric &lt;name&gt;</code></strong> prints the model's <code>metrics.json</code>, one entry per build; <code>--last</code> the latest build only, <code>--file</code> where it is.</li>
+  <li><strong><code>:docs</code> opens the book</strong>, <code>amie docs</code> from the shell; <code>:learn</code> and <code>amie learn</code> are gone.</li>
+  <li><strong><code>log(source("x.csv"))</code> lays the file out as pandas' <code>df.info()</code> does</strong>: each column's non-null count, dtype and role, the labels with their rows. <code>logInfo(source(...))</code> and <code>source(...).info()</code> do the same, and neither needs <code>!!</code>.</li>
+  <li><strong>New: <code>quietly { }</code>.</strong> Every model answer writes a console line, which floods the output when a script asks a model thousands of times to measure it. <code>quietly { }</code> runs its block without those lines, the script's own <code>log</code> lines still show, and the session logs still record every answer. See <a href="cli.md#scope-functions">Scope functions</a>.</li>
+  <li><strong>Metrics a script asks for now print.</strong> <code>validateMetrics</code>, <code>metricsChart</code>, <code>confusionMatrix</code>, <code>calibrationChart</code>, <code>mistakes</code>, <code>suspects</code>, <code>metricsHistory</code>, <code>trainingCurves</code>, <code>modelStatus()</code> and <code>modelChart()</code> print at the normal level, so they show without <code>-v</code>. The report a build prints on its own stays hidden.</li>
+  <li><strong>New example: <a href="../examples/google-assistant/README.md">examples/google-assistant</a>.</strong> One template: a model built with <code>modelBuilder</code> routes requests to google-calendar, google-tasks, google-drive, gmail-reader, google-translate and the browser, its metrics print, then each request is answered by its package.</li>
+  <li><strong><code>sourceFile()</code> finds and reads a file as <code>source()</code> does</strong>: as given, in <code>AMP/</code>, then in <code>AMP/pluginDir/</code>, saying where it looked when it can't; a quoted field keeps its commas, where before it was split at them.</li>
+</ul> 
+    </div> 
+    
+    <div class="center-content inner-hero-padding">
+        <h2>1.1.0: aoti, encoders and decoders, projects, and the templates' three verbs</h2>
+        <ul>
+  <li><strong>Encoder and decoder pairs.</strong> A sequence-to-sequence export (T5, BART, Marian translation, Whisper) is two ONNX files, <code>encoder_model.onnx</code> with <code>decoder_model.onnx</code>, which no single run answers. <code>amie hf import</code> now takes the pair whole: it lists every encoder and decoder of the folder, the full variant marked, to pick with the arrow keys (space takes or leaves the file under the cursor, Enter imports, <code>n</code> leaves; <code>--take</code> names them for a pipe or a script), with the config, tokenizer and preprocessor files alongside. Any repo with several files that run here is picked the same way, the file <code>hf info</code> says an import takes already marked. <code>hf info</code> marks the pair's files. <code>initMod("&lt;name&gt;")</code> opens both sessions as <code>.encoder</code> and <code>.decoder</code> (<code>.decoderWithPast</code> when exported), with <code>.tokens(text)</code>, <code>.text(ids)</code>, <code>.startToken</code> and <code>.endToken</code> from the files beside them. See <a href="sandbox-scripting.md#encoder-and-decoder-pairs">Encoder and decoder pairs</a>.</li>
+  <li><strong>The encoder's input made for you.</strong> <code>m.encode(text)</code> runs the tokenizer and the encoder; <code>m.encode(file)</code> reads the model's <code>preprocessor_config.json</code> and turns a wav or aiff into Whisper's log-mel spectrogram, or an image into normalized pixels, then runs the encoder. <code>m.decoderFeeds(encoded, ids)</code> fills the decoder's inputs by name, and <code>m.startTokens(encoded, "de", "translate")</code> gives the decoder's first ids from the config's forced tokens, each replaceable by a name the config knows, Whisper's language detected when none is given. A script's own part is the twelve-line greedy loop. Whisper tiny transcribes a spoken wav exactly, and a quantized T5 translates.</li>
+  <li><strong><code>amie model remove &lt;name&gt;</code>.</strong> Removes a model's folder whatever its kind, an intent, text, speech or imported model, closing a session of it first. Paths are printed as a shell takes them, <code>Application\ Support</code>.</li>
+  <li><strong><code>amie model info</code> on an imported model</strong> lists its files by role (the encoder, the decoders, or the model and the files beside it), the config and tokenizer files with their sizes, the start and end tokens, its labels, and how <code>initMod</code> opens it.</li>
+  <li><strong><code>ortRequired</code> in place of <code>ortTimed</code>.</strong> <code>ortRequired("name") { }</code> keeps what its block opens while anything else is in session, a model, package, group, template or background job, and frees it within a couple of seconds once nothing else is open; its block opens it again when next run, as lazily as <code>ortStatic</code>. For what other models need beside them. <code>ortTimed</code> is gone from scripts: a saved script that calls it no longer compiles. The starter <strong>Scope functions</strong> is brought up to date in every AMP folder where it was never saved over.</li>
+  <li><strong>Help that reads.</strong> <code>amie &lt;command&gt; --help</code> puts every action on its own line with its description wrapped beneath and a blank line between them, as wide as the terminal; <code>:help</code> wraps the same way.</li>
+  <li><strong>Projects.</strong> <code>amie new &lt;name&gt;</code> makes <code>AMP/projects/&lt;name&gt;/main.kts</code> to start from, in an env of the same name; <code>amie run &lt;name&gt;</code> runs it.</li>
+  <li><strong>Export without the jars.</strong> <code>amie template export &lt;name&gt; --out &lt;folder&gt; --no-jars</code> leaves the env's Maven jars and the package jars out of the bundle and writes <code>require.txt</code>, one line a file with the path to put it at under the bundle; the README has the same table. <code>run.jar --check</code> says which are still missing. A run with a Maven jar missing fetches it from Maven Central when it can reach it, and with a package jar missing stops and names it. Compiled bundles from <code>amie</code> now carry the app's own classes: before this the runner was missing from <code>run.jar</code>.</li>
+  <li><strong>Templates: save, edit, delete.</strong> <code>amie template save &lt;name&gt; &lt;file&gt;</code> keeps a script file, a project or a starter as a template (a name taken is saved again, its id kept); <code>amie template edit &lt;name&gt;</code> opens its file in <code>$VISUAL</code> or <code>$EDITOR</code> and takes the edit, or prints the path when neither is set; <code>amie template delete &lt;name&gt;</code> removes it.</li>
+  <li><strong>Piper voices import ready to speak.</strong> A Piper voice from the Hub (<code>rhasspy/piper-voices</code>, a path to one voice) lands in <code>AMP/models/speech</code>, laid out as sherpa-onnx wants it, its ONNX metadata added when the export lacks it. A path that names no voice is refused instead of another voice being taken in its place.</li>
+  <li><strong>Installing on a machine without Java.</strong> <code>install.sh</code> finds a JDK 25 or installs one: Homebrew's on a Mac, apt's on Debian and Ubuntu, else a Temurin build from Adoptium into <code>~/.local/lib/jdk-25</code>; <code>--no-jdk</code> leaves that out.</li>
+  <li><strong>Fixes at the prompt.</strong> <code>:help</code> lists every command line of amie, each as <code>amie &lt;command&gt; --help</code> when it has more than one action, with no example line repeated. The line editor no longer expands <code>!!</code> as shell history, which broke Kotlin's non-null assertion in a pasted block. A name <code>initMod</code> can't find says every folder it looked in and names <code>amie model list</code> and <code>amie hf import</code>. A tokenizer with an empty "Precompiled" normalizer (Marian's) no longer aborts the process. <code>amie model list</code> wraps a model's labels instead of running off the row, and a pair shows none.</li>
+</ul>
+    </div>
+    
+    <div class="center-content inner-hero-padding">
+        <h2>Less said twice</h2>
+        <ul>
+  <li><strong>System usage on the Sessions tab.</strong> The line over the sessions says what the process holds of the machine's RAM and how much of that is the encoders, the heap, the native memory, the cpu, the threads and what the sessions weigh, and "near the limit" when it is. The memory strip at the foot of the window is gone, and so is Memory in the rail; the strip shows only while something runs.</li>
+  <li><strong>TensorFlow on the Hub.</strong> The Hugging Face search for TensorFlow asks for the <code>tf-keras</code> tag, where the SavedModels are, as well as <code>tf</code>, whose repos are nearly all Keras <code>.h5</code> weights that don't run here; an empty answer says so.</li>
+  <li><strong>A package's manual.</strong> The package panel opens with <strong>Manual</strong>: the description of the jar's metadata, which says what the package does and the texts it answers, with its notes. <strong>Copy script</strong> beside Opens with puts a three-line script on the clipboard: open the package, call it with its first test's text, close it.</li>
+  <li><strong>Paths only in Settings.</strong> The package panel's Where, Page, Download and File lines are gone, and so is the config folder's path; Settings has a <strong>Package folders</strong> group with every jar's path and config folder, Copy path, Reveal jar and Reveal config. The Model folders rows say the encoder's path; About names the encoder. A group's panel no longer says where groups.json is, and the New model form shows the chosen file's name.</li>
+  <li><strong>Created moved to Settings.</strong> When a model was made is on its row under Settings, Model folders, with its kind and its folder; the About tab's Details no longer say it.</li>
+  <li><strong>Three labels, and how many more.</strong> About's Labels line names the three labels with the most training rows, "chat, weather, list_files and 7 more"; the rows per label stay on the Data tab, which is also the only place that says what the preprocessor did to the rows.</li>
+  <li><strong>Templates and Console in the header.</strong> The Sandbox's two toggles sit at the left of the header strip, before the + for a new template; the strip no longer names main.kts, and the Models page's New model is a + with the words in its tooltip.</li>
+</ul>
+    </div> 
+    
+    <div class="center-content inner-hero-padding">
+    <h2>Hugging Face tasks, one New model, and two hues</h2>
+        <ul>
+  <li><strong>Every kind of model the Hub has.</strong> The Hugging Face search has a task menu beside its format chips: <strong>Text to speech</strong>, <strong>Speech recognition</strong>, <strong>Text classification</strong>, <strong>Token classification</strong>, <strong>Feature extraction</strong>, <strong>Text generation</strong>, <strong>Audio classification</strong> and <strong>Image classification</strong>, or <strong>Any task</strong>. A task alone lists the Hub's most downloaded models of it. A looked-up repo says its task, model type and the labels of its <code>config.json</code> before anything is downloaded, and the labels and the task are written into the imported model's <code>source.json</code>, shown on its row and panel, and found by the filter. A speech model's voices, tokens, lexicon and phoneme data, and a Piper voice's <code>.onnx.json</code>, come along with it. In a script, <code>huggingFace.search("", task = "text-to-speech")</code> (or <code>tts</code>, <code>ner</code>, <code>embeddings</code>…). See <a href="models-page.md#from-hugging-face">From Hugging Face</a>.</li>
+  <li><strong>One New model.</strong> The Models page's <strong>New model</strong> opens one form whose first line says where the model comes from, <strong>A csv</strong> or <strong>Hugging Face</strong>; the cloud chip is gone, and the list, the rule and the panel sit closer. See <a href="models-page.md#new-model">New model</a>.</li>
+  <li><strong>Blue and green.</strong> The app is no longer gray alone: a dark blue fills the one primary button of a place, a lighter blue draws links, the focus ring, a focused field, the open tab's bar, a selected row's edge and the line of a build or a download, and a faint blue washes what is selected; the muted green marks what runs, succeeded or is done, the bar of a notice included. Accents, never floods; every word keeps 4.5:1 and every mark 3:1 (<code>ContrastTest</code>). See <a href="components.md#colour">Colour</a>.</li>
+</ul>
+    </div>
+    
+    <div class="center-content inner-hero-padding">
+    <h2>The error terminal's lines go to handleBy</h2>
+    <p>- **Pull the console's error lines, and hand them to `handleBy`.** `errorLog()` is the error terminal's log: the last error lines the console showed, oldest first, a run's failures, what a command printed on stderr and why it failed, the app's own. `handleBy()` hands the last ten of them to the local text model with main.kts and the env, so after a failed command or run one call asks about what the console showed in red; `handleBy(lines)` takes any list, and `shell("x").patchBy(::handleBy)` asks about what the one command said the moment it fails. Clear, ⌘K and a new run empty it. See [Scripting API](sandbox-scripting.md#the-api).</p>
+    </div> 
+    
+    <div class="center-content inner-hero-padding">
+    <h2>Models from Hugging Face</h2>
+    <ul>
+  <li><strong>Add from Hugging Face.</strong> The cloud chip after <strong>New model</strong> on the Models page searches the Hub, in every format <code>initMod</code> opens or one of them (ONNX, TorchScript, TensorFlow, TFLite), and also takes a repo id or a huggingface.co address. It lists the repo's runnable files by format with their sizes and says why the weights-only files won't run. It picks a plain <code>model.onnx</code> with its config and tokenizer files and downloads the pick into <code>AMP/models/imported/&lt;name&gt;</code>, with progress and Cancel. Leaving the page doesn't stop the download. The files only take their names once their sizes check, so a closed app never leaves a half file, and the next download resumes. See <a href="models-page.md#from-hugging-face">From Hugging Face</a>.</li>
+  <li><strong>Imported models are listed.</strong> They have their own fold, <strong>Imported</strong>, showing each model's format, source repo and size, with a Delete that asks first.</li>
+  <li><strong><code>huggingFace("owner/name")</code> in a script</strong> downloads the model the first time and returns its local name, so <code>initMod(huggingFace("owner/name"))</code> works; <code>huggingFace.search("bert", format = "onnx")</code> returns repo ids. A gated or private repo reads <code>HF_TOKEN</code> from the environment, and the token is never logged or stored. See <a href="sandbox-scripting.md#the-api">Scripting API</a>.</li>
+  <li><strong>Model folders in one place.</strong> The full path of a model's folder is gone from its page (the About tab's block is <strong>Details</strong> now) and from an imported model's panel; Settings lists every model's folder in <strong>Model folders</strong>, by kind, with Copy path and Reveal</li>
+  <li><strong>A language model answers in text.</strong> Logits like GPT-2's <code>[1, 1, 50257]</code> were shown as "hidden state [1, 1, 50257]"; they are a score for every token at every place, and an imported language model now decodes them: one that continues text gives the text it goes on with (greedy, up to 24 tokens) and its 5 likeliest next tokens, one that fills a mask the likeliest tokens at <code>[MASK]</code></li>
+</ul>
+    </div>
+    
+    <div class="center-content inner-hero-padding">
+    <h2>PyTorch and TensorFlow models</h2>
+    <ul>
+  <li><strong><code>initMod</code> opens models made elsewhere.</strong> <code>initMod("&lt;name&gt;")</code> opens <code>AMP/models/imported/&lt;name&gt;</code>, a Hugging Face repo or a folder copied in, and <code>initMod("/path/model.pt")</code> or the new <code>importModel(path)</code> a model by its path: ONNX on the bundled runtime, TorchScript (<code>.pt</code>, <code>.pth</code>, <code>.torchscript</code>) on PyTorch, a TensorFlow SavedModel folder on TensorFlow. A folder of several formats opens its ONNX, else the one its <code>source.json</code> names, else the first that runs here, and says which. See <a href="sandbox-scripting.md#models-from-outside">Models from outside</a>.</li>
+  <li><strong>Tensors in and out.</strong> A model from a file says what it takes and gives (<code>.inputs</code>, <code>.outputs</code>: name, shape, type) and runs on numbers: <code>.run(floatArrayOf(…))</code>, <code>.run(longArrayOf(…))</code>, <code>.run(mapOf("input_ids" to ids))</code>. Text still goes in when a <code>tokenizer.json</code> is next to it, and the labels come from its <code>config.json</code>. <code>importModelOnnx</code> models answer the same calls.</li>
+  <li><strong>Natives on first use.</strong> PyTorch and TensorFlow come as DJL engines whose jars are small; their native libraries (about 40 MB for PyTorch on an Apple Silicon Mac, 130 to 150 MB for TensorFlow) are downloaded into <code>~/.djl.ai</code> the first time one of their models is opened, which the console says once. Offline, the first open says what it wanted.</li>
+  <li><strong>Refused, with what would work.</strong> TFLite (DJL has no TFLite engine since 0.28), frozen TensorFlow graphs, PyTorch weights saved with <code>torch.save</code>, and weights alone (safetensors, <code>pytorch_model.bin</code>, gguf, h5) are refused, naming every file and the way to ONNX or TorchScript. PyTorch has no natives for Intel Macs, and TensorFlow 2 is in the lightweight build only, since the full build's TensorFlow 1.15 clashes with it.</li>
+  <li><strong>Listed and closed like the others.</strong> Each one is a row of the Sessions tab with Terminate, closed with the <code>ortClosable</code> block around it, and <code>hasModel("name")</code> is true for an imported model. <code>importModelTensorflow</code> is <code>importModel</code> now, and the old TensorFlow 1.15 and TFLite loaders, which did nothing, are gone.</li>
+  <li><strong>An Apple Silicon Mac builds the lightweight app.</strong> TensorFlow 1.15 has no natives for it, and its classes kept TensorFlow 2 out, so a Mac like that now builds without it, as a Raspberry Pi does: about 700 MB less, and <code>initMod</code> opens TensorFlow SavedModels there. <code>-Pamie.lightweight=false</code> builds the full one</li>
+</ul>
+    </div> 
+    
+    <div class="center-content inner-hero-padding">
+    <h2>Quicker builds, where a turn's time goes, and setup in AMP/setup</h2>
+    <ul>
+  <li><strong>The editor marks wrong calls as you type.</strong> A moment after typing stops, a call to the script API with too few or too many arguments, a named argument the function hasn't, a literal of the wrong type (<code>initMod(12)</code>) or an unknown member (<code>amie.lgo("x")</code>) gets a red wavy line and a dot by its line number; the pointer on it says what is wrong. See <a href="sandbox.md#the-editor">The editor</a>.</li>
+  <li><strong><code>handleBy("error")</code> asks the local text model, and the AI pane is gone.</strong> <code>handleBy("Unresolved reference: dumy")</code> (or <code>handleBy(e)</code> for what was thrown, as in <code>handleBy({ e -&gt; handleBy(e) }) { … }</code>) asks a text model of <code>AMP/models/text</code> what is wrong and how to fix it, with main.kts and the env in its prompt, prints the answer and returns it. It only answers: the script stays as it is. The sparkle on the rail, ⌘2 and the pane that wrote whole scripts went, as a small model's whole scripts were often wrong</li>
+  <li><strong>The console remembers.</strong> The lines of script typed at <code>&gt;&gt;&gt;</code> share one interpreter: <code>val x = 12</code>, then <code>log(x)</code> prints 12, and a <code>fun</code>, <code>class</code> or <code>import</code> stays for the next line. A line that ends in a value prints it. A block can go over several lines: <code>for (x in 0..10)</code> waits at a <code>...</code> prompt until <code>{</code>, <code>log(x)</code> and <code>}</code> make it whole, then runs once. A blank line sends a block whose brackets are closed, Ctrl+C drops it (or stops a line that runs), and <code>reset</code> forgets the definitions. Lines run in the order they were typed.</li>
+  <li><strong><code>shell</code> prints at the internal level.</strong> <code>shell("ls -l")</code> shows the command and what it prints as internal lines, its stderr as errors, so a script's own info lines aren't buried under a listing. Turn <em>Internal</em> on to see them; <code>.out</code>, <code>.lines</code> and <code>.err</code> keep everything.</li>
+  <li><strong>The editor's list offers each name once.</strong> <code>info</code>, <code>log</code>, <code>error</code>, <code>data</code>, <code>output</code>, <code>import</code>, <code>initMod</code>, <code>sessionMod</code> and the rest with overloads were listed once per overload (<code>info(message: String)</code> and <code>info(message: Any?)</code>); each is one row now, the form a script writes most: <code>initMod("")</code>, <code>info("")</code>, <code>import("")</code>.</li>
+  <li><strong>The sandbox's bar reads as IntelliJ's.</strong> The env is a flat run-configuration widget (a small box, its name, a chevron), and Run, Stop and export are thin outlined icons, a green triangle, a red square and an arrow, all of one size.</li>
+  <li><strong>Gray, not blue, as IntelliJ's dark chrome.</strong> Every background, border and text gray is neutral now (the editor #0E0E0E, the panels and bars #151515, the borders #242424, the text #BFBFBF), at the same steps of lightness, so every word still reaches 4.5:1. The primary button (New model, Open session, Validate, Build) is filled light gray with dark words in place of blue, and while disabled is a plain gray chip. A selected model is a gray step with a brighter edge, the chosen completion a gray step, the open tab's underline and the keyboard's focus ring are light gray, the editor's selection is a gray band as the IDE's inactive selection, and the Metrics charts and the confusion matrix are grays told apart by lightness and by each series' mark. Text selected in any field is the same gray. The code's colours are as they were, and the flags named slate and blue keep their hues.</li>
+  <li><strong>A line between the line numbers and the code.</strong> The editor's gutter ends in a thin gray line down its full height, as in IntelliJ, so the numbers no longer run into the text.</li>
+  <li><strong>Darker still.</strong> Every surface is a step darker (the editor from #131417 to #0D0E10, the panels and bars from #1B1C20 to #141518, the borders from #2B2D32 to #222428), the text a little dimmer and the editor's colours less bright; every word still reaches 4.5:1.</li>
+  <li><strong>Full screen fills the screen on a Mac.</strong> The window drew its own frame, and macOS moves such a window into a full screen Space without making it bigger, so it sat at its old size in black. On a Mac the window is now the system's, its title bar see-through under the header: the red, yellow and green buttons are at the header's left, the green one or <strong>View → Enter Full Screen</strong> (⌃⌘F) gives full screen at the screen's size, and the window resizes from any edge as any Mac window does. Windows and Linux keep the header's − □ × (F11 for full screen). The app also starts with <code>--add-exports=java.desktop/com.apple.eawt=ALL-UNNAMED</code>, without which Java 21 refused the request.</li>
+  <li><strong>One bar at the top, the page's own.</strong> As in an IDE, the window's bar is the page's toolbar: the sandbox's main.kts, <strong>+</strong>, env, Run and export; the Models page's tabs; Settings' back arrow and its sections as tabs, which scroll to them. The row the window had over each page is gone, 31dp back on every page, and there is no title.</li>
+  <li><strong>Fewer words.</strong> A template is one line in the Templates pane, its about line and tags in the name's tooltip, Load an icon; Running in the background shows only with a run in it. Settings rows are a name and a control, the rest in their tooltips. The Metrics charts have short titles (Per label, Confusion matrix, Training by epoch, Calibration…) and no legend in sentences, which the Guide tab has; the Try line says <em>Ask it something</em>; the sidebar's tips are the pages' names. The About tab's Reveal folder stands at the end of the Where line again, however long the path.</li>
+  <li><strong>The console reads from the top down, as a terminal does.</strong> The <code>&gt;&gt;&gt;</code> prompt is on the line after the output, not in a bar at the foot of the pane: a fresh console is the greeting and the prompt at the top, each line pushes the prompt down, and once the pane is full it scrolls with the prompt at its foot. A click under the prompt puts the cursor in it. The prompt has no hint in it, only a blinking block cursor (an outline while the console hasn't the keyboard); the hint is the tooltip of <code>&gt;&gt;&gt;</code>, and the send arrow is gone: Enter sends.</li>
+  <li><strong>The console greets you as Python does.</strong> <code>Amie pilot 1.0.0 (default, Nov 06 2026, 02:23:55) [Kotlin 2.1.0, JDK 21.0.11] on darwin</code>, then <code>Type "help", "sessions", "terminate all" or log("hi") for more information.</code>; the input line's prompt is <code>&gt;&gt;&gt;</code>. Clear and a run leave it there.</li>
+  <li><strong>Run details, off by default.</strong> The console strip shows only its level toggles, Find, Details and Clear: no <code>Finished in 0s</code>, no memory line under it. Settings → Editor → Console → <strong>Run details</strong> brings them back, over the editor too while the console is hidden.</li>
+  <li><strong>+ beside main.kts.</strong> A new template in one click: the editor is emptied (the script in it kept under Previous scripts), the Templates window opens on the save form with the cursor in Name.</li>
+  <li><strong>A double click on Load no longer loads twice.</strong> The second click could land on another row, often a Previous script, which put back the script just replaced, so a loaded template seemed to jump back. A Load within a second of another is ignored.</li>
+  <li><strong>The console shows only what the script logs.</strong> <code>Running pluginDir/main.kts</code>, <code>Finished in 0s</code> and the <code>Resources:</code> line are at the internal level now, off at start: the strip over the console already says how the run went and what it used. A script that logs nothing leaves the console closed. A session the script left open is still named, at info.</li>
+  <li><strong><code>log</code> takes any value.</strong> <code>log(pkg.run("scan"))</code> was a type mismatch, since a package answers a list; <code>log</code>, <code>info</code>, <code>error</code>, <code>data</code> and <code>output</code> now take any value, a list or an array one element a line, a map <code>key: value</code>.</li>
+  <li><strong>New template.</strong> The Templates window has a <strong>New template</strong> button at the top: it starts a new, empty script (the one in the editor is kept under Previous scripts) and opens the save form with the cursor in Name. It used to keep the script in the editor, which made copies of whatever was open.</li>
+  <li><strong>Talk to Amie exports.</strong> Its Whisper and voice were taken for intent models and stopped the export; they now go along with <code>speech.jar</code>, and a script that opens only speech or text models carries no encoder.</li>
+  <li><strong>Export from a script.</strong> <code>exportJvm("main.kts")</code> writes the same bundle as <strong>Export…</strong>; <code>planOnly = true</code> only says what would go in. See <a href="sandbox-scripting.md#the-api">Scripting API</a>.</li>
+  <li><strong><code>ortAsync</code> and <code>handleBy</code>.</strong> <code>ortAsync("warm") { }</code> is <code>ortClosable</code> on a thread of its own, returning a job that ends with the script; <code>handleBy({ e -&gt; "" }) { }</code> gives the handler's value when the block throws, never for a stop or a cancel. See <a href="sandbox-scripting.md#the-api">Scripting API</a>. A running block is a row of the Sessions tab, <em>Background block</em>, with Terminate.</li>
+  <li><strong>The export panel after writing.</strong> Show it stands alone: the export button, which had nothing left to write into that folder, no longer squeezes in beside it.</li>
+  <li><strong>Words level with their icons, badges that fit their words.</strong> Text that named no line height took Material's 24sp, and Compose Desktop put that line's room nearly all above an 11-13sp word, so words sat low: under the icon of a button or a list row, at the bottom of a badge. Such text now has its font's own line. A list row's icon sits on its name's line, the flags and the meta under the name. The UI goldens are now taken in the app's theme, as the window shows it; before, they never had the 24sp line, so they never saw this.</li>
+</ul>
+
+<ul>
+  <li><strong>Builds embed about five times quicker.</strong> The encoder takes the rows 32 at a time, each batch rows of the same number of tokens, so 1,000 rows take about 2.1 s instead of 11 on a Mac and the benchmark ends in 17 s instead of 26. The vectors are the same to the bit as one row at a time, so a model trains exactly as before; rows of different lengths are never mixed, because padding them moved the vectors by a few millionths.</li>
+  <li><strong>The encoder stops copying what nobody reads.</strong> Every answer used to copy its whole hidden state into a list that nothing read.</li>
+  <li><strong><code>setup.sh</code> is in <code>AMP/setup/</code>.</strong> It sets up the whole AMP folder, not only the voice, so it moved out of <code>voice/</code>: run <code>./AMP/setup/setup.sh</code> from the repository.</li>
+  <li><strong>Talk to Amie says where a turn's time went.</strong> <code>Took … ms: hearing …, intent …, Llama …, voice …, playing …</code> in the console after each turn, so a slow answer shows which part was slow. See <a href="voice.md#what-happens-to-what-you-say">What happens to what you say</a>.</li>
+</ul>
+    </div>
+    
+    <div class="center-content inner-hero-padding">
+    <h2>The app says what it waits for</h2>
+    
+    </div> 
+    
+    <div class="center-content inner-hero-padding">
+    <h2>Templates end with the block that called them</h2>
+    <p>A template called in an <code>ortClosable</code> block now ends when that block ends, and what it opened closes with it. Before, it went on running after the block, and its session stayed open. This holds at any depth, so a template called by a template ends too, and a delegate used again in a later block starts a new run.</p>
+
+<pre><code>ortClosable("one question") {
+    val label by template("Function: label a text")
+    log(label("turn the lights on"))
+}
+// The template has ended here, and its model session is closed</code></pre>
+    </div> 
+    
+    <div class="center-content inner-hero-padding">
+    <h2>Function templates</h2>
+    <p>A new Functions group of starters are templates you call like functions. Each takes a line of input and answers with a line: <strong>Function: clean a text</strong>, <strong>Function: count words</strong>, <strong>Function: label a text</strong> and <strong>Function: label and score</strong>. Four more show how to combine them: <strong>Function: clean, then label</strong>, <strong>Functions: a pipeline in ortClosable</strong>, <strong>Functions: keep the model between calls</strong> and <strong>Functions: a command as a function</strong>. An existing <code>AMP</code> folder gets them once. See <a href="sessions.md#scope-functions">Scope functions</a>.</p>
+
+<p>What landed in the update of 31 October 2026, and where to read more about each part.</p>
+    </div> 
+    
+    <div class="center-content inner-hero-padding">
+    <h2>Scope functions</h2>
+    <p><code>ortClosable</code>, <code>ortStatic</code>, <code>ortTimed</code> and <code>ortLimited</code> take a block and decide how long what it opens stays open.</p>
+
+<pre><code>// Closed when the block ends, however it ends: a one-time use
+val label = ortClosable("one time") {
+    initMod("dummy").predict("turn the lights on")
+}
+
+// Stays open across runs, under a name you can free
+val search = ortStatic("search") { initMod("dummy") }
+log(search.predict("what's the weather"))
+
+// Stays while it is used: freed by itself once nothing has asked it for 40 seconds
+val recent = ortTimed("recent", 40) { initMod("dummy") }
+
+// At most three package instances under the name, the oldest closed when a fourth is opened
+val pool = ortLimited("pool", 3) { initMod("echo-1.0.jar") }
+
+ortScopes.print().forEach { log(it) }     // what each scope holds
+ortScopes.free("search")                  // closes what search holds</code></pre>
+
+<ul>
+  <li><code>ortTimed(name, idleSeconds) { }</code> keeps what its block opens like <code>ortStatic</code>, and frees it once nothing has used it for that long: the block not run again, no session it holds asked. One daemon timer serves every timed scope, and the <strong>Sessions</strong> tab counts down on its rows, as in <em>timed recent, 40s left</em>.</li>
+  <li><code>ortLimited(name, max) { }</code> keeps at most <code>max</code> sessions under the name, freeing the oldest first when one more is opened; the tab says <em>limited pool, 2 of 3</em>.</li>
+  <li><code>ortForever</code> is <code>ortStatic</code> now. A saved script that calls it still runs, the console says the new name, and the editor no longer offers it.</li>
+</ul>
+
+<p>The Models page, <strong>Sessions</strong> tab, says which scope holds a session, as in <em>static search</em>. The whole starter is <strong>Scope functions: ortClosable and ortStatic</strong> in the sandbox's Templates pane; an existing <code>AMP</code> folder gets it once, and one that has it under its old title gets it renamed and brought up to date, as long as it is still the starter. See <a href="sessions.md#scope-functions">Scope functions</a>.</p>
+    </div> 
+    
+    <div class="center-content inner-hero-padding">
+    <h3>sessionMod</h3>
+    <p><code>sessionMod("name")</code> is a model to ask and nothing more: a snapshot of the head it has now. It can't train or change the model, leaves no trace in its log, and stays on its head when the model is trained again. It was called <code>sharedModel</code> until now; a saved script that says so still runs, and the console says the new name.</p>
+
+<pre><code>val m = sessionMod("dummy")                  // an object
+log(m.predict("turn the lights on"))
+
+val same by sessionMod("dummy")              // the same thing, as a delegate
+
+val label = sessionMod("dummy") {            // for one block, gone when the block ends
+    predict("turn the lights on")
+}</code></pre>
+
+<p>See <a href="sessions.md#ask-without-touching-the-model-sessionmod">Ask without touching the model</a>.</p>
+    </div> 
+    
+    <div class="center-content inner-hero-padding">
+    <h3>Background templates</h3>
+    <p><code>coroutineTemplate</code> starts a saved template in the background while the script goes on. <code>main.kts</code> feeds it lines, the template reads them with <code>input()</code> and answers with <code>output(text)</code>.</p>
+
+<pre><code>val job = coroutineTemplate("Background template: a reader")   // starts the saved template and goes on
+job.send("turn the lights on")           // a line for its input()
+log(job.receive())                       // its next output()
+job.closeInput()                         // no more input is coming
+log(job.await())                         // waits for the end</code></pre>
+
+<p>Each background run shows on the <strong>Sessions</strong> tab, keeps running after the run that started it, and says what it used when it ends. The two halves are starters in the Templates pane: <strong>Background templates: coroutineTemplate</strong>, which you load and Run, and <strong>Background template: a reader</strong>, the template it starts; an existing <code>AMP</code> folder gets them once. See <a href="sandbox-scripting.md#templates-in-the-background">Scripting API</a>.</p>
+    </div> 
+    
+    <div class="center-content inner-hero-padding">
+    <h3>Run several saved templates at once</h3>
+    <p><strong>Run in background</strong>, the play icon on each row of the Templates pane, starts a saved template beside the script in the editor. The pane counts what runs, and each run has its live figures and <strong>Stop</strong>. Before a start, memory is checked: too little and it is refused, saying what is short and what to close. See <a href="sandbox.md#templates-in-the-background">Templates in the background</a>.</p>
+    </div> 
+    
+    <div class="center-content inner-hero-padding">
+    <h3>Delegate to a template</h3>
+    <p><code>template("name")</code> calls a saved template like a function, on one run:</p>
+
+<pre><code>val reader by template("reader")
+log(reader("turn the lights on"))         // starts it, sends the line, returns its next output()
+log(reader("what is the weather"))        // the same run
+reader.close()                            // closes its input and waits</code></pre>
+
+<p>A failed template makes the call throw. When the script ends its <code>template</code> values are closed for it. <strong>Stop</strong> on a script, and <code>cancel()</code> or <strong>Terminate</strong> on a run, now end what it started, nested runs included; a template can't start itself. See <a href="sandbox-scripting.md#delegating-to-a-template">Scripting API</a>.</p>
+    </div> 
+    
+    <div class="center-content inner-hero-padding">
+    <h3>Shell commands</h3>
+    <p><code>shell</code> and <code>shellScript</code> run commands and script files on this computer, in your login shell.</p>
+
+<pre><code>val r = shell("du -sh ~/Documents")
+log(r.out)
+shellScript("~/bin/backup.sh", listOf("--dry-run"))</code></pre>
+
+<p>The output follows in the console as it arrives. A command that fails turns the console's error level on, so its reason is in view. A command stops at its timeout, 120 seconds unless you give another, and when the app exits. Only a script in the sandbox can run one: the HTTP endpoints have no way to. See <a href="sandbox-scripting.md">Scripting API</a>.</p>
+    </div> 
+    
+    <div class="center-content inner-hero-padding">
+    <h3>Exporting a script, compiled</h3>
+    <p>The export square on the strip over the editor (<strong>⌘E</strong>) makes a folder that runs the script with plain <code>java</code>, and by default the script and its templates go in compiled to classes: no compiler in the bundle, no compile at start, Java 25 or newer. The pane lists every saved template to take along; <code>java -jar run.jar --template "name"</code> runs one, <code>--list</code> says what there is, and templates called with <code>template("name")</code> or <code>coroutineTemplate</code> go along and call each other in the bundle as they do here. A script that calls two templates comes to 20 MB, starts and ends in 0.3 s and peaks at 87 MB, where the old way took 189 MB, 4.3 s and 430 MB. The pane ends on the bundle's path, its size and the exact <code>java -jar</code> line, with <strong>Copy</strong>. <strong>Script</strong> keeps the old way, the text with the compiler beside it. A script that doesn't compile is refused with its errors and nothing is written. See <a href="sandbox.md#exporting-a-script">Exporting a script</a>.</p>
+    </div> 
+    
+    <div class="center-content inner-hero-padding">
+    <h3>Resources for every run</h3>
+    <p>Each run ends with what it used: memory and its peak, heap, CPU time and ONNX Runtime calls, then the sessions left open. <strong>Recent runs</strong> shows a short form of the same line, and background templates print it too. A background template's line doesn't count its own run, or the runs that hold it, among the sessions left open.</p>
+
+<pre><code>Resources: memory 1.20 GB, peak 1.40 GB, 180.0 MB more than before · heap 340.0 MB of 4.00 GB · cpu 2.10 s · ort 12 runs in 640 ms · sessions 3 opened, 2 closed, 1 still open
+Still open: web-ample #3 (static search)</code></pre>
+
+<p>See <a href="sandbox.md">The sandbox</a>.</p>
+
+<p>The Models page, <strong>Sessions</strong> tab, has a <strong>Scripts</strong> section too: each script and template that ran, what it holds, its answers, its CPU and what it allocated; while main.kts runs, what its meter reads so far is under it.</p>
+
+<p>Every session's row has a resources line under it, in file sizes, since ONNX Runtime doesn't say what it holds: a model session its head and its encoder (<code>head 9 KB · encoder 415.6 MB, shared by 3 · 12 ms a run · last used 3s ago</code>; the encoder is named once with how many share it), a package its jar, a bare ONNX session its file, a group the sum of its heads, and a background template what its meter reads right now (<code>memory 1.20 GB, peak 1.40 GB · heap 340.0 MB of 4.00 GB · cpu 2.10 s · ort 12 runs in 640 ms</code>). Over the rows, a totals line: what the process holds, how much of that is the encoders, the heap against its limit, and how many sessions are open and what they weigh together (<code>Process 1.85 GB, of which encoders 415.6 MB · heap 340.0 MB of 4.00 GB · 20 sessions weigh 436.0 MB</code>). See <a href="sessions.md#see-what-a-script-uses">Running sessions</a>.</p>
+    </div> 
+    
+    <div class="center-content inner-hero-padding">
+    <h3>Modules that miss something are refused</h3>
+    <p><code>initMod</code> no longer opens a model or package that lacks something. It stops before anything opens and names what is missing: an encoder file, a head, labels that don't match, or a package config still holding its template. The same check backs the requirements list on the Models page. See <a href="sessions.md">Running sessions</a>.</p>
+    </div> 
+    
+</body>
