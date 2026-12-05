@@ -231,3 +231,46 @@ button:hover{
     margin: 0px;
 }
 .center-navbar {}
+
+.center-content {
+    display: block; 
+    text-align: center;
+    width: 60em;
+    margin: auto; 
+}
+
+.center-content-zero {
+    display: block; 
+    text-align: center;
+    margin: auto; 
+}
+.start-content-zero {
+    display: block; 
+    text-align: start;
+    margin: auto; 
+}
+.remove-li-agent {
+    padding-inline-start: 0em;
+}
+.navbar-docs {
+    margin: 1em !important;
+    float: left;
+    display: block;
+    height: 30em;
+    margin:auto;
+    width: 15em;
+    background-color: #00000099;
+}
+
+.space1 {
+    margin-top: 1em;
+    margin-bottom: 1em;
+}
+
+.sub-section {
+    margin-left: 1em;
+}
+
+.space-top {
+    margin-top: 0.5em;
+}

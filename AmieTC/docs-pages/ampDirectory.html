@@ -1,0 +1,345 @@
+<body> 
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+    <div class="navbar-docs">
+        <ul class="remove-li-agent">
+        <li class="start-content-zero space1">
+                <a href="#cli-commands">
+                <button>
+                btn
+                </button>
+                </a>
+            </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button2
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button3
+                    </button>
+                    </a>
+                </li>
+                
+            <li class="start-content-zero space1">
+                <a href="#cli-commands">
+                <button>
+                btn2
+                </button>
+                </a>
+            </li>
+            <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button2
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button3
+                    </button>
+                    </a>
+                </li>
+        
+            <li class="start-content-zero space1">
+                <a href="#cli-commands">
+                <button>
+                btn3
+                </button>
+                </a>
+            </li>
+            <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button2
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button3
+                    </button>
+                    </a>
+                </li>
+            
+        </ul>
+    </div>
+    
+    
+        <div class="center-content inner-hero-padding">
+            <br>
+            <h2 id="cli-commands">The AMP Directory</h2>
+            <p>Everything the app writes lives in <code>AMP/</code>. Both <code>./gradlew :desktopApp:run</code> and the packaged app (DMG, MSI, DEB) keep it in the user's application-data folder: <code>~/Library/Application Support/amie pilot/AMP</code> on macOS, <code>%APPDATA%\amie pilot\AMP</code> on Windows, <code>~/.local/share/amie-pilot/AMP</code> on Linux (under <code>$XDG_DATA_HOME</code> when that is set). The Gradle run task hands the app its resources folder, just as the packaged app has one, and that is what picks this folder. On its first start the folder is seeded from the <code>AMP/</code> shipped inside the app (<code>backend.json</code>, <code>keycloak.json</code>, <code>componentSettings.json</code>, <code>pluginDir/</code>, <code>env/</code>, <code>sample-intents.csv</code>), which is made from <code>amieApplication/desktopApp/AMP/</code> in the repository; the dummy model is written next. Started some other way, such as running <code>MainKt</code> straight from the IDE, the app keeps <code>AMP/</code> in its working directory instead. <code>AMIE_AMP_DIR</code> names another folder in every case; the tests use it to work in <code>amieApplication/desktopApp/build/test-amp</code>. The <code>amie.amp.dir</code> system property does the same when <code>AMIE_AMP_DIR</code> isn't set: an <a href="sandbox.md#exporting-a-script">exported bundle</a>'s runner uses it for the <code>AMP/</code> beside it, and <code>amie.models.dir</code> for its <code>models/bert/</code>. Every model lives under <code>models/</code>, one folder per kind (<a href="#the-models-folder">below</a>). Nothing is kept anywhere else on the machine, so copying this folder moves your scripts, models, metrics, plugins and sign-in to another checkout or machine.</p>
+            <table>
+            <thead>
+                <tr>
+                <th>Path</th>
+                <th>What it holds</th>
+                <th>Tracked in git</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                <td><code>pluginDir/main.kts</code></td>
+                <td>The sandbox script, saved as you type</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>pluginDir/assembly.kts</code></td>
+                <td>The script as it was assembled for the last Run (the prelude, the env, main.kts)</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>pluginDir/backup/main-&lt;yyyyMMdd-HHmmss&gt;.kts</code></td>
+                <td>The script a template replaced in the editor; the Templates pane's <strong>Previous scripts</strong>. What a <a href="settings.md#backup">restore</a> replaces is kept here too, named the same way after the file</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>pluginDir/corePlugins.json</code></td>
+                <td>The plugin jars <code>importPlugin</code> knows</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>packages.json</code></td>
+                <td>The plugins chosen per device on its configuration page</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>&lt;file&gt;.csv</code></td>
+                <td>A training or validation csv picked from elsewhere, copied in so the model can find it again</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>.&lt;name&gt;-to-label.csv.next</code></td>
+                <td>A queue being written; it replaces <code>&lt;name&gt;-to-label.csv</code> when complete</td>
+                <td>no</td>
+                </tr>
+                <tr>
+                <td><code>pluginDir/runs.jsonl</code></td>
+                <td>The sandbox's last 20 runs, one line each: when it began (UTC), how long it took, whether it finished, a failed one's first error and what it used; Recent runs shows them. Not shipped in the packaged app</td>
+                <td>no (this machine's runs)</td>
+                </tr>
+                <tr>
+                <td><code>pluginDir/*.jar</code></td>
+                <td>Package jars, opened by scripts with <code>initMod("x.jar")</code>; jars fetched from the Amie server land here</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>pluginDir/*.jar.source.json</code></td>
+                <td>Where a fetched jar came from: download URL, website page, version, fetch time; <code>repo</code> and <code>sha</code> for a jar from GitHub</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>github.json</code></td>
+                <td>The GitHub repositories package jars are looked for in (<code>repos</code>, default <code>samging/jar-jar</code>) and an optional <code>token</code> for private ones; written on first use</td>
+                <td>no (it may hold a token)</td>
+                </tr>
+                <tr>
+                <td><code>pluginDir/.incoming/</code></td>
+                <td>A downloaded jar while it is checked; removed when it fails the check</td>
+                <td>no</td>
+                </tr>
+                <tr>
+                <td><code>pluginDir/collections.json</code></td>
+                <td>The package collections: name and member jars</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>pluginDir/*.jar.package.json</code></td>
+                <td>Metadata written beside a jar that ships none (or over the jar's own): config files, env, Java, entry class, tests</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>pluginDir/*.jar.tests.json</code></td>
+                <td>The last test run of that package: each test's input, answer, pass/fail</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>pluginDir/config/&lt;jar&gt;/</code></td>
+                <td>The configuration files a package reads: its templates are written here, the package resolves them as resources</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>env/&lt;env&gt;/groups.json</code></td>
+                <td>The model groups of that env: name, models, icon</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>env/&lt;env&gt;/&lt;group&gt;.sessions.log</code></td>
+                <td>What the swarm of that group was asked and answered; when one of its models keeps no texts (<code>"keepTexts": false</code>), each text's length instead of the text, as in that model's own log and in the swarm's console lines. Its other models then log the texts the group asks them the same way, in their <code>sessions.log</code> and console lines; a text asked of one of them directly is logged as its own <code>module.json</code> says</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>pluginDir/*.jar.sessions.log</code></td>
+                <td>What every session of that package was asked and answered (open, run, error, close lines)</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>models/intents/modules.json</code></td>
+                <td>The registry of the models: each name and the folder under <code>models/intents/</code> it lives in</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>models/intents/&lt;name&gt;/model.onnx</code></td>
+                <td>An exported model</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>models/intents/&lt;name&gt;/dropped.csv</code></td>
+                <td>The rows a build dropped, and why (only for a model that keeps texts)</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>models/intents/&lt;name&gt;/icon.&lt;ext&gt;</code></td>
+                <td>An uploaded icon (<strong>Upload image</strong> on the About tab)</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>models/intents/&lt;name&gt;/module.json</code></td>
+                <td>Its manifest: encoder, dimensions, labels; its version and what made it (<code>kind</code>: build, fine-tune, calibration, rollback; <code>parentVersion</code>, <code>fineTunedOn</code>), the rows per label it learned from (<code>dataRows</code>, <code>fineTunedRows</code>, for the model card), the <code>temperature</code> folded into its last layer, and the mean of its training features (<code>featureMean</code>, base64 floats, for a fine-tune without the data; not kept when <code>keepTexts</code> is false)</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>models/intents/&lt;name&gt;/metrics.json</code></td>
+                <td>One validation entry per build, fine-tune, calibration, validation or rollback (tables and charts read this)</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>models/intents/&lt;name&gt;/guide.md</code></td>
+                <td>The model's guide, its <strong>Guide</strong> tab, published with it; between its two <code>amie:model-card</code> marker lines the <a href="models.md#the-model-card">model card</a>, written again after every run</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>models/intents/&lt;name&gt;/versions/v&lt;N&gt;/</code></td>
+                <td>The ten heads before the current one: <code>model.onnx</code>, <code>module.json</code> and <code>run.json</code> (the run it was scored with), for <code>rollback</code></td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>models/intents/&lt;name&gt;/serving.json</code></td>
+                <td>Host, port, path, methods, listening, the min score and fallback label when set, and who may ask when set (<code>apiKey</code>, <code>cors</code>, <code>maxBodyBytes</code>, <code>rateLimitPerMinute</code>: <a href="serving.md#who-may-ask-and-how-much">Serving a model</a>); an <code>apiKey</code> written <code>$ENV:NAME</code> is read from there when a request comes</td>
+                <td>yes (with a key set it holds the key, so keep the tracked seed's keyless)</td>
+                </tr>
+                <tr>
+                <td><code>models/intents/&lt;name&gt;/incoming.jsonl</code></td>
+                <td>Requests the served model received</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>models/intents/&lt;name&gt;/access.log</code> (<code>access.1.log</code>)</td>
+                <td>One line per request its listener answered, whatever the status (time, request id, client, method, path without query, status, ms, text length, bytes, outcome; never a text), and its start and stop lines; moved to <code>access.1.log</code> past 2 MB (<a href="serving.md">Serving a model</a>)</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>templates/&lt;id&gt;.kts</code>, <code>templates/&lt;id&gt;.json</code></td>
+                <td>The sandbox's <a href="sandbox.md#templates">script templates</a>: the code, and its name, about, tags, source, env, lines, what it opens, times and loads; <code>.seeded</code> marks the first seeding done</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>models/intents/&lt;name&gt;/plots/*.png</code></td>
+                <td>The metrics plots (per run: scores, confusion, and for runs that kept them how the heads learned and the calibration; across runs; from the sessions), drawn again when <code>metrics.json</code> changes or when an older version of the app drew them (<code>plots/.style</code> says which style did); <code>compare.png</code> is the last comparison of a kept head with the current one (<strong>Compare</strong> under Versions), drawn by each comparison</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>models/intents/&lt;name&gt;/sessions.log</code></td>
+                <td>What every session of that model was asked and answered (open, run, error, close lines); for a model with <code>"keepTexts": false</code> in its <code>module.json</code> (built with <code>buildOptions(keepTexts = false)</code>, like the model site's) each text's length instead of the text</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>env/&lt;name&gt;/env.lock.json</code></td>
+                <td>What a script environment has imported</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>env/caches/</code></td>
+                <td>Maven downloads</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>sample-intents.csv</code></td>
+                <td>45 <code>text,label</code> rows over greeting / lights / weather, written on first start for trying New model and Validate</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>&lt;name&gt;-to-label.csv</code></td>
+                <td>The model's queue: the texts it is least sure about (<code>textsToLabel</code>), the answers corrected on the Try line, and the unsure answers of a batch pasted there (<code>queueGuesses</code>), with its guess beside the label column. Renamed with the model, deleted when the model is destroyed</td>
+                <td><strong>no</strong></td>
+                </tr>
+                <tr>
+                <td><code>cache/embeddings/&lt;encoder&gt;-&lt;hash&gt;/vectors.bin</code>, <code>encoder.txt</code></td>
+                <td>The sentence vector of every text embedded so far, keyed by the SHA-256 of the text (not the text), one store per encoder (<code>encoder.txt</code> names it); started again past 512 MB; nothing a model that keeps no texts embeds goes in (its builds, fine-tunes, calibrations and comparisons); <code>embeddingCache.clear()</code> empties it</td>
+                <td><strong>no</strong></td>
+                </tr>
+                <tr>
+                <td><code>relations.json</code></td>
+                <td>Which test file belongs to which training file (<code>relate</code>)</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>componentSettings.json</code></td>
+                <td>Configured devices</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>databases.json</code></td>
+                <td>The Postgres connections a script opens with <code>database("name")</code>: url, user, password (any of them written <code>$ENV:NAME</code> reads an environment variable, or that line of a bundle's <code>secrets.env</code>), written with a <code>main</code> entry on first use</td>
+                <td><strong>no</strong></td>
+                </tr>
+                <tr>
+                <td><code>backend.json</code></td>
+                <td>Amie backend, website and S3 service addresses</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>keycloak.json</code></td>
+                <td>Keycloak server, realm, client id and <strong>secret</strong></td>
+                <td><strong>no</strong></td>
+                </tr>
+                <tr>
+                <td><code>session.json</code></td>
+                <td>The signed-in session (access, refresh and id tokens)</td>
+                <td><strong>no</strong></td>
+                </tr>
+                <tr>
+                <td><code>settings.json</code></td>
+                <td>The UI scale, where the sandbox's tool windows stand and how big they are, whether the Models page's sidebar shows, whether the first steps over the Models tab were dismissed (<code>firstStepsHidden</code>), the editor's text size (<code>editorFontSize</code>) and re-indent on Enter (<code>reindentOnEnter</code>) and Run details (<code>runDetails</code>); written at the first change</td>
+                <td>yes</td>
+                </tr>
+                <tr>
+                <td><code>logs.txt</code></td>
+                <td>Everything the console showed, every level; past 20 MB it moves to <code>logs.1.txt</code> (replacing the one before), so two files are kept</td>
+                <td>yes</td>
+                </tr>
+            </tbody>
+            </table>
+        </div>
+    
+    
+    </div> 
+</body>

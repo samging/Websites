@@ -1,0 +1,268 @@
+<body> 
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+    <div class="navbar-docs">
+        <ul class="remove-li-agent">
+        <li class="start-content-zero space1">
+                <a href="#cli-commands">
+                <button>
+                btn
+                </button>
+                </a>
+            </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button2
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button3
+                    </button>
+                    </a>
+                </li>
+                
+            <li class="start-content-zero space1">
+                <a href="#cli-commands">
+                <button>
+                btn2
+                </button>
+                </a>
+            </li>
+            <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button2
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button3
+                    </button>
+                    </a>
+                </li>
+        
+            <li class="start-content-zero space1">
+                <a href="#cli-commands">
+                <button>
+                btn3
+                </button>
+                </a>
+            </li>
+            <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button2
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button3
+                    </button>
+                    </a>
+                </li>
+            
+        </ul>
+    </div>
+    
+    
+    <div class="center-content inner-hero-padding">
+    <br>
+    <h2 id="cli-commands">CLI commands</h2>
+    <br>
+        <table>
+  <thead>
+    <tr>
+      <th>Command</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>model</code></td>
+      <td><code>list</code>, <code>build &lt;csv&gt; --name n [--test csv]</code>, <code>validate &lt;n&gt;</code>, <code>metric &lt;n&gt; [--last] [--file]</code>, <code>serve &lt;n&gt; [--port]</code>, <code>info &lt;n&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>group</code></td>
+      <td><code>list</code>, <code>add &lt;group&gt; &lt;models&gt;</code>, <code>remove &lt;group&gt; [model]</code>, <code>open &lt;group&gt; [texts]</code>; <code>--env</code> for another env</td>
+    </tr>
+    <tr>
+      <td><code>package</code></td>
+      <td><code>list</code>, <code>search [query]</code>, <code>add &lt;jar&gt;</code>, <code>maven &lt;coordinate&gt;</code>, <code>test &lt;jar&gt;</code>, <code>info &lt;jar&gt;</code>, <code>config [jar] [key=value]</code>, <code>setup &lt;jar&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>env</code></td>
+      <td><code>list</code>, <code>new &lt;name&gt;</code>, <code>use &lt;name&gt;</code>, <code>show &lt;name&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>template</code></td>
+      <td><code>list</code>, <code>new &lt;name&gt; [--project p]</code>, <code>show &lt;name&gt;</code>, <code>run &lt;name&gt;</code>, <code>edit &lt;name&gt;</code>, <code>save &lt;name&gt; &lt;file&gt;</code>, <code>delete &lt;name&gt;</code>, <code>export &lt;name&gt; --out &lt;folder&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>project</code></td>
+      <td><code>list</code>, <code>show &lt;p&gt;</code>, <code>new &lt;p&gt; [templates]</code>, <code>add &lt;p&gt; &lt;templates&gt; [--at n]</code>, <code>remove &lt;p&gt; &lt;template&gt;</code>, <code>run &lt;p&gt;</code>, <code>edit &lt;p&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>session</code></td>
+      <td><code>list</code>, <code>runs</code>, <code>terminate &lt;name | #id | all&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>hf</code></td>
+      <td><code>search &lt;query&gt; [--format] [--task] [--limit]</code>, <code>info &lt;repo&gt;</code>, <code>import &lt;repo&gt; [--model-name]</code></td>
+    </tr>
+    <tr>
+      <td><code>run</code></td>
+      <td><code>run &lt;file&gt; [args]</code></td>
+    </tr>
+    <tr>
+      <td><code>docs</code></td>
+      <td>The book, <a href="cli.md">Learn amie</a>, offline in the browser; <code>docs path</code> prints where it is</td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+    
+    <div class="center-content inner-hero-padding">
+        <h2>Scripting API</h2> 
+        <table>
+  <thead>
+    <tr>
+      <th>Call</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>log</code>, <code>info</code>, <code>error</code>, <code>data</code></td>
+      <td>A console line at that level; lists, maps and answers printed as such</td>
+    </tr>
+    <tr>
+      <td><code>source</code>, <code>relate</code></td>
+      <td>A labeled csv; a test file for it. <code>log(source("x.csv"))</code> or <code>.info()</code> says what it holds, as pandas' <code>df.info()</code>: columns, their types and roles, labels and their rows</td>
+    </tr>
+    <tr>
+      <td><code>modelBuilder</code>, <code>buildOptions</code></td>
+      <td>Trains and exports an intent model, with options</td>
+    </tr>
+    <tr>
+      <td><code>fineTune</code>, <code>calibrate</code>, <code>versions</code>, <code>rollback</code></td>
+      <td>Teaches a model more, makes its scores honest, the heads it had</td>
+    </tr>
+    <tr>
+      <td><code>validateMetrics</code>, <code>confusionMatrix</code>, <code>mistakes</code>, <code>suspects</code></td>
+      <td>The stored validation as tables</td>
+    </tr>
+    <tr>
+      <td><code>initMod</code>, <code>sessionMod</code></td>
+      <td>A session of a model, a package or an imported model; one for a block</td>
+    </tr>
+    <tr>
+      <td><code>group</code></td>
+      <td>The models of a group asked together</td>
+    </tr>
+    <tr>
+      <td><code>packages</code></td>
+      <td>The package jars: what the repositories offer, a download, a jar's check, metadata and tests; <code>packages.config</code> and <code>packages.setConfig</code> read and set its config files</td>
+    </tr>
+    <tr>
+      <td><code>huggingFace</code>, <code>importModel</code></td>
+      <td>A model of the Hub; one by its path. An encoder and decoder pair opens as <code>.encoder</code> and <code>.decoder</code> (<a href="cli.md#pairs">pairs</a>)</td>
+    </tr>
+    <tr>
+      <td><code>serve</code>, <code>stopServing</code></td>
+      <td>A model over HTTP</td>
+    </tr>
+    <tr>
+      <td><code>ortClosable</code>, <code>ortStatic</code>, <code>ortRequired</code>, <code>ortLimited</code>, <code>ortAsync</code></td>
+      <td>How long what a block opens lives</td>
+    </tr>
+    <tr>
+      <td><code>quietly</code></td>
+      <td>A block without the console line of each model answer, to measure a model on thousands of texts</td>
+    </tr>
+    <tr>
+      <td><code>database</code>, <code>shell</code>, <code>shellScript</code></td>
+      <td>Postgres; the login shell</td>
+    </tr>
+    <tr>
+      <td><code>implementation</code>, <code>environment</code></td>
+      <td>A Maven package into the env; the env to run in</td>
+    </tr>
+    <tr>
+      <td><code>coroutineTemplate</code>, <code>template</code>, <code>input</code>, <code>output</code></td>
+      <td>A template in the background, and the two ends of its conversation</td>
+    </tr>
+    <tr>
+      <td><code>handleBy</code>, <code>errorLog</code></td>
+      <td>Running on after an error; what the text model makes of one</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code>:api</code> at the prompt has every function with its signature, and the <a href="sandbox-scripting.md">Scripting API</a> has the rest.</p>
+    </div>
+    
+    <div class="center-content inner-hero-padding">
+        <h2>Exit Statuses</h2>
+        <table>
+  <thead>
+    <tr>
+      <th>Code</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>The script finished, or the command did what it was asked</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>The script failed, or the command couldn't</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>A command line amie can't read</td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+    
+    <div class="center-content inner-hero-padding">
+        <h2>Internal jdk interpreter</h2>
+        <p>amie is a Gradle module, <code>amie</code>, and reimplements nothing: the script engine, the model groups, the packages, the envs, the templates, the Hub imports and the model server live in the engine module it depends on, <code>runtime</code>, reached through one facade there, <code>HeadlessAmie</code>, the script runtime for a program with no window. No UI toolkit is on its class path.</p>
+
+<p>The sources are short. <code>Main.kt</code> is the entry point and the exit codes, <code>CommandLine.kt</code> reads the command line, <code>Repl.kt</code> is the prompt, <code>ScriptRun.kt</code> runs a file as <code>main.kts</code>, and <code>Commands.kt</code>, <code>ModelCommands.kt</code> and <code>Learn.kt</code> are the commands. <code>jdk.sh</code> is the JDK 21 lookup, spliced into the built <code>bin/amie</code> and sourced by the launcher, and <code>install.sh</code> the install onto the PATH. The tests run against a folder of their own, never your AMP.</p>
+
+<p>amie is free software: you can redistribute it and modify it under the GNU General Public License, version 3 or any later version. Its text is the LICENSE file at the root of the repository.</p>
+    </div>
+    
+    
+</body>

@@ -1,0 +1,174 @@
+<body> 
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+    <div class="navbar-docs">
+        <ul class="remove-li-agent">
+        <li class="start-content-zero space1">
+                <a href="#cli-commands">
+                <button>
+                btn
+                </button>
+                </a>
+            </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button2
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button3
+                    </button>
+                    </a>
+                </li>
+                
+            <li class="start-content-zero space1">
+                <a href="#cli-commands">
+                <button>
+                btn2
+                </button>
+                </a>
+            </li>
+            <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button2
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button3
+                    </button>
+                    </a>
+                </li>
+        
+            <li class="start-content-zero space1">
+                <a href="#cli-commands">
+                <button>
+                btn3
+                </button>
+                </a>
+            </li>
+            <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button2
+                    </button>
+                    </a>
+                </li>
+                <li class="start-content-zero sub-section space-top">
+                    <a href="#cli-commands">
+                    <button>
+                        sub button3
+                    </button>
+                    </a>
+                </li>
+            
+        </ul>
+    </div>
+    
+    
+        <div class="center-content inner-hero-padding">
+            <h2>The models folder</h2>
+            <table>
+        <thead>
+            <tr>
+            <th>Folder</th>
+            <th>Holds</th>
+            <th>Was, before November 2026</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+            <td><code>models/bert/</code>, <code>models/bert/bge/</code></td>
+            <td>The NER model and the bge encoder every intent model is trained on; <code>./scripts/setup.sh</code> puts them there</td>
+            <td>the same</td>
+            </tr>
+            <tr>
+            <td><code>models/intents/&lt;name&gt;/</code></td>
+            <td>The trained intent models (the table above), with <code>models/intents/modules.json</code> as their registry</td>
+            <td><code>modules/</code></td>
+            </tr>
+            <tr>
+            <td><code>models/text/&lt;name&gt;/</code></td>
+            <td>The text models, Llama and Qwen: ONNX Runtime GenAI exports</td>
+            <td><code>textModels/</code></td>
+            </tr>
+            <tr>
+            <td><code>models/speech/&lt;name&gt;/</code></td>
+            <td>Whisper and the voices <code>speech.jar</code> runs</td>
+            <td><code>pluginDir/config/speech/models/</code></td>
+            </tr>
+            <tr>
+            <td><code>models/imported/&lt;name&gt;/</code></td>
+            <td>Models brought in from outside, such as a Hugging Face repo: the downloaded files under their repo paths (<code>onnx/model.onnx</code> stays as it is) and a <code>source.json</code>; <code>initMod("&lt;name&gt;")</code> opens one</td>
+            <td>new</td>
+            </tr>
+        </tbody>
+        </table>
+        <p>The app moves an older folder into place when it starts (<code>ModelsMigration</code>, before anything reads a model): an old folder whose new one isn't there yet is renamed, on the same volume, so nothing is copied; a symbolic link moves as a link. When both are there nothing moves: the app reads the new one and the console says which folder to tidy. Nothing is deleted or overwritten, and every move is logged. A folder that can't be written is read as it is. <code>speech.jar</code> reads its models where <code>models=</code> in <code>pluginDir/config/speech/speech.properties</code> says, so the move sets that to <code>models/speech</code> when the setting is empty or names a folder that is gone; a setting that names a folder that is there is left alone. <code>ModelFolders</code> is the one owner of these paths in the code; until the next release it still reads an old folder whose new one isn't there.</p>
+
+        <p>An imported model's <code>source.json</code> says where it came from and which format to open it in:</p>
+        <h3>JSON:</h3>
+        <code>{"source": "huggingface", "repo": "owner/name", "revision": "<commit sha>", "format": "onnx", "files": [{"path": "onnx/model.onnx", "size": 90387630}], "downloadedAt": "2026-11-06T10:00:00Z", "task": "text-classification", "labels": ["greeting", "lights", "weather"]}</code>
+        <p><code>format</code> is <code>onnx</code>, <code>torchscript</code>, <code>tensorflow</code> or <code>tflite</code>; <code>task</code> is the Hub's pipeline tag (null when it has none) and <code>labels</code> what the model's <code>config.json</code> names (<code>id2label</code>, in order), both read by the Models page without opening the model; a <code>source.json</code> from before has neither, which reads as none. A download in progress lives in <code>models/imported/.incoming/&lt;name&gt;/</code>, each file as <code>&lt;path&gt;.part</code> until its size checks. The folder moves into place only when it is whole, so a folder under <code>models/imported</code> is always complete. A download cancelled from the Models page removes its <code>.incoming</code> folder; one cut short in any other way leaves it, for the next download to go on from.</p> 
+        </div>
+    
+        <div class="center-content inner-hero-padding">
+            <p>`keycloak.json` is written with defaults on first start:</p>
+            <h3>JSON:</h3>
+            <code>json{ "baseUrl": "http://localhost:8080","realm": "master","clientId": "amie","clientSecret": "<the amie client's secret>","redirectPort": 48080}</code>
+            <p>Environment variables <code>KEYCLOAK_URL</code>, <code>KEYCLOAK_REALM</code>, <code>KEYCLOAK_CLIENT_ID</code>, <code>KEYCLOAK_CLIENT_SECRET</code> override it.</p>
+
+        <p><code>backend.json</code> names the Amie backend, the website and the S3 service that keeps package jars; <code>AMIE_BACKEND_URL</code>, <code>AMIE_SITE_URL</code> and <code>AMIE_S3_URL</code> override it. With Keycloak on port 8080, run the backend on another port (<code>AMIE_BACKEND_PORT=8090</code>) and set <code>baseUrl</code> here.</p>
+        </div>
+    </div> 
+    
+    <div class="center-content inner-hero-padding">
+        <h2>Metrics format</h2>
+        <p>`metrics.json` is a list of runs; the last one is the current model:</p>
+        <h3>JSON:</h3>
+        <pre><code>{
+  "runs": [
+    {
+      "createdAt": "2026-10-14T14:02:11Z",
+      "samples": 240, "trainSize": 192, "validationSize": 48,
+      "accuracy": 0.917, "macroF1": 0.905,
+      "labels": { "lights": { "precision": 0.933, "recall": 0.933, "f1": 0.933, "support": 15 } },
+      "confusion": [[14, 1], [1, 14]],
+      "warnings": [],
+      "validation": "split 20%"
+    }
+  ]
+}</code></pre>
+    <p>`confusion[truth][prediction]` is indexed like the label list in `module.json`.</p>
+    <p>Times in these files (<code>createdAt</code> here, in <code>module.json</code> and in <code>groups.json</code>, a package report's <code>ranAt</code>, a jar's <code>fetchedAt</code>) are instants in UTC, as the trailing <code>Z</code> says; the Models page and the console show them in this machine's local time. A time written into text that is kept, such as a rollback's note ("v1 brought back (made 2026-10-21 04:03 +02:00), replacing v2"), carries its offset from UTC, so it reads right on any machine.</p>
+
+<p>Runs written since versions are kept carry more, all optional (older runs have none of it and read the same): <code>kind</code> (build, fine-tune, calibration, validation, rollback) and <code>version</code>; <code>analysis</code> with <code>ece</code>, the <code>reliability</code> bins, the <code>selective</code> gates, the <code>mistakes</code> and <code>suspects</code> (texts only when the model keeps texts), the <code>temperature</code>, <code>eceBefore</code> and a fine-tune's learning <code>curve</code>; <code>baseline</code>, the head before a fine-tune or a calibration scored on the same rows; <code>accuracyRange</code> and <code>macroF1Range</code> (<code>low</code>, <code>high</code>: where the score fell in the middle 95% of 1,000 resamples of the run's rows, see <a href="models.md#how-far-the-scores-hold">how far the scores hold</a>); <code>leakage</code> (<code>checked</code>, <code>exact</code>, <code>near</code>, the <code>warning</code> it gave, and for a model that keeps texts up to ten <code>pairs</code> of a scored row and the row it learned from, see <a href="models.md#rows-it-learned-from">rows it learned from</a>); and a <code>note</code>. Each entry of <code>candidates</code> adds the cross-validation scores (<code>cvAccuracy</code>, <code>cvMacroF1</code>, <code>cvSpread</code>, <code>folds</code>), where early stopping stopped and which epoch it kept (<code>stoppedAt</code>, <code>keptEpoch</code>), and its learning <code>curve</code> (up to 41 points of loss and accuracy on the training and validation rows).</p>
+    </div>
+</body>
