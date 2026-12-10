@@ -334,3 +334,9 @@ button:hover{
     font-family: JetbrainsMono;
     color: var(--background-color);
 }
+
+.center-content-zero {
+    display: block; 
+    text-align: center;
+    margin: auto; 
+}
