@@ -1,5 +1,14 @@
 <body> 
 	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+      	
+    <div>
+      <ul class="navigationbar">
+        <li><a href="#install"><button onclick="getLocation('install')">Install</button></a></li>
+        <li><a href="#documentation"><button onclick="getLocation('documentation')">Documentation</button></a></li>
+        <li><a href="#contribution"><button onclick="getLocation('contribution')">Contribution</button></a></li>
+      </ul>	
+    </div>
+    
       <div class="navbar-docs">
         <ul class="remove-li-agent space-start1">
         <li class="start-content-zero space1">
@@ -50,16 +59,7 @@
                 </li> 
                 </div>
                 
-                <div clas="dbg-block">
-                <li class="start-content-zero sub-section space-top dbg-center">
-                    <span> <img class="nav-icon" id="amp-data-folder-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
-                    <a href="#amp-data-folder">
-                    <button onclick="moveArrow('amp-data-folder-icon')" class="butt-restyle">
-                        Internal JDK Interpreter
-                    </button>
-                    </a>
-                </li> 
-                </div>
+                
                 
                 <div clas="dbg-block">
                 <li class="start-content-zero sub-section space-top dbg-center">
@@ -305,7 +305,7 @@
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h3 id="getting-started">Getting Started</h3>
+        <h1 id="getting-started">Getting Started</h1>
         <p>An interpreter for scripts that train, ask and serve intent models, from the first line at the prompt to a model served over HTTP, one chapter at a time. Every example runs as it is written.</p>
     </div>
     
@@ -363,37 +363,33 @@
     
     <div class="center-content inner-hero-padding">
     <h3 id="first-run">The first run</h3>
-    <pre><code>$ amie
-        ______     __    __     __     ______
-        /\  __ \   /\ "-./  \   /\ \   /\  ___\
-        \ \  __ \  \ \ \-./\ \  \ \ \  \ \  __\
-        \ \_\ \_\  \ \_\ \ \_\  \ \_\  \ \_____\
-        \/_/\/_/   \/_/  \/_/   \/_/   \/_____/
+    <pre><code>
         amie 1.0.0 (Kotlin 2.1.0) on OpenJDK 64-Bit Server VM 21.0.5, Mac OS X aarch64
         Type :help for the commands, :api for the script's functions, :docs for the book, :quit to leave. AMP: /Users/me/Library/Application Support/amie pilot/AMP
-        &gt;&gt;&gt; log("hello")
+        <span class="code-segment">&gt;&gt;&gt; log("hello")</span>
         hello
-        &gt;&gt;&gt; :quit</code></pre>
+        <span class="code-segment">&gt;&gt;&gt; :quit</span></code></pre>
     <p>`amie -h` prints the whole command line, and every command prints its own help with `--help`.</p>
     </div>
     
     <div class="center-content inner-hero-padding">
         <h3 id="prompt">The prompt</h3>
         <p>At `>>>` each line is a piece of script, run in one interpreter kept from line to line. What a line defines (a `val`, a `fun`, a `class`, an `import`) is there for the lines after it. The value a line ends with is printed.</p>
-        <pre><code>&gt;&gt;&gt; val texts = listOf("turn the lights on", "is it raining")
-            &gt;&gt;&gt; texts.size
+        <pre><code>
+        <span class="code-segment">&gt;&gt;&gt; val texts = listOf("turn the lights on", "is it raining")</span>
+            <span class="code-segment">&gt;&gt;&gt; texts.size</span>
             2
-            &gt;&gt;&gt; fun shout(s: String) = s.uppercase() + "!"
-            &gt;&gt;&gt; shout(texts.first())
-            TURN THE LIGHTS ON!</code></pre>
+            <span class="code-segment">&gt;&gt;&gt; fun shout(s: String) = s.uppercase() + "!"</span>
+            <span class="code-segment">&gt;&gt;&gt; shout(texts.first())</span>
+            TURN THE LIGHTS ON!</span></code></pre>
         <p>A line that isn't whole waits at `...` for the rest. A block whose brackets are closed is sent by a blank line, so a `for` or a function over several lines goes in as one piece:</p>
-        <pre><code>&gt;&gt;&gt; for (t in texts) {
+        <pre><code>
+        <span class="code-segment">&gt;&gt;&gt; for (t in texts) {
             ...     log(t.length)
             ... }
             ...
             18
-            13
-        </code></pre>
+            13</span></code></pre>
         <p>Lines are edited and recalled with the arrow keys, and the history lives in `~/.amie_history` between runs. Ctrl-C stops the line that is running, or drops the block being typed. Ctrl-D leaves, as `:quit` does.</p>
     </div>
     
@@ -466,21 +462,21 @@
 
 <p><code>:api</code> is the fastest way to find a function. The description of each comes from the list the script API is generated from, so what it says is what the function does:</p>
 
-<pre><code>&gt;&gt;&gt; :api vote
+<pre><code><span class="code-segment"><span class="code-segment">&gt;&gt;&gt; :api vote
 fun group(name: String): ModelSwarm
-    The models of a group opened together: predict is the best score across them, vote the label most give, ...</code></pre>
-    </div>
+    The models of a group opened together: predict is the best score across them, vote the label most give, ...</span></code></pre>
+  </div>
     
     <div class="center-content inner-hero-padding">
         <h3 id="first-script">The first lines of script</h3>
         <p>The console has levels. <code>log</code> and <code>info</code> are the script's own output, <code>data</code> is what it produced, <code>error</code> is a problem. Internal lines, the engine's own, are hidden unless amie runs with <code>-v</code>.</p>
 
-<pre><code>&gt;&gt;&gt; log("hello from amie")
+<pre><code><span class="code-segment">&gt;&gt;&gt; log("hello from amie")</span>
 hello from amie
-&gt;&gt;&gt; data(mapOf("lights" to 0.9f, "weather" to 0.1f))
+<span class="code-segment">&gt;&gt;&gt; data(mapOf("lights" to 0.9f, "weather" to 0.1f))</span>
 lights: 0.9
 weather: 0.1
-&gt;&gt;&gt; error("how a problem looks")
+<span class="code-segment">&gt;&gt;&gt; error("how a problem looks")</span>
 how a problem looks</code></pre>
 
 <p>Errors go to standard error, everything else to standard output, so a script's results can be piped and its complaints still reach the terminal. Every line also goes to <code>AMP/logs.txt</code>.</p>
@@ -490,12 +486,11 @@ how a problem looks</code></pre>
     <h3 id="ask-model">Ask a model</h3>
     <p>A model is opened by name with <code>initMod</code>, which gives a session: one per model, kept open until it is closed. Every session answers through the same three calls.</p>
 
-<pre><code>&gt;&gt;&gt; val m = initMod("intents")
-&gt;&gt;&gt; m.predict("switch off the kitchen light")
-lights
-&gt;&gt;&gt; m.scores("is it going to rain")
-{weather=0.93, lights=0.04, greeting=0.03}
-&gt;&gt;&gt; m.answer("good morning")
+<pre><code><span class="code-segment">&gt;&gt;&gt; val m = initMod("intents")</span>
+<span class="code-segment">&gt;&gt;&gt; m.predict("switch off the kitchen light") lights</span>
+<span class="code-segment">&gt;&gt;&gt; m.scores("is it going to rain")
+{weather=0.93, lights=0.04, greeting=0.03}</span>
+<span class="code-segment">&gt;&gt;&gt; m.answer("good morning")</span>
 greeting:0.97</code></pre>
 
 <table>
@@ -536,13 +531,12 @@ greeting:0.97</code></pre>
     <h3 id="confidence-gate">A confidence gate</h3>
     <p>The scores let a script say "not sure" instead of guessing:</p>
 
-<pre><code>&gt;&gt;&gt; val threshold = 0.5f
-&gt;&gt;&gt; for (text in listOf("turn the lights on", "asdf qwerty")) {
+<pre><code><span class="code-segment">&gt;&gt;&gt; val threshold = 0.5f </span>
+<span class="code-segment">&gt;&gt;&gt; for (text in listOf("turn the lights on", "asdf qwerty")) {
 ...     val (label, score) = m.scores(text).entries.first()
 ...     if (score &lt; threshold) log("$text: not sure ($label ${"%.2f".format(score)})")
 ...     else log("$text: $label ${"%.2f".format(score)}")
-... }
-...
+... }</span>
 turn the lights on: lights 0.97
 asdf qwerty: not sure (greeting 0.41)</code></pre>
     </div>
@@ -551,13 +545,12 @@ asdf qwerty: not sure (greeting 0.41)</code></pre>
         <h3 id="model-for-block">A model for one block</h3>
         <p>The scores let a script say "not sure" instead of guessing:</p>
 
-<pre><code>&gt;&gt;&gt; val threshold = 0.5f
-&gt;&gt;&gt; for (text in listOf("turn the lights on", "asdf qwerty")) {
+<pre><code><span class="code-segment">&gt;&gt;&gt; val threshold = 0.5f </span>
+<span class="code-segment">&gt;&gt;&gt; for (text in listOf("turn the lights on", "asdf qwerty")) {
 ...     val (label, score) = m.scores(text).entries.first()
 ...     if (score &lt; threshold) log("$text: not sure ($label ${"%.2f".format(score)})")
 ...     else log("$text: $label ${"%.2f".format(score)}")
-... }
-...
+... }</span>
 turn the lights on: lights 0.97
 asdf qwerty: not sure (greeting 0.41)</code></pre>
     </div>
@@ -674,7 +667,7 @@ built.modelStatus()                         // precision, recall, F1 for each la
 
 <p><code>log(source("x.csv"))</code>, <code>logInfo(source("x.csv"))</code> or <code>source("x.csv").info()</code> shows what a file holds before a model trains on it, laid out as pandas' <code>df.info()</code>: each column with how many rows fill it, its type and whether amie reads it as the text or the label, then the labels with their rows. No <code>!!</code> is needed: a file that wasn't found prints a line saying so.</p>
 
-<pre><code>&gt;&gt;&gt; log(source("demo.csv"))
+<pre><code><span class="code-segment">&gt;&gt;&gt; log(source("demo.csv"))</span>
 &lt;class 'DataSource'&gt; demo.csv
 RangeIndex: 5 entries, 0 to 4
 Data columns (total 4 columns):
@@ -705,9 +698,9 @@ $ amie model remove intents</code></pre>
         <h3 id="teach-more">Teach it more</h3>
         <p>A trained model learns from new rows without starting over. Rows of labels it knows correct it, a label it doesn't know gets an output of its own, and what it knew is replayed so it keeps it. The model before stays as a version.</p>
 
-<pre><code>&gt;&gt;&gt; fineTune("intents", source("more.csv"))
-&gt;&gt;&gt; versions("intents")
-&gt;&gt;&gt; rollback("intents", 1)</code></pre>
+<pre><code><span class="code-segment">&gt;&gt;&gt; fineTune("intents", source("more.csv"))</span>
+<span class="code-segment">&gt;&gt;&gt; versions("intents")</span>
+<span class="code-segment">&gt;&gt;&gt; rollback("intents", 1)</span></code></pre>
 
 <p><code>buildOptions</code> opens the rest: your own head architectures, cross-validation over folds, calibration so the scores mean what they say, and a search over candidates. <code>:api buildOptions</code> lists what it takes.</p>
     </div>
@@ -728,12 +721,12 @@ vote: lights</code></pre>
 
 <p>In script:</p>
 
-<pre><code>&gt;&gt;&gt; val swarm = group("house")
-&gt;&gt;&gt; swarm.vote("is it raining")
-weather
-&gt;&gt;&gt; swarm.each("is it raining")
-{intents=weather, dummy=weather}
-&gt;&gt;&gt; swarm.close()</code></pre>
+<pre><code><span class="code-segment">&gt;&gt;&gt; val swarm = group("house")</span>
+<span class="code-segment">&gt;&gt;&gt; swarm.vote("is it raining")
+weather</span>
+<span class="code-segment">&gt;&gt;&gt; swarm.each("is it raining")
+{intents=weather, dummy=weather}</span>
+<span class="code-segment">&gt;&gt;&gt; swarm.close()</span></code></pre>
 
 <p>Opening a group opens a session of each model; closing the swarm closes the ones it opened.</p>
     </div>
@@ -755,8 +748,8 @@ $ amie package setup spotify.jar
 
 <p>A jar's settings are files in <code>AMP/pluginDir/config/&lt;jar&gt;/</code>. <code>amie package setup</code> asks for each key with the hint the file gives, Enter keeping a value, and offers the values another jar already has, so one Google client fills every Google package. <code>amie package config spotify.jar clientId=abc</code> sets a key from a script, <code>--all-jars</code> sets it for every jar with that file, and <code>amie package config</code> alone shows every jar's files and whether each is filled in.</p>
 
-<pre><code>&gt;&gt;&gt; val greeter = initMod("greeter.jar")
-&gt;&gt;&gt; greeter.answer("hello")
+<pre><code><span class="code-segment">&gt;&gt;&gt; val greeter = initMod("greeter.jar")</span>
+<span class="code-segment">&gt;&gt;&gt; greeter.answer("hello")</span>
 Hello to you</code></pre>
 
 <p><code>add</code> checks that the jar has a package class before copying it in. <code>test</code> runs the tests the jar declares in <code>META-INF/amie/package.json</code>, or one call with "hello" when it declares none. <code>info</code> says what the jar is, where it came from, whether it opens here and how its last test went.</p>
@@ -811,8 +804,8 @@ Hello to you</code></pre>
 <pre><code>$ amie package maven org.jsoup:jsoup:1.17.2
 $ amie package list</code></pre>
 
-<pre><code>&gt;&gt;&gt; import org.jsoup.Jsoup
-&gt;&gt;&gt; Jsoup.parse("&lt;p&gt;hi&lt;/p&gt;").text()
+<pre><code><span class="code-segment">&gt;&gt;&gt; import org.jsoup.Jsoup</span>
+<span class="code-segment">&gt;&gt;&gt; Jsoup.parse("&lt;p&gt;hi&lt;/p&gt;").text()</span>
 hi</code></pre>
 
 <p>In a script file the same is one line, read before the script compiles: <code>implementation("org.jsoup:jsoup:1.17.2")</code>. What was ever imported into an env is kept in its lock file, like a virtualenv.</p>
@@ -825,8 +818,8 @@ hi</code></pre>
 <pre><code>$ amie package maven org.jsoup:jsoup:1.17.2
 $ amie package list</code></pre>
 
-<pre><code>&gt;&gt;&gt; import org.jsoup.Jsoup
-&gt;&gt;&gt; Jsoup.parse("&lt;p&gt;hi&lt;/p&gt;").text()
+<pre><code><span class="code-segment">&gt;&gt;&gt; import org.jsoup.Jsoup</span>
+<span class="code-segment">&gt;&gt;&gt; Jsoup.parse("&lt;p&gt;hi&lt;/p&gt;").text()</span>
 hi</code></pre>
 
 <p>In a script file the same is one line, read before the script compiles: <code>implementation("org.jsoup:jsoup:1.17.2")</code>. What was ever imported into an env is kept in its lock file, like a virtualenv.</p>
@@ -900,20 +893,20 @@ while (true) {
     output(model.predict(text))
 }</code></pre>
 
-<pre><code>&gt;&gt;&gt; val job = coroutineTemplate("reader")
-&gt;&gt;&gt; job.send("turn the lights on")
-&gt;&gt;&gt; job.receive()
+<pre><code><span class="code-segment">&gt;&gt;&gt; val job = coroutineTemplate("reader")</span>
+<span class="code-segment">&gt;&gt;&gt; job.send("turn the lights on")</span>
+<span class="code-segment">&gt;&gt;&gt; job.receive()</span>
 lights
-&gt;&gt;&gt; job.closeInput()
-&gt;&gt;&gt; job.await()
+<span class="code-segment">&gt;&gt;&gt; job.closeInput()</span>
+<span class="code-segment">&gt;&gt;&gt; job.await()</span>
 finished</code></pre>
 
 <p>By delegation the same template is called like a function, started on the first call and reused after:</p>
 
-<pre><code>&gt;&gt;&gt; val reader by template("reader")
-&gt;&gt;&gt; reader("is it raining")
+<pre><code><span class="code-segment">&gt;&gt;&gt; val reader by template("reader")</span>
+<span class="code-segment">&gt;&gt;&gt; reader("is it raining")</span>
 weather
-&gt;&gt;&gt; reader.close()</code></pre>
+<span class="code-segment">&gt;&gt;&gt; reader.close()</span></code></pre>
 
 <p>A template that fails makes the call throw, with its name and its error, so a failure never passes for an answer. <code>:session</code> lists the runs in the background, and a script that ends waits for the ones it started.</p>
     </div>
@@ -929,20 +922,20 @@ while (true) {
     output(model.predict(text))
 }</code></pre>
 
-<pre><code>&gt;&gt;&gt; val job = coroutineTemplate("reader")
-&gt;&gt;&gt; job.send("turn the lights on")
-&gt;&gt;&gt; job.receive()
+<pre><code><span class="code-segment">&gt;&gt;&gt; val job = coroutineTemplate("reader")</span>
+<span class="code-segment">&gt;&gt;&gt; job.send("turn the lights on")</span>
+<span class="code-segment">&gt;&gt;&gt; job.receive()</span>
 lights
-&gt;&gt;&gt; job.closeInput()
-&gt;&gt;&gt; job.await()
+<span class="code-segment">&gt;&gt;&gt; job.closeInput()</span>
+<span class="code-segment">&gt;&gt;&gt; job.await()</span>
 finished</code></pre>
 
 <p>By delegation the same template is called like a function, started on the first call and reused after:</p>
 
-<pre><code>&gt;&gt;&gt; val reader by template("reader")
-&gt;&gt;&gt; reader("is it raining")
+<pre><code><span class="code-segment">&gt;&gt;&gt; val reader by template("reader")</span>
+<span class="code-segment">&gt;&gt;&gt; reader("is it raining")</span>
 weather
-&gt;&gt;&gt; reader.close()</code></pre>
+<span class="code-segment">&gt;&gt;&gt; reader.close()</span></code></pre>
 
 <p>A template that fails makes the call throw, with its name and its error, so a failure never passes for an answer. <code>:session</code> lists the runs in the background, and a script that ends waits for the ones it started.</p>
     </div>
@@ -956,9 +949,9 @@ $ amie hf search whisper --task asr --limit 5
 $ amie hf info onnx-community/whisper-tiny.en
 $ amie hf import onnx-community/whisper-tiny.en --model-name whisper-tiny</code></pre>
 
-<pre><code>&gt;&gt;&gt; val whisper = initMod("whisper-tiny")
-&gt;&gt;&gt; huggingFace.search("bert", format = "onnx")
-&gt;&gt;&gt; val m = huggingFace("owner/repo")</code></pre>
+<pre><code><span class="code-segment">&gt;&gt;&gt; val whisper = initMod("whisper-tiny")</span>
+<span class="code-segment">&gt;&gt;&gt; huggingFace.search("bert", format = "onnx")</span>
+<span class="code-segment">&gt;&gt;&gt; val m = huggingFace("owner/repo")</span></code></pre>
 
 <p>The tasks narrow a search: text-classification, ner, tts, asr, embeddings and more; <code>info</code> says which files run here and which one an import takes. A repo with several files that run here (a full <code>model.onnx</code> beside quantized and fp16 ones, say) is picked at the terminal with the arrow keys: the same list, the one import takes under the cursor, up and down move it, Enter imports, <code>n</code> leaves. <code>--take 3</code> picks for a pipe or a script. A gated repo needs <code>HF_TOKEN</code> in the environment. An ONNX, TorchScript or TensorFlow model already on disk is opened by its path with <code>importModel("/path/model.onnx")</code>.</p>
     </div>
@@ -1065,19 +1058,19 @@ up and down move, space takes or leaves a file, Enter imports, n leaves</code></
 
 <p>What the encoder takes is read off the folder: a text pair has no <code>preprocessor_config.json</code> and takes text through its tokenizer; one whose file names a feature extractor (Whisper) takes an audio file, wav or aiff at any rate, turned into the log-mel spectrogram that file describes; one naming an image processor (TrOCR, Donut, Nougat) takes an image file, resized and normalized as it says. <code>encode</code> does whichever applies, and <code>decoderFeeds</code> fills the decoder's inputs by their names, Marian's <code>encoder_attention_mask</code> among them. The same greedy loop then translates or transcribes:</p>
 
-<pre><code>&gt;&gt;&gt; val m = initMod("t5-small")                 // or "whisper-tiny", with a wav in place of the text
-&gt;&gt;&gt; val e = m.encode("translate English to German: The house is wonderful.")
-&gt;&gt;&gt; val starts = m.startTokens(e)               // Whisper: start, language (detected, or startTokens(e, "de")), transcribe, no timestamps
-&gt;&gt;&gt; val ids = starts.toMutableList()
-&gt;&gt;&gt; for (i in 1..40) {
+<pre><code><span class="code-segment">&gt;&gt;&gt; val m = initMod("t5-small")                 // or "whisper-tiny", with a wav in place of the text</span>
+<span class="code-segment">&gt;&gt;&gt; val e = m.encode("translate English to German: The house is wonderful.")</span>
+<span class="code-segment">&gt;&gt;&gt; val starts = m.startTokens(e)               // Whisper: start, language (detected, or startTokens(e, "de")), transcribe, no timestamps</span>
+<span class="code-segment">&gt;&gt;&gt; val ids = starts.toMutableList()</span>
+<span class="code-segment">&gt;&gt;&gt; for (i in 1..40) { 
 ...     val logits = m.decoder.run(m.decoderFeeds(e, ids.toLongArray())).getValue("logits")   // [1, ids so far, vocabulary]
 ...     val vocab = logits.shape.last().toInt()
 ...     val last = logits.floats().takeLast(vocab)                 // the scores at the last place
 ...     val best = last.indices.maxBy { last[it] }
 ...     if (best.toLong() == m.endToken) break
 ...     ids.add(best.toLong())
-... }
-&gt;&gt;&gt; log(m.text(ids.drop(starts.size).toLongArray()))
+... }</span>
+<span class="code-segment">&gt;&gt;&gt; log(m.text(ids.drop(starts.size).toLongArray()))</span>
 Das Haus ist wunderbar.</code></pre>
 
 <p>The sessions are still there raw: <code>m.tokens(text)</code> and <code>m.encoder.run(mapOf("input_ids" to t.ids, "attention_mask" to t.mask))</code> are what <code>encode(text)</code> does, and <code>m.encoder.inputs</code> names what a file becomes (<code>input_ids</code>, <code>input_features</code>, <code>pixel_values</code>). Running the whole id list each step is simple, not fast. A faster loop runs <code>m.decoder</code> once, then <code>m.decoderWithPast</code> with each step's <code>present.*</code> outputs fed back as its <code>past_key_values.*</code> inputs, which its <code>.inputs</code> name.</p>
@@ -1087,11 +1080,11 @@ Das Haus ist wunderbar.</code></pre>
             <h2 id="sessions-housekeeping">Sessions and housekeeping</h2>
             <p>Whatever a script opens is a session: a model, a group, a package, a template in the background. Sessions stay open after the line that opened them, which is what makes the second <code>predict</code> fast.</p>
 
-<pre><code>&gt;&gt;&gt; :session
+<pre><code><span class="code-segment">&gt;&gt;&gt; :session</span>
 #1  intents  model    running  opened 14:02:11
 #2  house    group    running  opened 14:05:40
-&gt;&gt;&gt; :terminate house
-&gt;&gt;&gt; :terminate all</code></pre>
+<span class="code-segment">&gt;&gt;&gt; :terminate house</span>
+<span class="code-segment">&gt;&gt;&gt; :terminate all</span></code></pre>
 
 <p>From the command line, <code>amie session list</code> shows the sessions of that process, and <code>amie session runs</code> the recorded runs of <code>main.kts</code>.</p>
 
@@ -1130,20 +1123,19 @@ Das Haus ist wunderbar.</code></pre>
   </tbody>
 </table>
 
-<pre><code>&gt;&gt;&gt; ortClosable {
+<pre><code><span class="code-segment">&gt;&gt;&gt; ortClosable {
 ...     val m = initMod("intents")
 ...     listOf("hi", "lights off").map { m.predict(it) }
-... }
-...
+... }</span>
 [greeting, lights]</code></pre>
 
 <p>Every answer a model gives is a console line of its own, which is what you want for a few questions and too much when a script asks thousands to measure a model. <code>quietly { }</code> runs its block without those lines; the script's own <code>log</code> lines show as always, and the session logs still record every answer:</p>
 
-<pre><code>&gt;&gt;&gt; val right = quietly {
+<pre><code><span class="code-segment">&gt;&gt;&gt; val right = quietly {
 ...     val m = sessionMod("intents")
 ...     sourceFile("intents-test.csv").second.values.count { (text, label) -&gt; m.predict(text) == label }
-... }
-&gt;&gt;&gt; log("$right right")
+... }</span>
+<span class="code-segment">&gt;&gt;&gt; log("$right right")</span>
 412 right</code></pre>
         </div>
         
