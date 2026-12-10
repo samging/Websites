@@ -1,103 +1,316 @@
 <body> 
 	<link rel="stylesheet" type="text/css" href="../styles/style.css">
-    <div class="navbar-docs">
-        <ul class="remove-li-agent">
+      <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
         <li class="start-content-zero space1">
                 <a href="#cli-commands">
-                <button>
-                btn
+                <button class="butt-restyle" onclick="moveArrow('cli-reference')">
+                Getting Started
                 </button>
                 </a>
             </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <img class="nav-icon" id="getting-started-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> 
+                      <a href="#getting-started">
+                      <button onclick="moveArrow('getting-started-icon')" class="butt-restyle">
+                          CLI commands
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="what-is-amie-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#what-is-amie">
+                      <button onclick="moveArrow('what-is-amie-icon')" class="butt-restyle">
+                          What is Amie
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="install-dry-run-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#install-dry-run" class="butt-restyle">
+                    <button onclick="moveArrow('install-dry-run-icon')" class="butt-restyle">
+                        Install and Run
                     </button>
                     </a>
                 </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button2
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="amp-data-folder-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#amp-data-folder">
+                    <button onclick="moveArrow('amp-data-folder-icon')" class="butt-restyle">
+                        App Data folder
                     </button>
                     </a>
-                </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button3
-                    </button>
-                    </a>
-                </li>
+                </li> 
+                </div>
                 
-            <li class="start-content-zero space1">
-                <a href="#cli-commands">
-                <button>
-                btn2
-                </button>
-                </a>
-            </li>
-            <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="amp-data-folder-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#amp-data-folder">
+                    <button onclick="moveArrow('amp-data-folder-icon')" class="butt-restyle">
+                        Internal JDK Interpreter
                     </button>
                     </a>
-                </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button2
+                </li> 
+                </div>
+                
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="first-run-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#first-run">
+                    <button onclick="moveArrow('first-run-icon')" class="butt-restyle">
+                        First run
                     </button>
                     </a>
-                </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button3
+                </li> 
+                
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="prompt-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#prompt">
+                    <button onclick="moveArrow('prompt-icon')" class="butt-restyle">
+                        Prompt
                     </button>
                     </a>
-                </li>
-        
-            <li class="start-content-zero space1">
-                <a href="#cli-commands">
-                <button>
-                btn3
-                </button>
-                </a>
-            </li>
-            <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button
+                </li> 
+                
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="prompt-arguments-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#prompt-arguments-icon">
+                    <button onclick="moveArrow('prompt-arguments-icon')" class="butt-restyle">
+                        Prompt arguments
                     </button>
                     </a>
-                </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button2
+                </li> 
+                
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="first-script-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#first-script">
+                    <button onclick="moveArrow('first-script-icon')" class="butt-restyle">
+                        First Script
                     </button>
                     </a>
-                </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button3
+                </li> 
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="ask-model-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#ask-model">
+                    <button onclick="moveArrow('ask-model-icon')" class="butt-restyle">
+                        Ask model
                     </button>
                     </a>
-                </li>
-            
+                </li> 
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="confidence-gate-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#confidence-gate">
+                    <button onclick="moveArrow('confidence-gate-icon')" class="butt-restyle">
+                        Confidence gate
+                    </button>
+                    </a>
+                </li> 
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="model-for-block-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#model-for-block">
+                    <button onclick="moveArrow('model-for-block-icon')" class="butt-restyle">
+                        Model for Block
+                    </button>
+                    </a>
+                </li> 
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="script-files-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#script-files">
+                    <button onclick="moveArrow('script-files-icon')" class="butt-restyle">
+                      Script Files
+                    </button>
+                    </a>
+                </li> 
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="train-model-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#train-model">
+                    <button onclick="moveArrow('train-model-icon')" class="butt-restyle">
+                        Train model
+                    </button>
+                    </a>
+                </li> 
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="list-built-models-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#list-built-models">
+                    <button onclick="moveArrow('list-built-models-icon')" class="butt-restyle">
+                        List built models
+                    </button>
+                    </a>
+                </li> 
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="teach-more-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#teach-more">
+                    <button onclick="moveArrow('teach-more-icon')" class="butt-restyle">
+                        Optimize models
+                    </button>
+                    </a>
+                </li> 
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="group-models-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#group-models">
+                    <button onclick="moveArrow('group-models-icon')" class="butt-restyle">
+                        Grouping models
+                    </button>
+                    </a>
+                </li> 
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="jar-extensions-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#jar-extensions">
+                    <button onclick="moveArrow('jar-extensions-icon')" class="butt-restyle">
+                        Using extensions
+                    </button>
+                    </a>
+                </li> 
+                </div>
+                
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="writing-own-extension-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#writing-own-extension">
+                    <button onclick="moveArrow('writing-own-extension-icon')" class="butt-restyle">
+                        Writing extension expander
+                    </button>
+                    </a>
+                </li> 
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="import-from-maven-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#import-from-maven">
+                    <button onclick="moveArrow('import-from-maven-icon')" class="butt-restyle">
+                        Maven Repository
+                    </button>
+                    </a>
+                </li> 
+                
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="virtual-environments-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#virtual-environments">
+                    <button onclick="moveArrow('virtual-environments-icon')" class="butt-restyle">
+                        Virtual Environments
+                    </button>
+                    </a>
+                </li> 
+                
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="coroutines-for-templates-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#coroutines-for-templates">
+                    <button onclick="moveArrow('coroutines-for-templates-icon')" class="butt-restyle">
+                        Coroutines for Templates
+                    </button>
+                    </a>
+                </li> 
+                
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="template-in-background-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#tepmlate-in-background">
+                    <button onclick="moveArrow('template-in-background-icon')" class="butt-restyle">
+                        Coroutines for Template
+                    </button>
+                    </a>
+                </li> 
+                </div>
+                
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="serve-model-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#serve-model">
+                    <button onclick="moveArrow('serve-model-icon')" class="butt-restyle">
+                        Serve over REST
+                    </button>
+                    </a>
+                </li> 
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="models-from-hub-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#models-from-hub">
+                    <button onclick="moveArrow('models-from-hub-icon')" class="butt-restyle">
+                        Models from Hub
+                    </button>
+                    </a>
+                </li> 
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="encoder-decoder-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#encoder-decoder">
+                    <button onclick="moveArrow('encoder-decoder-icon')" class="butt-restyle">
+                        Encoder/Decoder
+                    </button>
+                    </a>
+                </li> 
+                </div>
+                
+                <div clas="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="sessions-housekeeping-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#sessions-housekeeping">
+                      <button onclick="moveArrow('sessions-housekeeping-icon')" class="butt-restyle">
+                          Housekeeping Model
+                      </button>
+                      </a>
+                  </li> 
+                </div>
+                
+                <div clas="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="troubleshooting-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#troubleshooting">
+                      <button onclick="moveArrow('troubleshooting-icon')" class="butt-restyle">
+                          Encoder/Decoder
+                      </button>
+                      </a>
+                  </li> 
+                </div>
         </ul>
     </div>
+    
     <div class="center-content inner-hero-padding">
-        <h3>Getting Started</h3>
+        <h3 id="getting-started">Getting Started</h3>
         <p>An interpreter for scripts that train, ask and serve intent models, from the first line at the prompt to a model served over HTTP, one chapter at a time. Every example runs as it is written.</p>
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h3>What amie is</h3>
+        <h3 id="what-is-amie">What amie is</h3>
         <p>amie trains small intent models on your own labeled text, runs them, groups them, serves them over HTTP and scripts all of it in Kotlin. A script is <code>main.kts</code>, and the functions it calls (<code>initMod</code>, <code>modelBuilder</code>, <code>group</code>, <code>database</code>, <code>log</code> and the rest) are in scope with nothing to import.</p>
 
         <p>It works the way the Python interpreter does: a prompt where each line runs as you type it, script files, <code>-c</code> for a line of code, and a command for every feature. Everything a script makes lives in one folder, the AMP, so a model built by one script is there for the next, and a package added at the command line opens in a script.</p>
@@ -106,7 +319,7 @@
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h3>Install and the first run</h3>
+        <h3 id="install-dry-run">Install and the first run</h3>
         <p>The install script builds the interpreter and puts it on the PATH: the distribution under `~/.local/lib/amie`, and `~/.local/bin/amie` linked to it.</p>
         <pre><code>$ amie/install.sh
         Building amie...
@@ -120,7 +333,7 @@
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h3>The AMP folder</h3>
+        <h3 id="amp-data-folder">The AMP folder</h3>
         <p>Everything amie knows is in one folder, the AMP: models, envs, packages, templates, the log. By default:</p>
         <table>
         <thead>
@@ -149,7 +362,7 @@
     </div>
     
     <div class="center-content inner-hero-padding">
-    <h3>The first run</h3>
+    <h3 id="first-run">The first run</h3>
     <pre><code>$ amie
         ______     __    __     __     ______
         /\  __ \   /\ "-./  \   /\ \   /\  ___\
@@ -165,7 +378,7 @@
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h3>The prompt</h3>
+        <h3 id="prompt">The prompt</h3>
         <p>At `>>>` each line is a piece of script, run in one interpreter kept from line to line. What a line defines (a `val`, a `fun`, a `class`, an `import`) is there for the lines after it. The value a line ends with is printed.</p>
         <pre><code>&gt;&gt;&gt; val texts = listOf("turn the lights on", "is it raining")
             &gt;&gt;&gt; texts.size
@@ -185,7 +398,7 @@
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h3>The prompt's own commands</h3>
+        <h3 id="prompt-arguments">The prompt's own commands</h3>
         <p>A line that starts with a colon is for the prompt itself, not the script:</p>
         <table>
   <thead>
@@ -259,7 +472,7 @@ fun group(name: String): ModelSwarm
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h3>The first lines of script</h3>
+        <h3 id="first-script">The first lines of script</h3>
         <p>The console has levels. <code>log</code> and <code>info</code> are the script's own output, <code>data</code> is what it produced, <code>error</code> is a problem. Internal lines, the engine's own, are hidden unless amie runs with <code>-v</code>.</p>
 
 <pre><code>&gt;&gt;&gt; log("hello from amie")
@@ -274,7 +487,7 @@ how a problem looks</code></pre>
     </div>
     
     <div class="center-content inner-hero-padding">
-    <h3>Ask a model</h3>
+    <h3 id="ask-model">Ask a model</h3>
     <p>A model is opened by name with <code>initMod</code>, which gives a session: one per model, kept open until it is closed. Every session answers through the same three calls.</p>
 
 <pre><code>&gt;&gt;&gt; val m = initMod("intents")
@@ -320,7 +533,7 @@ greeting:0.97</code></pre>
     </div>
     
     <div class="center-content inner-hero-padding">
-    <h3>A confidence gate</h3>
+    <h3 id="confidence-gate">A confidence gate</h3>
     <p>The scores let a script say "not sure" instead of guessing:</p>
 
 <pre><code>&gt;&gt;&gt; val threshold = 0.5f
@@ -335,7 +548,7 @@ asdf qwerty: not sure (greeting 0.41)</code></pre>
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h3>A model for one block</h3>
+        <h3 id="model-for-block">A model for one block</h3>
         <p>The scores let a script say "not sure" instead of guessing:</p>
 
 <pre><code>&gt;&gt;&gt; val threshold = 0.5f
@@ -350,7 +563,7 @@ asdf qwerty: not sure (greeting 0.41)</code></pre>
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h2>Scripts in files</h2>
+        <h2 id="script-files">Scripts in files</h2>
         <p>A file of script runs as <code>main.kts</code>, with the same API in scope and nothing to import:</p>
 
 <pre><code>// label.kts
@@ -424,7 +637,7 @@ $ echo $?
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h2>Train a model</h2>
+        <h2 id="train-model">Train a model</h2>
         <p>An intent model is trained from a csv with a text column and a label column, whatever they are called. A handful of rows for each label is enough to start; more rows make a better model.</p>
 
 <pre><code>text,label
@@ -477,7 +690,7 @@ labels (3): greet 2, bye 2, time 1</code></pre>
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h3>Look at what was built</h3>
+        <h3 id="list-built-models-icon">Look at what was built</h3>
         <pre><code>$ amie model list
 intent    intents    3 labels    v1
 $ amie model validate intents
@@ -489,7 +702,7 @@ $ amie model remove intents</code></pre>
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h3>Teach it more</h3>
+        <h3 id="teach-more">Teach it more</h3>
         <p>A trained model learns from new rows without starting over. Rows of labels it knows correct it, a label it doesn't know gets an output of its own, and what it knew is replayed so it keeps it. The model before stays as a version.</p>
 
 <pre><code>&gt;&gt;&gt; fineTune("intents", source("more.csv"))
@@ -500,7 +713,7 @@ $ amie model remove intents</code></pre>
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h3>Groups</h3>
+        <h3 id="group-models">Groups</h3>
         <p>A group is a named set of models, kept in the env, that is asked as one. <code>vote</code> is the label most of them give, <code>predict</code> the best score across them, <code>each</code> every model's own answer.</p>
 
 <pre><code>$ amie group add house intents dummy
@@ -526,7 +739,7 @@ weather
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h2>Packages</h2>
+        <h2 id="jar-extensions">Packages</h2>
         <p>A package is a jar with a class that answers text, kept in <code>AMP/pluginDir</code>. It is opened like a model, by its file name, and asked with <code>run</code> or <code>answer</code>, since it has no labels of its own:</p>
 
 <pre><code>$ amie package search google
@@ -550,7 +763,7 @@ Hello to you</code></pre>
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h3>Writing a package: run and close</h3>
+        <h3 id="writing-own-extension">Writing a package: run and close</h3>
        <p>A package class fulfils the <code>AmiePackage</code> interface: <code>List&lt;String&gt; run(String)</code> and <code>close()</code>, both required, and a public no-arg constructor. Implementing the interface is the easiest way, but any class with the same methods qualifies, so a jar needs no amie library to compile against:</p>
 
 <table>
@@ -592,7 +805,7 @@ Hello to you</code></pre>
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h3>Maven packages</h3>
+        <h3 id="import-from-maven">Maven packages</h3>
         <p>A library from Maven Central goes into the env, so a script can import it:</p>
 
 <pre><code>$ amie package maven org.jsoup:jsoup:1.17.2
@@ -606,7 +819,7 @@ hi</code></pre>
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h2>Envs</h2>
+        <h2 id="virtual-environments">Envs</h2>
         <p>A library from Maven Central goes into the env, so a script can import it:</p>
 
 <pre><code>$ amie package maven org.jsoup:jsoup:1.17.2
@@ -620,7 +833,7 @@ hi</code></pre>
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h2>Templates and the background</h2>
+        <h2 id="coroutines-for-templates">Templates and the background</h2>
         <p>A template is a script saved under a name in <code>AMP/templates</code>: the starters that come with amie, and the scripts you save.</p>
 
 <pre><code>$ amie template list
@@ -647,7 +860,7 @@ $ java -jar ~/bundles/talk/run.jar --check</code></pre>
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h3>Templates grouped into a project </h3>
+        <h3 id="template-in-background">Templates grouped into a project </h3>
         <p>The templates are what you write; a project groups them. <code>amie template new</code> makes a template and opens it in <code>$VISUAL</code> or <code>$EDITOR</code> (with neither set, it prints the file's path to open yourself), and <code>--project</code> puts it at the end of a project, running in the project's env:</p>
 
 <pre><code>$ amie new house                                    a project: AMP/projects/house, in an env named house
@@ -677,7 +890,7 @@ $ amie project list</code></pre>
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h3>A template in the background</h3>
+        <h3 id="serve-model">A template in the background</h3>
         <p>A script can start a template beside itself and talk to it. The template reads its caller's lines with <code>input()</code> and answers with <code>output(...)</code>; the caller sends and receives.</p>
 
 <pre><code>// the template, saved as "reader"
@@ -706,7 +919,7 @@ weather
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h2>Serve a model</h2>
+        <h2 id="models-from-hub">Serve a model</h2>
         <p>A script can start a template beside itself and talk to it. The template reads its caller's lines with <code>input()</code> and answers with <code>output(...)</code>; the caller sends and receives.</p>
 
 <pre><code>// the template, saved as "reader"
@@ -735,7 +948,7 @@ weather
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h2>Models from the Hub</h2>
+        <h2 id="encoder-decoder">Models from the Hub</h2>
         <p>Models of the Hugging Face Hub that run here, ONNX among them, are searched, looked at and imported into <code>AMP/models/imported</code>:</p>
 
 <pre><code>$ amie hf search sentiment --format onnx
@@ -750,7 +963,7 @@ $ amie hf import onnx-community/whisper-tiny.en --model-name whisper-tiny</code>
 <p>The tasks narrow a search: text-classification, ner, tts, asr, embeddings and more; <code>info</code> says which files run here and which one an import takes. A repo with several files that run here (a full <code>model.onnx</code> beside quantized and fp16 ones, say) is picked at the terminal with the arrow keys: the same list, the one import takes under the cursor, up and down move it, Enter imports, <code>n</code> leaves. <code>--take 3</code> picks for a pipe or a script. A gated repo needs <code>HF_TOKEN</code> in the environment. An ONNX, TorchScript or TensorFlow model already on disk is opened by its path with <code>importModel("/path/model.onnx")</code>.</p>
     </div>
         <div class="center-content inner-hero-padding">
-            <h3>Encoder and decoder pairs</h3>
+            <h3 id="encoder-decoder">Encoder and decoder pairs</h3>
             <p>A sequence-to-sequence export (T5, BART, Marian translation, Whisper) is two ONNX files in one folder, <code>encoder_model.onnx</code> with <code>decoder_model.onnx</code> and often <code>decoder_with_past_model.onnx</code>. Neither answers a text alone: the encoder turns the input into hidden states, the decoder takes those with the ids written so far and gives the next token's scores, one step at a time. The import offers every encoder and decoder of the folder as a numbered menu, the companion files beneath, and at a terminal waits for the choice:</p>
 
 <pre><code>$ amie hf import google-t5/t5-small
@@ -871,7 +1084,7 @@ Das Haus ist wunderbar.</code></pre>
         </div>
         
         <div class="center-content inner-hero-padding">
-            <h2>Sessions and housekeeping</h2>
+            <h2 id="sessions-housekeeping">Sessions and housekeeping</h2>
             <p>Whatever a script opens is a session: a model, a group, a package, a template in the background. Sessions stay open after the line that opened them, which is what makes the second <code>predict</code> fast.</p>
 
 <pre><code>&gt;&gt;&gt; :session
@@ -935,7 +1148,7 @@ Das Haus ist wunderbar.</code></pre>
         </div>
         
         <div class="center-content inner-hero-padding">
-            <h2>When something goes wrong</h2>
+            <h2 id="troubleshooting">When something goes wrong</h2>
             <p><code>initMod</code> and <code>database</code> throw when what they name isn't there, so a script doesn't go on without data. Wrap what may be missing:</p>
 
 <pre><code>val m = runCatching { initMod("intents") }.getOrElse { e -&gt;
@@ -953,3 +1166,61 @@ Das Haus ist wunderbar.</code></pre>
 <p>The <a href="amie-reference.md">amie reference</a> has the command line, every command, the script API in brief and the exit codes; the <a href="sandbox-scripting.md">Scripting API</a> has every function in full.</p>
         </div>
 </body>
+
+<script>
+  const navElements = [
+    "getting-started-icon",
+    "what-is-amie-icon",
+    "install-dry-run-icon",
+    "amp-data-folder-icon",
+    "first-run-icon",
+    "prompt-icon",
+    "prompt-arguments-icon",
+    "first-script-icon",
+    "ask-model-icon",
+    "confidence-gate-icon",
+    "model-for-block-icon",
+    "script-files-icon",
+    "train-model-icon",
+    "list-built-models-icon",
+    "teach-more-icon",
+    "group-models-icon",
+    "jar-extensions-icon",
+    "writing-own-extension-icon",
+    "import-from-maven-icon",
+    "virtual-environments-icon",
+    "coroutines-for-templates-icon",
+    "template-in-background-icon",
+    "serve-model-icon",
+    "models-from-hub-icon",
+    "encoder-decoder-icon",
+    "sessions-housekeeping-icon",
+    "troubleshooting-icon"
+  ]
+  
+  function moveArrow(moveTo) {
+    if (navElements.includes(moveTo)) {
+      for (const id of navElements) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.display = "none";
+          el.classList.remove("nav-icon-active");
+        }
+      }
+
+      const target = document.getElementById(moveTo);
+      if (target) {
+        target.style.display = "inline-block"; // or "block" / "" depending on your CSS
+        target.classList.add("nav-icon-active");
+      }
+    } else {
+      console.error(`Problem with reading ${moveTo}`);
+    }
+  }
+  
+  document.addEventListener("DOMContentLoaded", () => {
+    const initial = "getting-started-icon";
+    moveArrow(initial);
+  }); 
+  
+</script>
