@@ -1,101 +1,66 @@
 <body> 
 	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+    
     <div class="navbar-docs">
-        <ul class="remove-li-agent">
+        <ul class="remove-li-agent space-start1">
         <li class="start-content-zero space1">
                 <a href="#cli-commands">
-                <button>
-                btn
+                <button class="butt-restyle" onclick="moveArrow('cli-reference')">
+                CLI Reference
                 </button>
                 </a>
             </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <img class="nav-icon" id="cli-commands" src="../../AmieTC/resources/platform-icons/point-icon.svg"> 
+                      <a href="#cli-commands-redirect">
+                      <button onclick="moveArrow('cli-commands')" class="butt-restyle">
+                          CLI commands
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="scripting-api" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#scripting-api-redirect">
+                      <button onclick="moveArrow('scripting-api')" class="butt-restyle">
+                          Scripting API 
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="exit-statuses" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#exit-statuses-redirect" class="butt-restyle">
+                    <button onclick="moveArrow('exit-statuses')" class="butt-restyle">
+                        Exit Statuses
                     </button>
                     </a>
                 </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button2
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="internal-jdk" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#internal-jdk-redirect">
+                    <button onclick="moveArrow('internal-jdk')" class="butt-restyle">
+                        Internal JDK Interpreter
                     </button>
                     </a>
-                </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button3
-                    </button>
-                    </a>
-                </li>
-                
-            <li class="start-content-zero space1">
-                <a href="#cli-commands">
-                <button>
-                btn2
-                </button>
-                </a>
-            </li>
-            <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button
-                    </button>
-                    </a>
-                </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button2
-                    </button>
-                    </a>
-                </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button3
-                    </button>
-                    </a>
-                </li>
-        
-            <li class="start-content-zero space1">
-                <a href="#cli-commands">
-                <button>
-                btn3
-                </button>
-                </a>
-            </li>
-            <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button
-                    </button>
-                    </a>
-                </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button2
-                    </button>
-                    </a>
-                </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button3
-                    </button>
-                    </a>
-                </li>
-            
+                </li> 
+                </div>
         </ul>
     </div>
     
-    
+    <div class="cluster-dbg">
     <div class="center-content inner-hero-padding">
+      <h1>CLI Reference</h1>
+    </div>
+    
+    <div class="center-content inner-hero-padding" id="cli-commands-redirect">
     <br>
-    <h2 id="cli-commands">CLI commands</h2>
+    <h2>CLI commands</h2>
     <br>
         <table>
   <thead>
@@ -148,8 +113,7 @@
   </tbody>
 </table>
     </div>
-    
-    <div class="center-content inner-hero-padding">
+    <div class="center-content inner-hero-padding" id="scripting-api-redirect">
         <h2>Scripting API</h2> 
         <table>
   <thead>
@@ -229,7 +193,7 @@
 <p><code>:api</code> at the prompt has every function with its signature, and the <a href="sandbox-scripting.md">Scripting API</a> has the rest.</p>
     </div>
     
-    <div class="center-content inner-hero-padding">
+    <div class="center-content inner-hero-padding" id="exit-statuses-redirect">
         <h2>Exit Statuses</h2>
         <table>
   <thead>
@@ -255,7 +219,7 @@
 </table>
     </div>
     
-    <div class="center-content inner-hero-padding">
+    <div class="center-content inner-hero-padding" id="internal-jdk-redirect">
         <h2>Internal jdk interpreter</h2>
         <p>amie is a Gradle module, <code>amie</code>, and reimplements nothing: the script engine, the model groups, the packages, the envs, the templates, the Hub imports and the model server live in the engine module it depends on, <code>runtime</code>, reached through one facade there, <code>HeadlessAmie</code>, the script runtime for a program with no window. No UI toolkit is on its class path.</p>
 
@@ -263,6 +227,36 @@
 
 <p>amie is free software: you can redistribute it and modify it under the GNU General Public License, version 3 or any later version. Its text is the LICENSE file at the root of the repository.</p>
     </div>
-    
+    </div>
     
 </body>
+
+<script>
+  const navElements = ["cli-reference", "cli-commands", "scripting-api", "exit-statuses", "internal-jdk"];
+  
+  function moveArrow(moveTo) {
+    if (navElements.includes(moveTo)) {
+      for (const id of navElements) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.display = "none";
+          el.classList.remove("nav-icon-active");
+        }
+      }
+
+      const target = document.getElementById(moveTo);
+      if (target) {
+        target.style.display = "inline-block"; // or "block" / "" depending on your CSS
+        target.classList.add("nav-icon-active");
+      }
+    } else {
+      console.error(`Problem with reading ${moveTo}`);
+    }
+  }
+  
+  document.addEventListener("DOMContentLoaded", () => {
+    const initial = "cli-commands";
+    moveArrow(initial);
+  }); 
+  
+</script>

@@ -72,7 +72,10 @@ a li ul button {
 br { 
     margin: 1em;
 }
-
+code, tr, th , p{ 
+    font-family: Gotham;
+    font-size: 14px;
+}
 h1,h2,h3,h4 {
     font-family: GothamBold;
 }
@@ -253,13 +256,17 @@ button:hover{
     padding-inline-start: 0em;
 }
 .navbar-docs {
-    margin: 1em !important;
+    margin-top: 2em !important;
+    margin-left: 6em !important;
+    margin-right: 6em !important;
     float: left;
+    position: fixed;
     display: block;
-    height: 30em;
     margin:auto;
-    width: 15em;
-    background-color: #00000099;
+    padding-right: 2em;
+    padding-bottom: 2em;
+    background-color: var(--background-color);
+    border-radius: 10px;
 }
 
 .space1 {
@@ -273,4 +280,42 @@ button:hover{
 
 .space-top {
     margin-top: 0.5em;
+}
+
+.space-start1 {
+    margin-left: 1em;
+}
+
+.nav-icon {
+    height: 1.0em;
+    width: 1.5em;
+}
+
+.nav-icon-active {
+    background-color: #3A86FF;
+    width: 20px;  
+    height: 20px; 
+    border-radius: 50%;
+}
+
+.dbg-center {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dbg-block {
+    display: block;
+}
+
+.cluster-dbg {
+    background-color: var(--background-color);
+    width: 100em;
+    margin:auto;
+}
+
+.butt-restyle {
+    background-color: var(--background-color) !important;
+    color: var(--platform-color) !important;
+    border-bottom: solid var(--platform-color) 1px !important;
 }
