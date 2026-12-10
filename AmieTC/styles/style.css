@@ -10,7 +10,10 @@
     font-family: 'Gotham';
     src: url("metropolis/fonts/ttf/Metropolis-Regular.ttf") format("truetype");
 }
-
+@font-face {
+    font-family: 'JetbrainsMono';
+    src: url("fonts/ttf/JetBrainsMono-Medium.ttf");
+}
 @font-face {
     font-family: 'GothamBold';
     src: url("metropolis/fonts/ttf/Metropolis-Bold.ttf") format("truetype");
@@ -318,4 +321,16 @@ button:hover{
     background-color: var(--background-color) !important;
     color: var(--platform-color) !important;
     border-bottom: solid var(--platform-color) 1px !important;
+}
+
+.code-segment {
+    background-color: var(--platform-color);
+    text-align: center;
+    width: 70em;
+    margin: auto;
+    display: block;
+    font-size: 12px;
+    margin-bottom : 1em !important;
+    font-family: JetbrainsMono;
+    color: var(--background-color);
 }
