@@ -1,101 +1,191 @@
 <body> 
 	<link rel="stylesheet" type="text/css" href="../styles/style.css">
     <div class="navbar-docs">
-        <ul class="remove-li-agent">
+        <ul class="remove-li-agent space-start1">
         <li class="start-content-zero space1">
                 <a href="#cli-commands">
-                <button>
-                btn
+                <button class="butt-restyle" onclick="moveArrow('cli-reference')">
+                Version Updates
                 </button>
                 </a>
             </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <img class="nav-icon" id="exporting-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> 
+                      <a href="#exporting">
+                      <button onclick="moveArrow('exporting-icon')" class="butt-restyle">
+                          Exporting
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="what-is-template-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#what-is-template">
+                      <button onclick="moveArrow('what-is-template-icon')" class="butt-restyle">
+                          What is Template 
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="encoders-decoders-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#encoders-decoders" class="butt-restyle">
+                    <button onclick="moveArrow('encoders-decoders-icon')" class="butt-restyle">
+                        Encoder decoder
                     </button>
                     </a>
                 </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button2
+                </div>
+                <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="moreover-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#moreover">
+                    <button onclick="moveArrow('moreover-icon')" class="butt-restyle">
+                        Moreover
                     </button>
                     </a>
-                </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button3
+                </li> 
+                 <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="hugging-face-models-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#hugging-face-models">
+                    <button onclick="moveArrow('hugging-face-models-icon')" class="butt-restyle">
+                        Hugging face models
                     </button>
                     </a>
-                </li>
+                </li> 
+                 <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="handleBy-errands-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#handleBy-errands">
+                    <button onclick="moveArrow('handleBy-errands-icon')" class="butt-restyle">
+                        HandleBy errands
+                    </button>
+                    </a>
+                </li> 
+                 <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="pytorch-and-tensorflow-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#pytorch-and-tensorflow">
+                    <button onclick="moveArrow('pytorch-and-tensorflow-icon')" class="butt-restyle">
+                        PyTorch and TensorFlow
+                    </button>
+                    </a>
+                </li> 
+                 <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="faster-builds-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#faster-builds">
+                    <button onclick="moveArrow('faster-builds-icon')" class="butt-restyle">
+                        Optimized builds
+                    </button>
+                    </a>
+                </li> 
+                 <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="template-closures-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#template-closures">
+                    <button onclick="moveArrow('template-closures-icon')" class="butt-restyle">
+                        Template closures
+                    </button>
+                    </a>
+                </li> 
+                 <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="function-closures-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#function-closures">
+                    <button onclick="moveArrow('function-closures-icon')" class="butt-restyle">
+                        Function closures
+                    </button>
+                    </a>
+                </li> 
+                 <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="session-mod-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#session-mod">
+                    <button onclick="moveArrow('session-mod-icon')" class="butt-restyle">
+                        SessionMod
+                    </button>
+                    </a>
+                </li> 
+                </div>
                 
-            <li class="start-content-zero space1">
-                <a href="#cli-commands">
-                <button>
-                btn2
-                </button>
-                </a>
-            </li>
-            <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button
+                 <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="coroutine-scope-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#coroutine-scope">
+                    <button onclick="moveArrow('coroutine-scope-icon')" class="butt-restyle">
+                        Coroutine Scope
                     </button>
                     </a>
-                </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button2
+                </li> 
+                </div>
+                
+                 <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="delegate template-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#delegate template">
+                    <button onclick="moveArrow('delegate template-icon')" class="butt-restyle">
+                        Delegate Template
                     </button>
                     </a>
-                </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button3
+                </li> 
+                </div>
+                
+                 <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="shell-commands-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#shell-commands">
+                    <button onclick="moveArrow('shell-commands-icon')" class="butt-restyle">
+                        Shell commands
                     </button>
                     </a>
-                </li>
-        
-            <li class="start-content-zero space1">
-                <a href="#cli-commands">
-                <button>
-                btn3
-                </button>
-                </a>
-            </li>
-            <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button
+                </li> 
+                </div>
+                
+                 <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="compiled-build-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#compiled-build">
+                    <button onclick="moveArrow('compiled-build-icon')" class="butt-restyle">
+                        Compiled build
                     </button>
                     </a>
-                </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button2
+                </li> 
+                </div>
+                
+                 <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="minimal-resources-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#minimal-resources">
+                    <button onclick="moveArrow('minimal-resources-icon')" class="butt-restyle">
+                        Minimal resource requirements
                     </button>
                     </a>
-                </li>
-                <li class="start-content-zero sub-section space-top">
-                    <a href="#cli-commands">
-                    <button>
-                        sub button3
+                </li> 
+                </div>
+                
+                 <div clas="dbg-block">
+                <li class="start-content-zero sub-section space-top dbg-center">
+                    <span> <img class="nav-icon" id="model-troubleshoot-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                    <a href="#model-troubleshoot">
+                    <button onclick="moveArrow('model-troubleshoot-icon')" class="butt-restyle">
+                        Model Troubleshooting
                     </button>
                     </a>
-                </li>
-            
+                </li> 
+                </div>
+                
         </ul>
     </div>
     
     
     <div class="center-content inner-hero-padding">
-    <h1>1.2.0V</h1>
-    <h3>Exporting, and a platform picker</h3>
+    <h1>What's new in 1.2.0V?</h1>
+    <h3 id="exporting">Exporting, and a platform picker</h3>
     <ul>
     <li><strong><code>template export</code> asks which platforms it is for.</strong> With a terminal and no <code>--platform</code>, a picker offers "this machine only" (the default, exports as before), each platform — <code>macos-arm64 + CoreML</code>, <code>linux-x64</code>, <code>linux-arm64</code>, <code>windows-x64</code> — and "all (CoreML too, on macOS)". <code>--platform &lt;names&gt;</code> (comma separated) answers without asking, and without a terminal the pick is never asked and the default is taken.</li>
     <li><strong><code>--platform</code> on <code>template export</code>.</strong> The export keeps the native libraries of the platforms named, and the bundle's README and <code>bundle.json</code> say them; <code>macos-arm64</code> converts the aoti models it carries to CoreML (see below).</li>
@@ -105,7 +195,7 @@
     </div>
     
     <div class="center-content inner-hero-padding">
-    <h2>Next: projects of templates, and one name per command</h2>
+    <h2 id="what-is-template">Next: projects of templates, and one name per command</h2>
    <ul>
   <li><strong><code>initMod("name", "aoti")</code>.</strong> A numeric-vector ONNX model (one float32 input, one float32 output) runs on the AOTInductor runtime of onnx2pt, the same <code>predict</code>, <code>answer</code> and <code>scores</code> as the ONNX Runtime session. <code>initMod("name", "ort")</code> is <code>initMod("name")</code>. Needs <code>AOTI_FFI_LIB</code>, <code>AOTI_PYTHON</code> and <code>AOTI_COMPILER_SCRIPT</code>; see <a href="aoti-runtime.md">The AOTI runtime</a>. amie now runs on JDK 25 with Kotlin 2.3.21, and <code>--enable-native-access</code> is set in the launcher.</li>
   <li><strong>Projects group templates.</strong> <code>amie template new &lt;name&gt; [--project p]</code> makes a template and opens it in <code>$VISUAL</code> or <code>$EDITOR</code>. A project (<code>amie new p [templates]</code>) keeps an ordered list of templates in <code>AMP/projects/p/templates.txt</code>, and <code>amie run p</code> runs them one after another in the env <code>p</code>, then the project's <code>main.kts</code>, stopping at the first that fails. <code>amie project list</code>, <code>show</code>, <code>add</code> (<code>--at n</code> to place or move one), <code>remove</code>, <code>run</code> and <code>edit</code>. See <a href="cli.md#projects">Templates grouped into a project</a>.</li>
@@ -121,7 +211,7 @@
     </div> 
     
     <div class="center-content inner-hero-padding">
-        <h2>1.1.0: aoti, encoders and decoders, projects, and the templates' three verbs</h2>
+        <h2 id="encoders-decoders">1.1.0: aoti, encoders and decoders, projects, and the templates' three verbs</h2>
         <ul>
   <li><strong>Encoder and decoder pairs.</strong> A sequence-to-sequence export (T5, BART, Marian translation, Whisper) is two ONNX files, <code>encoder_model.onnx</code> with <code>decoder_model.onnx</code>, which no single run answers. <code>amie hf import</code> now takes the pair whole: it lists every encoder and decoder of the folder, the full variant marked, to pick with the arrow keys (space takes or leaves the file under the cursor, Enter imports, <code>n</code> leaves; <code>--take</code> names them for a pipe or a script), with the config, tokenizer and preprocessor files alongside. Any repo with several files that run here is picked the same way, the file <code>hf info</code> says an import takes already marked. <code>hf info</code> marks the pair's files. <code>initMod("&lt;name&gt;")</code> opens both sessions as <code>.encoder</code> and <code>.decoder</code> (<code>.decoderWithPast</code> when exported), with <code>.tokens(text)</code>, <code>.text(ids)</code>, <code>.startToken</code> and <code>.endToken</code> from the files beside them. See <a href="sandbox-scripting.md#encoder-and-decoder-pairs">Encoder and decoder pairs</a>.</li>
   <li><strong>The encoder's input made for you.</strong> <code>m.encode(text)</code> runs the tokenizer and the encoder; <code>m.encode(file)</code> reads the model's <code>preprocessor_config.json</code> and turns a wav or aiff into Whisper's log-mel spectrogram, or an image into normalized pixels, then runs the encoder. <code>m.decoderFeeds(encoded, ids)</code> fills the decoder's inputs by name, and <code>m.startTokens(encoded, "de", "translate")</code> gives the decoder's first ids from the config's forced tokens, each replaceable by a name the config knows, Whisper's language detected when none is given. A script's own part is the twelve-line greedy loop. Whisper tiny transcribes a spoken wav exactly, and a quantized T5 translates.</li>
@@ -139,7 +229,7 @@
     </div>
     
     <div class="center-content inner-hero-padding">
-        <h2>Less said twice</h2>
+        <h2 id="moreover">Less said twice</h2>
         <ul>
   <li><strong>System usage on the Sessions tab.</strong> The line over the sessions says what the process holds of the machine's RAM and how much of that is the encoders, the heap, the native memory, the cpu, the threads and what the sessions weigh, and "near the limit" when it is. The memory strip at the foot of the window is gone, and so is Memory in the rail; the strip shows only while something runs.</li>
   <li><strong>TensorFlow on the Hub.</strong> The Hugging Face search for TensorFlow asks for the <code>tf-keras</code> tag, where the SavedModels are, as well as <code>tf</code>, whose repos are nearly all Keras <code>.h5</code> weights that don't run here; an empty answer says so.</li>
@@ -152,7 +242,7 @@
     </div> 
     
     <div class="center-content inner-hero-padding">
-    <h2>Hugging Face tasks, one New model, and two hues</h2>
+    <h2 id="hugging-face-models">Hugging Face tasks, one New model, and two hues</h2>
         <ul>
   <li><strong>Every kind of model the Hub has.</strong> The Hugging Face search has a task menu beside its format chips: <strong>Text to speech</strong>, <strong>Speech recognition</strong>, <strong>Text classification</strong>, <strong>Token classification</strong>, <strong>Feature extraction</strong>, <strong>Text generation</strong>, <strong>Audio classification</strong> and <strong>Image classification</strong>, or <strong>Any task</strong>. A task alone lists the Hub's most downloaded models of it. A looked-up repo says its task, model type and the labels of its <code>config.json</code> before anything is downloaded, and the labels and the task are written into the imported model's <code>source.json</code>, shown on its row and panel, and found by the filter. A speech model's voices, tokens, lexicon and phoneme data, and a Piper voice's <code>.onnx.json</code>, come along with it. In a script, <code>huggingFace.search("", task = "text-to-speech")</code> (or <code>tts</code>, <code>ner</code>, <code>embeddings</code>…). See <a href="models-page.md#from-hugging-face">From Hugging Face</a>.</li>
   <li><strong>One New model.</strong> The Models page's <strong>New model</strong> opens one form whose first line says where the model comes from, <strong>A csv</strong> or <strong>Hugging Face</strong>; the cloud chip is gone, and the list, the rule and the panel sit closer. See <a href="models-page.md#new-model">New model</a>.</li>
@@ -161,7 +251,7 @@
     </div>
     
     <div class="center-content inner-hero-padding">
-    <h2>The error terminal's lines go to handleBy</h2>
+    <h2 id="handleBy-errands">The error terminal's lines go to handleBy</h2>
     <p>- **Pull the console's error lines, and hand them to `handleBy`.** `errorLog()` is the error terminal's log: the last error lines the console showed, oldest first, a run's failures, what a command printed on stderr and why it failed, the app's own. `handleBy()` hands the last ten of them to the local text model with main.kts and the env, so after a failed command or run one call asks about what the console showed in red; `handleBy(lines)` takes any list, and `shell("x").patchBy(::handleBy)` asks about what the one command said the moment it fails. Clear, ⌘K and a new run empty it. See [Scripting API](sandbox-scripting.md#the-api).</p>
     </div> 
     
@@ -177,7 +267,7 @@
     </div>
     
     <div class="center-content inner-hero-padding">
-    <h2>PyTorch and TensorFlow models</h2>
+    <h2 id="pytorch-and-tensorflow ">PyTorch and TensorFlow models</h2>
     <ul>
   <li><strong><code>initMod</code> opens models made elsewhere.</strong> <code>initMod("&lt;name&gt;")</code> opens <code>AMP/models/imported/&lt;name&gt;</code>, a Hugging Face repo or a folder copied in, and <code>initMod("/path/model.pt")</code> or the new <code>importModel(path)</code> a model by its path: ONNX on the bundled runtime, TorchScript (<code>.pt</code>, <code>.pth</code>, <code>.torchscript</code>) on PyTorch, a TensorFlow SavedModel folder on TensorFlow. A folder of several formats opens its ONNX, else the one its <code>source.json</code> names, else the first that runs here, and says which. See <a href="sandbox-scripting.md#models-from-outside">Models from outside</a>.</li>
   <li><strong>Tensors in and out.</strong> A model from a file says what it takes and gives (<code>.inputs</code>, <code>.outputs</code>: name, shape, type) and runs on numbers: <code>.run(floatArrayOf(…))</code>, <code>.run(longArrayOf(…))</code>, <code>.run(mapOf("input_ids" to ids))</code>. Text still goes in when a <code>tokenizer.json</code> is next to it, and the labels come from its <code>config.json</code>. <code>importModelOnnx</code> models answer the same calls.</li>
@@ -189,7 +279,7 @@
     </div> 
     
     <div class="center-content inner-hero-padding">
-    <h2>Quicker builds, where a turn's time goes, and setup in AMP/setup</h2>
+    <h2 id="faster-builds" >Quicker builds, where a turn's time goes, and setup in AMP/setup</h2>
     <ul>
   <li><strong>The editor marks wrong calls as you type.</strong> A moment after typing stops, a call to the script API with too few or too many arguments, a named argument the function hasn't, a literal of the wrong type (<code>initMod(12)</code>) or an unknown member (<code>amie.lgo("x")</code>) gets a red wavy line and a dot by its line number; the pointer on it says what is wrong. See <a href="sandbox.md#the-editor">The editor</a>.</li>
   <li><strong><code>handleBy("error")</code> asks the local text model, and the AI pane is gone.</strong> <code>handleBy("Unresolved reference: dumy")</code> (or <code>handleBy(e)</code> for what was thrown, as in <code>handleBy({ e -&gt; handleBy(e) }) { … }</code>) asks a text model of <code>AMP/models/text</code> what is wrong and how to fix it, with main.kts and the env in its prompt, prints the answer and returns it. It only answers: the script stays as it is. The sparkle on the rail, ⌘2 and the pane that wrote whole scripts went, as a small model's whole scripts were often wrong</li>
@@ -232,7 +322,7 @@
     </div> 
     
     <div class="center-content inner-hero-padding">
-    <h2>Templates end with the block that called them</h2>
+    <h2 id="template-closures">Templates end with the block that called them</h2>
     <p>A template called in an <code>ortClosable</code> block now ends when that block ends, and what it opened closes with it. Before, it went on running after the block, and its session stayed open. This holds at any depth, so a template called by a template ends too, and a delegate used again in a later block starts a new run.</p>
 
 <pre><code>ortClosable("one question") {
@@ -250,7 +340,7 @@
     </div> 
     
     <div class="center-content inner-hero-padding">
-    <h2>Scope functions</h2>
+    <h2 id="function-closures">Scope functions</h2>
     <p><code>ortClosable</code>, <code>ortStatic</code>, <code>ortTimed</code> and <code>ortLimited</code> take a block and decide how long what it opens stays open.</p>
 
 <pre><code>// Closed when the block ends, however it ends: a one-time use
@@ -281,7 +371,7 @@ ortScopes.free("search")                  // closes what search holds</code></pr
     </div> 
     
     <div class="center-content inner-hero-padding">
-    <h3>sessionMod</h3>
+    <h3 id="session-mod">sessionMod</h3>
     <p><code>sessionMod("name")</code> is a model to ask and nothing more: a snapshot of the head it has now. It can't train or change the model, leaves no trace in its log, and stays on its head when the model is trained again. It was called <code>sharedModel</code> until now; a saved script that says so still runs, and the console says the new name.</p>
 
 <pre><code>val m = sessionMod("dummy")                  // an object
@@ -297,7 +387,7 @@ val label = sessionMod("dummy") {            // for one block, gone when the blo
     </div> 
     
     <div class="center-content inner-hero-padding">
-    <h3>Background templates</h3>
+    <h3 id="coroutine-scope">Background templates</h3>
     <p><code>coroutineTemplate</code> starts a saved template in the background while the script goes on. <code>main.kts</code> feeds it lines, the template reads them with <code>input()</code> and answers with <code>output(text)</code>.</p>
 
 <pre><code>val job = coroutineTemplate("Background template: a reader")   // starts the saved template and goes on
@@ -315,7 +405,7 @@ log(job.await())                         // waits for the end</code></pre>
     </div> 
     
     <div class="center-content inner-hero-padding">
-    <h3>Delegate to a template</h3>
+    <h3 id="delegate template">Delegate to a template</h3>
     <p><code>template("name")</code> calls a saved template like a function, on one run:</p>
 
 <pre><code>val reader by template("reader")
@@ -327,7 +417,7 @@ reader.close()                            // closes its input and waits</code></
     </div> 
     
     <div class="center-content inner-hero-padding">
-    <h3>Shell commands</h3>
+    <h3 id="shell-commands">Shell commands</h3>
     <p><code>shell</code> and <code>shellScript</code> run commands and script files on this computer, in your login shell.</p>
 
 <pre><code>val r = shell("du -sh ~/Documents")
@@ -338,12 +428,12 @@ shellScript("~/bin/backup.sh", listOf("--dry-run"))</code></pre>
     </div> 
     
     <div class="center-content inner-hero-padding">
-    <h3>Exporting a script, compiled</h3>
+    <h3 id="compiled-build">Exporting a script, compiled</h3>
     <p>The export square on the strip over the editor (<strong>⌘E</strong>) makes a folder that runs the script with plain <code>java</code>, and by default the script and its templates go in compiled to classes: no compiler in the bundle, no compile at start, Java 25 or newer. The pane lists every saved template to take along; <code>java -jar run.jar --template "name"</code> runs one, <code>--list</code> says what there is, and templates called with <code>template("name")</code> or <code>coroutineTemplate</code> go along and call each other in the bundle as they do here. A script that calls two templates comes to 20 MB, starts and ends in 0.3 s and peaks at 87 MB, where the old way took 189 MB, 4.3 s and 430 MB. The pane ends on the bundle's path, its size and the exact <code>java -jar</code> line, with <strong>Copy</strong>. <strong>Script</strong> keeps the old way, the text with the compiler beside it. A script that doesn't compile is refused with its errors and nothing is written. See <a href="sandbox.md#exporting-a-script">Exporting a script</a>.</p>
     </div> 
     
     <div class="center-content inner-hero-padding">
-    <h3>Resources for every run</h3>
+    <h3 id="minimal-resources">Resources for every run</h3>
     <p>Each run ends with what it used: memory and its peak, heap, CPU time and ONNX Runtime calls, then the sessions left open. <strong>Recent runs</strong> shows a short form of the same line, and background templates print it too. A background template's line doesn't count its own run, or the runs that hold it, among the sessions left open.</p>
 
 <pre><code>Resources: memory 1.20 GB, peak 1.40 GB, 180.0 MB more than before · heap 340.0 MB of 4.00 GB · cpu 2.10 s · ort 12 runs in 640 ms · sessions 3 opened, 2 closed, 1 still open
@@ -357,8 +447,56 @@ Still open: web-ample #3 (static search)</code></pre>
     </div> 
     
     <div class="center-content inner-hero-padding">
-    <h3>Modules that miss something are refused</h3>
+    <h3 id="model-troubleshoot" >Modules that miss something are refused</h3>
     <p><code>initMod</code> no longer opens a model or package that lacks something. It stops before anything opens and names what is missing: an encoder file, a head, labels that don't match, or a package config still holding its template. The same check backs the requirements list on the Models page. See <a href="sessions.md">Running sessions</a>.</p>
     </div> 
     
 </body>
+
+<script>
+  const navElements = [
+    "exporting-icon",
+    "what-is-template-icon",
+    "encoders-decoders-icon",
+    "moreover-icon",
+    "hugging-face-models-icon",
+    "handleBy-errands-icon",
+    "pytorch-and-tensorflow-icon",
+    "faster-builds-icon",
+    "template-closures-icon",
+    "function-closures-icon",
+    "session-mod-icon",
+    "coroutine-scope-icon",
+    "delegate template-icon",
+    "shell-commands-icon",
+    "compiled-build-icon",
+    "minimal-resources-icon",
+    "model-troubleshoot-icon"
+    ]
+  
+  function moveArrow(moveTo) {
+    if (navElements.includes(moveTo)) {
+      for (const id of navElements) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.display = "none";
+          el.classList.remove("nav-icon-active");
+        }
+      }
+
+      const target = document.getElementById(moveTo);
+      if (target) {
+        target.style.display = "inline-block"; // or "block" / "" depending on your CSS
+        target.classList.add("nav-icon-active");
+      }
+    } else {
+      console.error(`Problem with reading ${moveTo}`);
+    }
+  }
+  
+  document.addEventListener("DOMContentLoaded", () => {
+    const initial = "exporting-icon";
+    moveArrow(initial);
+}); 
+
+</script>

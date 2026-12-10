@@ -1,0 +1,3 @@
+  const navElements = ["exporting", "what-is-template", "encoders-decoders", "moreover", "hugging-face-models",
+  "handleBy-errands", "pytorch-and-tensorflow ", "faster-builds", "template-closures", "function-closures", "session-mod",
+  "coroutine-scope", "delegate template", "shell-commands", "compiled-build", "minimal-resources", "model-troubleshoot"];
