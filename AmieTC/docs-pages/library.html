@@ -52,6 +52,36 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="library-block" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#block-redirect">
+                      <button onclick="moveArrow('library-block')" class="butt-restyle">
+                          The whole API
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="library-delegation" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#delegation-redirect">
+                      <button onclick="moveArrow('library-delegation')" class="butt-restyle">
+                          Delegation
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="library-sessions" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#sessions-redirect">
+                      <button onclick="moveArrow('library-sessions')" class="butt-restyle">
+                          Sessions and the console
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
                       <span> <img class="nav-icon" id="library-ask" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
                       <a href="#ask-redirect">
                       <button onclick="moveArrow('library-ask')" class="butt-restyle">
@@ -92,10 +122,30 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="library-differences" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#differences-redirect">
+                      <button onclick="moveArrow('library-differences')" class="butt-restyle">
+                          In a program, not a script
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
                       <span> <img class="nav-icon" id="library-errors" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
                       <a href="#errors-redirect">
                       <button onclick="moveArrow('library-errors')" class="butt-restyle">
                           Errors and pitfalls
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="library-reference" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#reference-redirect">
+                      <button onclick="moveArrow('library-reference')" class="butt-restyle">
+                          Reference: every call
                       </button>
                       </a>
                   </li>
@@ -106,12 +156,17 @@
     <div class="cluster-dbg">
     <div class="center-content inner-hero-padding" id="library-top">
       <h1>amie as a library</h1>
-      <p>Every model <code>initMod</code> and <code>initModOptim</code> open in a script, a Java or Kotlin program opens too, with no script, prompt or app around it.</p>
+      <p>Everything a <code>main.kts</code> calls, a Java or Kotlin program calls too: <code>initMod</code>, <code>initModOptim</code>, <code>sessionMod</code>, <code>group</code>, <code>huggingFace</code>, the <code>ort…</code> blocks, the templates and the rest, with the interpreter's sessions, scopes and envs managing them.</p>
     </div>
 
     <div class="center-content inner-hero-padding" id="overview-redirect">
     <h2>What it is</h2>
-    <p>amie's engine, the <code>runtime</code> module, is published as one Maven artifact, <code>org.amie:amie-runtime:1.2.0</code>. Its entry point is <code>org.amie.api.AmieModels</code>, with five static calls. A program that uses it gets what the <code>amie</code> command gets:</p>
+    <p>The amie interpreter is two layers: the <code>amie</code> command (the prompt, <code>amie run</code>, the subcommands) and the engine under it, the <code>runtime</code> module, which holds the API and the managers: the model sessions, the ort scopes, the runs, the envs, the templates and the jobs. The engine is published as one Maven artifact, <code>org.amie:amie-runtime:1.2.0</code>, and its entry point is <code>org.amie.api.AmieModels</code>. A program uses it in two ways:</p>
+    <ul>
+      <li><strong>The whole API in a block</strong>: <code>AmieModels.run("name", amie -&gt; …)</code> hands the block the interpreter's API, the object a <code>main.kts</code> calls, and runs it as the interpreter runs a script. See <a href="#block-redirect">The whole API</a>.</li>
+      <li><strong>A model directly</strong>: <code>AmieModels.open(name)</code> and the calls beside it, for a program that only asks models.</li>
+    </ul>
+    <p>Either way, a program gets what the <code>amie</code> command gets:</p>
     <ul>
       <li>the same AMP folder, so models imported at the prompt open in the program and the other way round;</li>
       <li>the same check on a model's first open, recorded in <code>AMP/models/checks.json</code>, and the same refusal of a model that fails it;</li>
@@ -189,9 +244,89 @@ POSITIVE
         <tr><td><code>importFromHub(String repo, String name)</code></td><td>Imports a Hugging Face repo (<code>owner/name</code> or its address) into <code>AMP/models</code> as <code>name</code>, a blank name meaning the repo's own. It takes the repo's default files, as <code>amie hf import</code> does, and downloads nothing when the model is there already. Returns the name to open it by.</td></tr>
         <tr><td><code>open(String name)</code></td><td>Opens a model as a script's <code>initMod</code> does: by its name in <code>AMP/models</code>, or an ONNX, <code>.pt2</code> or <code>.pte</code> file by its path. It is checked on its first open.</td></tr>
         <tr><td><code>openOptim(String name)</code></td><td>Opens it as <code>initModOptim</code> does: on ExecuTorch when it converts, converted once and kept in <code>AMP/models/ptdPte</code>, and otherwise on ONNX Runtime.</td></tr>
+        <tr><td><code>run(String name, AmieBlock&lt;T&gt; block)</code><br><code>run(String name, String env, AmieBlock&lt;T&gt; block)</code></td><td>Runs the block with the interpreter's whole API, managed as a script run is, and returns what the block returns: <a href="#block-redirect">The whole API</a>.</td></tr>
+        <tr><td><code>script()</code></td><td>The same API with nothing managed: what it opens stays open until it is closed or terminated, as at the prompt.</td></tr>
+        <tr><td><code>onLog(Consumer&lt;String&gt; lines)</code></td><td>Where the lines the API logs go, besides <code>AMP/logs.txt</code>; <code>null</code> stops it.</td></tr>
+        <tr><td><code>sessions()</code></td><td>The sessions open in this process, one line each, as <code>amie session list</code> prints them.</td></tr>
+        <tr><td><code>terminate(String what)</code></td><td>Closes a session by its name or <code>#id</code>, or every one with <code>"all"</code>; returns how many closed.</td></tr>
       </tbody>
     </table>
     <p>The AMP folder holds the models, their checks, the native libraries' cache and <code>logs.txt</code>. A folder of your own, as above, keeps a program's models apart from the app's. Leave <code>useAmp</code> out to share the app's.</p>
+    </div>
+
+
+    <div class="center-content inner-hero-padding" id="block-redirect">
+    <h2>The whole API: AmieModels.run</h2>
+    <p><code>AmieModels.run</code> gives a block of your program the interpreter's API: the <code>ScriptLogger</code> object a <code>main.kts</code> calls when it writes <code>initMod(...)</code> or <code>log(...)</code>. Its calls are listed in the <a href="#reference-redirect">Reference</a>. The block runs as the interpreter runs a script:</p>
+    <table>
+      <thead><tr><th>What the block gets</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td>A run of its own, <code>library:&lt;name&gt;</code></td><td>Like a <code>main.kts</code> run: the sessions it opens are its own, and the run's records show where they came from.</td></tr>
+        <tr><td>Its env</td><td>The default env, or the one <code>run(name, env, block)</code> names (<code>AMP/env/&lt;env&gt;</code>, its groups and packages). The env in force before is put back afterwards.</td></tr>
+        <tr><td>Cleanup, however it ends</td><td>It is an <code>ortClosable</code> block named <code>library:&lt;name&gt;</code>. The models, groups and packages it opened are closed when it ends, and so are the templates and jobs it started in the background, even when it throws.</td></tr>
+        <tr><td>Its lines</td><td><code>log</code>, <code>info</code>, <code>error</code>, <code>output</code> and the models' answers go to <code>AMP/logs.txt</code>, and to <code>onLog</code> when it is set.</td></tr>
+      </tbody>
+    </table>
+
+    <p>From Java, the block takes the API as its argument:</p>
+<pre><code>import org.amie.api.AmieModels;
+
+String label = AmieModels.run("sentiment", amie -&gt; {
+    String name = amie.huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+    return amie.initMod(name).predict("I love this library");
+});
+System.out.println(label);                      // POSITIVE
+System.out.println(AmieModels.sessions());      // [] : closed when the block ended</code></pre>
+
+    <p>From Kotlin, the API is the block's receiver, so the calls read as they do in a <code>main.kts</code>:</p>
+<pre><code>import org.amie.api.AmieModels
+
+val answer = AmieModels.run("demo") {
+    val sst2 = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    val model = initMod(sst2)
+    log("open now: ${AmieModels.sessions()}")
+    val shout by template("shout")
+    "${model.predict("I love this library")} / ${shout("hello")}"
+}
+println(answer)                                 // POSITIVE / HELLO!</code></pre>
+
+    <p>Run, it printed, through <code>onLog</code>, among the check's lines:</p>
+<pre><code>[amie] open now: [#1  onnx:model_quantized  ONNX session  closable library:demo]
+[amie] shout: HELLO!
+[amie] closed when ortClosable 'library:demo' ended: 1 session closed
+answer: POSITIVE / HELLO!</code></pre>
+
+    <p>Blocks nest as they do in a script: an <code>ortClosable</code>, <code>ortStatic</code> or <code>ortLimited</code> block inside keeps its own rules, and an inner <code>ortClosable</code> closes what it opened when it ends, before the outer block does. Return answers from the block, not the models it opened: those are closed by the time <code>run</code> returns. To keep a model open across blocks, open it with <code>AmieModels.open</code>, or in an <code>ortStatic</code> block, and close it yourself.</p>
+    <p><code>AmieModels.script()</code> is the same API with none of this: no run, no env change, no cleanup. It is the prompt's way of working, where what is opened stays open until it is closed or terminated.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="delegation-redirect">
+    <h2>Delegation</h2>
+    <p>Two calls return a value a Kotlin <code>val … by</code> can hold. Each works inside a block as in a script:</p>
+    <table>
+      <thead><tr><th>Kotlin</th><th>What it is</th><th>From Java</th></tr></thead>
+      <tbody>
+        <tr><td><code>val shout by template("shout")</code><br><code>shout("hello")</code></td><td>A saved template (<code>AMP/templates</code>) running in the background. Each call sends it one input and returns its next output. It starts on the first call and ends with the block.</td><td><code>try (TemplateDelegate shout = amie.template("shout")) { shout.invoke("hello"); }</code></td></tr>
+        <tr><td><code>val m by sessionMod("intents")</code></td><td>A snapshot of a model amie trained (<code>AMP/models/intents</code>), shared and read-only. It goes when the block's run ends.</td><td><code>try (SessionMod m = amie.sessionMod("intents")) { m.predict(text); }</code></td></tr>
+      </tbody>
+    </table>
+    <p>The template above was saved by the installed interpreter, into the same AMP folder the program uses:</p>
+<pre><code>$ amie --amp /path/to/AMP template save shout shout.kts</code></pre>
+<pre><code>while (true) {                   // shout.kts
+    val line = input() ?: break
+    output(line.uppercase() + "!")
+}</code></pre>
+    <p>Java has no <code>by</code>; it holds the same objects and closes them with <code>try</code>-with-resources. <code>TemplateDelegate</code> is in <code>org.example.project.components.terminal.window.controller.script</code>, <code>SessionMod</code> in <code>….controller.modules</code>.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="sessions-redirect">
+    <h2>Sessions and the console</h2>
+    <p>The interpreter's session list and its console are there for a program too:</p>
+<pre><code>AmieModels.onLog(line -&gt; System.out.println("[amie] " + line));   // the console's lines
+List&lt;String&gt; open = AmieModels.sessions();                          // as amie session list prints them
+int closed = AmieModels.terminate("#3");                             // or a name, or "all"</code></pre>
+    <p>Inside a block, <code>amie.getSessions()</code>, <code>amie.ortSessions()</code> and <code>amie.getOrtScopes()</code> give the same views as objects, with their scopes.</p>
+    <p>For now, these see only the process they run in. A program's sessions live in the program, and <code>amie session list</code> run in another terminal says "No open sessions in this process". A view of every process from the interpreter is planned; until then, <code>sessions()</code> shows them from inside the program.</p>
     </div>
 
     <div class="center-content inner-hero-padding" id="ask-redirect">
@@ -284,6 +419,22 @@ List&lt;String&gt; answers = job.await();          // [NEGATIVE:0.9998086, POSIT
     <p>Close the model only after its jobs have ended: closing it ends the jobs still on it.</p>
     </div>
 
+
+    <div class="center-content inner-hero-padding" id="differences-redirect">
+    <h2>In a program, not a script</h2>
+    <p>The calls are the same objects as in a <code>main.kts</code>. A few things differ because there is no script around them:</p>
+    <table>
+      <thead><tr><th>In a script</th><th>In a program</th></tr></thead>
+      <tbody>
+        <tr><td><code>environment(SettingsEnv("ml"))</code> picks the env</td><td><code>AmieModels.run(name, "ml", block)</code>. <code>environment</code> and <code>dependency</code> are names only a script has.</td></tr>
+        <tr><td><code>implementation("g:m:v")</code> puts a package on the script's classpath</td><td>It adds the package to the env, for the scripts and templates that run in it. Your program's own classpath comes from your build: add the dependency there.</td></tr>
+        <tr><td>Every call needs no prefix</td><td>Java calls them on the block's argument (<code>amie.initMod(...)</code>) and passes every argument, since Java has no default values. Kotlin calls them bare inside the block.</td></tr>
+        <tr><td><code>error("…")</code> logs an error line</td><td>The same inside a Kotlin block: <code>error</code> there is the interpreter's, not Kotlin's <code>error()</code>, so it doesn't throw. Use <code>throw</code> to stop the block.</td></tr>
+        <tr><td>The run ends with the file</td><td>It ends with the block. <code>serve(...)</code> keeps answering while your program runs; stop it with <code>stopServing</code>.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
     <div class="center-content inner-hero-padding" id="errors-redirect">
     <h2>Errors and pitfalls</h2>
     <table>
@@ -294,17 +445,194 @@ List&lt;String&gt; answers = job.await();          // [NEGATIVE:0.9998086, POSIT
         <tr><td><code>IllegalStateException</code> from <code>useAmp</code></td><td>Something already used the AMP folder. Call <code>useAmp</code> first in <code>main</code>.</td></tr>
         <tr><td>Gradle fails at once with only a Java version as the message</td><td>Gradle 8 with a <code>build.gradle.kts</code> on Java 25 or newer. Use Gradle 9: see <a href="#setup-redirect">Set it up</a>.</td></tr>
         <tr><td>"Unresolved reference 'LanguageModels'" when publishing amie-runtime</td><td>The modelrt in <code>~/.m2</code> is older than the runtime. Bring <code>amie/AmieConversion</code> to the commit AmieCli records (<code>git ls-tree HEAD amie/AmieConversion</code> shows it), publish modelrt from it again, then amie-runtime.</td></tr>
+        <tr><td>A model used after its block fails as closed</td><td>The block closed it when it ended. Return the answer, not the model, or open the model with <code>AmieModels.open</code> and close it yourself.</td></tr>
+        <tr><td><code>error("…")</code> in a Kotlin block doesn't stop it</td><td>It is the interpreter's <code>error</code>, which logs. Use <code>throw</code>.</td></tr>
         <tr><td>An ExecuTorch model fails to load native code</td><td>Add <code>--enable-native-access=ALL-UNNAMED</code> to the JVM arguments.</td></tr>
       </tbody>
     </table>
     <p>The classes a model hands back live in the runtime's internal packages (<code>org.example.project…</code>) for now. Only <code>org.amie.api.AmieModels</code> is meant as the stable entry point; the package names of the others may change.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="reference-redirect">
+    <h2>Reference: every call</h2>
+    <p>Every call of the interpreter's API, as the block of <code>AmieModels.run</code> and <code>AmieModels.script()</code> have it. The signatures are Kotlin's: <code>= …</code> is a default value, which Java must pass itself. <code>T</code> is what a block returns, and <code>() -&gt; T</code> a block, a lambda in Java too. The descriptions are the interpreter's own, the ones <code>:api</code> at the prompt shows.</p>
+    <h3>The console</h3>
+    <table>
+      <thead><tr><th>Call</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>log(message: String, level: LogLevel = LogLevel.INFO)</code></td><td>Prints a line in the console at the given level</td></tr>
+        <tr><td><code>log(message: Any?, level: LogLevel = LogLevel.INFO)</code></td><td>Prints any value in the console at the given level: a list or an array one element a line (log(pkg.run(&quot;x&quot;)) prints every answer), a map key: value</td></tr>
+        <tr><td><code>info(message: String)</code></td><td>Prints an info line in the console</td></tr>
+        <tr><td><code>info(message: Any?)</code></td><td>Prints any value as info lines, a list one element a line</td></tr>
+        <tr><td><code>error(message: String)</code></td><td>Prints an error line in the console</td></tr>
+        <tr><td><code>error(message: Any?)</code></td><td>Prints any value as error lines, a list one element a line</td></tr>
+        <tr><td><code>data(message: String)</code></td><td>Prints a data line in the console</td></tr>
+        <tr><td><code>data(message: Any?)</code></td><td>Prints any value as data lines, a list one element a line</td></tr>
+        <tr><td><code>output(text: String)</code></td><td>In a template: its next answer to job.receive() in main.kts; a foreground run logs the text</td></tr>
+        <tr><td><code>output(value: Any?)</code></td><td>The same for any value, as its text: a list one element a line</td></tr>
+        <tr><td><code>input(): String?</code></td><td>The next line, waiting for one; null once input is closed. In main.kts a line typed in the console, or of standard input in an exported bundle; in a template the next line main.kts gave it</td></tr>
+        <tr><td><code>logInfo(source: DataSource?)</code></td><td>Logs a data file as pandas&#x27; df.info() lays it out: logInfo(source(&quot;x.csv&quot;)), the same as log(source(&quot;x.csv&quot;))</td></tr>
+      </tbody>
+    </table>
+    <h3>Models</h3>
+    <table>
+      <thead><tr><th>Call</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>initMod(): InteractionModel</code></td><td>Opens the default interaction model</td></tr>
+        <tr><td><code>initMod(modelName: String): InteractionModel</code></td><td>The session of the module modelBuilder exported to AMP/models/intents/&lt;modelName&gt;: the one already open on it, else a new one; one that lacks something it needs is refused, naming it. A new instance of a package jar when the name ends in .jar (local, else fetched from the Amie server or the GitHub repositories of AMP/github.json; &quot;github:owner/repo/x.jar[@ref]&quot; takes it from that repository). A fetched jar is kept only when it has a package class. A model: .predict(text) is the label, .scores(text) every label with its score, .run(text) the raw label:score lines. A package: .run(text) is every answer of its run(text), .answer(text) the first, null when none. After those, a model of AMP/models/&lt;type&gt;/&lt;name&gt; (a Hugging Face repo or a folder copied in) or a model by its path (&quot;/path/model.pt&quot;), as importModel opens it: ONNX, TorchScript or a TensorFlow SavedModel, text in with its tokenizer.json, labels from its config.json, tensors through .inputs, .outputs and .run(floatArrayOf(…)). A folder of several formats opens its ONNX, else the format its source.json names, else the first that runs here. What convertMod wrote that is no .pte runs too: an .mlpackage on CoreML (macOS), an AOTInductor .pt2 on libtorch</td></tr>
+        <tr><td><code>initModOptim(modelName: String, inputShape: LongArray? = null, backend: String = &quot;xnnpack&quot;, dtype: String = &quot;float32&quot;, sequenceLength: Int = 128): InteractionModel</code></td><td>The model on ExecuTorch when it can be: AmieConversion digests it (ONNX IR and opset, inputs, outputs, operators), its rules plan the route, and it is converted (ONNX -&gt; .pt2 -&gt; .pte + .ptd, a .pt2 -&gt; .pte + .ptd, a .pte as it is; kept in AMP/models/ptdPte/&lt;name&gt; and converted again only when its source really changed) or, for ONNX they rule out, opened on ONNX Runtime as initMod does, saying why. The first open checks it against its source and as initMod checks hers. It answers as initMod&#x27;s models do, text in with its tokenizer; its shapes are fixed by the conversion (inputShape for the first input, else batch 1 and sequenceLength tokens). backend &quot;xnnpack&quot; or &quot;portable&quot;, dtype &quot;float32&quot;, &quot;float16&quot; or &quot;bfloat16&quot;</td></tr>
+        <tr><td><code>convertMod(what: String, to: String, output: String? = null, inputShape: LongArray? = null, backend: String = &quot;xnnpack&quot;, dtype: String = &quot;float32&quot;, sequenceLength: Int = 128): ConvertedModel</code></td><td>A model converted by hand with AmieConversion to &quot;pt2&quot; (ExportedProgram), &quot;pte&quot; (ExecuTorch + .ptd), &quot;mlpackage&quot; (CoreML) or &quot;aoti&quot; (AOTInductor), written to output (a file or folder) or kept in AMP/models/&lt;type&gt;/&lt;name&gt; (converted again only when its source really changed, every change in AMP/models/changes.log), and checked: .path, .files</td></tr>
+        <tr><td><code>hasModel(modelName: String): Boolean</code></td><td>Whether AMP has a model of that name, built or a text model: if (!hasModel(&quot;x&quot;)) modelBuilder(&quot;x&quot;, data)</td></tr>
+        <tr><td><code>sessionMod(modelName: String): SessionMod</code></td><td>A model to ask and nothing more: a snapshot of the head it has now. .predict(text), .scores(text), .run(text), .answer(text), .predictions(text), .version, .labels. It trains nothing, changes nothing, needs no session of the model and stays on its head when the model is trained again; it goes when the run ends, or with .close(). val m by sessionMod(&quot;name&quot;) works too</td></tr>
+        <tr><td><code>sessionMod(modelName: String, block: SessionMod.() -&gt; T): T</code></td><td>The same for one block, the model&#x27;s functions at hand: sessionMod(&quot;name&quot;) { predict(&quot;text&quot;) }. It goes when the block ends; returns the block&#x27;s value</td></tr>
+        <tr><td><code>importModel(path: Path): InteractionModel?</code></td><td>Any model by its path with initMod&#x27;s interface: an .onnx file, a TorchScript file (.pt, .pth, .torchscript), a TensorFlow SavedModel folder, or a folder holding one such as a Hugging Face repo. Text in when a tokenizer.json is next to it, labels from its config.json, tensors through .inputs, .outputs, .run(floatArrayOf(…)), .run(longArrayOf(…)) and .run(mapOf(&quot;name&quot; to values)). PyTorch&#x27;s and TensorFlow&#x27;s natives are downloaded on first use. TFLite, frozen graphs and weights alone are refused with what would work: an error line and null</td></tr>
+        <tr><td><code>importModel(path: String): InteractionModel?</code></td><td>Any model by its path with initMod&#x27;s interface: ONNX, TorchScript, a TensorFlow SavedModel or a folder holding one; an error line and null when it can&#x27;t be opened</td></tr>
+        <tr><td><code>importModelOnnx(it: Path): InteractionModel?</code></td><td>A fixed ONNX model with initMod&#x27;s interface; its session is managed by sessions</td></tr>
+        <tr><td><code>importModelOnnx(path: String): InteractionModel?</code></td><td>A fixed ONNX model with initMod&#x27;s interface, by file path</td></tr>
+        <tr><td><code>initAmie(text: String): List&lt;String&gt;</code></td><td>Named entities with the bundled BERT NER model: one tag per token (O, B-PER, I-ORG…), printed and returned; a one-off call, initMod() keeps the model open</td></tr>
+        <tr><td><code>forwardContext(text: String, tokens: (LongArray) -&gt; Unit = {}): Array&lt;Array&lt;FloatArray&gt;&gt;?</code></td><td>Runs text through the context model; tokens receives the input ids, returns last_hidden_state</td></tr>
+      </tbody>
+    </table>
+    <h3>Hugging Face</h3>
+    <table>
+      <thead><tr><th>Call</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>huggingFace(repo: String, name: String = &quot;&quot;): String</code></td><td>A model of the Hugging Face Hub as AMP/models/&lt;type&gt;/&lt;name&gt;, by its repo id (owner/name) or huggingface.co address; returns the name, so initMod(huggingFace(&quot;owner/repo&quot;)) opens it. The first call downloads the file the Models page would pick (a plain model.onnx when there is one) with its config and tokenizer files; later calls find the folder and ask nothing. name is the folder&#x27;s name, blank for the repo&#x27;s last part; a private or gated repo needs HF_TOKEN in the app&#x27;s environment</td></tr>
+        <tr><td><code>huggingFace: HuggingFaceScript</code></td><td>The Hugging Face Hub searched for models initMod opens: huggingFace.search(&quot;bert&quot;, format = &quot;onnx&quot;) the repo ids, the most downloaded first, each printed with its task, downloads and formats; format is onnx, torchscript, tensorflow, tflite or all (the default), limit how many (20), task a Hugging Face task such as text-to-speech or text-classification (or a word for it: tts, ner, embeddings) or any (the default). An id goes on to huggingFace(&quot;…&quot;)</td></tr>
+      </tbody>
+    </table>
+    <h3>Sessions, scopes and resources</h3>
+    <table>
+      <thead><tr><th>Call</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>sessions: OrtSessions</code></td><td>Global ORT sessions: sessions.print(), sessions.cancel(&quot;name&quot;), sessions.cancelAll()</td></tr>
+        <tr><td><code>ortSessions(): List&lt;String&gt;</code></td><td>Reads every open ORT session: inputs, outputs, runs and whether it is busy</td></tr>
+        <tr><td><code>ortClosable(name: String = &quot;closable&quot;, block: () -&gt; T): T</code></td><td>What the block opens is for that block alone: closed when it ends, however it ends, the last opened first, so a handle kept past it fails as closed. A template started in the block works inside it and ends with it, and what it opened closes too. A session open before the block is used and left open. Returns the block&#x27;s value</td></tr>
+        <tr><td><code>ortStatic(name: String = &quot;static&quot;, block: () -&gt; T): T</code></td><td>What the block opens stays open across runs until it is terminated or freed, and a session open before the block is kept too. Returns the block&#x27;s value</td></tr>
+        <tr><td><code>ortRequired(name: String = &quot;required&quot;, block: () -&gt; T): T</code></td><td>Kept like ortStatic while an open model outside the required scopes needs what it holds (a group over a model opened in the block, say); other sessions, such as a package, neither keep nor free it. Once no model needs it, it is freed and the block opens it again when next run; a model asked after what it needs is gone fails with an error naming it. Returns the block&#x27;s value</td></tr>
+        <tr><td><code>ortLimited(name: String, max: Int, block: () -&gt; T): T</code></td><td>Kept like ortStatic, at most max sessions under the name: when one more is opened the oldest is closed first. Returns the block&#x27;s value</td></tr>
+        <tr><td><code>ortAsync(name: String = &quot;async&quot;, block: () -&gt; T): OrtJob&lt;T&gt;</code></td><td>ortClosable run in the background: the block runs on a thread of its own and the call returns a job at once. What the block opens is closed when it ends, however it ends, and a template started in it ends with it. The job ends with the script, however that ends, and with an ortClosable block around the call: .await() is the block&#x27;s value and rethrows its failure, .await(millis) waits that long at most (null if it hasn&#x27;t ended), .done, .state, .cancel()</td></tr>
+        <tr><td><code>ortScopes: OrtScopes</code></td><td>What the static, timed and limited blocks keep: ortScopes.print(), ortScopes.free(&quot;name&quot;) closes what one holds, ortScopes.freeAll() what all of them hold; both return how many were closed</td></tr>
+        <tr><td><code>quietly(block: () -&gt; T): T</code></td><td>Runs the block without the console line each model answer writes, for asking a model thousands of times to measure it; the script&#x27;s own log lines show as always. Returns the block&#x27;s value</td></tr>
+      </tbody>
+    </table>
+    <h3>Groups, packages and envs</h3>
+    <table>
+      <thead><tr><th>Call</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>group(name: String): ModelSwarm</code></td><td>The swarm of a model group of the env, the models asked together: .predict(text) the best label across them, .scores(text) each label&#x27;s best score, .each(text) every model&#x27;s label, .vote(text) the label most models give, .ask(text) every raw answer, .combined(text) each model&#x27;s labels with the merge and the vote from one asking, .close()</td></tr>
+        <tr><td><code>groups: ModelGroups</code></td><td>The model groups of the envs: groups.print(), groups.names(), groups.create(&quot;name&quot;, listOf(&quot;a&quot;, &quot;b&quot;)), groups.add(&quot;name&quot;, &quot;model&quot;), groups.remove(&quot;name&quot;, &quot;model&quot;), groups.delete(&quot;name&quot;), groups.closeAll()</td></tr>
+        <tr><td><code>packages: JarPackages</code></td><td>Package jar sessions: packages.available(), packages.fetch(&quot;x.jar&quot;), packages.print(), packages.closeAll(); packages.github() the jars of the GitHub repositories in AMP/github.json (packages.github(&quot;owner/repo&quot;) one repository), packages.check(&quot;x.jar&quot;) whether a jar has a package class (no code of it runs); packages.meta(&quot;x.jar&quot;) what the jar says it needs (config files, env, Java, tests); packages.config(&quot;x.jar&quot;) the keys and values of its config files, packages.setConfig(&quot;x.jar&quot;, &quot;key&quot; to &quot;value&quot;) sets keys in the file that has them; packages.test(&quot;x.jar&quot;) runs the tests it declares on a fresh session and prints the report</td></tr>
+        <tr><td><code>implementation(it: BuildSettings)</code></td><td>Evaluates Gradle build settings</td></tr>
+        <tr><td><code>implementation(notation: String)</code></td><td>Gradle-style dependency &quot;group:module:version&quot; or a jar file name, sourced before the script compiles</td></tr>
+        <tr><td><code>import(it: SettingsEnv)</code></td><td>Selects the package environment the script is sourced with (read before the run)</td></tr>
+        <tr><td><code>import(notation: String)</code></td><td>Gradle-style dependency &quot;group:module:version&quot; or a jar file name, sourced before the script compiles</td></tr>
+        <tr><td><code>importPlugin(plugin: String)</code></td><td>Runs a plugin jar&#x27;s static run() or main; a missing jar or a failure is one Error line, never an exception</td></tr>
+        <tr><td><code>internalEnv(): List&lt;String&gt;</code></td><td>Prints the env being sourced, what this run sourced and everything in it; returns its packages</td></tr>
+        <tr><td><code>dependency(notation: String)</code></td><td>Alias of implementation: adds &quot;group:module:version&quot; or a jar file name to the environment <em>(a script only: in a program, <code>AmieModels.run(name, env, block)</code>)</em></td></tr>
+        <tr><td><code>environment(it: SettingsEnv)</code></td><td>Alias of amie.import(SettingsEnv(...)): selects the package environment the script is sourced with <em>(a script only: in a program, <code>AmieModels.run(name, env, block)</code>)</em></td></tr>
+      </tbody>
+    </table>
+    <h3>Errors</h3>
+    <table>
+      <thead><tr><th>Call</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>handleBy(handler: (Throwable) -&gt; T, block: () -&gt; T): T</code></td><td>Runs the block and returns its value; when it throws, handler&#x27;s value for what it threw instead, and the run goes on: handleBy({ e -&gt; log(e.message); &quot;&quot; }) { m.predict(text) }. A stop, a cancel and an Error such as OutOfMemoryError are never handled: they go on as they would</td></tr>
+        <tr><td><code>handleBy(message: String): String</code></td><td>What the local text model makes of an error: what is wrong and how to fix it, from the message, main.kts and the env, printed and returned. It only answers; the script stays as it is: handleBy(&quot;Unresolved reference: dumy&quot;)</td></tr>
+        <tr><td><code>handleBy(error: Throwable): String</code></td><td>The same for what was thrown: handleBy({ e -&gt; handleBy(e) }) { m.predict(text) } asks the local text model about what the block threw</td></tr>
+        <tr><td><code>handleBy(lines: List&lt;String&gt;): String</code></td><td>The same for error lines, as errorLog() gives them: the last ten go to the model with main.kts and the env; with none it says so and asks nothing</td></tr>
+        <tr><td><code>handleBy(): String</code></td><td>The error terminal&#x27;s last lines handed to the local text model: handleBy() after a command or a run failed, and the console says why</td></tr>
+        <tr><td><code>errorLog(last: Int = 20): List&lt;String&gt;</code></td><td>The error terminal&#x27;s log: the last error lines the console showed, oldest first: a run&#x27;s failures, what a command printed on stderr and why it failed, the app&#x27;s own error lines. Emptied with the console, which a run does when it starts</td></tr>
+      </tbody>
+    </table>
+    <h3>Data and training</h3>
+    <table>
+      <thead><tr><th>Call</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>source(path: String): DataSource?</code></td><td>Labeled data file with its text/label columns inferred; log(it) or it.info() lays it out as pandas&#x27; df.info() does, no !! needed</td></tr>
+        <tr><td><code>sourceFile(it: String, column: String = &quot;&quot;): Pair&lt;Int, Map&lt;Int, List&lt;String&gt;&gt;&gt;</code></td><td>Rows of the file keyed by row index with their count; a named column keeps only that cell per row</td></tr>
+        <tr><td><code>relate(train: DataSource?, test: String): DataSource?</code></td><td>Gives the model a test file to validate on after training on train</td></tr>
+        <tr><td><code>checkData(data: Any?): Boolean</code></td><td>Runs the preprocessor without training: what it would clean, drop and refuse, and whether a build could start</td></tr>
+        <tr><td><code>modelBuilder(modelName: String, data: DataSource?): ModelCreationalInterface</code></td><td>Preprocesses the data, trains the candidate heads, keeps the best and exports it to AMP/models/intents/&lt;modelName&gt;</td></tr>
+        <tr><td><code>modelBuilder(modelName: String, data: DataSource?, options: BuildOptions): ModelCreationalInterface</code></td><td>The same build with your own options: buildOptions(candidates = listOf(architecture(...)), pickBy, preprocess, validationFraction)</td></tr>
+        <tr><td><code>modelBuilder(modelName: String, it: (Any) -&gt; Any): ModelCreationalInterface</code></td><td>Trains a classifier on the labeled data the lambda supplies</td></tr>
+        <tr><td><code>modelBuilder(modelName: String, options: BuildOptions, it: (Any) -&gt; Any): ModelCreationalInterface</code></td><td>The lambda form with options</td></tr>
+        <tr><td><code>architecture(hidden: List&lt;Int&gt; = listOf(16), epochs: Int = 150, batchSize: Int = 16, learningRate: Double = 0.01, activation: String = &quot;Relu&quot;, weightDecay: Double = 0.0, dropout: Double = 0.0, labelSmoothing: Double = 0.0, schedule: String = &quot;constant&quot;, warmupEpochs: Int = 0, patience: Int = 0, name: String? = null): Architecture</code></td><td>One head to try: hidden layer widths (empty list = linear), epochs, batch size, learning rate, Relu or Tanh; weight decay, dropout and label smoothing against memorising, a constant, cosine or linear rate with a warm-up, early stopping after patience epochs without progress, a name of your own</td></tr>
+        <tr><td><code>buildOptions(candidates: List&lt;Architecture&gt; = Architecture.DEFAULT_CANDIDATES, pickBy: String = &quot;macroF1&quot;, preprocess: Boolean = true, validationFraction: Double = 0.2, seed: Int = 42, balanceClasses: Boolean = false, keepTexts: Boolean = true, folds: Int = 0, calibrate: Boolean = false, cacheEmbeddings: Boolean = true, keepMistakes: Int = 25): BuildOptions</code></td><td>How a build goes: the heads to compare, macroF1 or accuracy to pick by, preprocessing on or off, the validation share, keepTexts off for other people&#x27;s data (no row text in the logs); folds cross-validates every head and finds rows that look mislabeled, calibrate makes the scores honest, cacheEmbeddings keeps the sentence vectors on disk</td></tr>
+        <tr><td><code>searchSpace(hidden: List&lt;List&lt;Int&gt;&gt; = SEARCH_HIDDEN, learningRates: List&lt;Double&gt; = SEARCH_RATES, epochs: List&lt;Int&gt; = listOf(150), batchSizes: List&lt;Int&gt; = listOf(16), activations: List&lt;String&gt; = listOf(&quot;Relu&quot;), dropouts: List&lt;Double&gt; = listOf(0.0), weightDecays: List&lt;Double&gt; = listOf(0.0), patience: Int = 0, trials: Int = 0, seed: Int = 42): List&lt;Architecture&gt;</code></td><td>Heads for buildOptions(candidates = ...) from every combination of the values given, or trials of them drawn at random</td></tr>
+        <tr><td><code>fineTune(modelName: String, data: Any?, options: FineTuneOptions = FineTuneOptions()): ModelCreationalInterface</code></td><td>Teaches a trained model more without starting over: rows of labels it knows correct it, a new label is added to its head, its earlier data is replayed so it keeps what it knew; the model before stays a version (versions, rollback)</td></tr>
+        <tr><td><code>fineTuneOptions(epochs: Int = 40, learningRate: Double = 0.002, batchSize: Int = 16, stayNear: Double = 0.01, replay: Boolean = true, replayPerLabel: Int = 200, freeze: Int = 0, balanceClasses: Boolean = true, validationFraction: Double = 0.2, seed: Int = 42, preprocess: Boolean = true, patience: Int = 0, calibrate: Boolean = false, cacheEmbeddings: Boolean = true, keepMistakes: Int = 25, minNewLabelRows: Int = 3): FineTuneOptions</code></td><td>How a fine-tune goes: epochs and rate, how near the head stays to where it was (stayNear), replaying the earlier data, the first layers kept as they are (freeze)</td></tr>
+        <tr><td><code>calibrate(modelName: String, data: Any?): ModelCreationalInterface</code></td><td>Fits a temperature on labeled rows the model hasn&#x27;t seen, so a score of 0.8 is right about 80% of the time; the answers stay the same</td></tr>
+        <tr><td><code>versions(modelName: String): List&lt;ModelVersions.Version&gt;</code></td><td>The model&#x27;s versions, the current one first, then the earlier heads kept in versions/ (the ten newest)</td></tr>
+        <tr><td><code>rollback(modelName: String, version: Int): Boolean</code></td><td>Makes an earlier version the model again, as a new version (a rollback can be undone); true when it did</td></tr>
+        <tr><td><code>textsToLabel(modelName: String, path: String? = null, limit: Int = 50, diverse: Boolean = false): String?</code></td><td>The texts the model is least sure about (a csv&#x27;s text column, a text file&#x27;s lines, else what it was asked over HTTP), written with its guess to AMP/&lt;modelName&gt;-to-label.csv; returns the file. diverse = true picks texts unlike each other among its closest calls</td></tr>
+        <tr><td><code>teach(modelName: String, text: String, label: String): String?</code></td><td>A text the model answers wrongly with the label it should give, written labeled at the top of its queue (AMP/&lt;modelName&gt;-to-label.csv) for the next fineTune on it; returns the queue&#x27;s path, null when it isn&#x27;t written (a model that keeps no texts has no queue)</td></tr>
+        <tr><td><code>queue(modelName: String): List&lt;LabelQueue.Row&gt;</code></td><td>The rows of the model&#x27;s queue in order, labeled or not, with what the model answered: .text, .label (empty while unlabeled), .labeled, .guess, .score, .runnerUp; printed as a table</td></tr>
+        <tr><td><code>planFineTune(modelName: String, data: Any? = null, options: FineTuneOptions = FineTuneOptions()): FineTunePlan</code></td><td>What a fine-tune on the data (without it, the labeled rows of the model&#x27;s queue) would do, in the words of the Models page&#x27;s plan strip; nothing is trained. .ok says whether fineTune would start; .rows, .newLabels, .tooFew, .nearMisses, .replayRows, .problems</td></tr>
+        <tr><td><code>regradeQueue(modelName: String): List&lt;LabelQueue.Row&gt;</code></td><td>What the model answers now to every text of its queue, after a fineTune, rollback or calibrate: each row&#x27;s guess, score and runner-up written again, the labels kept; returns the rows</td></tr>
+        <tr><td><code>embeddingCache: EmbeddingCache</code></td><td>Sentence vectors kept on disk so a text is embedded once: embeddingCache.print(), embeddingCache.clear(), embeddingCache.sizeOnDisk()</td></tr>
+      </tbody>
+    </table>
+    <h3>Metrics</h3>
+    <table>
+      <thead><tr><th>Call</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>validateMetrics(modelPath: Path, train: Path, test: Path)</code></td><td>Validates a model file on a train and a test file</td></tr>
+        <tr><td><code>validateMetrics(modelName: String, labels: List&lt;String&gt; = emptyList()): MetricsReport</code></td><td>Prints the last stored validation of AMP/models/intents/&lt;modelName&gt;; labels narrows the table</td></tr>
+        <tr><td><code>metricsChart(modelName: String, labels: List&lt;String&gt; = emptyList()): MetricsReport</code></td><td>Draws ASCII bar charts of the stored validation; labels narrows the chart</td></tr>
+        <tr><td><code>metricsHistory(modelName: String): MetricsReport</code></td><td>Draws an ASCII chart of accuracy and macro F1 across builds</td></tr>
+        <tr><td><code>confusionMatrix(modelName: String): MetricsReport</code></td><td>Draws the confusion matrix of the stored validation as an ASCII grid</td></tr>
+        <tr><td><code>mistakes(modelName: String): MetricsReport</code></td><td>The validation rows the last run got wrong, the surest first: label, answer, both scores and the text (only when the model keeps texts)</td></tr>
+        <tr><td><code>suspects(modelName: String): MetricsReport</code></td><td>The training rows whose label the heads that didn&#x27;t see them doubt, found by a build with buildOptions(folds = 5)</td></tr>
+        <tr><td><code>calibrationChart(modelName: String): MetricsReport</code></td><td>How far the scores can be trusted: how often each score bin was right, the calibration error and what a score gate keeps</td></tr>
+        <tr><td><code>trainingCurves(modelName: String): MetricsReport</code></td><td>Loss and accuracy by epoch of the chosen head of the last build, or of the last fine-tune</td></tr>
+      </tbody>
+    </table>
+    <h3>State</h3>
+    <table>
+      <thead><tr><th>Call</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>saveState(name: String, json: String)</code></td><td>Stores a JSON text as the saved state &lt;name&gt; on this machine (AMP/states/&lt;name&gt;.json)</td></tr>
+        <tr><td><code>loadState(name: String): String?</code></td><td>The JSON text of the saved state &lt;name&gt;, null when there is none</td></tr>
+        <tr><td><code>listStates(): List&lt;String&gt;</code></td><td>Names of the saved states on this machine</td></tr>
+      </tbody>
+    </table>
+    <h3>Serving over HTTP</h3>
+    <table>
+      <thead><tr><th>Call</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>serve(modelName: String, port: Int? = null, host: String? = null, path: String? = null, methods: List&lt;String&gt;? = null, minScore: Double? = null, fallbackLabel: String? = null): String?</code></td><td>Serves the model over HTTP like the Models page&#x27;s Listen; null keeps serving.json&#x27;s host/port/path/methods/min score. Under minScore it abstains, answering fallbackLabel or no label. Returns the predict URL, null when it could not start</td></tr>
+        <tr><td><code>stopServing(modelName: String)</code></td><td>Stops serving the model and remembers it</td></tr>
+        <tr><td><code>servingUrl(modelName: String): String?</code></td><td>The predict URL of a model being served now, null when it is not</td></tr>
+        <tr><td><code>accessLog(modelName: String, last: Int = 20): List&lt;String&gt;</code></td><td>The last requests its listener answered (AMP/models/intents/&lt;name&gt;/access.log), printed: time, id, client, method, path, status, ms, bytes, outcome</td></tr>
+      </tbody>
+    </table>
+    <h3>Templates</h3>
+    <table>
+      <thead><tr><th>Call</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>template(name: String): TemplateDelegate</code></td><td>A saved template to call like a function: val reader by template(&quot;name&quot;), then reader(&quot;text&quot;) starts it on the first call, gives it the line and returns its next output, on the same run each time; it throws when the template failed. reader.close() closes its input and waits, reader.run is the run. It is closed for the script when that ends, and stops with it</td></tr>
+        <tr><td><code>coroutineTemplate(name: String, input: List&lt;String&gt; = emptyList()): TemplateRun</code></td><td>Starts a saved template in the background, by name or id, and the script goes on; input waits for it to read. The run answers to .send(text), .receive() (its next output, null once it has ended; .receive(millis) waits that long), .closeInput(), .await(), .cancel() and .state, and outlives the script</td></tr>
+        <tr><td><code>templateRuns: TemplateRuns</code></td><td>What runs in the background: templateRuns.print(), templateRuns.cancelAll()</td></tr>
+      </tbody>
+    </table>
+    <h3>The system</h3>
+    <table>
+      <thead><tr><th>Call</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>shell(command: String, dir: String? = null, timeoutSeconds: Int = 120, env: Map&lt;String, String&gt; = emptyMap()): ShellResult</code></td><td>Runs a command through your login shell and waits for it; the console shows it and what it prints at the internal level, stderr as error lines. A non-zero exit is no exception: .ok, .exit, .out, .err, .lines, .timedOut, .cancelled. dir is where it runs (your home folder unless given, ~/ works), timeoutSeconds 0 means no limit</td></tr>
+        <tr><td><code>shellScript(path: String, args: List&lt;String&gt; = emptyList(), dir: String? = null, timeoutSeconds: Int = 120, env: Map&lt;String, String&gt; = emptyMap()): ShellResult</code></td><td>Runs a script file (~/ works) with its arguments passed one by one, never joined into a command line: directly when it is executable, through your shell otherwise. Returns what shell returns</td></tr>
+        <tr><td><code>exportJvm(script: String = &quot;kts&quot;, to: String = &quot;&quot;, anyway: Boolean = false, planOnly: Boolean = false, compiled: Boolean = true): String?</code></td><td>Exports a script as a bundle that runs without the app, as Export… does: main.kts, a template&#x27;s name or id, or a file, into a new or empty folder (the first free one under ~/amie-bundles when empty). What can&#x27;t be included stops it unless anyway = true; planOnly only says what would go in; compiled = false carries the text and the compiler. Returns the bundle&#x27;s folder, null when nothing was written</td></tr>
+      </tbody>
+    </table>
+    <p>Older names that still run in saved scripts, and say their new one: <code>importModelTensorflow</code> (now importModel), <code>ortForever</code> (now ortStatic), <code>sharedModel</code> (now sessionMod).</p>
     </div>
     </div>
 
 </body>
 
 <script>
-  const navElements = ["library-overview", "library-setup", "library-first", "library-amp", "library-ask", "library-chat", "library-tensors", "library-background", "library-errors"];
+  const navElements = ["library-overview", "library-setup", "library-first", "library-amp", "library-block", "library-delegation", "library-sessions", "library-ask", "library-chat", "library-tensors", "library-background", "library-differences", "library-errors", "library-reference"];
 
   function moveArrow(moveTo) {
     if (navElements.includes(moveTo)) {
