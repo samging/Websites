@@ -1158,7 +1158,7 @@ Das Haus ist wunderbar.</code></pre>
         
         <div class="center-content inner-hero-padding">
             <h2 id="use-as-library">Use it as a library</h2>
-            <p>Everything a script calls, a program calls too: the runtime is a library for Java, Kotlin or any JVM language, with the same AMP folder, the same check on a model's first open and the same answers, and no script, prompt or app around it. The library is the installed interpreter's own jars, so install amie first; <code>amie lib</code> says where the jars are. In a <code>build.gradle.kts</code> (Java 25, Gradle 9):</p>
+            <p>Everything a script calls, a program calls too: the runtime is a library for Java, Kotlin or any JVM language, with the same AMP folder, the same check on a model's first open and the same answers, and no script, prompt or app around it. The library is the installed interpreter's own jars, so install amie first; <code>amie lib</code> says where the jars are. <a href="firstRun.html">First run</a> walks through it with Gradle or Maven, <code>HF_TOKEN</code> and a Hub import. In a <code>build.gradle.kts</code> (Java 25, Gradle 9):</p>
 
 <pre><code>val amieLib = providers.exec { commandLine("amie", "lib") }.standardOutput.asText.get().trim()
 dependencies { implementation(fileTree(amieLib) { include("*.jar") }) }</code></pre>

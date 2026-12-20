@@ -1,0 +1,311 @@
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+        <li class="start-content-zero space1">
+                <a href="#first-top">
+                <button class="butt-restyle" onclick="moveArrow('first-install')">
+                First run
+                </button>
+                </a>
+            </li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="first-install" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#install-redirect">
+                      <button onclick="moveArrow('first-install')" class="butt-restyle">
+                          Install amie
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="first-project" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#project-redirect">
+                      <button onclick="moveArrow('first-project')" class="butt-restyle">
+                          The project file
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="first-token" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#token-redirect">
+                      <button onclick="moveArrow('first-token')" class="butt-restyle">
+                          HF_TOKEN
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="first-import" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#import-redirect">
+                      <button onclick="moveArrow('first-import')" class="butt-restyle">
+                          Import from Hugging Face
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="first-predict" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#predict-redirect">
+                      <button onclick="moveArrow('first-predict')" class="butt-restyle">
+                          The first prediction
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="first-problems" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#problems-redirect">
+                      <button onclick="moveArrow('first-problems')" class="butt-restyle">
+                          If it fails
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="first-next" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#next-redirect">
+                      <button onclick="moveArrow('first-next')" class="butt-restyle">
+                          Next
+                      </button>
+                      </a>
+                  </li>
+                </div>
+        </ul>
+    </div>
+
+    <div class="cluster-dbg">
+    <div class="center-content inner-hero-padding" id="first-top">
+      <h1>First run</h1>
+      <p>From nothing to a first prediction in a Java program: install amie, write the Gradle or Maven file, set <code>HF_TOKEN</code> if you need it, import a model from Hugging Face, and predict. Every command and output on this page comes from a real run.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="install-redirect">
+    <h2>Install amie</h2>
+    <p>A program uses the installed interpreter's own jars, so amie is installed first, once. From the root of an AmieCli checkout:</p>
+<pre><code>$ amie/install.sh</code></pre>
+    <p>It builds amie, puts the command in <code>~/.local/bin</code> and its jars in <code>~/.local/lib/amie/lib</code>, and installs a JDK 25 when none is found. It also clones AmieConversion, the converters <code>initModOptim</code> uses, into <code>~/.local/share/amie/addOn/amieConvertor</code>. amie runs without them: until they are set up, <code>initModOptim</code> runs a model on ONNX Runtime and says why. When the installer says <code>~/.local/bin</code> isn't on your <code>PATH</code>, add it to <code>~/.zshrc</code> or <code>~/.bashrc</code>:</p>
+<pre><code>export PATH="$HOME/.local/bin:$PATH"</code></pre>
+    <p>Then check it, in a new terminal:</p>
+<pre><code>$ amie --version
+amie 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Mac OS X aarch64
+$ amie lib
+/Users/you/.local/lib/amie/lib</code></pre>
+    <p><code>amie lib</code> is the folder your project compiles against. Running <code>amie/install.sh</code> again updates amie, and every program gets the new version the next time it starts.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="project-redirect">
+    <h2>The project file</h2>
+    <p>Make a folder for the program with the Java file at <code>src/main/java/demo/Main.java</code> (<a href="#predict-redirect">below</a>), and one of these project files beside <code>src</code>.</p>
+    <h3>Gradle</h3>
+    <p><code>build.gradle.kts</code>, with a <code>settings.gradle.kts</code> holding <code>rootProject.name = "first-run"</code>. It asks the installed <code>amie</code> where its jars are, so it always builds against the amie you run:</p>
+<pre><code>plugins { application }
+
+// The installed interpreter&#x27;s jars: `amie lib` prints their folder
+val amieLib = providers.exec { commandLine(&quot;amie&quot;, &quot;lib&quot;) }.standardOutput.asText.get().trim()
+dependencies { implementation(fileTree(amieLib) { include(&quot;*.jar&quot;) }) }
+
+java { toolchain { languageVersion.set(JavaLanguageVersion.of(25)) } }
+application {
+    mainClass.set(&quot;demo.Main&quot;)
+    applicationDefaultJvmArgs = listOf(&quot;--enable-native-access=ALL-UNNAMED&quot;)
+}
+tasks.named&lt;JavaExec&gt;(&quot;run&quot;) { args(providers.gradleProperty(&quot;amp&quot;).orNull ?: &quot;&quot;) }</code></pre>
+    <p>Use Gradle 9: Gradle 8 can't read a Java 25 version string and stops with only "25.0.2" as its message. The last line passes <code>-Pamp=&lt;folder&gt;</code> to the program as its AMP folder. Leave it out to use the AMP folder amie itself uses. For a Kotlin program, use <code>kotlin("jvm") version "2.3.21"</code> as the plugin and <code>kotlin { jvmToolchain(25) }</code>; the rest is the same.</p>
+
+    <h3>Maven</h3>
+    <p><code>pom.xml</code>. Maven compiles against the install's jars as <code>system</code> dependencies, which name a file, so the names carry their versions: <code>ls "$(amie lib)"</code> shows them. Change them when an update renames them.</p>
+<pre><code>&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+  &lt;groupId&gt;demo&lt;/groupId&gt;
+  &lt;artifactId&gt;first-run&lt;/artifactId&gt;
+  &lt;version&gt;1.0&lt;/version&gt;
+
+  &lt;properties&gt;
+    &lt;maven.compiler.release&gt;25&lt;/maven.compiler.release&gt;
+    &lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
+    &lt;!-- The installed interpreter&#x27;s jars: `amie lib` prints the folder; override with -Damie.lib=$(amie lib) --&gt;
+    &lt;amie.lib&gt;${user.home}/.local/lib/amie/lib&lt;/amie.lib&gt;
+  &lt;/properties&gt;
+
+  &lt;dependencies&gt;
+    &lt;!-- Compiled against the install&#x27;s own jars: amie&#x27;s runtime and the Kotlin library its API uses --&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.amie&lt;/groupId&gt;
+      &lt;artifactId&gt;runtime&lt;/artifactId&gt;
+      &lt;version&gt;installed&lt;/version&gt;
+      &lt;scope&gt;system&lt;/scope&gt;
+      &lt;systemPath&gt;${amie.lib}/runtime-1.2.0.jar&lt;/systemPath&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.jetbrains.kotlin&lt;/groupId&gt;
+      &lt;artifactId&gt;kotlin-stdlib&lt;/artifactId&gt;
+      &lt;version&gt;installed&lt;/version&gt;
+      &lt;scope&gt;system&lt;/scope&gt;
+      &lt;systemPath&gt;${amie.lib}/kotlin-stdlib-2.3.21.jar&lt;/systemPath&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+&lt;/project&gt;</code></pre>
+    <p>Maven builds; <code>amie lib classpath</code> gives the classpath to run with, every jar of the install:</p>
+<pre><code>$ mvn -q -Damie.lib="$(amie lib)" compile
+$ java -cp "target/classes:$(amie lib classpath)" demo.Main</code></pre>
+
+    <table>
+      <thead><tr><th>Needs</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>amie installed, <code>amie</code> on the <code>PATH</code></td><td>The jars come from the install, and <code>AmieModels</code> refuses to run from any others (<a href="library.html#setup-redirect">why</a>).</td></tr>
+        <tr><td>Java 25</td><td>The jars are compiled for it.</td></tr>
+        <tr><td>Gradle 9, or Maven 3.9</td><td>Both were used for this page.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="token-redirect">
+    <h2>HF_TOKEN</h2>
+    <p>Public models need no token: the import on this page doesn't. A token is for a <strong>gated</strong> repo (one whose terms you accept on its page, as Llama's) or a <strong>private</strong> one. amie reads it from one place only, the environment variable <code>HF_TOKEN</code>:</p>
+    <ol>
+      <li>On huggingface.co, open <strong>Settings → Access Tokens</strong> and make a token of type <strong>Read</strong>.</li>
+      <li>For a gated repo, open its page on huggingface.co once and accept its terms, with the same account.</li>
+      <li>Put the token in your shell's start file, <code>~/.zshrc</code> or <code>~/.bashrc</code>, and open a new terminal:</li>
+    </ol>
+<pre><code>export HF_TOKEN=hf_...</code></pre>
+    <p>Every program started from that terminal has it: <code>amie</code>, <code>java</code>, <code>mvn</code>, and Gradle's <code>run</code>. A program started from an IDE needs it in its run configuration's environment, unless the IDE itself was started from such a terminal.</p>
+    <p>amie never logs, prints or stores the token. It sends it only to huggingface.co, never to the storage the files are downloaded from. Without a token, or with one whose account hasn't accepted the terms, a gated repo answers:</p>
+<pre><code>$ amie hf import meta-llama/Llama-3.2-1B-Instruct
+meta-llama/Llama-3.2-1B-Instruct is gated: accept its terms on huggingface.co/meta-llama/Llama-3.2-1B-Instruct, then start the app with HF_TOKEN set to a token of that account</code></pre>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="import-redirect">
+    <h2>Import from Hugging Face</h2>
+    <p>A model comes from the Hub into the AMP folder, <code>AMP/models/&lt;type&gt;/&lt;name&gt;</code>, once. After that it is opened from there by its name, offline. There are three ways to import, and all three give the same folder.</p>
+    <h3>From the command line</h3>
+<pre><code>$ amie hf search sentiment --format onnx --limit 3
+lxyuan/distilbert-base-multilingual-cased-sentiments-student  Text classification  1025059 downloads  317 likes  ONNX, …
+oliverguhr/german-sentiment-bert                              Text classification  266146 downloads   76 likes   ONNX, …
+Xenova/twitter-roberta-base-sentiment-latest                  Text classification  20391 downloads    0 likes    ONNX
+
+$ amie hf info Xenova/distilbert-base-uncased-finetuned-sst-2-english
+  …
+  ONNX: onnx/model_quantized.onnx (64.5 MB)  &lt;- what import takes
+  labels: NEGATIVE, POSITIVE
+
+$ amie hf import Xenova/distilbert-base-uncased-finetuned-sst-2-english --model-name sst2
+huggingFace: Xenova/distilbert-base-uncased-finetuned-sst-2-english is in AMP/models/onnx/sst2; initMod("sst2") opens it</code></pre>
+    <p><code>hf info</code> shows which file <code>import</code> takes; <code>--take &lt;number or file&gt;</code> takes another. <code>amie --amp &lt;folder&gt; hf …</code> imports into another AMP folder.</p>
+
+    <h3>From the program</h3>
+<pre><code>String name = AmieModels.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");</code></pre>
+    <p>It downloads on the first run and returns at once on the later ones, when the folder is there. It returns the name to open the model by.</p>
+
+    <h3>From a script, or a <code>run</code> block</h3>
+<pre><code>val m = initMod(huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"))</code></pre>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="predict-redirect">
+    <h2>The first prediction</h2>
+    <p><code>src/main/java/demo/Main.java</code>: it imports the model, predicts with it, and does it once more through the whole script API in a <code>run</code> block:</p>
+<pre><code>package demo;
+
+import org.amie.api.AmieModels;
+import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
+import java.io.File;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        if (args.length &gt; 0) AmieModels.useAmp(new File(args[0]));   // else the AMP folder amie itself uses
+
+        // From Hugging Face into AMP/models/onnx/sst2: downloaded once, found there after
+        String name = AmieModels.importFromHub(&quot;Xenova/distilbert-base-uncased-finetuned-sst-2-english&quot;, &quot;sst2&quot;);
+
+        // The first prediction
+        try (InteractionModel m = AmieModels.open(name)) {
+            System.out.println(m.predict(&quot;I love this&quot;));
+            System.out.println(m.scores(&quot;This is terrible&quot;));
+        }
+
+        // The whole script API in a block, closed when it ends
+        String label = AmieModels.run(&quot;first-run&quot;, amie -&gt; amie.initMod(&quot;sst2&quot;).predict(&quot;What a great day&quot;));
+        System.out.println(label);
+    }
+}</code></pre>
+    <p>Run it, with Gradle or with what Maven built:</p>
+<pre><code>$ gradle run                                         # or: gradle run -Pamp=/path/to/AMP
+$ java -cp "target/classes:$(amie lib classpath)" demo.Main</code></pre>
+    <p>On a new AMP folder, the first run downloads the model (65 MB), checks it on its first open and records the check. Then it prints:</p>
+<pre><code>POSITIVE
+{NEGATIVE=0.9996912, POSITIVE=3.088138E-4}
+POSITIVE</code></pre>
+    <p>The library prints a few log lines of its own around these (ONNX Runtime, the tokenizer). <code>AmieModels.onLog(line -&gt; …)</code> gives you amie's own console lines.</p>
+    <p>The same in a script, with no project at all:</p>
+<pre><code>$ amie -c 'log(initMod("sst2").predict("I love this"))'
+POSITIVE</code></pre>
+    <p>While a program runs, <code>amie session list</code> in another terminal shows the sessions it holds (<a href="library.html#sessions-redirect">Sessions, live</a>).</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="problems-redirect">
+    <h2>If it fails</h2>
+    <table>
+      <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td><code>amie: command not found</code>, or the build fails running <code>amie lib</code></td><td>amie isn't installed, or <code>~/.local/bin</code> isn't on the <code>PATH</code> of that terminal or IDE: see <a href="#install-redirect">Install amie</a>.</td></tr>
+        <tr><td>Gradle stops at once with only "25.0.2" (or another Java version) as the message</td><td>Gradle 8 on Java 25: use Gradle 9.</td></tr>
+        <tr><td>Maven: "Could not find artifact … at specified path …/runtime-1.2.0.jar"</td><td>The jar has another version now: <code>ls "$(amie lib)"</code> and change the names in <code>pom.xml</code>.</td></tr>
+        <tr><td><code>IllegalStateException: amie's library runs from the installed interpreter</code></td><td>The program's amie classes came from somewhere other than the install, such as a copied jar or a build folder. Run with <code>amie lib classpath</code>.</td></tr>
+        <tr><td>"… is gated: accept its terms …" or "HF_TOKEN can't read …"</td><td>See <a href="#token-redirect">HF_TOKEN</a>: accept the terms with the account the token belongs to, then open a new terminal.</td></tr>
+        <tr><td>"no model 'sst2' in …/models"</td><td>The model is in another AMP folder. Import it there, or pass the same folder to the program and to <code>amie --amp</code>.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="next-redirect">
+    <h2>Next</h2>
+    <ul>
+      <li><a href="library.html">amie as a library</a>: everything a program calls, the <code>run</code> block, delegation, background work, and the live view of sessions.</li>
+      <li><a href="gettingStarted.html">Getting started</a>: the prompt, scripts and the app.</li>
+      <li><a href="modelDirectory.html">The model directory</a>: what an AMP folder holds.</li>
+    </ul>
+    </div>
+
+    </div>
+
+</body>
+
+<script>
+  const navElements = ["first-install", "first-project", "first-token", "first-import", "first-predict", "first-problems", "first-next"];
+
+  function moveArrow(moveTo) {
+    if (navElements.includes(moveTo)) {
+      for (const id of navElements) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.display = "none";
+          el.classList.remove("nav-icon-active");
+        }
+      }
+
+      const target = document.getElementById(moveTo);
+      if (target) {
+        target.style.display = "inline-block";
+        target.classList.add("nav-icon-active");
+      }
+    } else {
+      console.error(`Problem with reading ${moveTo}`);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    moveArrow("first-install");
+  });
+
+</script>
+
+<script src="../scripts/copy-code.js"></script>

@@ -52,7 +52,7 @@ String name = AmieModels.importFromHub("Xenova/distilbert-base-uncased-finetuned
 try (InteractionModel m = AmieModels.open(name)) {   // or openOptim(name): ExecuTorch
     System.out.println(m.predict("I love this library"));   // POSITIVE
 }</code></pre>
-				<p>Needs Java 25, <code>mavenLocal()</code> and <code>mavenCentral()</code>, and <code>--enable-native-access=ALL-UNNAMED</code> for ExecuTorch.
+				<p>Needs amie installed (its jars, which <code>amie lib</code> names, are the library) and Java 25. <a href="docs-pages/firstRun.html">First run</a> goes from nothing to this prediction, with Gradle or Maven.
 				<a href="docs-pages/library.html"><button class="flex-center-inline">From Java <img class="platform-icons" src="resources/platform-icons/redirect.svg"></button></a></p>
 			</div>
 		<br>
