@@ -57,6 +57,191 @@
 				<p>Converting needs RAM: ~4 bytes per parameter (about 1.5B parameters on 6 GB).</p>
 				<p>Not yet: GPT-2, LFM2 (don't export), Gemma 3, Llama 3.2 (gated, untested).</p>
 			</div>
+			<br>
+			<h3>Tested and supported text generation models (initModOptim): 7</h3>
+			<div class="along-container-start">
+				<ul>
+					<li>EleutherAI/pythia-160m</li>
+					<li>HuggingFaceTB/SmolLM2-135M-Instruct</li>
+					<li>HuggingFaceTB/SmolLM2-360M-Instruct</li>
+					<li>Qwen/Qwen2.5-0.5B-Instruct</li>
+					<li>Qwen/Qwen3-0.6B</li>
+					<li>TinyLlama/TinyLlama-1.1B-Chat-v1.0</li>
+					<li>allenai/OLMo-2-0425-1B-Instruct</li>
+				</ul>
+			</div>
+			<br>
+			<h3>Tested and supported ONNX models (initMod): 152 of 200</h3>
+			<div class="along-container-start">
+				<p>Each imported with amie hf import, opened with initMod (its check) and asked one thing of its kind.</p>
+				<p class="exception-color">Text encoders: classification, embeddings, NER, question answering (76)</p>
+				<ul>
+					<li>BAAI/bge-base-en-v1.5 <span class="exception-color">(feature-extraction)</span></li>
+					<li>BAAI/bge-large-en-v1.5 <span class="exception-color">(feature-extraction)</span></li>
+					<li>BAAI/bge-reranker-large <span class="exception-color">(feature-extraction)</span></li>
+					<li>BAAI/bge-small-en-v1.5 <span class="exception-color">(feature-extraction)</span></li>
+					<li>intfloat/multilingual-e5-large <span class="exception-color">(feature-extraction)</span></li>
+					<li>intfloat/multilingual-e5-large-instruct <span class="exception-color">(feature-extraction)</span></li>
+					<li>jinaai/jina-embeddings-v2-small-en <span class="exception-color">(feature-extraction)</span></li>
+					<li>mixedbread-ai/deepset-mxbai-embed-de-large-v1 <span class="exception-color">(feature-extraction)</span></li>
+					<li>mixedbread-ai/mxbai-embed-large-v1 <span class="exception-color">(feature-extraction)</span></li>
+					<li>WhereIsAI/UAE-Large-V1 <span class="exception-color">(feature-extraction)</span></li>
+					<li>Xenova/all-MiniLM-L6-v2 <span class="exception-color">(feature-extraction)</span></li>
+					<li>Xenova/bge-base-en-v1.5 <span class="exception-color">(feature-extraction)</span></li>
+					<li>Xenova/bge-small-en-v1.5 <span class="exception-color">(feature-extraction)</span></li>
+					<li>Xenova/bge-small-zh-v1.5 <span class="exception-color">(feature-extraction)</span></li>
+					<li>Xenova/multilingual-e5-small <span class="exception-color">(feature-extraction)</span></li>
+					<li>Xenova/paraphrase-multilingual-MiniLM-L12-v2 <span class="exception-color">(feature-extraction)</span></li>
+					<li>answerdotai/ModernBERT-base <span class="exception-color">(fill-mask)</span></li>
+					<li>answerdotai/ModernBERT-large <span class="exception-color">(fill-mask)</span></li>
+					<li>distilbert/distilbert-base-multilingual-cased <span class="exception-color">(fill-mask)</span></li>
+					<li>FacebookAI/roberta-large <span class="exception-color">(fill-mask)</span></li>
+					<li>FacebookAI/xlm-roberta-base <span class="exception-color">(fill-mask)</span></li>
+					<li>FacebookAI/xlm-roberta-large <span class="exception-color">(fill-mask)</span></li>
+					<li>google-bert/bert-base-german-cased <span class="exception-color">(fill-mask)</span></li>
+					<li>google-bert/bert-base-uncased <span class="exception-color">(fill-mask)</span></li>
+					<li>Xenova/bert-base-uncased <span class="exception-color">(fill-mask)</span></li>
+					<li>Xenova/distilbert-base-uncased <span class="exception-color">(fill-mask)</span></li>
+					<li>Xenova/distilbert-base-cased-distilled-squad <span class="exception-color">(question-answering)</span></li>
+					<li>Alibaba-NLP/gte-base-en-v1.5 <span class="exception-color">(sentence-similarity)</span></li>
+					<li>Alibaba-NLP/gte-large-en-v1.5 <span class="exception-color">(sentence-similarity)</span></li>
+					<li>BAAI/bge-m3 <span class="exception-color">(sentence-similarity)</span></li>
+					<li>deepvk/USER2-base <span class="exception-color">(sentence-similarity)</span></li>
+					<li>intfloat/multilingual-e5-base <span class="exception-color">(sentence-similarity)</span></li>
+					<li>intfloat/multilingual-e5-small <span class="exception-color">(sentence-similarity)</span></li>
+					<li>jhgan/ko-sroberta-multitask <span class="exception-color">(sentence-similarity)</span></li>
+					<li>nomic-ai/nomic-embed-text-v1 <span class="exception-color">(sentence-similarity)</span></li>
+					<li>nomic-ai/nomic-embed-text-v1.5 <span class="exception-color">(sentence-similarity)</span></li>
+					<li>onnx-community/all-MiniLM-L6-v2-ONNX <span class="exception-color">(sentence-similarity)</span></li>
+					<li>onnx-community/bge-m3-ONNX <span class="exception-color">(sentence-similarity)</span></li>
+					<li>onnx-community/embeddinggemma-300m-ONNX <span class="exception-color">(sentence-similarity)</span></li>
+					<li>onnx-community/granite-embedding-small-english-r2-ONNX <span class="exception-color">(sentence-similarity)</span></li>
+					<li>Qdrant/bge-small-en-v1.5-onnx-Q <span class="exception-color">(sentence-similarity)</span></li>
+					<li>sentence-transformers/all-MiniLM-L12-v2 <span class="exception-color">(sentence-similarity)</span></li>
+					<li>sentence-transformers/all-MiniLM-L6-v2 <span class="exception-color">(sentence-similarity)</span></li>
+					<li>sentence-transformers/all-mpnet-base-v2 <span class="exception-color">(sentence-similarity)</span></li>
+					<li>sentence-transformers/all-roberta-large-v1 <span class="exception-color">(sentence-similarity)</span></li>
+					<li>sentence-transformers/distiluse-base-multilingual-cased-v1 <span class="exception-color">(sentence-similarity)</span></li>
+					<li>sentence-transformers/distiluse-base-multilingual-cased-v2 <span class="exception-color">(sentence-similarity)</span></li>
+					<li>sentence-transformers/multi-qa-mpnet-base-dot-v1 <span class="exception-color">(sentence-similarity)</span></li>
+					<li>sentence-transformers/nli-mpnet-base-v2 <span class="exception-color">(sentence-similarity)</span></li>
+					<li>sentence-transformers/paraphrase-mpnet-base-v2 <span class="exception-color">(sentence-similarity)</span></li>
+					<li>sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 <span class="exception-color">(sentence-similarity)</span></li>
+					<li>sentence-transformers/paraphrase-multilingual-mpnet-base-v2 <span class="exception-color">(sentence-similarity)</span></li>
+					<li>Snowflake/snowflake-arctic-embed-l-v2.0 <span class="exception-color">(sentence-similarity)</span></li>
+					<li>BAAI/bge-reranker-base <span class="exception-color">(text-classification)</span></li>
+					<li>distilbert/distilbert-base-uncased-finetuned-sst-2-english <span class="exception-color">(text-classification)</span></li>
+					<li>livekit/turn-detector <span class="exception-color">(text-classification)</span></li>
+					<li>lxyuan/distilbert-base-multilingual-cased-sentiments-student <span class="exception-color">(text-classification)</span></li>
+					<li>protectai/deberta-v3-base-prompt-injection-v2 <span class="exception-color">(text-classification)</span></li>
+					<li>Xenova/distilbert-base-multilingual-cased-sentiments-student <span class="exception-color">(text-classification)</span></li>
+					<li>Xenova/distilbert-base-uncased-finetuned-sst-2-english <span class="exception-color">(text-classification)</span></li>
+					<li>Xenova/ms-marco-MiniLM-L-6-v2 <span class="exception-color">(text-classification)</span></li>
+					<li>Xenova/toxic-bert <span class="exception-color">(text-classification)</span></li>
+					<li>Xenova/twitter-roberta-base-sentiment-latest <span class="exception-color">(text-classification)</span></li>
+					<li>dslim/bert-base-NER <span class="exception-color">(token-classification)</span></li>
+					<li>oliverguhr/fullstop-punctuation-multilang-large <span class="exception-color">(token-classification)</span></li>
+					<li>Xenova/bert-base-multilingual-cased-ner-hrl <span class="exception-color">(token-classification)</span></li>
+					<li>Xenova/bert-base-NER <span class="exception-color">(token-classification)</span></li>
+					<li>Xenova/camembert-ner <span class="exception-color">(token-classification)</span></li>
+					<li>Xenova/distilbert-base-multilingual-cased-ner-hrl <span class="exception-color">(token-classification)</span></li>
+					<li>cross-encoder/nli-deberta-v3-small <span class="exception-color">(zero-shot-classification)</span></li>
+					<li>MoritzLaurer/deberta-v3-large-zeroshot-v2.0 <span class="exception-color">(zero-shot-classification)</span></li>
+					<li>MoritzLaurer/mDeBERTa-v3-base-mnli-xnli <span class="exception-color">(zero-shot-classification)</span></li>
+					<li>MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7 <span class="exception-color">(zero-shot-classification)</span></li>
+					<li>Xenova/bart-large-mnli <span class="exception-color">(zero-shot-classification)</span></li>
+					<li>Xenova/mobilebert-uncased-mnli <span class="exception-color">(zero-shot-classification)</span></li>
+					<li>Xenova/nli-deberta-v3-xsmall <span class="exception-color">(zero-shot-classification)</span></li>
+				</ul>
+				<p class="exception-color">Encoder and decoder pairs: translation, summarization, image captions, speech to text (29)</p>
+				<ul>
+					<li>distil-whisper/distil-large-v3 <span class="exception-color">(automatic-speech-recognition)</span></li>
+					<li>onnx-community/whisper-base <span class="exception-color">(automatic-speech-recognition)</span></li>
+					<li>onnx-community/whisper-small <span class="exception-color">(automatic-speech-recognition)</span></li>
+					<li>onnx-community/whisper-tiny <span class="exception-color">(automatic-speech-recognition)</span></li>
+					<li>onnx-community/whisper-tiny.en <span class="exception-color">(automatic-speech-recognition)</span></li>
+					<li>Xenova/whisper-base <span class="exception-color">(automatic-speech-recognition)</span></li>
+					<li>Xenova/whisper-base.en <span class="exception-color">(automatic-speech-recognition)</span></li>
+					<li>Xenova/whisper-tiny <span class="exception-color">(automatic-speech-recognition)</span></li>
+					<li>Xenova/whisper-tiny.en <span class="exception-color">(automatic-speech-recognition)</span></li>
+					<li>Xenova/trocr-base-handwritten <span class="exception-color">(image-to-text)</span></li>
+					<li>Xenova/trocr-small-handwritten <span class="exception-color">(image-to-text)</span></li>
+					<li>Xenova/trocr-small-printed <span class="exception-color">(image-to-text)</span></li>
+					<li>Xenova/vit-gpt2-image-captioning <span class="exception-color">(image-to-text)</span></li>
+					<li>Falconsai/text_summarization <span class="exception-color">(summarization)</span></li>
+					<li>onnx-community/text_summarization-ONNX <span class="exception-color">(summarization)</span></li>
+					<li>Xenova/bart-large-cnn <span class="exception-color">(summarization)</span></li>
+					<li>Xenova/distilbart-cnn-12-6 <span class="exception-color">(summarization)</span></li>
+					<li>Xenova/distilbart-cnn-6-6 <span class="exception-color">(summarization)</span></li>
+					<li>Xenova/distilbart-xsum-12-6 <span class="exception-color">(summarization)</span></li>
+					<li>google-t5/t5-small <span class="exception-color">(translation)</span></li>
+					<li>onnx-community/opus-mt-en-de <span class="exception-color">(translation)</span></li>
+					<li>onnx-community/opus-mt-tc-big-tr-en <span class="exception-color">(translation)</span></li>
+					<li>onnx-community/opus-mt-zh-en <span class="exception-color">(translation)</span></li>
+					<li>optimum/t5-small <span class="exception-color">(translation)</span></li>
+					<li>Xenova/nllb-200-distilled-600M <span class="exception-color">(translation)</span></li>
+					<li>Xenova/opus-mt-de-en <span class="exception-color">(translation)</span></li>
+					<li>Xenova/opus-mt-en-ar <span class="exception-color">(translation)</span></li>
+					<li>Xenova/opus-mt-en-es <span class="exception-color">(translation)</span></li>
+					<li>Xenova/opus-mt-en-zh <span class="exception-color">(translation)</span></li>
+				</ul>
+				<p class="exception-color">Tensor models: vision, detection, segmentation, depth, audio (42)</p>
+				<ul>
+					<li>Alice-Sabrina-Ivy/voice-gender-classifier-onnx-q8-v2 <span class="exception-color">(audio-classification)</span></li>
+					<li>mispeech/ced-base <span class="exception-color">(audio-classification)</span></li>
+					<li>onnx-community/ast-finetuned-audioset-10-10-0.4593-ONNX <span class="exception-color">(audio-classification)</span></li>
+					<li>onnx-community/wav2vec2-base-Speech_Emotion_Recognition-ONNX <span class="exception-color">(audio-classification)</span></li>
+					<li>prithivMLmods/Common-Voice-Gender-Detection-ONNX <span class="exception-color">(audio-classification)</span></li>
+					<li>Xenova/ast-finetuned-audioset-10-10-0.4593 <span class="exception-color">(audio-classification)</span></li>
+					<li>Xenova/wav2vec2-large-xlsr-53-gender-recognition-librispeech <span class="exception-color">(audio-classification)</span></li>
+					<li>onnx-community/depth-anything-v2-base <span class="exception-color">(depth-estimation)</span></li>
+					<li>onnx-community/depth-anything-v2-small <span class="exception-color">(depth-estimation)</span></li>
+					<li>onnx-community/depth-anything-v2-small-ONNX <span class="exception-color">(depth-estimation)</span></li>
+					<li>Xenova/depth-anything-small-hf <span class="exception-color">(depth-estimation)</span></li>
+					<li>chriamue/bird-species-classifier <span class="exception-color">(image-classification)</span></li>
+					<li>docling-project/DocumentFigureClassifier-v2.5 <span class="exception-color">(image-classification)</span></li>
+					<li>onnx-community/mobilenet_v2_1.0_224 <span class="exception-color">(image-classification)</span></li>
+					<li>onnx-community/nsfw_image_detection-ONNX <span class="exception-color">(image-classification)</span></li>
+					<li>onnx-community/swin-finetuned-food101-ONNX <span class="exception-color">(image-classification)</span></li>
+					<li>Xenova/facial_emotions_image_detection <span class="exception-color">(image-classification)</span></li>
+					<li>Xenova/vit-base-patch16-224 <span class="exception-color">(image-classification)</span></li>
+					<li>briaai/RMBG-1.4 <span class="exception-color">(image-segmentation)</span></li>
+					<li>jonathandinu/face-parsing <span class="exception-color">(image-segmentation)</span></li>
+					<li>mattmdjaga/segformer_b2_clothes <span class="exception-color">(image-segmentation)</span></li>
+					<li>onnx-community/BiRefNet-ONNX <span class="exception-color">(image-segmentation)</span></li>
+					<li>onnx-community/BiRefNet_lite-ONNX <span class="exception-color">(image-segmentation)</span></li>
+					<li>onnx-community/ISNet-ONNX <span class="exception-color">(image-segmentation)</span></li>
+					<li>onnx-community/mediapipe_selfie_segmentation_landscape <span class="exception-color">(image-segmentation)</span></li>
+					<li>onnx-community/ormbg-ONNX <span class="exception-color">(image-segmentation)</span></li>
+					<li>PramaLLC/BEN2 <span class="exception-color">(image-segmentation)</span></li>
+					<li>studioludens/birefnet-lite-512 <span class="exception-color">(image-segmentation)</span></li>
+					<li>Xenova/detr-resnet-50-panoptic <span class="exception-color">(image-segmentation)</span></li>
+					<li>Xenova/modnet <span class="exception-color">(image-segmentation)</span></li>
+					<li>Xenova/segformer-b0-finetuned-ade-512-512 <span class="exception-color">(image-segmentation)</span></li>
+					<li>Xenova/segformer-b2-finetuned-ade-512-512 <span class="exception-color">(image-segmentation)</span></li>
+					<li>Xenova/segformer_b0_clothes <span class="exception-color">(image-segmentation)</span></li>
+					<li>Xenova/segformer_b2_clothes <span class="exception-color">(image-segmentation)</span></li>
+					<li>llamaindex/OCRia-nano <span class="exception-color">(image-to-text)</span></li>
+					<li>PaddlePaddle/PP-OCRv6_small_det_onnx <span class="exception-color">(image-to-text)</span></li>
+					<li>rtr46/meiki.txt.recognition.v0 <span class="exception-color">(image-to-text)</span></li>
+					<li>LibreYOLO/LibreYOLO9t <span class="exception-color">(object-detection)</span></li>
+					<li>morsetechlab/yolov11-license-plate-detection <span class="exception-color">(object-detection)</span></li>
+					<li>TahaDouaji/detr-doc-table-detection <span class="exception-color">(object-detection)</span></li>
+					<li>Xenova/detr-resnet-50 <span class="exception-color">(object-detection)</span></li>
+					<li>Xenova/yolos-tiny <span class="exception-color">(object-detection)</span></li>
+				</ul>
+				<p class="exception-color">Speech (3)</p>
+				<ul>
+					<li>onnx-community/chatterbox-multilingual-ONNX <span class="exception-color">(text-to-speech)</span></li>
+					<li>pnnbao-ump/VieNeu-TTS-v3-Turbo <span class="exception-color">(text-to-speech)</span></li>
+					<li>remsky/kokoro-inno-clone-tuner <span class="exception-color">(text-to-speech)</span></li>
+				</ul>
+				<p class="exception-color">Decoder-only text generation (2)</p>
+				<ul>
+					<li>openai-community/gpt2 <span class="exception-color">(text-generation)</span></li>
+					<li>Xenova/gpt2 <span class="exception-color">(text-generation)</span></li>
+				</ul>
+			</div>
 		<br>
 	
 		<br>
