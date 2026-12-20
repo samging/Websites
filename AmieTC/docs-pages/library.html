@@ -1,0 +1,336 @@
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+        <li class="start-content-zero space1">
+                <a href="#library-top">
+                <button class="butt-restyle" onclick="moveArrow('library-overview')">
+                amie as a library
+                </button>
+                </a>
+            </li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="library-overview" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#overview-redirect">
+                      <button onclick="moveArrow('library-overview')" class="butt-restyle">
+                          What it is
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="library-setup" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#setup-redirect">
+                      <button onclick="moveArrow('library-setup')" class="butt-restyle">
+                          Set it up
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="library-first" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#first-redirect">
+                      <button onclick="moveArrow('library-first')" class="butt-restyle">
+                          A first program
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="library-amp" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#amp-redirect">
+                      <button onclick="moveArrow('library-amp')" class="butt-restyle">
+                          AmieModels
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="library-ask" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#ask-redirect">
+                      <button onclick="moveArrow('library-ask')" class="butt-restyle">
+                          Asking a model
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="library-chat" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#chat-redirect">
+                      <button onclick="moveArrow('library-chat')" class="butt-restyle">
+                          Text generation
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="library-tensors" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#tensors-redirect">
+                      <button onclick="moveArrow('library-tensors')" class="butt-restyle">
+                          Tensors
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="library-background" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#background-redirect">
+                      <button onclick="moveArrow('library-background')" class="butt-restyle">
+                          In the background
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="library-errors" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#errors-redirect">
+                      <button onclick="moveArrow('library-errors')" class="butt-restyle">
+                          Errors and pitfalls
+                      </button>
+                      </a>
+                  </li>
+                </div>
+        </ul>
+    </div>
+
+    <div class="cluster-dbg">
+    <div class="center-content inner-hero-padding" id="library-top">
+      <h1>amie as a library</h1>
+      <p>Every model <code>initMod</code> and <code>initModOptim</code> open in a script, a Java or Kotlin program opens too, with no script, prompt or app around it.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="overview-redirect">
+    <h2>What it is</h2>
+    <p>amie's engine, the <code>runtime</code> module, is published as one Maven artifact, <code>org.amie:amie-runtime:1.2.0</code>. Its entry point is <code>org.amie.api.AmieModels</code>, with five static calls. A program that uses it gets what the <code>amie</code> command gets:</p>
+    <ul>
+      <li>the same AMP folder, so models imported at the prompt open in the program and the other way round;</li>
+      <li>the same check on a model's first open, recorded in <code>AMP/models/checks.json</code>, and the same refusal of a model that fails it;</li>
+      <li>the same answers: labels and scores from encoders, decoded text from pairs, chats from text-generation models, tensors from the rest;</li>
+      <li>the same runtimes: ONNX Runtime, DJL's PyTorch and TensorFlow, and ExecuTorch through <code>openOptim</code>.</li>
+    </ul>
+    <p>A model comes back as an <code>InteractionModel</code>. It is <code>AutoCloseable</code>, so <code>try</code>-with-resources frees its native session when the block ends.</p>
+    <p>The examples on this page ran from a separate Gradle project, against the published jar and a scratch AMP folder. The outputs shown are the ones they printed.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="setup-redirect">
+    <h2>Set it up</h2>
+    <p>It isn't on Maven Central yet, so publish it to your local Maven repository (<code>~/.m2</code>) once, and again after each update. It needs modelrt, AmieConversion's Kotlin runtime, published first, from a checkout of the AmieConversion repository:</p>
+
+<pre><code>$ cd AmieConversion/kotlin &amp;&amp; ./gradlew publishToMavenLocal     # modelrt
+$ cd AmieCli &amp;&amp; ./gradlew :runtime:publishToMavenLocal            # org.amie:amie-runtime:1.2.0</code></pre>
+
+    <p>Publish modelrt from the AmieConversion repository itself, not from the copy under <code>AmieCli/amie/AmieConversion</code>. That submodule is behind, and the runtime doesn't compile against its modelrt ("Unresolved reference 'LanguageModels'").</p>
+
+    <p>Then, in your project's <code>build.gradle.kts</code>:</p>
+
+<pre><code>plugins { application }
+repositories { mavenLocal(); mavenCentral() }
+dependencies { implementation("org.amie:amie-runtime:1.2.0") }
+java { toolchain { languageVersion.set(JavaLanguageVersion.of(25)) } }
+application { mainClass.set("demo.Main") }</code></pre>
+
+    <table>
+      <thead><tr><th>Needs</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Java 25</td><td>The jar is compiled for Java 25.</td></tr>
+        <tr><td>Gradle 9 for a <code>build.gradle.kts</code></td><td>Gradle 8's built-in Kotlin can't read a Java 25 or newer version string, and fails before compiling anything with only "25.0.2" (or "27.0.1.1") as the message. Use Gradle 9, or run the Gradle daemon on Java 21 and keep the Java 25 toolchain, as AmieCli's own build does.</td></tr>
+        <tr><td><code>mavenLocal()</code> first</td><td>amie-runtime and modelrt are only there; their other dependencies come from Maven Central.</td></tr>
+        <tr><td><code>--enable-native-access=ALL-UNNAMED</code></td><td>Only for ExecuTorch (<code>openOptim</code>): add it to the <code>java</code> command or to <code>applicationDefaultJvmArgs</code>.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="first-redirect">
+    <h2>A first program</h2>
+    <p>It imports a sentiment classifier from Hugging Face into its own AMP folder, then asks it two texts:</p>
+
+<pre><code>package demo;
+
+import org.amie.api.AmieModels;
+import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
+import java.io.File;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        AmieModels.useAmp(new File(args[0]));     // first, or the app's AMP folder is used
+        String name = AmieModels.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+        try (InteractionModel m = AmieModels.open(name)) {
+            System.out.println(m.predict("I love this library"));
+            System.out.println(m.scores("This is terrible"));
+        }
+    }
+}</code></pre>
+
+<pre><code>$ ./gradlew run --args="/path/to/AMP"
+POSITIVE
+{NEGATIVE=0.9996912, POSITIVE=3.088138E-4}</code></pre>
+
+    <p>The first run downloads the model (64 MB) into <code>AMP/models/onnx/sst2</code> and checks it. Later runs find it there and download nothing.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="amp-redirect">
+    <h2>AmieModels</h2>
+    <p>Each call is <code>static</code>.</p>
+    <table>
+      <thead><tr><th>Call</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>useAmp(File folder)</code></td><td>Chooses the AMP folder. Call it before anything else: once a folder is in use, another one is refused with an <code>IllegalStateException</code>. There is one per process.</td></tr>
+        <tr><td><code>amp()</code></td><td>The AMP folder in use: the one <code>useAmp</code> gave, else the <code>AMIE_AMP_DIR</code> environment variable, else the app's own, the folder the <code>amie</code> command uses.</td></tr>
+        <tr><td><code>importFromHub(String repo, String name)</code></td><td>Imports a Hugging Face repo (<code>owner/name</code> or its address) into <code>AMP/models</code> as <code>name</code>, a blank name meaning the repo's own. It takes the repo's default files, as <code>amie hf import</code> does, and downloads nothing when the model is there already. Returns the name to open it by.</td></tr>
+        <tr><td><code>open(String name)</code></td><td>Opens a model as a script's <code>initMod</code> does: by its name in <code>AMP/models</code>, or an ONNX, <code>.pt2</code> or <code>.pte</code> file by its path. It is checked on its first open.</td></tr>
+        <tr><td><code>openOptim(String name)</code></td><td>Opens it as <code>initModOptim</code> does: on ExecuTorch when it converts, converted once and kept in <code>AMP/models/ptdPte</code>, and otherwise on ONNX Runtime.</td></tr>
+      </tbody>
+    </table>
+    <p>The AMP folder holds the models, their checks, the native libraries' cache and <code>logs.txt</code>. A folder of your own, as above, keeps a program's models apart from the app's. Leave <code>useAmp</code> out to share the app's.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="ask-redirect">
+    <h2>Asking a model</h2>
+    <p>An <code>InteractionModel</code> is asked the way a script asks it. These calls are on every model:</p>
+    <table>
+      <thead><tr><th>Call</th><th>Answers</th><th>From the classifier above</th></tr></thead>
+      <tbody>
+        <tr><td><code>predict(text)</code></td><td>The best label</td><td><code>POSITIVE</code></td></tr>
+        <tr><td><code>scores(text)</code></td><td>Each label with its score, a <code>Map&lt;String, Float&gt;</code></td><td><code>{NEGATIVE=0.9996912, POSITIVE=3.088138E-4}</code></td></tr>
+        <tr><td><code>predictions(text)</code></td><td>The labels as <code>Prediction</code>s (<code>getLabel()</code>, <code>getScore()</code>), best first</td><td><code>[POSITIVE:0.99988216, NEGATIVE:1.17812764E-4]</code></td></tr>
+        <tr><td><code>answer(text)</code></td><td>The first raw answer, or <code>null</code></td><td><code>POSITIVE:0.99988216</code></td></tr>
+        <tr><td><code>run(text)</code></td><td>Every raw answer, a <code>List&lt;String&gt;</code></td><td></td></tr>
+        <tr><td><code>getAbilities()</code>, <code>can(what)</code></td><td>What it does: <code>run</code>, plus <code>chat</code> and <code>generate</code> for a text-generation model</td><td><code>can("generate")</code> is <code>false</code></td></tr>
+        <tr><td><code>getInputs()</code>, <code>getOutputs()</code></td><td>Its tensors as <code>TensorSpec</code>s: name, type, shape, -1 for a size it leaves open</td><td><code>[input_ids int64 [-1, -1], attention_mask int64 [-1, -1]]</code></td></tr>
+        <tr><td><code>close()</code></td><td>Frees its native session; <code>try</code>-with-resources calls it</td><td></td></tr>
+      </tbody>
+    </table>
+    <p>An encoder and decoder pair (Whisper, T5, Marian, NLLB) also has <code>getEncoder()</code>, <code>getDecoder()</code>, <code>encode(text)</code> or <code>encode(file)</code>, <code>startTokens</code> and <code>decoderFeeds</code>, to write a decoding loop of your own. A model with a tokenizer has <code>tokens(text)</code> and <code>text(ids)</code>. The scripting pages describe these: <a href="furtherApi.html">Further API</a>.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="chat-redirect">
+    <h2>Text generation</h2>
+    <p>A text-generation model has <code>getAbilities()</code> of <code>[run, chat, generate]</code>. That covers an ONNX Runtime GenAI build, a decoder-only ONNX export such as onnx-community's Qwen, Gemma 3, SmolLM2, Llama 3.2 and Phi-3.5, and an LLM on ExecuTorch through <code>openOptim</code>. <code>run</code> takes either a plain text or a chat as JSON:</p>
+
+<pre><code>String smol = AmieModels.importFromHub("onnx-community/SmolLM2-135M-Instruct-ONNX-MHA", "smol");
+try (InteractionModel m = AmieModels.open(smol)) {
+    System.out.println(m.run("{\"messages\":[{\"role\":\"user\",\"content\":\"Name three colors.\"}],"
+            + "\"temperature\":0,\"max_tokens\":20}"));
+}</code></pre>
+
+<pre><code>[The three colors are:
+
+- Red (blue)
+- Green (yellow)
+-]</code></pre>
+
+    <table>
+      <thead><tr><th>JSON key</th><th>What it does</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>messages</code></td><td>The turns, each a <code>role</code> (<code>system</code>, <code>user</code>, <code>assistant</code>) and its <code>content</code>, put into the model's own chat template</td><td></td></tr>
+        <tr><td><code>temperature</code></td><td>0 picks the likeliest token each time, so the same question gets the same answer. Higher values vary more.</td><td>0.7</td></tr>
+        <tr><td><code>max_tokens</code></td><td>The most tokens it writes; it also stops at the model's end-of-turn token</td><td>256</td></tr>
+      </tbody>
+    </table>
+    <p>A plain text is one user message at the defaults, so its answers vary from run to run. Asked "Name three colors.", the same 135M model once said "Five colors.". Use the JSON form with <code>"temperature":0</code> when the answer has to be repeatable. The answer above stops mid-list because it reached <code>max_tokens</code>.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="tensors-redirect">
+    <h2>Tensors</h2>
+    <p><code>run(Map&lt;String, Object&gt; feeds)</code> runs a model on tensors you give it, one per input it declares. Each value is a <code>long[]</code>, <code>float[]</code>, <code>int[]</code> or a <code>Tensor</code>. A plain array takes the declared shape, with the last open size filling up and the others 1. It returns the outputs by name:</p>
+
+<pre><code>import org.example.project.components.terminal.integrations.amiePilot.Tensor;
+import java.util.Map;
+
+Map&lt;String, Tensor&gt; out = m.run(Map.of(
+        "input_ids", new long[]{101, 1045, 2293, 2023, 3075, 102},
+        "attention_mask", new long[]{1, 1, 1, 1, 1, 1}));
+Tensor logits = out.get("logits");
+System.out.println(logits);                  // logits float32 [1, 2]: -4.3560143, 4.690282
+float[] values = logits.floats();</code></pre>
+
+    <p>A missing input or one the model doesn't have is refused, with the inputs it takes in the message. For a shape of your own, build a <code>Tensor</code>. Its factories are on the Kotlin companion, so from Java they are <code>Tensor.Companion.of(...)</code>:</p>
+
+<pre><code>Tensor ids = Tensor.Companion.of(new long[]{101, 102});          // shape [1, 2]
+Tensor image = Tensor.Companion.of(pixels, 1, 3, 224, 224);      // a float[] in the shape you give</code></pre>
+
+    <p><code>Tensor</code> has <code>getName()</code>, <code>getShape()</code>, <code>getType()</code> (<code>float32</code>, <code>int64</code>, <code>int32</code>, <code>float64</code>), <code>floats()</code> and <code>longs()</code>. A float16 or bfloat16 output comes back as float32.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="background-redirect">
+    <h2>In the background</h2>
+    <p><code>inBackground(text)</code> queues a question and returns a <code>ModelJob</code> at once:</p>
+
+<pre><code>import org.example.project.components.terminal.window.controller.modules.ModelJob;
+
+ModelJob job = m.inBackground("what a waste of time");
+// ... other work ...
+List&lt;String&gt; answers = job.await();          // [NEGATIVE:0.9998086, POSITIVE:1.9138677E-4]</code></pre>
+
+    <table>
+      <thead><tr><th>ModelJob</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>await()</code></td><td>Waits for the end and returns the raw answers; throws if the job failed or was cancelled</td></tr>
+        <tr><td><code>await(long timeoutMillis)</code></td><td>The same, or <code>null</code> if it hasn't ended in time</td></tr>
+        <tr><td><code>getDone()</code></td><td>Whether it has ended, however it ended</td></tr>
+        <tr><td><code>cancel()</code></td><td>Takes it out of the queue, or stops it where it is; it never waits</td></tr>
+      </tbody>
+    </table>
+    <p>Close the model only after its jobs have ended: closing it ends the jobs still on it.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="errors-redirect">
+    <h2>Errors and pitfalls</h2>
+    <table>
+      <thead><tr><th>What you see</th><th>Why, and what to do</th></tr></thead>
+      <tbody>
+        <tr><td><code>IllegalArgumentException: no model 'x' in …/models</code></td><td>The name isn't in the AMP folder in use. <code>amie model list</code> shows what is there; <code>importFromHub</code> brings it.</td></tr>
+        <tr><td>A model refused with its reason</td><td>It failed its check on its first open, and stays refused until it passes. The reason says what it lacks, for example a <code>tokenizer.json</code>, and whose to put in its folder. <code>amie model check &lt;name&gt;</code> checks it again.</td></tr>
+        <tr><td><code>IllegalStateException</code> from <code>useAmp</code></td><td>Something already used the AMP folder. Call <code>useAmp</code> first in <code>main</code>.</td></tr>
+        <tr><td>Gradle fails at once with only a Java version as the message</td><td>Gradle 8 with a <code>build.gradle.kts</code> on Java 25 or newer. Use Gradle 9: see <a href="#setup-redirect">Set it up</a>.</td></tr>
+        <tr><td>"Unresolved reference 'LanguageModels'" when publishing amie-runtime</td><td>An old modelrt is in <code>~/.m2</code>. Publish it again from the AmieConversion repository, then amie-runtime.</td></tr>
+        <tr><td>An ExecuTorch model fails to load native code</td><td>Add <code>--enable-native-access=ALL-UNNAMED</code> to the JVM arguments.</td></tr>
+      </tbody>
+    </table>
+    <p>The classes a model hands back live in the runtime's internal packages (<code>org.example.project…</code>) for now. Only <code>org.amie.api.AmieModels</code> is meant as the stable entry point; the package names of the others may change.</p>
+    </div>
+    </div>
+
+</body>
+
+<script>
+  const navElements = ["library-overview", "library-setup", "library-first", "library-amp", "library-ask", "library-chat", "library-tensors", "library-background", "library-errors"];
+
+  function moveArrow(moveTo) {
+    if (navElements.includes(moveTo)) {
+      for (const id of navElements) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.display = "none";
+          el.classList.remove("nav-icon-active");
+        }
+      }
+
+      const target = document.getElementById(moveTo);
+      if (target) {
+        target.style.display = "inline-block";
+        target.classList.add("nav-icon-active");
+      }
+    } else {
+      console.error(`Problem with reading ${moveTo}`);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const initial = "library-overview";
+    moveArrow(initial);
+  });
+
+</script>
+
+<script src="../scripts/copy-code.js"></script>

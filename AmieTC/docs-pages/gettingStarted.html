@@ -1160,10 +1160,10 @@ Das Haus ist wunderbar.</code></pre>
             <h2 id="use-as-library">Use it as a library</h2>
             <p>Everything <code>initMod</code> and <code>initModOptim</code> open, a program opens too: the runtime is a library for Java, Kotlin or any JVM language, with the same AMP folder, the same check on a model's first open and the same answers, and no script, prompt or app around it. Publish it to your local Maven repository once, from the root of the checkout:</p>
 
-<pre><code>$ (cd amie/AmieConversion/kotlin &amp;&amp; ./gradlew publishToMavenLocal)   # modelrt, which the runtime needs
-$ ./gradlew :runtime:publishToMavenLocal                             # org.amie:amie-runtime:1.2.0</code></pre>
+<pre><code>$ cd AmieConversion/kotlin &amp;&amp; ./gradlew publishToMavenLocal     # modelrt, from the AmieConversion repository itself
+$ cd AmieCli &amp;&amp; ./gradlew :runtime:publishToMavenLocal            # org.amie:amie-runtime:1.2.0</code></pre>
 
-            <p>Then depend on it. The project needs <code>mavenLocal()</code> and <code>mavenCentral()</code> among its repositories and Java 25:</p>
+            <p>Then depend on it. The project needs <code>mavenLocal()</code> and <code>mavenCentral()</code> among its repositories, Java 25, and Gradle 9 for a <code>build.gradle.kts</code>:</p>
 
 <pre><code>repositories { mavenLocal(); mavenCentral() }
 dependencies { implementation("org.amie:amie-runtime:1.2.0") }</code></pre>
@@ -1193,7 +1193,7 @@ try (InteractionModel m = AmieModels.open(name)) {           // as initMod: chec
   </tbody>
 </table>
 
-            <p>A model that failed its check is refused here as at the prompt, with the reason. ExecuTorch needs <code>--enable-native-access=ALL-UNNAMED</code> on the <code>java</code> command line. More: <a href="furtherApi.html#from-java">From Java</a>.</p>
+            <p>A model that failed its check is refused here as at the prompt, with the reason. ExecuTorch needs <code>--enable-native-access=ALL-UNNAMED</code> on the <code>java</code> command line. The whole of it, with setup, text generation, tensors and the pitfalls: <a href="library.html">amie as a library</a>.</p>
         </div>
 
         <div class="center-content inner-hero-padding">
