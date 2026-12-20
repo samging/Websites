@@ -345,3 +345,149 @@ button:hover{
 .navbar-docs ~ .center-content {
     margin-left: max(22em, calc((100% - 60em) / 2));
 }
+
+.verified-search {
+    text-align: left;
+}
+.search-input {
+    width: 36em;
+    max-width: 90vw;
+    padding: 0.5em 0.8em;
+    font-family: Gotham;
+    font-size: 14px;
+    background-color: #f6f7f9;
+    color: #23272f;
+    border: 0;
+    border-radius: 8px;
+    outline: none;
+}
+.search-input:focus {
+    box-shadow: 0 0 0 2px #087ea433;
+}
+.model-count {
+    color: #555;
+}
+.model-category {
+    font-family: GothamBold;
+    color: var(--font-color);
+    margin-top: 1em;
+}
+.model-task {
+    color: #666;
+}
+.library-code {
+    background-color: #eceef1;
+    color: #23272f;
+    padding: 1em 1.25em;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13px;
+    font-family: JetbrainsMono, monospace;
+}
+.flex-center-inline {
+    display: inline-flex;
+    align-items: center;
+}
+
+.perf-table {
+    border-collapse: collapse;
+    margin-top: 0.8em;
+}
+.perf-table th, .perf-table td {
+    border-bottom: 1px solid #ebecf0;
+    padding: 0.3em 0.8em;
+    text-align: left;
+    font-size: 13px;
+}
+.perf-table th {
+    font-family: GothamBold;
+}
+
+/* Docs pages: code blocks, inline code and tables, kept quiet so the text leads */
+.center-content pre {
+    text-align: left;
+    background-color: #eceef1;
+    color: #23272f;
+    font-family: JetbrainsMono, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 1em 1.25em;
+    margin: 1em 0 1.25em 0;
+    border-radius: 8px;
+    border: 0;
+    overflow-x: auto;
+    white-space: pre;
+    tab-size: 4;
+}
+.center-content pre code {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+}
+/* A line typed at the prompt reads as the rest of the block, only a little stronger */
+.center-content pre .code-segment {
+    display: inline;
+    width: auto;
+    margin: 0 !important;
+    text-align: left;
+    background: none;
+    color: inherit;
+    font-weight: 600;
+    font-size: inherit;
+    font-family: inherit;
+}
+.center-content p code, .center-content li code, .center-content td code {
+    font-family: JetbrainsMono, monospace;
+    font-size: 0.9em;
+    background-color: #087ea414;
+    color: #23272f;
+    border-radius: 4px;
+    padding: 0.1em 0.3em;
+}
+.center-content table {
+    text-align: left;
+    border-collapse: collapse;
+    margin: 1em 0 1.25em 0;
+}
+.center-content th, .center-content td {
+    border-bottom: 1px solid #ebecf0;
+    padding: 0.45em 0.9em 0.45em 0;
+    vertical-align: top;
+}
+.center-content th {
+    font-family: GothamBold;
+    color: #23272f;
+}
+.center-content > p, .center-content > ul {
+    text-align: left;
+    line-height: 1.65;
+}
+
+/* The copy button of a code box: quiet until the box is pointed at */
+.code-box {
+    position: relative;
+}
+.copy-code {
+    position: absolute;
+    top: 0.55em;
+    right: 0.55em;
+    background-color: #dfe2e6;
+    color: #23272f;
+    font-size: 15px;
+    line-height: 1;
+    padding: 0.3em 0.45em;
+    border: 0;
+    border-radius: 6px;
+    opacity: 0.55;
+    transition: opacity 0.15s;
+}
+.code-box:hover .copy-code, .copy-code:focus {
+    opacity: 1;
+}
+.copy-code:hover {
+    background-color: #d2d6db;
+    color: #23272f;
+    border: 0;
+}
