@@ -1160,8 +1160,8 @@ Das Haus ist wunderbar.</code></pre>
             <h2 id="use-as-library">Use it as a library</h2>
             <p>Everything <code>initMod</code> and <code>initModOptim</code> open, a program opens too: the runtime is a library for Java, Kotlin or any JVM language, with the same AMP folder, the same check on a model's first open and the same answers, and no script, prompt or app around it. Publish it to your local Maven repository once, from the root of the checkout:</p>
 
-<pre><code>$ cd AmieConversion/kotlin &amp;&amp; ./gradlew publishToMavenLocal     # modelrt, from the AmieConversion repository itself
-$ cd AmieCli &amp;&amp; ./gradlew :runtime:publishToMavenLocal            # org.amie:amie-runtime:1.2.0</code></pre>
+<pre><code>$ (cd amie/AmieConversion/kotlin &amp;&amp; ./gradlew publishToMavenLocal)   # modelrt, which the runtime needs
+$ ./gradlew :runtime:publishToMavenLocal                             # org.amie:amie-runtime:1.2.0</code></pre>
 
             <p>Then depend on it. The project needs <code>mavenLocal()</code> and <code>mavenCentral()</code> among its repositories, Java 25, and Gradle 9 for a <code>build.gradle.kts</code>:</p>
 

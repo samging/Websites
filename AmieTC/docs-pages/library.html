@@ -124,12 +124,12 @@
 
     <div class="center-content inner-hero-padding" id="setup-redirect">
     <h2>Set it up</h2>
-    <p>It isn't on Maven Central yet, so publish it to your local Maven repository (<code>~/.m2</code>) once, and again after each update. It needs modelrt, AmieConversion's Kotlin runtime, published first, from a checkout of the AmieConversion repository:</p>
+    <p>It isn't on Maven Central yet, so publish it to your local Maven repository (<code>~/.m2</code>) once, and again after each update. It needs modelrt, AmieConversion's Kotlin runtime, published first. From the root of the AmieCli checkout:</p>
 
-<pre><code>$ cd AmieConversion/kotlin &amp;&amp; ./gradlew publishToMavenLocal     # modelrt
-$ cd AmieCli &amp;&amp; ./gradlew :runtime:publishToMavenLocal            # org.amie:amie-runtime:1.2.0</code></pre>
+<pre><code>$ (cd amie/AmieConversion/kotlin &amp;&amp; ./gradlew publishToMavenLocal)   # modelrt, which the runtime needs
+$ ./gradlew :runtime:publishToMavenLocal                             # org.amie:amie-runtime:1.2.0</code></pre>
 
-    <p>Publish modelrt from the AmieConversion repository itself, not from the copy under <code>AmieCli/amie/AmieConversion</code>. That submodule is behind, and the runtime doesn't compile against its modelrt ("Unresolved reference 'LanguageModels'").</p>
+    <p><code>amie/AmieConversion</code> is the AmieConversion commit the runtime is built against. A modelrt from an older AmieConversion fails the runtime's build ("Unresolved reference 'LanguageModels'").</p>
 
     <p>Then, in your project's <code>build.gradle.kts</code>:</p>
 
@@ -293,7 +293,7 @@ List&lt;String&gt; answers = job.await();          // [NEGATIVE:0.9998086, POSIT
         <tr><td>A model refused with its reason</td><td>It failed its check on its first open, and stays refused until it passes. The reason says what it lacks, for example a <code>tokenizer.json</code>, and whose to put in its folder. <code>amie model check &lt;name&gt;</code> checks it again.</td></tr>
         <tr><td><code>IllegalStateException</code> from <code>useAmp</code></td><td>Something already used the AMP folder. Call <code>useAmp</code> first in <code>main</code>.</td></tr>
         <tr><td>Gradle fails at once with only a Java version as the message</td><td>Gradle 8 with a <code>build.gradle.kts</code> on Java 25 or newer. Use Gradle 9: see <a href="#setup-redirect">Set it up</a>.</td></tr>
-        <tr><td>"Unresolved reference 'LanguageModels'" when publishing amie-runtime</td><td>An old modelrt is in <code>~/.m2</code>. Publish it again from the AmieConversion repository, then amie-runtime.</td></tr>
+        <tr><td>"Unresolved reference 'LanguageModels'" when publishing amie-runtime</td><td>The modelrt in <code>~/.m2</code> is older than the runtime. Bring <code>amie/AmieConversion</code> to the commit AmieCli records (<code>git ls-tree HEAD amie/AmieConversion</code> shows it), publish modelrt from it again, then amie-runtime.</td></tr>
         <tr><td>An ExecuTorch model fails to load native code</td><td>Add <code>--enable-native-access=ALL-UNNAMED</code> to the JVM arguments.</td></tr>
       </tbody>
     </table>

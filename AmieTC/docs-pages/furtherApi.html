@@ -527,7 +527,7 @@ log(initMod("intents").predict("play some jazz"))           // not music any mor
         
         <div class="center-content inner-hero-padding">
             <h2 id="from-java">From Java: AmieModels</h2>
-            <p>The runtime is a library too, for Java or any JVM language, with no script around it. <code>./gradlew :runtime:publishToMavenLocal</code> publishes it as <code>org.amie:amie-runtime:1.2.0</code>; modelrt must be in mavenLocal already, published from the AmieConversion repository (<code>cd AmieConversion/kotlin &amp;&amp; ./gradlew publishToMavenLocal</code>). The full guide is <a href="library.html">amie as a library</a>. Its entry is <code>org.amie.api.AmieModels</code>, four calls. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code>, <code>inputs</code>.</p>
+            <p>The runtime is a library too, for Java or any JVM language, with no script around it. <code>./gradlew :runtime:publishToMavenLocal</code> publishes it as <code>org.amie:amie-runtime:1.2.0</code>; modelrt must be in mavenLocal already (<code>cd amie/AmieConversion/kotlin &amp;&amp; ./gradlew publishToMavenLocal</code>). The full guide is <a href="library.html">amie as a library</a>. Its entry is <code>org.amie.api.AmieModels</code>, four calls. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code>, <code>inputs</code>.</p>
 
 <pre><code>import org.amie.api.AmieModels;
 import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
