@@ -527,7 +527,7 @@ log(initMod("intents").predict("play some jazz"))           // not music any mor
         
         <div class="center-content inner-hero-padding">
             <h2 id="from-java">From Java: AmieModels</h2>
-            <p>The runtime is a library too, for Java or any JVM language, with no script around it. <code>./gradlew :runtime:publishToMavenLocal</code> publishes it as <code>org.amie:amie-runtime:1.2.0</code>; modelrt must be in mavenLocal already (<code>cd amie/AmieConversion/kotlin &amp;&amp; ./gradlew publishToMavenLocal</code>). The full guide is <a href="library.html">amie as a library</a>. Its entry is <code>org.amie.api.AmieModels</code>, four calls. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code>, <code>inputs</code>.</p>
+            <p>The runtime is a library too, for Java or any JVM language, with no script around it. It is the installed interpreter's own jars, which <code>amie lib</code> names, and a program's sessions show in <code>amie session list</code> while it runs. The full guide is <a href="library.html">amie as a library</a>. Its entry is <code>org.amie.api.AmieModels</code>, four calls. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code>, <code>inputs</code>.</p>
 
 <pre><code>import org.amie.api.AmieModels;
 import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
@@ -548,7 +548,7 @@ try (InteractionModel m = AmieModels.open(name)) {           // initMod: checked
   <tr><td><code>importFromHub(repo, name)</code></td><td>A Hub repo into AMP/models (its default files), nothing downloaded when it is there already; answers the name to open it by (a blank name: the repo's own)</td></tr>
 </table>
 
-<p>The project needs <code>mavenLocal()</code> and <code>mavenCentral()</code> among its repositories, Java 25, and <code>--enable-native-access=ALL-UNNAMED</code> for ExecuTorch.</p>
+<p>The project puts the jars of <code>amie lib</code> on its classpath and needs Java 25, and <code>--enable-native-access=ALL-UNNAMED</code> for ExecuTorch. <code>AmieModels.run</code> gives a block the whole script API. All of it, with the live view from the interpreter: <a href="library.html">amie as a library</a>.</p>
         </div>
         
         <div class="center-content inner-hero-padding">

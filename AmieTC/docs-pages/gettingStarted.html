@@ -1158,17 +1158,12 @@ Das Haus ist wunderbar.</code></pre>
         
         <div class="center-content inner-hero-padding">
             <h2 id="use-as-library">Use it as a library</h2>
-            <p>Everything <code>initMod</code> and <code>initModOptim</code> open, a program opens too: the runtime is a library for Java, Kotlin or any JVM language, with the same AMP folder, the same check on a model's first open and the same answers, and no script, prompt or app around it. Publish it to your local Maven repository once, from the root of the checkout:</p>
+            <p>Everything a script calls, a program calls too: the runtime is a library for Java, Kotlin or any JVM language, with the same AMP folder, the same check on a model's first open and the same answers, and no script, prompt or app around it. The library is the installed interpreter's own jars, so install amie first; <code>amie lib</code> says where the jars are. In a <code>build.gradle.kts</code> (Java 25, Gradle 9):</p>
 
-<pre><code>$ (cd amie/AmieConversion/kotlin &amp;&amp; ./gradlew publishToMavenLocal)   # modelrt, which the runtime needs
-$ ./gradlew :runtime:publishToMavenLocal                             # org.amie:amie-runtime:1.2.0</code></pre>
+<pre><code>val amieLib = providers.exec { commandLine("amie", "lib") }.standardOutput.asText.get().trim()
+dependencies { implementation(fileTree(amieLib) { include("*.jar") }) }</code></pre>
 
-            <p>Then depend on it. The project needs <code>mavenLocal()</code> and <code>mavenCentral()</code> among its repositories, Java 25, and Gradle 9 for a <code>build.gradle.kts</code>:</p>
-
-<pre><code>repositories { mavenLocal(); mavenCentral() }
-dependencies { implementation("org.amie:amie-runtime:1.2.0") }</code></pre>
-
-            <p>Its entry is <code>org.amie.api.AmieModels</code>, four calls. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code> and <code>inputs</code>.</p>
+            <p>Its entry is <code>org.amie.api.AmieModels</code>. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code> and <code>inputs</code>.</p>
 
 <pre><code>import org.amie.api.AmieModels;
 import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
