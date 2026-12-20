@@ -39,9 +39,25 @@
 				<p class="flex-center platforms-container exception-color">Built on top of platforms: <img class="platform-icons-bigger" src="resources/logo/hf-logo.svg"></p>	
 				<p>Makes deploying local modles easier</p>	
 				<!-- <p>Test Coverage score estima: 40%</p>	-->
-				<p>Current ToolChain model compatibility estima: 500</p>
+				<p>Current ToolChain model compatibility estima: ~5,000 ONNX models (initMod), ~7,000 with tensor-only ones</p>
+				<p>Text generation on ExecuTorch (initModOptim) estima: ~65,000, very roughly</p>
 			</div>
-		<br>	
+		<br>
+			<h3>Supported text generation models</h3>
+			<div class="along-container-start">
+				<ul>
+					<li class="flex-center-left">Qwen2.5, Qwen3 (~38,000) <img class="platform-icons" src="resources/model-icons/qwen.svg"></li>
+					<li class="flex-center-left">SmolLM2, 135M and up (~2,000) <img class="platform-icons" src="resources/model-icons/huggingface.svg"></li>
+					<li class="flex-center-left">TinyLlama, Llama architecture (~22,000) <img class="platform-icons" src="resources/model-icons/meta.svg"></li>
+					<li class="flex-center-left">OLMo-2 (~500) <img class="platform-icons" src="resources/model-icons/ai2.svg"></li>
+					<li class="flex-center-left">Pythia, GPT-NeoX base models (~4,600)</li>
+				</ul>
+				<p>Converted once to ExecuTorch (int4, 1024 tokens) and checked against the original weights.</p>
+				<p>Estima: Hugging Face text generation models under 2B parameters (SmolLM2 is counted in the Llama architecture).</p>
+				<p>Converting needs RAM: ~4 bytes per parameter (about 1.5B parameters on 6 GB).</p>
+				<p>Not yet: GPT-2, LFM2 (don't export), Gemma 3, Llama 3.2 (gated, untested).</p>
+			</div>
+		<br>
 	
 		<br>
 		<p class="exclusion small-br exception-color">ToolChain doesn't support 32bit or older systems</p>
@@ -63,7 +79,7 @@
 		
 		<div class="inner-hero-padding">
 		<h3 class="flex-center">Documentation Page<span style="visibility: hidden;">.</span>
-			<a href="/Websites/AmieTC/docs-pages/docs-select/route-page.html">
+			<a href="docs-pages/docs-select/route-page.html">
 			<button class="flex-center">Redirect<img class="platform-icons" src="resources/platform-icons/redirect.svg"></img></button>
 		</a>
 		</h3>

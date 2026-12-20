@@ -118,7 +118,8 @@ button:hover{
     display: flex;
     align-items: center;
     text-align: center;
-    justify-content: left; 
+    justify-content: left;
+    gap: 0.3em; /* the icon apart from its text */
 }
 .platforms-container {
     background-color: var(--platform-color);
@@ -339,4 +340,8 @@ button:hover{
     display: block; 
     text-align: center;
     margin: auto; 
+}
+/* Docs pages: the content clears the fixed navigation when the window is too narrow for both, centered otherwise */
+.navbar-docs ~ .center-content {
+    margin-left: max(22em, calc((100% - 60em) / 2));
 }

@@ -318,15 +318,10 @@ sessions.cancelAll()                     // everything, encoders included; open 
 
 <p><code>sessionMod("name")</code> is a model to ask and nothing more, a snapshot of the head it has now: it can't train or change the model, writes nothing to its log, needs nothing else open and stays on that head through a fine-tune.</p>
 
-<pre><code>val m = sessionMod("dummy")             // goes when the run ends, or with m.close()
+<pre><code>val m by sessionMod("dummy")            // a delegate: goes when the run ends, or with m.close()
 log(m.predict("turn the lights on"))
-log("v${m.version}: ${m.labels}")
-
-val label = sessionMod("dummy") {       // for one block: the model's functions at hand, gone when it ends
-    log(scores("turn the lights on").toString())
-    predict("turn the lights on")        // what the call returns
-}
-log(label)</code></pre>
+log(m.scores("turn the lights on").toString())
+log("v${m.version}: ${m.labels}")</code></pre>
 
 <p>The Sessions tab lists it as a <em>Session model</em>, and over the sessions <strong>Scripts</strong>: what each script running holds and has used. More in <a href="sessions.md#ask-without-touching-the-model-sessionmod">Running sessions</a>.</p>
         </div>

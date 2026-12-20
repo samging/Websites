@@ -252,25 +252,42 @@ listOf("turn the lights on", "what's the weather", "hi").forEach { text ->
 
 <p>A template called in an <code>ortClosable</code> block belongs to that block, however deep the call is. It runs inside the block, so what it opens is the block's too, and when the block ends the template ends with it: first its input closes so it can finish, then, if it still goes on after its grace time, it is cancelled. Only then does the block close what was opened. A <code>template(...)</code> called inside that template belongs to the same block, and so does a <code>coroutineTemplate</code>. An <code>ortStatic</code> block inside keeps what it opens, as the innermost block decides. A delegate used again in a later block starts a new run.</p>
 
-<p>The names are optional for the first two: <code>ortClosable { }</code> and <code>ortStatic { }</code> go by <code>closable</code> and <code>static</code>. This is the starter <strong>Scope functions: ortClosable and ortStatic</strong> in the sandbox's Templates pane:</p>
+<p>The names are optional for the first two: <code>ortClosable { }</code> and <code>ortStatic { }</code> go by <code>closable</code> and <code>static</code>. Write a scope around a function's body, so each call lives as its scope says; a model a script only asks needs no block, <code>val m by sessionMod("name")</code> opens it. The starter <strong>Scope functions: ortClosable and ortStatic</strong> in the sandbox's Templates pane runs the same scopes:</p>
 
-<pre><code>// ortClosable frees what its block opens when the block ends,
+<pre><code>// A model to ask: a delegate, no block
+val m by sessionMod("dummy")
+log(m.predict("turn the lights on"))
+
+// ortClosable: what a call opens is closed when the call ends, however it ends
+fun labelOnce(text: String) = ortClosable("one time") { initMod("dummy").predict(text) }
+log(labelOnce("turn the lights on"))
+
+// ortStatic: kept across runs under its name, until ortScopes frees it or it is terminated
+fun search(text: String) = ortStatic("search") { initMod("dummy").predict(text) }
+log(search("what's the weather"))
+ortScopes.print().forEach { log(it) }
+log("freed ${ortScopes.free("search")} session(s)")
+
+// ortRequired: kept while an open model needs it (a group over it, say), freed by itself once none does
+fun recent(text: String) = ortRequired("recent") { initMod("dummy").predict(text) }
+
+// ortLimited: at most two under the name, the oldest closed when a third is opened
+fun echo(text: String) = ortLimited("pool", 2) { initMod("echo-1.0.jar").run(text) }
+
+// Closes what every scope keeps, so this script leaves nothing open
+log("freed ${ortScopes.freeAll()} more")</code></pre>
     </div>
     
     <div class="center-content inner-hero-padding">
     <h2>Ask without touching the model: sessionMod</h2>
     <p><code>initMod("name")</code> gives you the model's session, which is the model as it is: it moves to every new head and logs what it is asked. <code>sessionMod("name")</code> gives you a <strong>snapshot</strong>: the head and the labels the model has now, read together and kept in memory. It is a model to ask and nothing more, and works on its own, with nothing else open:</p>
 
-<pre><code>val m = sessionMod("dummy")                  // an object
+<pre><code>val m by sessionMod("dummy")                 // a delegate: goes when the run ends, or with m.close()
 log(m.predict("turn the lights on"))
+log(m.scores("turn the lights on").toString())
 log("v${m.version}, ${m.labels}")
 
-val same by sessionMod("dummy")              // the same thing, as a delegate
-
-val label = sessionMod("dummy") {            // for one block: its functions at hand, gone when the block ends
-    log(scores("turn the lights on").toString())
-    predict("turn the lights on")             // what the call returns
-}</code></pre>
+val same = sessionMod("dummy")               // the same snapshot, as an object</code></pre>
 
 <ul>
   <li><strong>It can't change the model.</strong> It has <code>predict</code>, <code>scores</code>, <code>predictions</code>, <code>run</code>, <code>answer</code>, <code>inference</code> and <code>getStatus</code>, then <code>name</code>, <code>version</code>, <code>labels</code> and <code>close</code>. It isn't an <code>InteractionModel</code>, so <code>m.fineTune(...)</code> doesn't compile and nothing that takes a model takes it.</li>

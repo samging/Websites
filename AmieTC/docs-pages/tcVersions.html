@@ -21,6 +21,16 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
+                      <img class="nav-icon" id="executorch-text-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> 
+                      <a href="#executorch-text">
+                      <button onclick="moveArrow('executorch-text-icon')" class="butt-restyle">
+                          ExecuTorch text models
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
                       <span> <img class="nav-icon" id="what-is-template-icon" src="../../AmieTC/resources/platform-icons/point-icon.svg"> </span>
                       <a href="#what-is-template">
                       <button onclick="moveArrow('what-is-template-icon')" class="butt-restyle">
@@ -195,6 +205,16 @@
     </div>
     
     <div class="center-content inner-hero-padding">
+    <h3 id="executorch-text">Text generation models on ExecuTorch</h3>
+    <ul>
+    <li><strong><code>initModOptim("name", from = "owner/repo")</code> runs a text model on ExecuTorch.</strong> A text model of <code>AMP/models/text/&lt;name&gt;</code> is exported once from the Hugging Face weights <code>from</code> names (AmieConversion's llm2pte: the KV cache inside the program, 1024 tokens, int4 linear layers on XNNPACK, int8 embeddings) and kept in <code>AMP/models/ptdPte/&lt;name&gt;</code>, never exported again while it is there. It answers as <code>initMod("name")</code> does, with the same tokenizer and chat format: qwen3-0.6b answers 60 tokens in 1.1 s on ExecuTorch, 2.6 s on ONNX Runtime.</li>
+    <li><strong>Checked once against the original.</strong> The program's logits are compared with the original weights' in float32. A broken program (another vocabulary, NaN, or logits under cosine 0.80) is removed and <code>initModOptim</code> opens the model on ONNX Runtime instead. One that works but answers less like the original (under cosine 0.95, or its next token outside the original's best 5; small models lose more to int4 weights) is kept and runs, with a warning each time it opens.</li>
+    <li><strong>Supported families.</strong> Tested and answering: Qwen2.5 (0.5B), Qwen3 (0.6B), SmolLM2 (135M, 360M), TinyLlama 1.1B, OLMo-2 1B and Pythia (a base model, it continues text). Roughly 65,000 Hugging Face models of these families have under 2B parameters (Qwen2.5 and Qwen3 ~38,000, the Llama architecture ~22,000 with SmolLM2 and TinyLlama, GPT-NeoX ~4,600, OLMo-2 ~500). ONNX models on ONNX Runtime (<code>initMod</code>): very roughly 5,000 answer, 7,000 with those that open only for the tensor API; the list to check is <code>amie/ONNX_MODELS.txt</code> in the repository. GPT-2 and LFM2 don't export; Gemma 3 and Llama 3.2 are gated and untested. The full list is <code>AmieConversion/llm2pte/SUPPORTED_MODELS.txt</code>.</li>
+    <li><strong>Converting needs RAM.</strong> The export and the check load the original weights in float32, about 4 bytes per parameter: OLMo-2 1B (1.48B) peaked at 5.0 GB, Qwen2.5 1.5B passed 6 GB. Running the converted program needs far less.</li>
+    </ul>
+    </div>
+
+    <div class="center-content inner-hero-padding">
     <h2 id="what-is-template">Next: projects of templates, and one name per command</h2>
    <ul>
   <li><strong><code>initMod("name", "aoti")</code>.</strong> A numeric-vector ONNX model (one float32 input, one float32 output) runs on the AOTInductor runtime of onnx2pt, the same <code>predict</code>, <code>answer</code> and <code>scores</code> as the ONNX Runtime session. <code>initMod("name", "ort")</code> is <code>initMod("name")</code>. Needs <code>AOTI_FFI_LIB</code>, <code>AOTI_PYTHON</code> and <code>AOTI_COMPILER_SCRIPT</code>; see <a href="aoti-runtime.md">The AOTI runtime</a>. amie now runs on JDK 25 with Kotlin 2.3.21, and <code>--enable-native-access</code> is set in the launcher.</li>
@@ -325,11 +345,12 @@
     <h2 id="template-closures">Templates end with the block that called them</h2>
     <p>A template called in an <code>ortClosable</code> block now ends when that block ends, and what it opened closes with it. Before, it went on running after the block, and its session stayed open. This holds at any depth, so a template called by a template ends too, and a delegate used again in a later block starts a new run.</p>
 
-<pre><code>ortClosable("one question") {
+<pre><code>fun ask(text: String) = ortClosable("one question") {
     val label by template("Function: label a text")
-    log(label("turn the lights on"))
+    label(text)
 }
-// The template has ended here, and its model session is closed</code></pre>
+log(ask("turn the lights on"))
+// The template has ended when ask returns, and its model session is closed</code></pre>
     </div> 
     
     <div class="center-content inner-hero-padding">
@@ -341,22 +362,26 @@
     
     <div class="center-content inner-hero-padding">
     <h2 id="function-closures">Scope functions</h2>
-    <p><code>ortClosable</code>, <code>ortStatic</code>, <code>ortTimed</code> and <code>ortLimited</code> take a block and decide how long what it opens stays open.</p>
+    <p><code>ortClosable</code>, <code>ortStatic</code>, <code>ortTimed</code> and <code>ortLimited</code> take a block and decide how long what it opens stays open. Write them around a function's body, so every call of the function lives as long as its scope says; a model a script only asks is opened by delegate, <code>val m by sessionMod("name")</code>, with no block around it.</p>
 
-<pre><code>// Closed when the block ends, however it ends: a one-time use
-val label = ortClosable("one time") {
-    initMod("dummy").predict("turn the lights on")
+<pre><code>// A model to ask: a delegate, no block. It goes when the run ends
+val m by sessionMod("dummy")
+log(m.predict("turn the lights on"))
+
+// A one-time function: what its call opens is closed when the call ends, however it ends
+fun labelOnce(text: String) = ortClosable("one time") {
+    initMod("dummy").predict(text)
 }
 
-// Stays open across runs, under a name you can free
-val search = ortStatic("search") { initMod("dummy") }
-log(search.predict("what's the weather"))
+// A function whose model stays open across runs, under a name you can free
+fun search(text: String) = ortStatic("search") { initMod("dummy").predict(text) }
+log(search("what's the weather"))
 
-// Stays while it is used: freed by itself once nothing has asked it for 40 seconds
-val recent = ortTimed("recent", 40) { initMod("dummy") }
+// A function whose model stays while it is used: freed by itself once nothing has asked it for 40 seconds
+fun recent(text: String) = ortTimed("recent", 40) { initMod("dummy").predict(text) }
 
-// At most three package instances under the name, the oldest closed when a fourth is opened
-val pool = ortLimited("pool", 3) { initMod("echo-1.0.jar") }
+// A function on at most three package instances, the oldest closed when a fourth is opened
+fun echo(text: String) = ortLimited("pool", 3) { initMod("echo-1.0.jar").run(text) }
 
 ortScopes.print().forEach { log(it) }     // what each scope holds
 ortScopes.free("search")                  // closes what search holds</code></pre>
@@ -374,14 +399,11 @@ ortScopes.free("search")                  // closes what search holds</code></pr
     <h3 id="session-mod">sessionMod</h3>
     <p><code>sessionMod("name")</code> is a model to ask and nothing more: a snapshot of the head it has now. It can't train or change the model, leaves no trace in its log, and stays on its head when the model is trained again. It was called <code>sharedModel</code> until now; a saved script that says so still runs, and the console says the new name.</p>
 
-<pre><code>val m = sessionMod("dummy")                  // an object
+<pre><code>val m by sessionMod("dummy")                 // a delegate: goes when the run ends, or with m.close()
 log(m.predict("turn the lights on"))
+log("v${m.version}: ${m.labels}")
 
-val same by sessionMod("dummy")              // the same thing, as a delegate
-
-val label = sessionMod("dummy") {            // for one block, gone when the block ends
-    predict("turn the lights on")
-}</code></pre>
+val same = sessionMod("dummy")               // the same snapshot, as an object</code></pre>
 
 <p>See <a href="sessions.md#ask-without-touching-the-model-sessionmod">Ask without touching the model</a>.</p>
     </div> 
@@ -456,6 +478,7 @@ Still open: web-ample #3 (static search)</code></pre>
 <script>
   const navElements = [
     "exporting-icon",
+    "executorch-text-icon",
     "what-is-template-icon",
     "encoders-decoders-icon",
     "moreover-icon",
