@@ -1,0 +1,307 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html" class="site-active">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="nav-group"><details><summary>Learn</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="library.html"><button class="butt-restyle">Overview</button></a></li>
+            <li class="start-content-zero space1"><a href="firstRun.html"><button class="butt-restyle">First run</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="firstRun-the-first-prediction.html"><button class="butt-restyle">The first prediction</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryAmieModels.html"><button class="butt-restyle">AmieModels</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryModels.html"><button class="butt-restyle">Asking a model</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryRuns.html"><button class="butt-restyle">Runs and sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="validModels.html"><button class="butt-restyle">Valid models</button></a></li>
+            <li class="start-content-zero space1"><a href="claudePrompt.html"><button class="butt-restyle">Build with Claude</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Examples</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="exampleSpring.html"><button class="butt-restyle">Spring Boot service</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleKtor.html"><button class="butt-restyle">Ktor server</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleBatch.html"><button class="butt-restyle">Batch job</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleTraining.html"><button class="butt-restyle">Training a model</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details open><summary>Library API</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="libraryApiConsole.html"><button class="butt-restyle">Console and models</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiSessions.html"><button class="butt-restyle">Sessions and errors</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiGroups.html"><button class="butt-restyle">Groups and envs</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiPackages.html"><button class="butt-restyle">Packages</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiTraining.html"><button class="butt-restyle">Data and training</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiBuilds.html"><button class="butt-restyle">Builds and versions</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMetrics.html"><button class="butt-restyle nav-current">Metrics</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryApiMetrics-0" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#ref-metrics">
+                      <button onclick="moveArrow('libraryApiMetrics-0')" class="butt-restyle">
+                          Metrics
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryApiMetrics-1" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#types-api-metrics">
+                      <button onclick="moveArrow('libraryApiMetrics-1')" class="butt-restyle">
+                          The types these calls hand you
+                      </button>
+                      </a>
+                  </li>
+                </div>
+            <li class="start-content-zero space1"><a href="libraryApiMore.html"><button class="butt-restyle">State, serving, templates, system</button></a></li>
+                </ul>
+            </details></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+
+    <div class="center-content inner-hero-padding" id="libraryApiMetrics-top">
+      <h1 id="page-api-metrics">API: metrics</h1>
+      <p>Calls of the interpreter's API, as the block of <code>AmieModels.run</code> and <code>AmieModels.script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="ref-metrics">
+    <h2 id="metrics">Metrics</h2>
+    <p class="group-intro">How good a built model is, read from its stored validation. <code>validateMetrics</code> prints it; <code>metricsChart</code>, <code>metricsHistory</code> and <code>confusionMatrix</code> draw it. <code>mistakes</code> and <code>suspects</code> list the rows worth a look, <code>calibrationChart</code> says how far the scores can be trusted, and <code>trainingCurves</code> shows the last training.</p>
+    <div class="entry">
+      <h4 class="entry-name" id="call-validatemetrics">validateMetrics</h4>
+      <p class="entry-sig"><code>validateMetrics(modelPath: Path, train: Path, test: Path)</code></p>
+      <p>Validates a model file on a train and a test file</p>
+      <p class="entry-sig"><code>validateMetrics(modelName: String, labels: List&lt;String&gt; = emptyList()): MetricsReport</code></p>
+      <p>Prints the last stored validation of AMP/models/intents/&lt;modelName&gt;; labels narrows the table</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-metricschart">metricsChart</h4>
+      <p class="entry-sig"><code>metricsChart(modelName: String, labels: List&lt;String&gt; = emptyList()): MetricsReport</code></p>
+      <p>Draws ASCII bar charts of the stored validation; labels narrows the chart</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-metricshistory">metricsHistory</h4>
+      <p class="entry-sig"><code>metricsHistory(modelName: String): MetricsReport</code></p>
+      <p>Draws an ASCII chart of accuracy and macro F1 across builds</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-confusionmatrix">confusionMatrix</h4>
+      <p class="entry-sig"><code>confusionMatrix(modelName: String): MetricsReport</code></p>
+      <p>Draws the confusion matrix of the stored validation as an ASCII grid</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-mistakes">mistakes</h4>
+      <p class="entry-sig"><code>mistakes(modelName: String): MetricsReport</code></p>
+      <p>The validation rows the last run got wrong, the surest first: label, answer, both scores and the text (only when the model keeps texts)</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-suspects">suspects</h4>
+      <p class="entry-sig"><code>suspects(modelName: String): MetricsReport</code></p>
+      <p>The training rows whose label the heads that didn&#x27;t see them doubt, found by a build with buildOptions(folds = 5)</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-calibrationchart">calibrationChart</h4>
+      <p class="entry-sig"><code>calibrationChart(modelName: String): MetricsReport</code></p>
+      <p>How far the scores can be trusted: how often each score bin was right, the calibration error and what a score gate keeps</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-trainingcurves">trainingCurves</h4>
+      <p class="entry-sig"><code>trainingCurves(modelName: String): MetricsReport</code></p>
+      <p>Loss and accuracy by epoch of the chosen head of the last build, or of the last fine-tune</p>
+    </div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="types-api-metrics">
+    <h2 id="the-types-these-calls-hand-you">The types these calls hand you</h2>
+    <p class="group-intro">What the calls above return and take, member by member.</p>
+    <h3 id="type-metricsreport">MetricsReport <span class="type-kind">class</span></h3>
+    <p>How good a model you built is, read from its stored validation: what <code>validateMetrics</code>, <code>metricsChart</code>, <code>mistakes</code> and the other metrics calls give you. Read <code>accuracy</code> and <code>macroF1</code>, a label's <code>precision</code>, <code>recall</code> and <code>f1</code>, or <code>print()</code> it as tables.</p>
+    <p class="field"><code>val modelName: String</code> The model the report is about.</p>
+    <p class="field"><code>val runs: List&lt;MetricsRun&gt;</code> Every stored validation of the model, one per build, fine-tune or calibration, oldest first.</p>
+    <p class="field"><code>val run: MetricsRun?</code> The last stored validation; null when the model was never validated.</p>
+    <p class="field"><code>val accuracy: Double?</code> The share of validation rows answered right.</p>
+    <p class="field"><code>val macroF1: Double?</code> The F1 of every label averaged, each label counting the same however many rows it has.</p>
+    <p class="field"><code>val accuracyRange: ScoreRange?</code> The range the accuracy would likely fall in on other rows like these (a confidence interval).</p>
+    <p class="field"><code>val macroF1Range: ScoreRange?</code> The same range for macro F1.</p>
+    <div class="entry">
+      <h4 class="entry-name">asked</h4>
+      <p class="entry-sig"><code>fun asked(): MetricsReport</code></p>
+      <p>This report as a script asked for it: its tables and charts are lines of the script's output</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">precision</h4>
+      <p class="entry-sig"><code>fun precision(label: String): Double?</code></p>
+      <p>The label's precision in the last validation: of the rows the model gave it, the share that had it. Null for a label it doesn't know.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">recall</h4>
+      <p class="entry-sig"><code>fun recall(label: String): Double?</code></p>
+      <p>The label's recall: of the rows that had it, the share the model found.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">f1</h4>
+      <p class="entry-sig"><code>fun f1(label: String): Double?</code></p>
+      <p>The label's F1, precision and recall in one figure.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">print</h4>
+      <p class="entry-sig"><code>fun print(labels: List&lt;String&gt; = emptyList()): MetricsReport</code></p>
+      <p>Prints the validation as tables, narrowed to the labels given, and returns the report.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">chart</h4>
+      <p class="entry-sig"><code>fun chart(labels: List&lt;String&gt; = emptyList()): MetricsReport</code></p>
+      <p>Bar chart of the last validation: accuracy, macro F1 and the F1 of every label (or the chosen ones)</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">history</h4>
+      <p class="entry-sig"><code>fun history(): MetricsReport</code></p>
+      <p>Line chart of accuracy and macro F1 over every build of the model</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">confusion</h4>
+      <p class="entry-sig"><code>fun confusion(): MetricsReport</code></p>
+      <p>The last validation's confusion matrix: truth in rows, prediction in columns</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">mistakes</h4>
+      <p class="entry-sig"><code>fun mistakes(): MetricsReport</code></p>
+      <p>The validation rows the last run got wrong, the surest mistakes first: the row's label, the answer, both scores and the text</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">suspects</h4>
+      <p class="entry-sig"><code>fun suspects(): MetricsReport</code></p>
+      <p>The training rows whose label the heads that did not see them doubt (a build with folds), the widest doubts first</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">calibration</h4>
+      <p class="entry-sig"><code>fun calibration(): MetricsReport</code></p>
+      <p>How far the last run's scores can be trusted: how often each score bin was right, the calibration error, and what a score gate keeps</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">curves</h4>
+      <p class="entry-sig"><code>fun curves(): MetricsReport</code></p>
+      <p>Loss and accuracy by epoch: the chosen head of the last build (every other head in a line), or the last fine-tune</p>
+    </div>
+    <h3 id="type-metricsrun">MetricsRun <span class="type-kind">data class</span></h3>
+    <p>One stored validation: a build, fine-tune or calibration, with its scores per label, its confusion matrix and what it warned about. <code>report.run</code> is the last one, <code>report.runs</code> all of them.</p>
+    <p class="field"><code>val createdAt: String</code> When the validation ran.</p>
+    <p class="field"><code>val samples: Int</code> The rows the build had.</p>
+    <p class="field"><code>val trainSize: Int</code> The rows it trained on.</p>
+    <p class="field"><code>val validationSize: Int</code> The rows it validated on.</p>
+    <p class="field"><code>val accuracy: Double</code> The share of validation rows answered right.</p>
+    <p class="field"><code>val macroF1: Double</code> The F1 of every label averaged.</p>
+    <p class="field"><code>val labels: Map&lt;String, LabelMetrics&gt;</code> Precision, recall, F1 and support of each label.</p>
+    <p class="field"><code>val confusion: List&lt;List&lt;Int&gt;&gt;</code> The confusion matrix: row = the label a row had, column = the answer, in the labels' order.</p>
+    <p class="field"><code>val warnings: List&lt;String&gt;</code> What the build warned about: few rows, unbalanced labels, a weak label.</p>
+    <p class="field"><code>val validation: String</code> What it was validated on: a held-out share of the data, or the test file relate gave.</p>
+    <p class="field"><code>val candidates: List&lt;CandidateResult&gt;</code> Each head the build compared, with its scores and whether it was chosen.</p>
+    <p class="field"><code>val preprocessing: List&lt;String&gt;</code> What the preprocessor did to the data before training.</p>
+    <p class="field"><code>val kind: String?</code> What made this run: build, fine-tune or calibration.</p>
+    <p class="field"><code>val version: Int?</code> The model's version this run made.</p>
+    <p class="field"><code>val analysis: RunAnalysis?</code> Calibration, mistakes, suspects and the training curve of this run.</p>
+    <p class="field"><code>val baseline: Baseline?</code> The scores of the version before, to compare against.</p>
+    <p class="field"><code>val note: String?</code> A note written with the run.</p>
+    <p class="field"><code>val accuracyRange: ScoreRange?</code> The likely range of the accuracy on other rows like these.</p>
+    <p class="field"><code>val macroF1Range: ScoreRange?</code> The likely range of macro F1.</p>
+    <p class="field"><code>val leakage: Leakage?</code> Whether validation rows repeat training rows, which makes the scores look better than they are.</p>
+    <h3 id="type-labelmetrics">LabelMetrics <span class="type-kind">data class</span></h3>
+    <p>How one label did: precision, recall, F1 and how many rows had it.</p>
+    <p class="field"><code>val precision: Double</code> Of the rows the model gave this label, the share that had it.</p>
+    <p class="field"><code>val recall: Double</code> Of the rows that had this label, the share the model found.</p>
+    <p class="field"><code>val f1: Double</code> Precision and recall in one figure.</p>
+    <p class="field"><code>val support: Int</code> How many validation rows had the label.</p>
+    <h3 id="type-scorerange">ScoreRange <span class="type-kind">data class</span></h3>
+    <p>Where a score would likely fall on other rows like these (a 95% interval). A narrow range means the score can be trusted.</p>
+    <p class="field"><code>val low: Double</code> The range's low end.</p>
+    <p class="field"><code>val high: Double</code> The range's high end.</p>
+    <p class="field"><code>val spread: Boolean</code> Whether it tells anything: when every resample scores the same (every row right, or every row wrong) the resamples can't say how far the score holds, so it is shown as no range at all</p>
+    <h3 id="type-runanalysis">RunAnalysis <span class="type-kind">data class</span></h3>
+    <p>What a validation says beyond its scores: how far the scores can be trusted, which rows the model got wrong, which training rows look mislabeled.</p>
+    <p class="field"><code>val ece: Double?</code> The calibration error: how far the scores are, on average, from how often the model is right.</p>
+    <p class="field"><code>val reliability: List&lt;ReliabilityBin&gt;</code> The scores in bins, each with how often the model was right in it.</p>
+    <p class="field"><code>val selective: List&lt;SelectivePoint&gt;</code> What a score gate keeps: for each threshold, the share of rows answered and their accuracy.</p>
+    <p class="field"><code>val mistakes: List&lt;Mistake&gt;</code> The validation rows answered wrongly, the surest first.</p>
+    <p class="field"><code>val suspects: List&lt;Suspect&gt;</code> The training rows whose label the model doubts.</p>
+    <p class="field"><code>val temperature: Double?</code> The temperature calibration fitted; null when none was.</p>
+    <p class="field"><code>val eceBefore: Double?</code> The calibration error before calibrating.</p>
+    <p class="field"><code>val curve: List&lt;CurvePoint&gt;</code> Loss and accuracy by epoch.</p>
+    <h3 id="type-baseline">Baseline <span class="type-kind">data class</span></h3>
+    <p>The scores of the version before a fine-tune or calibration, on the same rows, to compare against.</p>
+    <p class="field"><code>val version: Int?</code> The version compared against.</p>
+    <p class="field"><code>val accuracy: Double</code> Its accuracy.</p>
+    <p class="field"><code>val macroF1: Double</code> Its macro F1.</p>
+    <p class="field"><code>val perLabelF1: Map&lt;String, Double&gt;</code> Its F1 by label.</p>
+    <p class="field"><code>val ece: Double?</code> Its calibration error.</p>
+    <h3 id="type-reliabilitybin">ReliabilityBin <span class="type-kind">data class</span></h3>
+    <p>One band of scores (say 0.8 to 0.9) with how often the answers in it were right.</p>
+    <p class="field"><code>val from: Double</code> The bin's lowest score.</p>
+    <p class="field"><code>val to: Double</code> Its highest score.</p>
+    <p class="field"><code>val count: Int</code> How many answers fell in it.</p>
+    <p class="field"><code>val confidence: Double</code> Their average score.</p>
+    <p class="field"><code>val accuracy: Double</code> How often they were right.</p>
+    <h3 id="type-selectivepoint">SelectivePoint <span class="type-kind">data class</span></h3>
+    <p>What a score gate would do: answering only above this score keeps this share of rows, with this accuracy.</p>
+    <p class="field"><code>val threshold: Double</code> The score gate.</p>
+    <p class="field"><code>val coverage: Double</code> The share of rows scored at or above it.</p>
+    <p class="field"><code>val accuracy: Double</code> Their accuracy.</p>
+    <p class="field"><code>val kept: Int</code> How many rows that is.</p>
+    <h3 id="type-mistake">Mistake <span class="type-kind">data class</span></h3>
+    <p>A validation row the model answered wrongly, with both scores.</p>
+    <p class="field"><code>val text: String?</code> The row's text; null when the model doesn't keep texts.</p>
+    <p class="field"><code>val label: String</code> The label the row has.</p>
+    <p class="field"><code>val answered: String</code> What the model answered.</p>
+    <p class="field"><code>val score: Double</code> The answer's score.</p>
+    <p class="field"><code>val labelScore: Double</code> The score it gave the right label.</p>
+    <h3 id="type-suspect">Suspect <span class="type-kind">data class</span></h3>
+    <p>A training row whose label looks wrong to the model.</p>
+    <p class="field"><code>val text: String?</code> The row's text; null when the model doesn't keep texts.</p>
+    <p class="field"><code>val label: String</code> The label the row has.</p>
+    <p class="field"><code>val suggested: String</code> The label the heads that didn't see it would give.</p>
+    <p class="field"><code>val score: Double</code> Their score for it.</p>
+    <p class="field"><code>val labelScore: Double</code> Their score for the row's own label.</p>
+    <h3 id="type-leakage">Leakage <span class="type-kind">data class</span></h3>
+    <p>Whether the rows a model was scored on repeat rows it learned from, which makes its scores look better than they are.</p>
+    <p class="field"><code>val checked: Int</code> How many validation rows were checked.</p>
+    <p class="field"><code>val exact: Int</code> How many repeat a training row exactly.</p>
+    <p class="field"><code>val near: Int</code> How many nearly repeat one.</p>
+    <p class="field"><code>val pairs: List&lt;RepeatedRow&gt;</code> The repeating rows with the training row each repeats.</p>
+    <p class="field"><code>val warning: String?</code> The warning to show; null when there is nothing to warn about.</p>
+    <p class="field"><code>val repeated: Int</code> exact and near together.</p>
+    <h3 id="type-repeatedrow">RepeatedRow <span class="type-kind">data class</span></h3>
+    <p>A scored row and the training row it repeats.</p>
+    <p class="field"><code>val text: String</code> The validation row.</p>
+    <p class="field"><code>val training: String</code> The training row it repeats.</p>
+    <p class="field"><code>val similarity: Double?</code> How alike they are, 1 for the same text; null for an exact repeat.</p>
+    </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="libraryApiBuilds.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">API: builds and versions</span></a>
+      <a class="pager-next" href="libraryApiMore.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">API: state, serving, templates, system</span></a>
+    </div>
+
+    </div>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>
+
+</body>

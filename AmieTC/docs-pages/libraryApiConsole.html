@@ -1,0 +1,295 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html" class="site-active">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="nav-group"><details><summary>Learn</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="library.html"><button class="butt-restyle">Overview</button></a></li>
+            <li class="start-content-zero space1"><a href="firstRun.html"><button class="butt-restyle">First run</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="firstRun-the-first-prediction.html"><button class="butt-restyle">The first prediction</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryAmieModels.html"><button class="butt-restyle">AmieModels</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryModels.html"><button class="butt-restyle">Asking a model</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryRuns.html"><button class="butt-restyle">Runs and sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="validModels.html"><button class="butt-restyle">Valid models</button></a></li>
+            <li class="start-content-zero space1"><a href="claudePrompt.html"><button class="butt-restyle">Build with Claude</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Examples</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="exampleSpring.html"><button class="butt-restyle">Spring Boot service</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleKtor.html"><button class="butt-restyle">Ktor server</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleBatch.html"><button class="butt-restyle">Batch job</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleTraining.html"><button class="butt-restyle">Training a model</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details open><summary>Library API</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="libraryApiConsole.html"><button class="butt-restyle nav-current">Console and models</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryApiConsole-0" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#ref-the-console">
+                      <button onclick="moveArrow('libraryApiConsole-0')" class="butt-restyle">
+                          The console
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryApiConsole-1" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#ref-models">
+                      <button onclick="moveArrow('libraryApiConsole-1')" class="butt-restyle">
+                          Models
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryApiConsole-2" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#ref-hugging-face">
+                      <button onclick="moveArrow('libraryApiConsole-2')" class="butt-restyle">
+                          Hugging Face
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryApiConsole-3" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#types-api-console-and-models">
+                      <button onclick="moveArrow('libraryApiConsole-3')" class="butt-restyle">
+                          The types these calls hand you
+                      </button>
+                      </a>
+                  </li>
+                </div>
+            <li class="start-content-zero space1"><a href="libraryApiSessions.html"><button class="butt-restyle">Sessions and errors</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiGroups.html"><button class="butt-restyle">Groups and envs</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiPackages.html"><button class="butt-restyle">Packages</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiTraining.html"><button class="butt-restyle">Data and training</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiBuilds.html"><button class="butt-restyle">Builds and versions</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMetrics.html"><button class="butt-restyle">Metrics</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMore.html"><button class="butt-restyle">State, serving, templates, system</button></a></li>
+                </ul>
+            </details></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+
+    <div class="center-content inner-hero-padding" id="libraryApiConsole-top">
+      <h1 id="page-api-console-and-models">API: console and models</h1>
+      <span id="reference-redirect"></span><p>Every call of the interpreter's API, as the block of <code>AmieModels.run</code> and <code>AmieModels.script()</code> have it. The signatures are Kotlin's: <code>= …</code> is a default value, which Java must pass itself. <code>T</code> is what a block returns, and <code>() -&gt; T</code> a block, a lambda in Java too. The descriptions are the interpreter's own, the ones <code>:api</code> at the prompt shows.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="ref-the-console">
+    <h2 id="the-console">The console</h2>
+    <p class="group-intro">What a program prints and reads. <code>log</code> writes a line at a level, and <code>info</code>, <code>error</code> and <code>data</code> are the same at one level each. <code>output</code> and <code>input</code> are how a template and <code>main.kts</code> pass lines to each other. <code>logInfo</code> lays out a data file. In a program these lines go to amie's console: <code>AmieModels.onLog</code> hands them to you.</p>
+    <div class="entry">
+      <h4 class="entry-name" id="call-log">log</h4>
+      <p class="entry-sig"><code>log(message: String, level: LogLevel = LogLevel.INFO)</code></p>
+      <p>Prints a line in the console at the given level</p>
+      <p class="entry-sig"><code>log(message: Any?, level: LogLevel = LogLevel.INFO)</code></p>
+      <p>Prints any value in the console at the given level: a list or an array one element a line (log(pkg.run(&quot;x&quot;)) prints every answer), a map key: value</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-info">info</h4>
+      <p class="entry-sig"><code>info(message: String)</code></p>
+      <p>Prints an info line in the console</p>
+      <p class="entry-sig"><code>info(message: Any?)</code></p>
+      <p>Prints any value as info lines, a list one element a line</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-error">error</h4>
+      <p class="entry-sig"><code>error(message: String)</code></p>
+      <p>Prints an error line in the console</p>
+      <p class="entry-sig"><code>error(message: Any?)</code></p>
+      <p>Prints any value as error lines, a list one element a line</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-data">data</h4>
+      <p class="entry-sig"><code>data(message: String)</code></p>
+      <p>Prints a data line in the console</p>
+      <p class="entry-sig"><code>data(message: Any?)</code></p>
+      <p>Prints any value as data lines, a list one element a line</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-output">output</h4>
+      <p class="entry-sig"><code>output(text: String)</code></p>
+      <p>In a template: its next answer to job.receive() in main.kts; a foreground run logs the text</p>
+      <p class="entry-sig"><code>output(value: Any?)</code></p>
+      <p>The same for any value, as its text: a list one element a line</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-input">input</h4>
+      <p class="entry-sig"><code>input(): String?</code></p>
+      <p>The next line, waiting for one; null once input is closed. In main.kts a line typed in the console, or of standard input in an exported bundle; in a template the next line main.kts gave it</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-loginfo">logInfo</h4>
+      <p class="entry-sig"><code>logInfo(source: DataSource?)</code></p>
+      <p>Logs a data file as pandas&#x27; df.info() lays it out: logInfo(source(&quot;x.csv&quot;)), the same as log(source(&quot;x.csv&quot;))</p>
+    </div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="ref-models">
+    <h2 id="models">Models</h2>
+    <p class="group-intro">Opening a model and asking it. <code>initMod</code> is the call you will use most: it opens a model by its name, whether you built it, imported it from the Hub, or it is a package jar or a path. <code>initModOptim</code> opens the same model on ExecuTorch when it can, which is faster for text generation. <code>sessionMod</code> asks a model without holding a session of it. <code>importModel</code> opens a model file by its path, <code>convertMod</code> converts one by hand, and <code>hasModel</code> says whether a name is taken before you build.</p>
+    <div class="entry">
+      <h4 class="entry-name" id="call-initmod">initMod</h4>
+      <p class="entry-sig"><code>initMod(): InteractionModel</code></p>
+      <p>Opens the default interaction model</p>
+      <p class="entry-sig"><code>initMod(modelName: String): InteractionModel</code></p>
+      <p>The session of the module modelBuilder exported to AMP/models/intents/&lt;modelName&gt;: the one already open on it, else a new one; one that lacks something it needs is refused, naming it. A new instance of a package jar when the name ends in .jar (local, else fetched from the Amie server or the GitHub repositories of AMP/github.json; &quot;github:owner/repo/x.jar[@ref]&quot; takes it from that repository). A fetched jar is kept only when it has a package class. A model: .predict(text) is the label, .scores(text) every label with its score, .run(text) the raw label:score lines. A package: .run(text) is every answer of its run(text), .answer(text) the first, null when none. After those, a model of AMP/models/&lt;type&gt;/&lt;name&gt; (a Hugging Face repo or a folder copied in) or a model by its path (&quot;/path/model.pt&quot;), as importModel opens it: ONNX, TorchScript or a TensorFlow SavedModel, text in with its tokenizer.json, labels from its config.json, tensors through .inputs, .outputs and .run(floatArrayOf(…)). A folder of several formats opens its ONNX, else the format its source.json names, else the first that runs here. What convertMod wrote that is no .pte runs too: an .mlpackage on CoreML (macOS), an AOTInductor .pt2 on libtorch</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-initmodoptim">initModOptim</h4>
+      <p class="entry-sig"><code>initModOptim(modelName: String, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128, from: String? = null): InteractionModel</code></p>
+      <p>The model on ExecuTorch when it can be: AmieConversion digests it (ONNX IR and opset, inputs, outputs, operators), its rules plan the route, and it is converted (ONNX -&gt; .pt2 -&gt; .pte + .ptd, a .pt2 -&gt; .pte + .ptd, a .pte as it is; kept in AMP/models/ptdPte/&lt;name&gt; and converted again only when its source really changed) or, for ONNX they rule out, opened on ONNX Runtime as initMod does, saying why. The first open checks it against its source and as initMod checks hers. It answers as initMod&#x27;s models do, text in with its tokenizer; its shapes are fixed by the conversion (inputShape for the first input, else batch 1 and sequenceLength tokens). backend &quot;xnnpack&quot; or &quot;portable&quot;, dtype &quot;float32&quot;, &quot;float16&quot; or &quot;bfloat16&quot;</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-convertmod">convertMod</h4>
+      <p class="entry-sig"><code>convertMod(what: String, to: String, output: String? = null, inputShape: LongArray? = null, backend: String = &quot;xnnpack&quot;, dtype: String = &quot;float32&quot;, sequenceLength: Int = 128): ConvertedModel</code></p>
+      <p>A model converted by hand with AmieConversion to &quot;pt2&quot; (ExportedProgram), &quot;pte&quot; (ExecuTorch + .ptd), &quot;mlpackage&quot; (CoreML) or &quot;aoti&quot; (AOTInductor), written to output (a file or folder) or kept in AMP/models/&lt;type&gt;/&lt;name&gt; (converted again only when its source really changed, every change in AMP/models/changes.log), and checked: .path, .files</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-hasmodel">hasModel</h4>
+      <p class="entry-sig"><code>hasModel(modelName: String): Boolean</code></p>
+      <p>Whether AMP has a model of that name, built or a text model: if (!hasModel(&quot;x&quot;)) modelBuilder(&quot;x&quot;, data)</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-sessionmod">sessionMod</h4>
+      <p class="entry-sig"><code>sessionMod(modelName: String): SessionMod</code></p>
+      <p>A model to ask and nothing more: a snapshot of the head it has now. .predict(text), .scores(text), .run(text), .answer(text), .predictions(text), .version, .labels. It trains nothing, changes nothing, needs no session of the model and stays on its head when the model is trained again; it goes when the run ends, or with .close(). val m by sessionMod(&quot;name&quot;) works too</p>
+      <p class="entry-sig"><code>sessionMod(modelName: String, block: SessionMod.() -&gt; T): T</code></p>
+      <p>The same for one block, the model&#x27;s functions at hand: sessionMod(&quot;name&quot;) { predict(&quot;text&quot;) }. It goes when the block ends; returns the block&#x27;s value</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-importmodel">importModel</h4>
+      <p class="entry-sig"><code>importModel(path: Path): InteractionModel?</code></p>
+      <p>Any model by its path with initMod&#x27;s interface: an .onnx file, a TorchScript file (.pt, .pth, .torchscript), a TensorFlow SavedModel folder, or a folder holding one such as a Hugging Face repo. Text in when a tokenizer.json is next to it, labels from its config.json, tensors through .inputs, .outputs, .run(floatArrayOf(…)), .run(longArrayOf(…)) and .run(mapOf(&quot;name&quot; to values)). PyTorch&#x27;s and TensorFlow&#x27;s natives are downloaded on first use. TFLite, frozen graphs and weights alone are refused with what would work: an error line and null</p>
+      <p class="entry-sig"><code>importModel(path: String): InteractionModel?</code></p>
+      <p>Any model by its path with initMod&#x27;s interface: ONNX, TorchScript, a TensorFlow SavedModel or a folder holding one; an error line and null when it can&#x27;t be opened</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-importmodelonnx">importModelOnnx</h4>
+      <p class="entry-sig"><code>importModelOnnx(it: Path): InteractionModel?</code></p>
+      <p>A fixed ONNX model with initMod&#x27;s interface; its session is managed by sessions</p>
+      <p class="entry-sig"><code>importModelOnnx(path: String): InteractionModel?</code></p>
+      <p>A fixed ONNX model with initMod&#x27;s interface, by file path</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-initamie">initAmie</h4>
+      <p class="entry-sig"><code>initAmie(text: String): List&lt;String&gt;</code></p>
+      <p>Named entities with the bundled BERT NER model: one tag per token (O, B-PER, I-ORG…), printed and returned; a one-off call, initMod() keeps the model open</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-forwardcontext">forwardContext</h4>
+      <p class="entry-sig"><code>forwardContext(text: String, tokens: (LongArray) -&gt; Unit = {}): Array&lt;Array&lt;FloatArray&gt;&gt;?</code></p>
+      <p>Runs text through the context model; tokens receives the input ids, returns last_hidden_state</p>
+    </div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="ref-hugging-face">
+    <h2 id="hugging-face">Hugging Face</h2>
+    <p class="group-intro">Getting models from the Hub. <code>huggingFace.search</code> finds the repos that <code>initMod</code> can open; <code>huggingFace("owner/repo")</code> downloads one into the AMP folder once and returns the name to open it by. A gated or private repo needs <a href="hfToken.html">HF_TOKEN</a>.</p>
+    <div class="entry">
+      <h4 class="entry-name" id="call-huggingface">huggingFace</h4>
+      <p class="entry-sig"><code>huggingFace(repo: String, name: String = &quot;&quot;): String</code></p>
+      <p>A model of the Hugging Face Hub as AMP/models/&lt;type&gt;/&lt;name&gt;, by its repo id (owner/name) or huggingface.co address; returns the name, so initMod(huggingFace(&quot;owner/repo&quot;)) opens it. The first call downloads the file the Models page would pick (a plain model.onnx when there is one) with its config and tokenizer files; later calls find the folder and ask nothing. name is the folder&#x27;s name, blank for the repo&#x27;s last part; a private or gated repo needs HF_TOKEN in the app&#x27;s environment</p>
+      <p class="entry-sig"><code>huggingFace: HuggingFaceScript</code></p>
+      <p>The Hugging Face Hub searched for models initMod opens: huggingFace.search(&quot;bert&quot;, format = &quot;onnx&quot;) the repo ids, the most downloaded first, each printed with its task, downloads and formats; format is onnx, torchscript, tensorflow, tflite or all (the default), limit how many (20), task a Hugging Face task such as text-to-speech or text-classification (or a word for it: tts, ner, embeddings) or any (the default). An id goes on to huggingFace(&quot;…&quot;)</p>
+    </div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="types-api-console-and-models">
+    <h2 id="the-types-these-calls-hand-you">The types these calls hand you</h2>
+    <p class="group-intro">What the calls above return and take, member by member.</p>
+    <h3 id="type-loglevel">LogLevel <span class="type-kind">enum</span></h3>
+    <p>The level of a line you write with <code>log(message, level)</code>.</p>
+    <p>Its values: <code>INFO</code>, <code>ERROR</code>, <code>DATA</code>, <code>INTERNAL</code>.</p>
+    <div class="entry">
+      <h4 class="entry-name">INFO</h4>
+      <p>An ordinary line.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">ERROR</h4>
+      <p>An error line.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">DATA</h4>
+      <p>A line of data, such as a table.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">INTERNAL</h4>
+      <p>amie's own lines, shown with -v.</p>
+    </div>
+    <h3 id="type-sessionmod">SessionMod <span class="type-kind">class</span></h3>
+    <p>A read-only snapshot of a model you trained, as <code>sessionMod("name")</code> gives it: it answers like the model but cannot train or change it, and keeps answering from the same version while the model is fine-tuned. Close it, or hold it with <code>val m by sessionMod("name")</code> in Kotlin and it closes when the run ends.</p>
+    <p class="field"><code>val name: String</code> The model's name.</p>
+    <p class="field"><code>val version: Int</code> The number of the head it answers with, which stays what it was when it was taken</p>
+    <p class="field"><code>val labels: List&lt;String&gt;</code> The labels it answers with, in its head's order.</p>
+    <div class="entry">
+      <h4 class="entry-name">getValue</h4>
+      <p class="entry-sig"><code>fun getValue(thisRef: Any?, property: KProperty&lt;*&gt;): SessionMod</code></p>
+      <p>What lets val m by sessionMod("name") hold it as a Kotlin delegate.</p>
+    </div>
+    <h3 id="type-convertedmodel">ConvertedModel <span class="type-kind">data class</span></h3>
+    <p>What <code>convertMod</code> wrote: the converted model's file, every file that belongs with it and how it was checked against the original. Open the result with <code>initMod(converted.path)</code>.</p>
+    <p class="field"><code>val file: File</code> The model file written.</p>
+    <p class="field"><code>val format: ModelFile</code> Its format.</p>
+    <p class="field"><code>val files: List&lt;File&gt;</code> Every file of it: a .pte and its .ptd, say.</p>
+    <p class="field"><code>val checks: List&lt;String&gt;</code> How it was checked against the original.</p>
+    <p class="field"><code>val path: String</code> The model file's path.</p>
+    <h3 id="type-modelfile">ModelFile <span class="type-kind">enum</span></h3>
+    <p>The model file formats <code>convertMod</code> converts between, and which runtime opens each.</p>
+    <p>Its values: <code>ONNX</code>, <code>PROGRAM</code>, <code>PTE</code>, <code>COREML</code>, <code>AOTI</code>.</p>
+    <p class="field"><code>val word: String</code> As convertMod's <code>to</code> and the messages name it</p>
+    <p class="field"><code>val extension: String</code> The extension of the file written</p>
+    <p class="field"><code>val aliases: Set&lt;String&gt;</code> What else convertMod's <code>to</code> takes for it</p>
+    <p class="field"><code>val label: String</code> Its name in messages, such as "an ExportedProgram (.pt2)".</p>
+    <p class="field"><code>val kind: ModelKind</code> The kind modelrt knows it as</p>
+    <p class="field"><code>val target: Target?</code> The target modelrt's plan has for it; null for ONNX, which nothing converts to</p>
+    <p class="field"><code>val opens: Boolean</code> Whether initModOptim takes a model given as this file: converted to a .pte on the way, or a .pte as it is</p>
+    <p class="field"><code>val runsOnInitMod: Boolean</code> Whether initMod runs this file as it is: the converted formats that are no .pte</p>
+    <h3 id="type-huggingfacescript">HuggingFaceScript <span class="type-kind">class</span></h3>
+    <p><code>huggingFace</code> in a run, for searching the Hub: <code>huggingFace.search("bert")</code> lists models you could import, and <code>format = "supported"</code> only the ones amie can open. Importing is <code>huggingFace("owner/repo", "name")</code>.</p>
+    <div class="entry">
+      <h4 class="entry-name">search</h4>
+      <p class="entry-sig"><code>fun search(text: String = "", format: String = "all", limit: Int = 20, task: String = "any", size: String? = null): List&lt;String&gt;</code></p>
+      <p>The repo ids of up to <code>limit</code> models matching <code>text</code>, the most downloaded first, in <code>format</code>: all, the default, for every type of model; supported for only those initMod runs; or one format, onnx, torchscript, tensorflow, tflite, or safetensors, pytorch-weights, gguf, keras, which initMod does not run yet and of <code>task</code> (the Hub's pipeline tag, such as text-to-speech or text-classification, a word for it such as tts or ner, or any, the default); each found one is printed with its task, downloads and formats. Blank <code>text</code> lists the most downloaded of the format and task. Pass an id to huggingFace("…") to bring it in</p>
+    </div>
+    </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="exampleTraining.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Example: training a model</span></a>
+      <a class="pager-next" href="libraryApiSessions.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">API: sessions and errors</span></a>
+    </div>
+
+    </div>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>
+
+</body>

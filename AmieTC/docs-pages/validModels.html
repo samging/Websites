@@ -1,0 +1,417 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html" class="site-active">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="nav-group"><details open><summary>Learn</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="library.html"><button class="butt-restyle">Overview</button></a></li>
+            <li class="start-content-zero space1"><a href="firstRun.html"><button class="butt-restyle">First run</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="firstRun-the-first-prediction.html"><button class="butt-restyle">The first prediction</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryAmieModels.html"><button class="butt-restyle">AmieModels</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryModels.html"><button class="butt-restyle">Asking a model</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryRuns.html"><button class="butt-restyle">Runs and sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="validModels.html"><button class="butt-restyle nav-current">Valid models</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="textgen-redirect-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#textgen-redirect">
+                      <button onclick="moveArrow('textgen-redirect-icon')" class="butt-restyle">
+                          Text generation (initModOptim)
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="onnx-redirect-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#onnx-redirect">
+                      <button onclick="moveArrow('onnx-redirect-icon')" class="butt-restyle">
+                          ONNX (initMod)
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="text-encoders-redirect-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#text-encoders-redirect">
+                      <button onclick="moveArrow('text-encoders-redirect-icon')" class="butt-restyle">
+                          Text encoders (76)
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="encoder-and-decoder-pairs-redirect-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#encoder-and-decoder-pairs-redirect">
+                      <button onclick="moveArrow('encoder-and-decoder-pairs-redirect-icon')" class="butt-restyle">
+                          Encoder and decoder pairs (34)
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="tensor-models-redirect-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#tensor-models-redirect">
+                      <button onclick="moveArrow('tensor-models-redirect-icon')" class="butt-restyle">
+                          Tensor models (42)
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="speech-8-redirect-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#speech-8-redirect">
+                      <button onclick="moveArrow('speech-8-redirect-icon')" class="butt-restyle">
+                          Speech (8) (8)
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="decoder-only-text-generation-redirect-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#decoder-only-text-generation-redirect">
+                      <button onclick="moveArrow('decoder-only-text-generation-redirect-icon')" class="butt-restyle">
+                          Decoder-only text generation (15)
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="onnx-runtime-genai-builds-redirect-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#onnx-runtime-genai-builds-redirect">
+                      <button onclick="moveArrow('onnx-runtime-genai-builds-redirect-icon')" class="butt-restyle">
+                          ONNX Runtime GenAI builds (3)
+                      </button>
+                      </a>
+                  </li>
+                </div>
+            <li class="start-content-zero space1"><a href="claudePrompt.html"><button class="butt-restyle">Build with Claude</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Examples</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="exampleSpring.html"><button class="butt-restyle">Spring Boot service</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleKtor.html"><button class="butt-restyle">Ktor server</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleBatch.html"><button class="butt-restyle">Batch job</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleTraining.html"><button class="butt-restyle">Training a model</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Library API</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="libraryApiConsole.html"><button class="butt-restyle">Console and models</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiSessions.html"><button class="butt-restyle">Sessions and errors</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiGroups.html"><button class="butt-restyle">Groups and envs</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiPackages.html"><button class="butt-restyle">Packages</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiTraining.html"><button class="butt-restyle">Data and training</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiBuilds.html"><button class="butt-restyle">Builds and versions</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMetrics.html"><button class="butt-restyle">Metrics</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMore.html"><button class="butt-restyle">State, serving, templates, system</button></a></li>
+                </ul>
+            </details></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+
+    <div class="center-content inner-hero-padding" id="valid-top">
+      <h1>Valid models</h1>
+      <p>Every model here was imported with <code>amie hf import</code>, opened with its check and asked one thing of its kind.</p>
+      <div class="verified-search">
+				<input id="verifiedSearch" class="search-input" type="search" placeholder="Search by repo, owner or task: whisper, Xenova, feature-extraction" oninput="filterVerified()" autocomplete="off">
+				<p id="verifiedCount" class="model-count"></p>
+			</div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="verified">
+			<h3 id="textgen-redirect">Tested and supported text generation models (initModOptim): 7</h3>
+			<div class="along-container-start">
+				<table class="perf-table">
+					<tr><th>Model</th><th>Parameters</th><th>Export, once</th><th>Answer</th><th>Cosine to the original</th><th>Note</th></tr>
+					<tr><td>Qwen/Qwen3-0.6B</td><td>752M</td><td>7:27</td><td>786 ms</td><td>0.9653</td><td></td></tr>
+					<tr><td>Qwen/Qwen2.5-0.5B-Instruct</td><td>494M</td><td>5:36</td><td>655 ms</td><td>0.9562</td><td></td></tr>
+					<tr><td>HuggingFaceTB/SmolLM2-360M-Instruct</td><td>362M</td><td>6:10</td><td>384 ms</td><td>0.9572</td><td></td></tr>
+					<tr><td>HuggingFaceTB/SmolLM2-135M-Instruct</td><td>135M</td><td>4:20</td><td>404 ms</td><td>0.9453</td><td>runs with a warning</td></tr>
+					<tr><td>TinyLlama/TinyLlama-1.1B-Chat-v1.0</td><td>1.10B</td><td>9:42</td><td>1220 ms</td><td>0.9959</td><td></td></tr>
+					<tr><td>allenai/OLMo-2-0425-1B-Instruct</td><td>1.48B</td><td>12:14</td><td>1249 ms</td><td>0.9970</td><td>peak RAM 5.0 GB in the export</td></tr>
+					<tr><td>EleutherAI/pythia-160m</td><td>213M</td><td>2:10</td><td>718 ms</td><td>1.0000</td><td>a base model: continues text</td></tr>
+				</table>
+				<p class="model-count">Answer: "Name three colors.", at most 40 tokens, temperature 0, timed on the second ask (macOS arm64, 16 GB). Export: download, llm2pte export and the check, done once and kept.</p>
+				<p class="model-count">Against ONNX Runtime: qwen3-0.6b answers 60 tokens in 1.1 s on ExecuTorch (initModOptim), 2.6 s on ONNX Runtime (initMod), about 2.4 times faster.</p>
+				<p class="model-count">The check: logits at cosine 0.95 or closer to the float32 original and the same next token among its best 5; under 0.95 runs with a warning, under 0.80 is removed.</p>
+			</div>
+			<h3 id="onnx-redirect">Tested and supported ONNX models (initMod): 178 of 200</h3>
+			<div class="along-container-start">
+				<p>Each imported with amie hf import, opened with initMod (its check) and asked one thing of its kind.</p>
+				<p class="model-category" id="text-encoders-redirect">Text encoders: classification, embeddings, NER, question answering (76)</p>
+				<ul>
+					<li>BAAI/bge-base-en-v1.5 <span class="model-task">(feature-extraction)</span></li>
+					<li>BAAI/bge-large-en-v1.5 <span class="model-task">(feature-extraction)</span></li>
+					<li>BAAI/bge-reranker-large <span class="model-task">(feature-extraction)</span></li>
+					<li>BAAI/bge-small-en-v1.5 <span class="model-task">(feature-extraction)</span></li>
+					<li>intfloat/multilingual-e5-large <span class="model-task">(feature-extraction)</span></li>
+					<li>intfloat/multilingual-e5-large-instruct <span class="model-task">(feature-extraction)</span></li>
+					<li>jinaai/jina-embeddings-v2-small-en <span class="model-task">(feature-extraction)</span></li>
+					<li>mixedbread-ai/deepset-mxbai-embed-de-large-v1 <span class="model-task">(feature-extraction)</span></li>
+					<li>mixedbread-ai/mxbai-embed-large-v1 <span class="model-task">(feature-extraction)</span></li>
+					<li>WhereIsAI/UAE-Large-V1 <span class="model-task">(feature-extraction)</span></li>
+					<li>Xenova/all-MiniLM-L6-v2 <span class="model-task">(feature-extraction)</span></li>
+					<li>Xenova/bge-base-en-v1.5 <span class="model-task">(feature-extraction)</span></li>
+					<li>Xenova/bge-small-en-v1.5 <span class="model-task">(feature-extraction)</span></li>
+					<li>Xenova/bge-small-zh-v1.5 <span class="model-task">(feature-extraction)</span></li>
+					<li>Xenova/multilingual-e5-small <span class="model-task">(feature-extraction)</span></li>
+					<li>Xenova/paraphrase-multilingual-MiniLM-L12-v2 <span class="model-task">(feature-extraction)</span></li>
+					<li>answerdotai/ModernBERT-base <span class="model-task">(fill-mask)</span></li>
+					<li>answerdotai/ModernBERT-large <span class="model-task">(fill-mask)</span></li>
+					<li>distilbert/distilbert-base-multilingual-cased <span class="model-task">(fill-mask)</span></li>
+					<li>FacebookAI/roberta-large <span class="model-task">(fill-mask)</span></li>
+					<li>FacebookAI/xlm-roberta-base <span class="model-task">(fill-mask)</span></li>
+					<li>FacebookAI/xlm-roberta-large <span class="model-task">(fill-mask)</span></li>
+					<li>google-bert/bert-base-german-cased <span class="model-task">(fill-mask)</span></li>
+					<li>google-bert/bert-base-uncased <span class="model-task">(fill-mask)</span></li>
+					<li>Xenova/bert-base-uncased <span class="model-task">(fill-mask)</span></li>
+					<li>Xenova/distilbert-base-uncased <span class="model-task">(fill-mask)</span></li>
+					<li>Xenova/distilbert-base-cased-distilled-squad <span class="model-task">(question-answering)</span></li>
+					<li>Alibaba-NLP/gte-base-en-v1.5 <span class="model-task">(sentence-similarity)</span></li>
+					<li>Alibaba-NLP/gte-large-en-v1.5 <span class="model-task">(sentence-similarity)</span></li>
+					<li>BAAI/bge-m3 <span class="model-task">(sentence-similarity)</span></li>
+					<li>deepvk/USER2-base <span class="model-task">(sentence-similarity)</span></li>
+					<li>intfloat/multilingual-e5-base <span class="model-task">(sentence-similarity)</span></li>
+					<li>intfloat/multilingual-e5-small <span class="model-task">(sentence-similarity)</span></li>
+					<li>jhgan/ko-sroberta-multitask <span class="model-task">(sentence-similarity)</span></li>
+					<li>nomic-ai/nomic-embed-text-v1 <span class="model-task">(sentence-similarity)</span></li>
+					<li>nomic-ai/nomic-embed-text-v1.5 <span class="model-task">(sentence-similarity)</span></li>
+					<li>onnx-community/all-MiniLM-L6-v2-ONNX <span class="model-task">(sentence-similarity)</span></li>
+					<li>onnx-community/bge-m3-ONNX <span class="model-task">(sentence-similarity)</span></li>
+					<li>onnx-community/embeddinggemma-300m-ONNX <span class="model-task">(sentence-similarity)</span></li>
+					<li>onnx-community/granite-embedding-small-english-r2-ONNX <span class="model-task">(sentence-similarity)</span></li>
+					<li>Qdrant/bge-small-en-v1.5-onnx-Q <span class="model-task">(sentence-similarity)</span></li>
+					<li>sentence-transformers/all-MiniLM-L12-v2 <span class="model-task">(sentence-similarity)</span></li>
+					<li>sentence-transformers/all-MiniLM-L6-v2 <span class="model-task">(sentence-similarity)</span></li>
+					<li>sentence-transformers/all-mpnet-base-v2 <span class="model-task">(sentence-similarity)</span></li>
+					<li>sentence-transformers/all-roberta-large-v1 <span class="model-task">(sentence-similarity)</span></li>
+					<li>sentence-transformers/distiluse-base-multilingual-cased-v1 <span class="model-task">(sentence-similarity)</span></li>
+					<li>sentence-transformers/distiluse-base-multilingual-cased-v2 <span class="model-task">(sentence-similarity)</span></li>
+					<li>sentence-transformers/multi-qa-mpnet-base-dot-v1 <span class="model-task">(sentence-similarity)</span></li>
+					<li>sentence-transformers/nli-mpnet-base-v2 <span class="model-task">(sentence-similarity)</span></li>
+					<li>sentence-transformers/paraphrase-mpnet-base-v2 <span class="model-task">(sentence-similarity)</span></li>
+					<li>sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 <span class="model-task">(sentence-similarity)</span></li>
+					<li>sentence-transformers/paraphrase-multilingual-mpnet-base-v2 <span class="model-task">(sentence-similarity)</span></li>
+					<li>Snowflake/snowflake-arctic-embed-l-v2.0 <span class="model-task">(sentence-similarity)</span></li>
+					<li>BAAI/bge-reranker-base <span class="model-task">(text-classification)</span></li>
+					<li>distilbert/distilbert-base-uncased-finetuned-sst-2-english <span class="model-task">(text-classification)</span></li>
+					<li>livekit/turn-detector <span class="model-task">(text-classification)</span></li>
+					<li>lxyuan/distilbert-base-multilingual-cased-sentiments-student <span class="model-task">(text-classification)</span></li>
+					<li>protectai/deberta-v3-base-prompt-injection-v2 <span class="model-task">(text-classification)</span></li>
+					<li>Xenova/distilbert-base-multilingual-cased-sentiments-student <span class="model-task">(text-classification)</span></li>
+					<li>Xenova/distilbert-base-uncased-finetuned-sst-2-english <span class="model-task">(text-classification)</span></li>
+					<li>Xenova/ms-marco-MiniLM-L-6-v2 <span class="model-task">(text-classification)</span></li>
+					<li>Xenova/toxic-bert <span class="model-task">(text-classification)</span></li>
+					<li>Xenova/twitter-roberta-base-sentiment-latest <span class="model-task">(text-classification)</span></li>
+					<li>dslim/bert-base-NER <span class="model-task">(token-classification)</span></li>
+					<li>oliverguhr/fullstop-punctuation-multilang-large <span class="model-task">(token-classification)</span></li>
+					<li>Xenova/bert-base-multilingual-cased-ner-hrl <span class="model-task">(token-classification)</span></li>
+					<li>Xenova/bert-base-NER <span class="model-task">(token-classification)</span></li>
+					<li>Xenova/camembert-ner <span class="model-task">(token-classification)</span></li>
+					<li>Xenova/distilbert-base-multilingual-cased-ner-hrl <span class="model-task">(token-classification)</span></li>
+					<li>cross-encoder/nli-deberta-v3-small <span class="model-task">(zero-shot-classification)</span></li>
+					<li>MoritzLaurer/deberta-v3-large-zeroshot-v2.0 <span class="model-task">(zero-shot-classification)</span></li>
+					<li>MoritzLaurer/mDeBERTa-v3-base-mnli-xnli <span class="model-task">(zero-shot-classification)</span></li>
+					<li>MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7 <span class="model-task">(zero-shot-classification)</span></li>
+					<li>Xenova/bart-large-mnli <span class="model-task">(zero-shot-classification)</span></li>
+					<li>Xenova/mobilebert-uncased-mnli <span class="model-task">(zero-shot-classification)</span></li>
+					<li>Xenova/nli-deberta-v3-xsmall <span class="model-task">(zero-shot-classification)</span></li>
+				</ul>
+				<p class="model-category" id="encoder-and-decoder-pairs-redirect">Encoder and decoder pairs: translation, summarization, image captions, speech to text (34)</p>
+				<ul>
+					<li>distil-whisper/distil-large-v3 <span class="model-task">(automatic-speech-recognition)</span></li>
+					<li>onnx-community/whisper-base <span class="model-task">(automatic-speech-recognition)</span></li>
+					<li>onnx-community/whisper-small <span class="model-task">(automatic-speech-recognition)</span></li>
+					<li>onnx-community/whisper-tiny <span class="model-task">(automatic-speech-recognition)</span></li>
+					<li>onnx-community/whisper-tiny.en <span class="model-task">(automatic-speech-recognition)</span></li>
+					<li>Xenova/whisper-base <span class="model-task">(automatic-speech-recognition)</span></li>
+					<li>Xenova/whisper-base.en <span class="model-task">(automatic-speech-recognition)</span></li>
+					<li>Xenova/whisper-tiny <span class="model-task">(automatic-speech-recognition)</span></li>
+					<li>Xenova/whisper-tiny.en <span class="model-task">(automatic-speech-recognition)</span></li>
+					<li>PaddlePaddle/PP-OCRv5_mobile_det_onnx <span class="model-task">(image-to-text)</span></li>
+					<li>PaddlePaddle/PP-OCRv6_small_rec_onnx <span class="model-task">(image-to-text)</span></li>
+					<li>Xenova/trocr-base-handwritten <span class="model-task">(image-to-text)</span></li>
+					<li>Xenova/trocr-small-handwritten <span class="model-task">(image-to-text)</span></li>
+					<li>Xenova/trocr-small-printed <span class="model-task">(image-to-text)</span></li>
+					<li>Xenova/vit-gpt2-image-captioning <span class="model-task">(image-to-text)</span></li>
+					<li>Falconsai/text_summarization <span class="model-task">(summarization)</span></li>
+					<li>onnx-community/text_summarization-ONNX <span class="model-task">(summarization)</span></li>
+					<li>pszemraj/long-t5-tglobal-base-sci-simplify <span class="model-task">(summarization)</span></li>
+					<li>Wespeaker/wespeaker-voxceleb-resnet34-LM <span class="model-task">(summarization)</span></li>
+					<li>Xenova/bart-large-cnn <span class="model-task">(summarization)</span></li>
+					<li>Xenova/distilbart-cnn-12-6 <span class="model-task">(summarization)</span></li>
+					<li>Xenova/distilbart-cnn-6-6 <span class="model-task">(summarization)</span></li>
+					<li>Xenova/distilbart-xsum-12-6 <span class="model-task">(summarization)</span></li>
+					<li>google-t5/t5-small <span class="model-task">(translation)</span></li>
+					<li>onnx-community/opus-mt-en-de <span class="model-task">(translation)</span></li>
+					<li>onnx-community/opus-mt-tc-big-tr-en <span class="model-task">(translation)</span></li>
+					<li>onnx-community/opus-mt-zh-en <span class="model-task">(translation)</span></li>
+					<li>optimum/t5-small <span class="model-task">(translation)</span></li>
+					<li>Xenova/m2m100_418M <span class="model-task">(translation)</span></li>
+					<li>Xenova/nllb-200-distilled-600M <span class="model-task">(translation)</span></li>
+					<li>Xenova/opus-mt-de-en <span class="model-task">(translation)</span></li>
+					<li>Xenova/opus-mt-en-ar <span class="model-task">(translation)</span></li>
+					<li>Xenova/opus-mt-en-es <span class="model-task">(translation)</span></li>
+					<li>Xenova/opus-mt-en-zh <span class="model-task">(translation)</span></li>
+				</ul>
+				<p class="model-category" id="tensor-models-redirect">Tensor models: vision, detection, segmentation, depth, audio (42)</p>
+				<ul>
+					<li>Alice-Sabrina-Ivy/voice-gender-classifier-onnx-q8-v2 <span class="model-task">(audio-classification)</span></li>
+					<li>mispeech/ced-base <span class="model-task">(audio-classification)</span></li>
+					<li>onnx-community/ast-finetuned-audioset-10-10-0.4593-ONNX <span class="model-task">(audio-classification)</span></li>
+					<li>onnx-community/wav2vec2-base-Speech_Emotion_Recognition-ONNX <span class="model-task">(audio-classification)</span></li>
+					<li>prithivMLmods/Common-Voice-Gender-Detection-ONNX <span class="model-task">(audio-classification)</span></li>
+					<li>Xenova/ast-finetuned-audioset-10-10-0.4593 <span class="model-task">(audio-classification)</span></li>
+					<li>Xenova/wav2vec2-large-xlsr-53-gender-recognition-librispeech <span class="model-task">(audio-classification)</span></li>
+					<li>onnx-community/depth-anything-v2-base <span class="model-task">(depth-estimation)</span></li>
+					<li>onnx-community/depth-anything-v2-small <span class="model-task">(depth-estimation)</span></li>
+					<li>onnx-community/depth-anything-v2-small-ONNX <span class="model-task">(depth-estimation)</span></li>
+					<li>Xenova/depth-anything-small-hf <span class="model-task">(depth-estimation)</span></li>
+					<li>chriamue/bird-species-classifier <span class="model-task">(image-classification)</span></li>
+					<li>docling-project/DocumentFigureClassifier-v2.5 <span class="model-task">(image-classification)</span></li>
+					<li>onnx-community/mobilenet_v2_1.0_224 <span class="model-task">(image-classification)</span></li>
+					<li>onnx-community/nsfw_image_detection-ONNX <span class="model-task">(image-classification)</span></li>
+					<li>onnx-community/swin-finetuned-food101-ONNX <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/facial_emotions_image_detection <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/vit-base-patch16-224 <span class="model-task">(image-classification)</span></li>
+					<li>briaai/RMBG-1.4 <span class="model-task">(image-segmentation)</span></li>
+					<li>jonathandinu/face-parsing <span class="model-task">(image-segmentation)</span></li>
+					<li>mattmdjaga/segformer_b2_clothes <span class="model-task">(image-segmentation)</span></li>
+					<li>onnx-community/BiRefNet-ONNX <span class="model-task">(image-segmentation)</span></li>
+					<li>onnx-community/BiRefNet_lite-ONNX <span class="model-task">(image-segmentation)</span></li>
+					<li>onnx-community/ISNet-ONNX <span class="model-task">(image-segmentation)</span></li>
+					<li>onnx-community/mediapipe_selfie_segmentation_landscape <span class="model-task">(image-segmentation)</span></li>
+					<li>onnx-community/ormbg-ONNX <span class="model-task">(image-segmentation)</span></li>
+					<li>PramaLLC/BEN2 <span class="model-task">(image-segmentation)</span></li>
+					<li>studioludens/birefnet-lite-512 <span class="model-task">(image-segmentation)</span></li>
+					<li>Xenova/detr-resnet-50-panoptic <span class="model-task">(image-segmentation)</span></li>
+					<li>Xenova/modnet <span class="model-task">(image-segmentation)</span></li>
+					<li>Xenova/segformer-b0-finetuned-ade-512-512 <span class="model-task">(image-segmentation)</span></li>
+					<li>Xenova/segformer-b2-finetuned-ade-512-512 <span class="model-task">(image-segmentation)</span></li>
+					<li>Xenova/segformer_b0_clothes <span class="model-task">(image-segmentation)</span></li>
+					<li>Xenova/segformer_b2_clothes <span class="model-task">(image-segmentation)</span></li>
+					<li>llamaindex/OCRia-nano <span class="model-task">(image-to-text)</span></li>
+					<li>PaddlePaddle/PP-OCRv6_small_det_onnx <span class="model-task">(image-to-text)</span></li>
+					<li>rtr46/meiki.txt.recognition.v0 <span class="model-task">(image-to-text)</span></li>
+					<li>LibreYOLO/LibreYOLO9t <span class="model-task">(object-detection)</span></li>
+					<li>morsetechlab/yolov11-license-plate-detection <span class="model-task">(object-detection)</span></li>
+					<li>TahaDouaji/detr-doc-table-detection <span class="model-task">(object-detection)</span></li>
+					<li>Xenova/detr-resnet-50 <span class="model-task">(object-detection)</span></li>
+					<li>Xenova/yolos-tiny <span class="model-task">(object-detection)</span></li>
+				</ul>
+				<p class="model-category" id="speech-8-redirect">Speech (8)</p>
+				<ul>
+					<li>onnx-community/chatterbox-multilingual-ONNX <span class="model-task">(text-to-speech)</span></li>
+					<li>onnx-community/Kokoro-82M-ONNX <span class="model-task">(text-to-speech)</span></li>
+					<li>onnx-community/Kokoro-82M-v1.0-ONNX <span class="model-task">(text-to-speech)</span></li>
+					<li>onnx-community/Supertonic-TTS-2-ONNX <span class="model-task">(text-to-speech)</span></li>
+					<li>pnnbao-ump/VieNeu-TTS-v3-Turbo <span class="model-task">(text-to-speech)</span></li>
+					<li>remsky/kokoro-inno-clone-tuner <span class="model-task">(text-to-speech)</span></li>
+					<li>Xenova/mms-tts-eng <span class="model-task">(text-to-speech)</span></li>
+					<li>zaakirio/kokoro-ru <span class="model-task">(text-to-speech)</span></li>
+				</ul>
+				<p class="model-category" id="decoder-only-text-generation-redirect">Decoder-only text generation: chats with a KV cache, or continues a text (15)</p>
+				<ul>
+					<li>microsoft/Phi-3-mini-4k-instruct-onnx-web <span class="model-task">(text-generation)</span></li>
+					<li>onnx-community/gemma-3-1b-it-ONNX <span class="model-task">(text-generation)</span></li>
+					<li>onnx-community/gemma-3-270m-it-ONNX <span class="model-task">(text-generation)</span></li>
+					<li>onnx-community/Llama-3.2-1B-Instruct-q4f16 <span class="model-task">(text-generation)</span></li>
+					<li>onnx-community/Phi-3.5-mini-instruct-onnx-web <span class="model-task">(text-generation)</span></li>
+					<li>onnx-community/Qwen2.5-0.5B-Instruct <span class="model-task">(text-generation)</span></li>
+					<li>onnx-community/Qwen2.5-1.5B-Instruct <span class="model-task">(text-generation)</span></li>
+					<li>onnx-community/Qwen3-0.6B-ONNX <span class="model-task">(text-generation)</span></li>
+					<li>onnx-community/Qwen3-1.7B-ONNX <span class="model-task">(text-generation)</span></li>
+					<li>onnx-community/SmolLM2-135M-Instruct-ONNX-MHA <span class="model-task">(text-generation)</span></li>
+					<li>openai-community/gpt2 <span class="model-task">(text-generation)</span></li>
+					<li>Xenova/distilgpt2 <span class="model-task">(text-generation)</span></li>
+					<li>Xenova/gpt2 <span class="model-task">(text-generation)</span></li>
+					<li>Xenova/llama2.c-stories15M <span class="model-task">(text-generation)</span></li>
+					<li>Xenova/Qwen1.5-0.5B-Chat <span class="model-task">(text-generation)</span></li>
+				</ul>
+				<p class="model-category" id="onnx-runtime-genai-builds-redirect">ONNX Runtime GenAI builds: chat (3)</p>
+				<ul>
+					<li>microsoft/Phi-3-mini-128k-instruct-onnx <span class="model-task">(text-generation)</span></li>
+					<li>microsoft/Phi-3-mini-4k-instruct-onnx <span class="model-task">(text-generation)</span></li>
+					<li>microsoft/Phi-3.5-mini-instruct-onnx <span class="model-task">(text-generation)</span></li>
+				</ul>
+			</div>
+			</div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="libraryRuns.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Runs and sessions</span></a>
+      <a class="pager-next" href="claudePrompt.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Build with Claude</span></a>
+    </div>
+
+    </div>
+
+</body>
+
+<script>
+function filterVerified() {
+	const q = document.getElementById("verifiedSearch").value.trim().toLowerCase();
+	const words = q.split(/\s+/).filter(w => w);
+	const root = document.getElementById("verified");
+	let shown = 0, total = 0;
+	root.querySelectorAll("ul").forEach(ul => {
+		let inList = 0;
+		ul.querySelectorAll("li").forEach(li => {
+			total++;
+			const hit = words.every(w => li.textContent.toLowerCase().includes(w));
+			li.style.display = hit ? "" : "none";
+			if (hit) { inList++; shown++; }
+		});
+		ul.style.display = inList ? "" : "none";
+		// the category line above a list goes with it
+		const label = ul.previousElementSibling;
+		if (label && label.tagName === "P") label.style.display = inList ? "" : "none";
+	});
+	root.querySelectorAll("table tr").forEach(tr => {
+		if (!tr.querySelector("td")) return;
+		total++;
+		const hit = words.every(w => tr.textContent.toLowerCase().includes(w));
+		tr.style.display = hit ? "" : "none";
+		if (hit) shown++;
+	});
+	root.querySelectorAll("h3").forEach(h => {
+		const box = h.nextElementSibling;
+		const any = box && [...box.querySelectorAll("li, tr")].some(el => el.querySelector && (el.tagName === "LI" || el.querySelector("td")) && el.style.display !== "none");
+		h.style.display = any ? "" : "none";
+		if (box) box.style.display = any ? "" : "none";
+	});
+	document.getElementById("verifiedCount").textContent =
+		words.length ? (shown ? shown + " of " + total + " verified models match" : "No verified model matches; it may still run, see amie/ONNX_MODELS.txt") : total + " verified models";
+}
+document.addEventListener("DOMContentLoaded", filterVerified);
+</script>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>

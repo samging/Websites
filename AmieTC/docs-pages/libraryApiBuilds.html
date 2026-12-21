@@ -1,0 +1,193 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html" class="site-active">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="nav-group"><details><summary>Learn</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="library.html"><button class="butt-restyle">Overview</button></a></li>
+            <li class="start-content-zero space1"><a href="firstRun.html"><button class="butt-restyle">First run</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="firstRun-the-first-prediction.html"><button class="butt-restyle">The first prediction</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryAmieModels.html"><button class="butt-restyle">AmieModels</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryModels.html"><button class="butt-restyle">Asking a model</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryRuns.html"><button class="butt-restyle">Runs and sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="validModels.html"><button class="butt-restyle">Valid models</button></a></li>
+            <li class="start-content-zero space1"><a href="claudePrompt.html"><button class="butt-restyle">Build with Claude</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Examples</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="exampleSpring.html"><button class="butt-restyle">Spring Boot service</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleKtor.html"><button class="butt-restyle">Ktor server</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleBatch.html"><button class="butt-restyle">Batch job</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleTraining.html"><button class="butt-restyle">Training a model</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details open><summary>Library API</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="libraryApiConsole.html"><button class="butt-restyle">Console and models</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiSessions.html"><button class="butt-restyle">Sessions and errors</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiGroups.html"><button class="butt-restyle">Groups and envs</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiPackages.html"><button class="butt-restyle">Packages</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiTraining.html"><button class="butt-restyle">Data and training</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiBuilds.html"><button class="butt-restyle nav-current">Builds and versions</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryApiBuilds-0" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#types-api-builds-and-versions">
+                      <button onclick="moveArrow('libraryApiBuilds-0')" class="butt-restyle">
+                          Types
+                      </button>
+                      </a>
+                  </li>
+                </div>
+            <li class="start-content-zero space1"><a href="libraryApiMetrics.html"><button class="butt-restyle">Metrics</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMore.html"><button class="butt-restyle">State, serving, templates, system</button></a></li>
+                </ul>
+            </details></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+
+    <div class="center-content inner-hero-padding" id="libraryApiBuilds-top">
+      <h1 id="page-api-builds-and-versions">API: builds and versions</h1>
+      <p>What a build, a fine-tune and a model's versions are made of: <code>modelBuilder</code>, <code>fineTune</code>, <code>versions</code> and <code>queue</code> (on <a href="libraryApiTraining.html">data and training</a>) hand them to you.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="types-api-builds-and-versions">
+    <h2 id="types">Types</h2>
+    <p class="group-intro">What the calls above return and take, member by member.</p>
+    <h3 id="type-candidateresult">CandidateResult <span class="type-kind">data class</span></h3>
+    <p>How one head did in a build: its scores, size and training curve, and whether the build kept it.</p>
+    <p class="field"><code>val architecture: String</code> The head, in words.</p>
+    <p class="field"><code>val hidden: List&lt;Int&gt;</code> Its hidden layers' widths.</p>
+    <p class="field"><code>val epochs: Int</code> The epochs it trained.</p>
+    <p class="field"><code>val parameters: Long</code> Its number of weights.</p>
+    <p class="field"><code>val accuracy: Double</code> Its validation accuracy.</p>
+    <p class="field"><code>val macroF1: Double</code> Its validation macro F1.</p>
+    <p class="field"><code>val trainAccuracy: Double</code> Its accuracy on the rows it trained on; far above accuracy means it overfits.</p>
+    <p class="field"><code>val finalLoss: Double</code> Its loss at the end of training.</p>
+    <p class="field"><code>val chosen: Boolean</code> Whether the build kept it.</p>
+    <p class="field"><code>val perLabelF1: Map&lt;String, Double&gt;</code> F1 per label on the validation rows, so the heads can be compared label by label</p>
+    <p class="field"><code>val insights: List&lt;String&gt;</code> What the diagnostics say about this head: memorising, barely above the majority label, weak labels</p>
+    <p class="field"><code>val cvAccuracy: Double?</code> Cross-validation, when the build ran it: the mean accuracy and macro F1 over the folds, and the spread of the macro F1</p>
+    <p class="field"><code>val cvMacroF1: Double?</code> Its macro F1 averaged over the folds.</p>
+    <p class="field"><code>val cvSpread: Double?</code> How much the folds differ.</p>
+    <p class="field"><code>val folds: Int?</code> How many folds.</p>
+    <p class="field"><code>val stoppedAt: Int?</code> The epoch early stopping stopped at, and the one whose weights were kept; null when every epoch ran</p>
+    <p class="field"><code>val keptEpoch: Int?</code> The epoch whose weights were kept.</p>
+    <p class="field"><code>val curve: List&lt;CurvePoint&gt;</code> The learning curve, at most about 40 points over the epochs</p>
+    <h3 id="type-curvepoint">CurvePoint <span class="type-kind">data class</span></h3>
+    <p>One epoch of training: loss and accuracy on the training rows and on the validation rows.</p>
+    <p class="field"><code>val epoch: Int</code> The epoch.</p>
+    <p class="field"><code>val loss: Double</code> The training loss.</p>
+    <p class="field"><code>val accuracy: Double</code> The training accuracy.</p>
+    <p class="field"><code>val validationLoss: Double?</code> The loss on the validation rows.</p>
+    <p class="field"><code>val validationAccuracy: Double?</code> The accuracy on them.</p>
+    <p class="field"><code>val monitorLoss: Double?</code> The loss on the rows early stopping watched, when it was on</p>
+    <h3 id="type-finetuneplan">FineTunePlan <span class="type-kind">data class</span></h3>
+    <p>What a fine-tune would do, worked out without training, from <code>planFineTune</code>: the rows it would take, the labels it would add, the rows it would drop and why. Check <code>ok</code> before you run <code>fineTune</code>.</p>
+    <p class="field"><code>val modelName: String</code> The model the fine-tune is for.</p>
+    <p class="field"><code>val version: Int</code> The version it has now, kept when the fine-tune makes the next one</p>
+    <p class="field"><code>val labels: List&lt;String&gt;</code> The labels the model has now.</p>
+    <p class="field"><code>val rows: Int</code> Rows it would train on, after the preprocessor</p>
+    <p class="field"><code>val dropped: Map&lt;String, Int&gt;</code> Rows the preprocessor would drop, by reason</p>
+    <p class="field"><code>val known: Map&lt;String, Int&gt;</code> Rows per label of the ones it has</p>
+    <p class="field"><code>val newLabels: Map&lt;String, Int&gt;</code> Rows per label it would add</p>
+    <p class="field"><code>val tooFew: List&lt;String&gt;</code> New labels with fewer rows than a new label needs</p>
+    <p class="field"><code>val nearMisses: Map&lt;String, String&gt;</code> New label → the label it has that it is probably a misspelling of</p>
+    <p class="field"><code>val replayRows: Int</code> How many earlier rows it would replay.</p>
+    <p class="field"><code>val replayedFrom: List&lt;String&gt;</code> The files those rows come from.</p>
+    <p class="field"><code>val notFound: List&lt;String&gt;</code> Files it was trained on that are not in AMP/ any more, so they can't be replayed</p>
+    <p class="field"><code>val relabeled: Int</code> New rows that give a text it learned under another label</p>
+    <p class="field"><code>val minNewLabelRows: Int</code> The rows a new label needs to be added.</p>
+    <p class="field"><code>val problems: List&lt;String&gt;</code> Why it can't start at all</p>
+    <p class="field"><code>val ok: Boolean</code> Whether the fine-tune could start as planned.</p>
+    <h3 id="type-version">Version <span class="type-kind">data class</span></h3>
+    <p>One version of a model you built, from <code>versions(name)</code>: what made it, its scores and whether it is the current one. <code>rollback(name, number)</code> makes an earlier one current again.</p>
+    <p class="field"><code>val number: Int</code> The version's number.</p>
+    <p class="field"><code>val current: Boolean</code> Whether it is the model now.</p>
+    <p class="field"><code>val kind: String</code> build, fine-tune, calibration or rollback</p>
+    <p class="field"><code>val createdAt: String</code> When it was made.</p>
+    <p class="field"><code>val labels: List&lt;String&gt;</code> Its labels.</p>
+    <p class="field"><code>val architecture: String?</code> Its head, in words.</p>
+    <p class="field"><code>val parent: Int?</code> The version it was made from: the head a fine-tune started from, the one a rollback brought back</p>
+    <p class="field"><code>val accuracy: Double?</code> Its validation accuracy.</p>
+    <p class="field"><code>val macroF1: Double?</code> Its validation macro F1.</p>
+    <p class="field"><code>val note: String?</code> What the run says about it: what it was fine-tuned on, which version came back</p>
+    <p class="field"><code>val temperature: Double?</code> Its calibration temperature.</p>
+    <p class="field"><code>val dir: File</code> Its folder.</p>
+    <h3 id="type-row">Row <span class="type-kind">data class</span></h3>
+    <p>One text in a model's queue of texts to label, from <code>queue(name)</code>: the text, the label you gave it (empty until you do) and what the model answered.</p>
+    <p class="field"><code>val text: String</code> The text.</p>
+    <p class="field"><code>val label: String</code> The label you gave it; empty while unlabeled.</p>
+    <p class="field"><code>val guess: String</code> What the model answered.</p>
+    <p class="field"><code>val score: String</code> The answer's score.</p>
+    <p class="field"><code>val runnerUp: String</code> The model's second answer.</p>
+    <h3 id="type-embeddingcache">EmbeddingCache <span class="type-kind">object</span></h3>
+    <p><code>embeddingCache</code> in a run: the sentence vectors kept on disk so the same text is never run through the encoder twice. See its size, or clear it.</p>
+    <p class="field"><code>val root: File</code> The cache's folder.</p>
+    <div class="entry">
+      <h4 class="entry-name">of</h4>
+      <p class="entry-sig"><code>fun of(encoder: String): Store</code></p>
+      <p>The store of an encoder folder, opened on first use</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">key</h4>
+      <p class="entry-sig"><code>fun key(encoder: File): String</code></p>
+      <p>Folder name of an encoder's store: its name and a hash of where it is and what its files weigh and when they changed</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">describe</h4>
+      <p class="entry-sig"><code>fun describe(): List&lt;String&gt;</code></p>
+      <p>One line per store: the encoder, how many vectors and their size on disk</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">print</h4>
+      <p class="entry-sig"><code>fun print(): List&lt;String&gt;</code></p>
+      <p>Prints <code>describe</code> in the console and returns its lines</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">clear</h4>
+      <p class="entry-sig"><code>fun clear(): Long</code></p>
+      <p>Every vector of every store, gone; they are made again the next time a text is embedded</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">sizeOnDisk</h4>
+      <p class="entry-sig"><code>fun sizeOnDisk(): Long</code></p>
+      <p>Bytes on disk across the stores</p>
+    </div>
+    <h3 id="type-store">Store <span class="type-kind">class</span></h3>
+    <p>The cached vectors of one encoder; <code>embeddingCache.of(encoder)</code> gives it. Its members are amie's own.</p>
+    </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="libraryApiTraining.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">API: data and training</span></a>
+      <a class="pager-next" href="libraryApiMetrics.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">API: metrics</span></a>
+    </div>
+
+    </div>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>
+
+</body>

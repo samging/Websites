@@ -1,0 +1,491 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html" class="site-active">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="nav-group"><details open><summary>Learn</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="library.html"><button class="butt-restyle">Overview</button></a></li>
+            <li class="start-content-zero space1"><a href="firstRun.html"><button class="butt-restyle">First run</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="firstRun-the-first-prediction.html"><button class="butt-restyle">The first prediction</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryAmieModels.html"><button class="butt-restyle">AmieModels</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryModels.html"><button class="butt-restyle nav-current">Asking a model</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryModels-0" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#ask-redirect">
+                      <button onclick="moveArrow('libraryModels-0')" class="butt-restyle">
+                          Asking a model
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryModels-1" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#chat-redirect">
+                      <button onclick="moveArrow('libraryModels-1')" class="butt-restyle">
+                          Text generation
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryModels-2" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#tensors-redirect">
+                      <button onclick="moveArrow('libraryModels-2')" class="butt-restyle">
+                          Tensors
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryModels-3" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#background-redirect">
+                      <button onclick="moveArrow('libraryModels-3')" class="butt-restyle">
+                          In the background
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryModels-4" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#types-asking-a-model">
+                      <button onclick="moveArrow('libraryModels-4')" class="butt-restyle">
+                          Types
+                      </button>
+                      </a>
+                  </li>
+                </div>
+            <li class="start-content-zero space1"><a href="libraryRuns.html"><button class="butt-restyle">Runs and sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="validModels.html"><button class="butt-restyle">Valid models</button></a></li>
+            <li class="start-content-zero space1"><a href="claudePrompt.html"><button class="butt-restyle">Build with Claude</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Examples</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="exampleSpring.html"><button class="butt-restyle">Spring Boot service</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleKtor.html"><button class="butt-restyle">Ktor server</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleBatch.html"><button class="butt-restyle">Batch job</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleTraining.html"><button class="butt-restyle">Training a model</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Library API</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="libraryApiConsole.html"><button class="butt-restyle">Console and models</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiSessions.html"><button class="butt-restyle">Sessions and errors</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiGroups.html"><button class="butt-restyle">Groups and envs</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiPackages.html"><button class="butt-restyle">Packages</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiTraining.html"><button class="butt-restyle">Data and training</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiBuilds.html"><button class="butt-restyle">Builds and versions</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMetrics.html"><button class="butt-restyle">Metrics</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMore.html"><button class="butt-restyle">State, serving, templates, system</button></a></li>
+                </ul>
+            </details></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+
+    <div class="center-content inner-hero-padding" id="libraryModels-top">
+      <h1 id="page-asking-a-model">Asking a model</h1>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="ask-redirect">
+    <h2 id="asking-a-model">Asking a model</h2>
+    <p>An <code>InteractionModel</code> is asked the way a script asks it. These calls are on every model:</p>
+    <div class="entry">
+      <h4 class="entry-name"><code>predict(text)</code></h4>
+      <p>The best label</p>
+      <p><span class="entry-label">From the classifier above:</span> <code>POSITIVE</code></p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>scores(text)</code></h4>
+      <p>Each label with its score, a <code>Map&lt;String, Float&gt;</code></p>
+      <p><span class="entry-label">From the classifier above:</span> <code>{NEGATIVE=0.9996912, POSITIVE=3.088138E-4}</code></p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>predictions(text)</code></h4>
+      <p>The labels as <code>Prediction</code>s (<code>getLabel()</code>, <code>getScore()</code>), best first</p>
+      <p><span class="entry-label">From the classifier above:</span> <code>[POSITIVE:0.99988216, NEGATIVE:1.17812764E-4]</code></p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>answer(text)</code></h4>
+      <p>The first raw answer, or <code>null</code></p>
+      <p><span class="entry-label">From the classifier above:</span> <code>POSITIVE:0.99988216</code></p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>run(text)</code></h4>
+      <p>Every raw answer, a <code>List&lt;String&gt;</code></p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>getAbilities()</code>, <code>can(what)</code></h4>
+      <p>What it does: <code>run</code>, plus <code>chat</code> and <code>generate</code> for a text-generation model</p>
+      <p><span class="entry-label">From the classifier above:</span> <code>can("generate")</code> is <code>false</code></p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>getInputs()</code>, <code>getOutputs()</code></h4>
+      <p>Its tensors as <code>TensorSpec</code>s: name, type, shape, -1 for a size it leaves open</p>
+      <p><span class="entry-label">From the classifier above:</span> <code>[input_ids int64 [-1, -1], attention_mask int64 [-1, -1]]</code></p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>close()</code></h4>
+      <p>Frees its native session; <code>try</code>-with-resources calls it</p>
+    </div>
+    <p>An encoder and decoder pair (Whisper, T5, Marian, NLLB) also has <code>getEncoder()</code>, <code>getDecoder()</code>, <code>encode(text)</code> or <code>encode(file)</code>, <code>startTokens</code> and <code>decoderFeeds</code>, to write a decoding loop of your own. A model with a tokenizer has <code>tokens(text)</code> and <code>text(ids)</code>. The scripting pages describe these: <a href="furtherApi.html">Further API</a>.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="chat-redirect">
+    <h2 id="text-generation">Text generation</h2>
+    <p>A text-generation model has <code>getAbilities()</code> of <code>[run, chat, generate]</code>. That covers an ONNX Runtime GenAI build, a decoder-only ONNX export such as onnx-community's Qwen, Gemma 3, SmolLM2, Llama 3.2 and Phi-3.5, and an LLM on ExecuTorch through <code>openOptim</code>. <code>run</code> takes either a plain text or a chat as JSON:</p>
+
+<div class="build-switch">
+  <div class="build-tabs" role="tablist"><button type="button" role="tab" data-lang="kotlin"><img src="../resources/platform-icons/kotlin.svg" alt="">Kotlin</button><button type="button" role="tab" data-lang="java"><img src="../resources/platform-icons/java.svg" alt="">Java</button></div>
+  <div class="build-panel" data-lang="kotlin">
+<pre><code class="lang-kotlin">val smol = AmieModels.importFromHub("onnx-community/SmolLM2-135M-Instruct-ONNX-MHA", "smol")
+AmieModels.open(smol).use { m -&gt;
+    println(m.run("""{"messages":[{"role":"user","content":"Name three colors."}],"temperature":0,"max_tokens":20}"""))
+}</code></pre>
+  </div>
+  <div class="build-panel" data-lang="java" hidden>
+<pre><code class="lang-java">String smol = AmieModels.importFromHub("onnx-community/SmolLM2-135M-Instruct-ONNX-MHA", "smol");
+try (InteractionModel m = AmieModels.open(smol)) {
+    System.out.println(m.run("{\"messages\":[{\"role\":\"user\",\"content\":\"Name three colors.\"}],"
+            + "\"temperature\":0,\"max_tokens\":20}"));
+}</code></pre>
+  </div>
+</div>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Output</span></div>
+<pre><code>[The three colors are:
+
+- Red (blue)
+- Green (yellow)
+-]</code></pre>
+</div>
+
+    <div class="entry">
+      <h4 class="entry-name"><code>messages</code></h4>
+      <p>The turns, each a <code>role</code> (<code>system</code>, <code>user</code>, <code>assistant</code>) and its <code>content</code>, put into the model's own chat template</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>temperature</code></h4>
+      <p>0 picks the likeliest token each time, so the same question gets the same answer. Higher values vary more.</p>
+      <p><span class="entry-label">Default:</span> 0.7</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>max_tokens</code></h4>
+      <p>The most tokens it writes; it also stops at the model's end-of-turn token</p>
+      <p><span class="entry-label">Default:</span> 256</p>
+    </div>
+    <p>A plain text is one user message at the defaults, so its answers vary from run to run. Asked "Name three colors.", the same 135M model once said "Five colors.". Use the JSON form with <code>"temperature":0</code> when the answer has to be repeatable. The answer above stops mid-list because it reached <code>max_tokens</code>.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="tensors-redirect">
+    <h2 id="tensors">Tensors</h2>
+    <p><code>run(Map&lt;String, Object&gt; feeds)</code> runs a model on tensors you give it, one per input it declares. Each value is a <code>long[]</code>, <code>float[]</code>, <code>int[]</code> or a <code>Tensor</code>. A plain array takes the declared shape, with the last open size filling up and the others 1. It returns the outputs by name:</p>
+
+<div class="build-switch">
+  <div class="build-tabs" role="tablist"><button type="button" role="tab" data-lang="kotlin"><img src="../resources/platform-icons/kotlin.svg" alt="">Kotlin</button><button type="button" role="tab" data-lang="java"><img src="../resources/platform-icons/java.svg" alt="">Java</button></div>
+  <div class="build-panel" data-lang="kotlin">
+<pre><code class="lang-kotlin">val out = m.run(mapOf(
+    "input_ids" to longArrayOf(101, 1045, 2293, 2023, 3075, 102),
+    "attention_mask" to longArrayOf(1, 1, 1, 1, 1, 1)))
+val logits = out.getValue("logits")
+println(logits)                  // logits float32 [1, 2]: -4.3560143, 4.690282
+val values = logits.floats()</code></pre>
+  </div>
+  <div class="build-panel" data-lang="java" hidden>
+<pre><code class="lang-java">import org.example.project.components.terminal.integrations.amiePilot.Tensor;
+import java.util.Map;
+
+Map&lt;String, Tensor&gt; out = m.run(Map.of(
+        "input_ids", new long[]{101, 1045, 2293, 2023, 3075, 102},
+        "attention_mask", new long[]{1, 1, 1, 1, 1, 1}));
+Tensor logits = out.get("logits");
+System.out.println(logits);                  // logits float32 [1, 2]: -4.3560143, 4.690282
+float[] values = logits.floats();</code></pre>
+  </div>
+</div>
+
+    <p>A missing input or one the model doesn't have is refused, with the inputs it takes in the message. For a shape of your own, build a <code>Tensor</code>. Its factories are on the Kotlin companion, so from Java they are <code>Tensor.Companion.of(...)</code>:</p>
+
+<div class="build-switch">
+  <div class="build-tabs" role="tablist"><button type="button" role="tab" data-lang="kotlin"><img src="../resources/platform-icons/kotlin.svg" alt="">Kotlin</button><button type="button" role="tab" data-lang="java"><img src="../resources/platform-icons/java.svg" alt="">Java</button></div>
+  <div class="build-panel" data-lang="kotlin">
+<pre><code class="lang-kotlin">import org.example.project.components.terminal.integrations.amiePilot.Tensor
+
+val ids = Tensor.of(longArrayOf(101, 102))          // shape [1, 2]
+val image = Tensor.of(pixels, 1, 3, 224, 224)       // a FloatArray in the shape you give</code></pre>
+  </div>
+  <div class="build-panel" data-lang="java" hidden>
+<pre><code class="lang-java">Tensor ids = Tensor.Companion.of(new long[]{101, 102});          // shape [1, 2]
+Tensor image = Tensor.Companion.of(pixels, 1, 3, 224, 224);      // a float[] in the shape you give</code></pre>
+  </div>
+</div>
+
+    <p><code>Tensor</code> has <code>getName()</code>, <code>getShape()</code>, <code>getType()</code> (<code>float32</code>, <code>int64</code>, <code>int32</code>, <code>float64</code>), <code>floats()</code> and <code>longs()</code>. A float16 or bfloat16 output comes back as float32.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="background-redirect">
+    <h2 id="in-the-background">In the background</h2>
+    <p><code>inBackground(text)</code> queues a question and returns a <code>ModelJob</code> at once:</p>
+
+<div class="build-switch">
+  <div class="build-tabs" role="tablist"><button type="button" role="tab" data-lang="kotlin"><img src="../resources/platform-icons/kotlin.svg" alt="">Kotlin</button><button type="button" role="tab" data-lang="java"><img src="../resources/platform-icons/java.svg" alt="">Java</button></div>
+  <div class="build-panel" data-lang="kotlin">
+<pre><code class="lang-kotlin">val job = m.inBackground("what a waste of time")
+// ... other work ...
+val answers = job.await()          // [NEGATIVE:0.9998086, POSITIVE:1.9138677E-4]</code></pre>
+  </div>
+  <div class="build-panel" data-lang="java" hidden>
+<pre><code class="lang-java">import org.example.project.components.terminal.window.controller.modules.ModelJob;
+
+ModelJob job = m.inBackground("what a waste of time");
+// ... other work ...
+List&lt;String&gt; answers = job.await();          // [NEGATIVE:0.9998086, POSITIVE:1.9138677E-4]</code></pre>
+  </div>
+</div>
+
+    <div class="entry">
+      <h4 class="entry-name"><code>await()</code></h4>
+      <p>Waits for the end and returns the raw answers; throws if the job failed or was cancelled</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>await(long timeoutMillis)</code></h4>
+      <p>The same, or <code>null</code> if it hasn't ended in time</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>getDone()</code></h4>
+      <p>Whether it has ended, however it ended</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>cancel()</code></h4>
+      <p>Takes it out of the queue, or stops it where it is; it never waits</p>
+    </div>
+    <p>Close the model only after its jobs have ended: closing it ends the jobs still on it.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="types-asking-a-model">
+    <h2 id="types">Types</h2>
+    <p class="group-intro">What the calls above return and take, member by member.</p>
+    <h3 id="type-modelanswers">ModelAnswers <span class="type-kind">interface</span></h3>
+    <p>The asking half of a model: everything you can ask it, nothing that closes or changes it. Every <code>InteractionModel</code> has these calls, and a <code>SessionMod</code> has only these.</p>
+    <p class="field"><code>val abilities: Set&lt;String&gt;</code> What it can be asked to do, in the words <code>can</code> takes; anything can at least run</p>
+    <div class="entry">
+      <h4 class="entry-name">inference</h4>
+      <p class="entry-sig"><code>fun inference(text: String): List&lt;String&gt;</code></p>
+      <p>Asks the model with the text and returns its raw answer lines: label:score lines for a classifier, the generated text for a text model.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">getStatus</h4>
+      <p class="entry-sig"><code>fun getStatus(): Any</code></p>
+      <p>What the model says about itself: its manifest or its sessions' metadata, for printing.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">can</h4>
+      <p class="entry-sig"><code>fun can(what: String): Boolean</code></p>
+      <p>Whether it can do <code>what</code>, to look before calling: chat and generate for a text model, classify and fineTune for a built model, tag for the NER model, hear and speak for the speech models, run for all. Any case will do</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">run</h4>
+      <p class="entry-sig"><code>fun run(text: String): List&lt;String&gt;</code></p>
+      <p>Calls it with <code>text</code> and returns every raw answer as it came: what a package's run(text) returned, a model's lines</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">answer</h4>
+      <p class="entry-sig"><code>fun answer(text: String): String?</code></p>
+      <p>The first raw answer to <code>text</code> as it came, scores and all; null when there was none</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">inference</h4>
+      <p class="entry-sig"><code>fun inference(text: String, ask: Ask): List&lt;String&gt;</code></p>
+      <p><code>inference</code> asked for a reason; a model that logs its answers logs only what was asked for</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">predictions</h4>
+      <p class="entry-sig"><code>fun predictions(text: String): List&lt;Prediction&gt;</code></p>
+      <p>The answers of <code>inference</code> parsed: a classifier's <code>label:score</code> lines become label and score, best first</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">predict</h4>
+      <p class="entry-sig"><code>fun predict(text: String): String</code></p>
+      <p>The predicted label: the best answer of <code>inference</code> without its score (the argmax of a classifier)</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">scores</h4>
+      <p class="entry-sig"><code>fun scores(text: String): Map&lt;String, Float&gt;</code></p>
+      <p>Every label with its score, best first; answers that carry no score are left out</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">inBackground</h4>
+      <p class="entry-sig"><code>fun inBackground(text: String): ModelJob</code></p>
+      <p>Asks for <code>run</code> of <code>text</code> on a thread of its own and returns at once: <code>job.await()</code> is its answers. See <code>ModelJob</code></p>
+    </div>
+    <h3 id="type-interactionmodel">InteractionModel <span class="type-kind">interface</span></h3>
+    <p>An open model. <code>AmieModels.open(name)</code> gives you one, and so does <code>initMod(name)</code> inside a run. Ask it with <code>predict</code> (one label), <code>scores</code> (every label and its score) or <code>run</code> (the raw answer), and close it when you are done; a <code>try</code>-with-resources or a Kotlin <code>use { }</code> does that for you. A model opened from a file also takes tensors: <code>inputs</code> and <code>outputs</code> say which, <code>run(values)</code> runs it on numbers.</p>
+    <p class="field"><code>val inputs: List&lt;TensorSpec&gt;</code> The tensors it takes: name, shape and type. Empty for a model that takes text only</p>
+    <p class="field"><code>val outputs: List&lt;TensorSpec&gt;</code> The tensors it gives; a TorchScript model knows them after its first run</p>
+    <p class="field"><code>val encoder: InteractionModel</code> The encoder of an encoder and decoder pair, a model that takes tensors; every other model refuses</p>
+    <p class="field"><code>val decoder: InteractionModel</code> The decoder of the pair: the encoder's hidden states and the ids so far in, the next token's logits out</p>
+    <p class="field"><code>val decoderWithPast: InteractionModel?</code> The pair's decoder that takes the past attention state back, when its export has one</p>
+    <p class="field"><code>val startToken: Long?</code> The id a pair's decoder starts from (decoder_start_token_id of its config); null on every other model, or when the config lacks it</p>
+    <p class="field"><code>val endToken: Long?</code> The id that ends a pair's decoding (eos_token_id of its config); null on every other model, or when the config lacks it</p>
+    <p class="field"><code>val preprocessor: JsonObject?</code> A pair's <code>preprocessor_config.json</code>, which says how audio or an image becomes the encoder's input; null for a text pair or any other model</p>
+    <div class="entry">
+      <h4 class="entry-name">close</h4>
+      <p class="entry-sig"><code>fun close()</code></p>
+      <p>Closes the model and frees what it holds; a model opened in a try-with-resources or a use block is closed for you.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">run</h4>
+      <p class="entry-sig"><code>fun run(values: FloatArray): Map&lt;String, Tensor&gt;</code></p>
+      <p>Runs it on these floats, as its one input in the shape it declares; every output by name</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">run</h4>
+      <p class="entry-sig"><code>fun run(values: LongArray): Map&lt;String, Tensor&gt;</code></p>
+      <p>The same with longs, such as token ids</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">run</h4>
+      <p class="entry-sig"><code>fun run(feeds: Map&lt;String, Any&gt;): Map&lt;String, Tensor&gt;</code></p>
+      <p>Runs it on one value per input name: a FloatArray, LongArray, IntArray or DoubleArray in the shape the input declares, or a <code>Tensor</code> with a shape of its own. Every output by name</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">startTokens</h4>
+      <p class="entry-sig"><code>fun startTokens(encoded: Encoded? = null, vararg tokens: String): LongArray</code></p>
+      <p>The ids the decoder starts from: <code>startToken</code> and the forced ids after it, as the config files have them. Each of <code>tokens</code> names one to put in their place, by the names the config knows: a language (<code>"de"</code>, Whisper's <code>lang_to_id</code>), a task (<code>"translate"</code>, <code>"transcribe"</code>, its <code>task_to_id</code>), <code>"timestamps"</code> or <code>"notimestamps"</code>. A language left open and not named is detected from <code>encoded</code> with one decoder step, else English. Empty without a config; refused with the names known when one is not.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">encode</h4>
+      <p class="entry-sig"><code>fun encode(text: String): Encoded</code></p>
+      <p>The encoder run on <code>text</code> through the tokenizer, or, when <code>preprocessor</code> takes audio or an image, on the file <code>text</code> names</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">encode</h4>
+      <p class="entry-sig"><code>fun encode(file: File): Encoded</code></p>
+      <p>The encoder run on an audio file (wav, aiff) as log-mel features, or on an image file as pixels, as <code>preprocessor</code> says</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">decoderFeeds</h4>
+      <p class="entry-sig"><code>fun decoderFeeds(encoded: Encoded, ids: LongArray): Map&lt;String, Any&gt;</code></p>
+      <p>The decoder's inputs for one step: <code>ids</code> so far, the hidden states of <code>encoded</code>, and its mask when the decoder names one</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">tokens</h4>
+      <p class="entry-sig"><code>fun tokens(text: String): Tokens</code></p>
+      <p>The ids of <code>text</code> and their attention mask, from the tokenizer beside the model; refused without one</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">text</h4>
+      <p class="entry-sig"><code>fun text(ids: LongArray): String</code></p>
+      <p>The words of <code>ids</code>, from the same tokenizer</p>
+    </div>
+    <h3 id="type-prediction">Prediction <span class="type-kind">data class</span></h3>
+    <p>One answer of a model: a label and its score, from <code>model.predictions(text)</code>. An answer without a score, such as a package's text, is kept whole with a null score.</p>
+    <p class="field"><code>val label: String</code> The label, or the whole answer when it has no score.</p>
+    <p class="field"><code>val score: Float?</code> Its score, 0 to 1; null for an answer without one.</p>
+    <h3 id="type-ask">Ask <span class="type-kind">enum</span></h3>
+    <p>What a model call asks for, so the model logs its answer in that shape: one label (<code>predict</code>) or every label and score (<code>scores</code>, <code>inference</code>).</p>
+    <p>Its values: <code>INFERENCE</code>, <code>PREDICT</code>, <code>SCORES</code>.</p>
+    <div class="entry">
+      <h4 class="entry-name">INFERENCE</h4>
+      <p>Every answer, as inference(text).</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">PREDICT</h4>
+      <p>The one label, as predict(text).</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">SCORES</h4>
+      <p>Every label and its score, as scores(text).</p>
+    </div>
+    <h3 id="type-tensorspec">TensorSpec <span class="type-kind">data class</span></h3>
+    <p>The description of one input or output of a model: its name, shape and element type. Read <code>model.inputs</code> to know what to feed <code>model.run(...)</code>.</p>
+    <p class="field"><code>val name: String</code> The tensor's name in the model, the key its feeds and outputs go by.</p>
+    <p class="field"><code>val shape: List&lt;Long&gt;?</code> Its shape, -1 for a dimension the model leaves open (the batch, the sequence); null when the model doesn't say.</p>
+    <p class="field"><code>val type: String?</code> Its element type as the model declares it, such as FLOAT or INT64; null when the model doesn't say.</p>
+    <h3 id="type-tensor">Tensor <span class="type-kind">class</span></h3>
+    <p>Numbers with a name and a shape: what <code>model.run(values)</code> gives back, one per output. <code>data</code> holds the values flat; <code>shape</code> says how to read them.</p>
+    <p class="field"><code>val name: String</code> The output's name.</p>
+    <p class="field"><code>val shape: List&lt;Long&gt;</code> Its shape, outermost dimension first.</p>
+    <p class="field"><code>val type: String</code> Its element type: float, long, int or double.</p>
+    <p class="field"><code>val data: Any</code> The values, flat, in row-major order: a FloatArray, LongArray, IntArray or DoubleArray.</p>
+    <p class="field"><code>val size: Int</code> How many values it has</p>
+    <div class="entry">
+      <h4 class="entry-name">floats</h4>
+      <p class="entry-sig"><code>fun floats(): FloatArray</code></p>
+      <p>Its values as floats, whatever their type; a text tensor has none</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">longs</h4>
+      <p class="entry-sig"><code>fun longs(): LongArray</code></p>
+      <p>Its values as longs, a float cut to its whole part</p>
+    </div>
+    <h3 id="type-encoded">Encoded <span class="type-kind">class</span></h3>
+    <p>What the encoder of an encoder and decoder pair (Whisper, T5, a vision model) made of its input, as <code>model.encode(text or file)</code> gives it. You hand it to the decoder step by step with <code>decoderFeeds</code>.</p>
+    <p class="field"><code>val outputs: Map&lt;String, Tensor&gt;</code> Every output of the encoder, by name.</p>
+    <p class="field"><code>val mask: LongArray?</code> The attention mask of what went in; null for audio or an image.</p>
+    <p class="field"><code>val hidden: Tensor</code> The states a decoder takes: last_hidden_state, else the encoder's first output.</p>
+    <h3 id="type-tokens">Tokens <span class="type-kind">class</span></h3>
+    <p>A text as token ids, as <code>model.tokens(text)</code> gives it from the tokenizer next to the model, ready to feed a tensor run; <code>model.text(ids)</code> turns ids back into words.</p>
+    <p class="field"><code>val ids: LongArray</code> The token ids.</p>
+    <p class="field"><code>val mask: LongArray</code> The attention mask, 1 for every id, the same length as ids.</p>
+    <p class="field"><code>val size: Int</code> How many tokens.</p>
+    <h3 id="type-modeljob">ModelJob <span class="type-kind">class</span></h3>
+    <p>One question asked in the background, what <code>model.inBackground(text)</code> gives you: your code goes on while the model answers. <code>await()</code> gives the answers when they are there.</p>
+    <p class="field"><code>val id: Int</code> The job's number.</p>
+    <p class="field"><code>val name: String</code> The model it asks</p>
+    <p class="field"><code>val askedAt: Instant</code> When it was asked.</p>
+    <p class="field"><code>val done: Boolean</code> Whether it has ended, however it did</p>
+    <div class="entry">
+      <h4 class="entry-name">await</h4>
+      <p class="entry-sig"><code>fun await(): List&lt;String&gt;</code></p>
+      <p>Waits for the end; every raw answer as it came. Throws when it failed or was cancelled, saying so</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">await</h4>
+      <p class="entry-sig"><code>fun await(timeoutMillis: Long): List&lt;String&gt;?</code></p>
+      <p>The same, waiting <code>timeoutMillis</code> at most; null when it hasn't ended by then</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">cancel</h4>
+      <p class="entry-sig"><code>fun cancel()</code></p>
+      <p>Takes it out of the queue, or stops it where it is. Never waits, and a job that ended stays as it ended</p>
+    </div>
+    </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="libraryAmieModels.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">AmieModels</span></a>
+      <a class="pager-next" href="libraryRuns.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Runs and sessions</span></a>
+    </div>
+
+    </div>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>
+
+</body>

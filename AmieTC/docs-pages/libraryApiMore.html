@@ -1,0 +1,344 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html" class="site-active">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="nav-group"><details><summary>Learn</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="library.html"><button class="butt-restyle">Overview</button></a></li>
+            <li class="start-content-zero space1"><a href="firstRun.html"><button class="butt-restyle">First run</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="firstRun-the-first-prediction.html"><button class="butt-restyle">The first prediction</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryAmieModels.html"><button class="butt-restyle">AmieModels</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryModels.html"><button class="butt-restyle">Asking a model</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryRuns.html"><button class="butt-restyle">Runs and sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="validModels.html"><button class="butt-restyle">Valid models</button></a></li>
+            <li class="start-content-zero space1"><a href="claudePrompt.html"><button class="butt-restyle">Build with Claude</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Examples</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="exampleSpring.html"><button class="butt-restyle">Spring Boot service</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleKtor.html"><button class="butt-restyle">Ktor server</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleBatch.html"><button class="butt-restyle">Batch job</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleTraining.html"><button class="butt-restyle">Training a model</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details open><summary>Library API</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="libraryApiConsole.html"><button class="butt-restyle">Console and models</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiSessions.html"><button class="butt-restyle">Sessions and errors</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiGroups.html"><button class="butt-restyle">Groups and envs</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiPackages.html"><button class="butt-restyle">Packages</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiTraining.html"><button class="butt-restyle">Data and training</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiBuilds.html"><button class="butt-restyle">Builds and versions</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMetrics.html"><button class="butt-restyle">Metrics</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMore.html"><button class="butt-restyle nav-current">State, serving, templates, system</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryApiMore-0" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#ref-state">
+                      <button onclick="moveArrow('libraryApiMore-0')" class="butt-restyle">
+                          State
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryApiMore-1" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#ref-serving-over-http">
+                      <button onclick="moveArrow('libraryApiMore-1')" class="butt-restyle">
+                          Serving over HTTP
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryApiMore-2" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#ref-templates">
+                      <button onclick="moveArrow('libraryApiMore-2')" class="butt-restyle">
+                          Templates
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryApiMore-3" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#ref-the-system">
+                      <button onclick="moveArrow('libraryApiMore-3')" class="butt-restyle">
+                          The system
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryApiMore-4" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#ref-older-names">
+                      <button onclick="moveArrow('libraryApiMore-4')" class="butt-restyle">
+                          Older names
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryApiMore-5" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#types-api-state-serving-templates-system">
+                      <button onclick="moveArrow('libraryApiMore-5')" class="butt-restyle">
+                          The types these calls hand you
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                </ul>
+            </details></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+
+    <div class="center-content inner-hero-padding" id="libraryApiMore-top">
+      <h1 id="page-api-state-serving-templates-system">API: state, serving, templates, system</h1>
+      <p>Calls of the interpreter's API, as the block of <code>AmieModels.run</code> and <code>AmieModels.script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="ref-state">
+    <h2 id="state">State</h2>
+    <p class="group-intro">A small JSON text kept on this machine between runs, under a name of your choosing.</p>
+    <div class="entry">
+      <h4 class="entry-name" id="call-savestate">saveState</h4>
+      <p class="entry-sig"><code>saveState(name: String, json: String)</code></p>
+      <p>Stores a JSON text as the saved state &lt;name&gt; on this machine (AMP/states/&lt;name&gt;.json)</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-loadstate">loadState</h4>
+      <p class="entry-sig"><code>loadState(name: String): String?</code></p>
+      <p>The JSON text of the saved state &lt;name&gt;, null when there is none</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-liststates">listStates</h4>
+      <p class="entry-sig"><code>listStates(): List&lt;String&gt;</code></p>
+      <p>Names of the saved states on this machine</p>
+    </div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="ref-serving-over-http">
+    <h2 id="serving-over-http">Serving over HTTP</h2>
+    <p class="group-intro">Answering HTTP requests with a model. <code>serve</code> starts listening, <code>servingUrl</code> gives the address, <code>accessLog</code> the last requests, and <code>stopServing</code> ends it.</p>
+    <div class="entry">
+      <h4 class="entry-name" id="call-serve">serve</h4>
+      <p class="entry-sig"><code>serve(modelName: String, port: Int? = null, host: String? = null, path: String? = null, methods: List&lt;String&gt;? = null, minScore: Double? = null, fallbackLabel: String? = null): String?</code></p>
+      <p>Serves the model over HTTP like the Models page&#x27;s Listen; null keeps serving.json&#x27;s host/port/path/methods/min score. Under minScore it abstains, answering fallbackLabel or no label. Returns the predict URL, null when it could not start</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-stopserving">stopServing</h4>
+      <p class="entry-sig"><code>stopServing(modelName: String)</code></p>
+      <p>Stops serving the model and remembers it</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-servingurl">servingUrl</h4>
+      <p class="entry-sig"><code>servingUrl(modelName: String): String?</code></p>
+      <p>The predict URL of a model being served now, null when it is not</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-accesslog">accessLog</h4>
+      <p class="entry-sig"><code>accessLog(modelName: String, last: Int = 20): List&lt;String&gt;</code></p>
+      <p>The last requests its listener answered (AMP/models/intents/&lt;name&gt;/access.log), printed: time, id, client, method, path, status, ms, bytes, outcome</p>
+    </div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="ref-templates">
+    <h2 id="templates">Templates</h2>
+    <p class="group-intro">A template is a saved script that runs beside yours. <code>template</code> calls one like a function; <code>coroutineTemplate</code> starts one in the background and talks to it with <code>send</code> and <code>receive</code>; <code>templateRuns</code> shows and cancels what runs.</p>
+    <div class="entry">
+      <h4 class="entry-name" id="call-template">template</h4>
+      <p class="entry-sig"><code>template(name: String): TemplateDelegate</code></p>
+      <p>A saved template to call like a function: val reader by template(&quot;name&quot;), then reader(&quot;text&quot;) starts it on the first call, gives it the line and returns its next output, on the same run each time; it throws when the template failed. reader.close() closes its input and waits, reader.run is the run. It is closed for the script when that ends, and stops with it</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-coroutinetemplate">coroutineTemplate</h4>
+      <p class="entry-sig"><code>coroutineTemplate(name: String, input: List&lt;String&gt; = emptyList()): TemplateRun</code></p>
+      <p>Starts a saved template in the background, by name or id, and the script goes on; input waits for it to read. The run answers to .send(text), .receive() (its next output, null once it has ended; .receive(millis) waits that long), .closeInput(), .await(), .cancel() and .state, and outlives the script</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-templateruns">templateRuns</h4>
+      <p class="entry-sig"><code>templateRuns: TemplateRuns</code></p>
+      <p>What runs in the background: templateRuns.print(), templateRuns.cancelAll()</p>
+    </div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="ref-the-system">
+    <h2 id="the-system">The system</h2>
+    <p class="group-intro">The machine around the run: <code>shell</code> and <code>shellScript</code> run its commands, and <code>exportJvm</code> exports a script as a bundle that runs without the app.</p>
+    <div class="entry">
+      <h4 class="entry-name" id="call-shell">shell</h4>
+      <p class="entry-sig"><code>shell(command: String, dir: String? = null, timeoutSeconds: Int = 120, env: Map&lt;String, String&gt; = emptyMap()): ShellResult</code></p>
+      <p>Runs a command through your login shell and waits for it; the console shows it and what it prints at the internal level, stderr as error lines. A non-zero exit is no exception: .ok, .exit, .out, .err, .lines, .timedOut, .cancelled. dir is where it runs (your home folder unless given, ~/ works), timeoutSeconds 0 means no limit</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-shellscript">shellScript</h4>
+      <p class="entry-sig"><code>shellScript(path: String, args: List&lt;String&gt; = emptyList(), dir: String? = null, timeoutSeconds: Int = 120, env: Map&lt;String, String&gt; = emptyMap()): ShellResult</code></p>
+      <p>Runs a script file (~/ works) with its arguments passed one by one, never joined into a command line: directly when it is executable, through your shell otherwise. Returns what shell returns</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-exportjvm">exportJvm</h4>
+      <p class="entry-sig"><code>exportJvm(script: String = &quot;kts&quot;, to: String = &quot;&quot;, anyway: Boolean = false, planOnly: Boolean = false, compiled: Boolean = true): String?</code></p>
+      <p>Exports a script as a bundle that runs without the app, as Export… does: main.kts, a template&#x27;s name or id, or a file, into a new or empty folder (the first free one under ~/amie-bundles when empty). What can&#x27;t be included stops it unless anyway = true; planOnly only says what would go in; compiled = false carries the text and the compiler. Returns the bundle&#x27;s folder, null when nothing was written</p>
+    </div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="ref-older-names">
+    <h2 id="older-names">Older names</h2>
+    <p class="group-intro">Names from before, that still run in saved scripts and say their new name in the console. Use the new one in anything you write.</p>
+    <div class="entry">
+      <h4 class="entry-name" id="call-sharedmodel">sharedModel</h4>
+      <p class="entry-sig"><code>sharedModel(modelName: String): SessionMod</code></p>
+      <p>The old name of sessionMod; it still runs and says its new name.</p>
+      <p class="entry-sig"><code>&lt;T&gt; sharedModel(modelName: String, block: SessionMod.() -&gt; T): T</code></p>
+      <p>The old name of sessionMod; it still runs and says its new name.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-ortforever">ortForever</h4>
+      <p class="entry-sig"><code>&lt;T&gt; ortForever(name: String = "static", block: () -&gt; T): T</code></p>
+      <p>The old name of ortStatic; it still runs and says its new name.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-importmodeltensorflow">importModelTensorflow</h4>
+      <p class="entry-sig"><code>importModelTensorflow(it: Path): InteractionModel?</code></p>
+      <p>The old name of importModel(path); it still runs and says its new name.</p>
+    </div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="types-api-state-serving-templates-system">
+    <h2 id="the-types-these-calls-hand-you">The types these calls hand you</h2>
+    <p class="group-intro">What the calls above return and take, member by member.</p>
+    <h3 id="type-templaterun">TemplateRun <span class="type-kind">class</span></h3>
+    <p>A template running in the background, what <code>coroutineTemplate("name")</code> gives you: <code>send</code> it lines and <code>receive</code> its answers; it keeps running until it ends or you cancel it.</p>
+    <p class="field"><code>val id: Int</code> The run's number.</p>
+    <p class="field"><code>val name: String</code> The template's name.</p>
+    <p class="field"><code>val startedAt: Instant</code> When it started.</p>
+    <p class="field"><code>val state: TemplateState</code> Running, finished, failed with the reason, or cancelled</p>
+    <div class="entry">
+      <h4 class="entry-name">send</h4>
+      <p class="entry-sig"><code>fun send(text: String): Boolean</code></p>
+      <p>Gives the template a line of input; false when it can't get it, input being closed or the run ended</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">receive</h4>
+      <p class="entry-sig"><code>fun receive(): String?</code></p>
+      <p>The template's next output, waiting for it; null once it has ended and everything it said was read</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">receive</h4>
+      <p class="entry-sig"><code>fun receive(timeoutMillis: Long): String?</code></p>
+      <p>The same, waiting <code>timeoutMillis</code> at most; null then too, and <code>state</code> tells the two apart</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">closeInput</h4>
+      <p class="entry-sig"><code>fun closeInput()</code></p>
+      <p>No more input is coming: the template's input() is null once it has read what was sent</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">await</h4>
+      <p class="entry-sig"><code>fun await(): TemplateState</code></p>
+      <p>Waits for the end; how it ended</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">cancel</h4>
+      <p class="entry-sig"><code>fun cancel()</code></p>
+      <p>Ends the run and everything it started, also through a run that ended already: a blocked input() or sleep ends now, a busy script at its next log, input or output</p>
+    </div>
+    <h3 id="type-templatedelegate">TemplateDelegate <span class="type-kind">class</span></h3>
+    <p>A saved template you call like a function, from <code>template("name")</code>: <code>val shout by template("shout")</code>, then <code>shout("hello")</code> is its answer. It starts on the first call and ends with the run.</p>
+    <p class="field"><code>val run: TemplateRun</code> The run behind it, started now if no call has yet</p>
+    <div class="entry">
+      <h4 class="entry-name">invoke</h4>
+      <p class="entry-sig"><code>fun invoke(text: String): String</code></p>
+      <p>Sends the template one line and returns its next output; the first call starts it.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">getValue</h4>
+      <p class="entry-sig"><code>fun getValue(thisRef: Any?, property: KProperty&lt;*&gt;): TemplateDelegate</code></p>
+      <p>What lets val t by template("name") hold it as a Kotlin delegate.</p>
+    </div>
+    <h3 id="type-templateruns">TemplateRuns <span class="type-kind">object</span></h3>
+    <p><code>templateRuns</code> in a run: the templates running in the background. Print them or cancel them all.</p>
+    <p class="field"><code>val maxRuns: Int</code> How many can run at once here: <code>MAX_RUNS</code> on a heap of 512 MB or more, fewer on a smaller one</p>
+    <p class="field"><code>var compiledTemplates: ((templateId: String) -&gt; Class&lt;*&gt;?)?</code> amie's own: in an exported bundle, the classes its templates were compiled to.</p>
+    <p class="field"><code>val active: List&lt;TemplateRun&gt;</code> The runs going now.</p>
+    <div class="entry">
+      <h4 class="entry-name">start</h4>
+      <p class="entry-sig"><code>fun start(name: String, input: List&lt;String&gt; = emptyList(), parent: ScriptLogger? = null, closesWithOwner: Boolean = false): TemplateRun</code></p>
+      <p>Starts the template <code>name</code> and returns while it starts up. <code>input</code> waits for it to read. The run answers through <code>parent</code>'s script API; without one (the Background button) it gets a sandbox logger of its own. It runs in the current env and changes nothing of it, so a template that asks for another env or for a package this one doesn't have is refused here, with what to do instead. So is a run past <code>maxRuns</code>, one <code>memoryShort</code> says doesn't fit, and one that would loop or nest past <code>MAX_DEPTH</code>; those say so in the console too. <code>closesWithOwner</code> is for template(...).</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">startLine</h4>
+      <p class="entry-sig"><code>fun startLine(code: String): TemplateRun</code></p>
+      <p>amie's own: runs a line typed at the prompt in the background, so the prompt stays free.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">print</h4>
+      <p class="entry-sig"><code>fun print(): List&lt;String&gt;</code></p>
+      <p>Lists the runs, what ended lately included, as console lines; the lines are returned too</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">cancelAll</h4>
+      <p class="entry-sig"><code>fun cancelAll(): Int</code></p>
+      <p>Cancels every run; how many there were</p>
+    </div>
+    <h3 id="type-templatestate">TemplateState <span class="type-kind">data class</span></h3>
+    <p>How a template run stands: running, finished, cancelled or failed, and why it failed.</p>
+    <p class="field"><code>val name: String</code> running, finished, cancelled or failed.</p>
+    <p class="field"><code>val reason: String?</code> Why it failed; null otherwise.</p>
+    <p class="field"><code>val running: Boolean</code> Whether it still runs.</p>
+    <p class="field"><code>val failed: Boolean</code> Whether it failed.</p>
+    <h3 id="type-shellresult">ShellResult <span class="type-kind">data class</span></h3>
+    <p>What a command run with <code>shell</code> or <code>shellScript</code> did: its exit code and what it printed. A failing command is not an exception: check <code>ok</code>.</p>
+    <p class="field"><code>val command: String</code> The command that ran.</p>
+    <p class="field"><code>val exit: Int</code> Its exit code.</p>
+    <p class="field"><code>val out: String</code> What it printed on stdout.</p>
+    <p class="field"><code>val err: String</code> What it printed on stderr.</p>
+    <p class="field"><code>val timedOut: Boolean</code> Whether it ran past its timeout and was stopped.</p>
+    <p class="field"><code>val cancelled: Boolean</code> Whether it was cancelled.</p>
+    <p class="field"><code>val ok: Boolean</code> Exit code 0, in time, not cancelled.</p>
+    <p class="field"><code>val lines: List&lt;String&gt;</code> stdout as lines.</p>
+    <p class="field"><code>val failure: String</code> What went wrong, for a person or a model to read; empty when nothing did</p>
+    <div class="entry">
+      <h4 class="entry-name">patchBy</h4>
+      <p class="entry-sig"><code>fun patchBy(patch: (String) -&gt; Any?): ShellResult</code></p>
+      <p>Hands <code>failure</code> to <code>patch</code> when the command failed, so a script can send it anywhere: to a voice, a model, a template. A command stopped with its script is no failure to patch. Gives this result back, to go on from it.</p>
+    </div>
+    </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="libraryApiMetrics.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">API: metrics</span></a>
+      <span class="pager-next pager-none"></span>
+    </div>
+
+    </div>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>
+
+</body>

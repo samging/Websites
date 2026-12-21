@@ -1,0 +1,320 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html" class="site-active">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="nav-group"><details><summary>Learn</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="library.html"><button class="butt-restyle">Overview</button></a></li>
+            <li class="start-content-zero space1"><a href="firstRun.html"><button class="butt-restyle">First run</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="firstRun-the-first-prediction.html"><button class="butt-restyle">The first prediction</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryAmieModels.html"><button class="butt-restyle">AmieModels</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryModels.html"><button class="butt-restyle">Asking a model</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryRuns.html"><button class="butt-restyle">Runs and sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="validModels.html"><button class="butt-restyle">Valid models</button></a></li>
+            <li class="start-content-zero space1"><a href="claudePrompt.html"><button class="butt-restyle">Build with Claude</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Examples</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="exampleSpring.html"><button class="butt-restyle">Spring Boot service</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleKtor.html"><button class="butt-restyle">Ktor server</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleBatch.html"><button class="butt-restyle">Batch job</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleTraining.html"><button class="butt-restyle">Training a model</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details open><summary>Library API</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="libraryApiConsole.html"><button class="butt-restyle">Console and models</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiSessions.html"><button class="butt-restyle">Sessions and errors</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiGroups.html"><button class="butt-restyle nav-current">Groups and envs</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryApiGroups-0" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#ref-groups-packages-and-envs">
+                      <button onclick="moveArrow('libraryApiGroups-0')" class="butt-restyle">
+                          Groups, packages and envs
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryApiGroups-1" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#types-api-groups-and-envs">
+                      <button onclick="moveArrow('libraryApiGroups-1')" class="butt-restyle">
+                          The types these calls hand you
+                      </button>
+                      </a>
+                  </li>
+                </div>
+            <li class="start-content-zero space1"><a href="libraryApiPackages.html"><button class="butt-restyle">Packages</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiTraining.html"><button class="butt-restyle">Data and training</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiBuilds.html"><button class="butt-restyle">Builds and versions</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMetrics.html"><button class="butt-restyle">Metrics</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMore.html"><button class="butt-restyle">State, serving, templates, system</button></a></li>
+                </ul>
+            </details></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+
+    <div class="center-content inner-hero-padding" id="libraryApiGroups-top">
+      <h1 id="page-api-groups-and-envs">API: groups and envs</h1>
+      <p>Calls of the interpreter's API, as the block of <code>AmieModels.run</code> and <code>AmieModels.script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="ref-groups-packages-and-envs">
+    <h2 id="groups-packages-and-envs">Groups, packages and envs</h2>
+    <p class="group-intro">Asking several models as one, and adding code to a run. <code>group</code> asks the models of a group together (the best label, or a vote). <code>packages</code> are jars with a <code>run(text)</code>. <code>implementation</code>, <code>import</code> and <code>dependency</code> add a library or pick an environment before a script compiles; in a program, give the environment to <code>AmieModels.run</code> instead.</p>
+    <div class="entry">
+      <h4 class="entry-name" id="call-group">group</h4>
+      <p class="entry-sig"><code>group(name: String): ModelSwarm</code></p>
+      <p>The swarm of a model group of the env, the models asked together: .predict(text) the best label across them, .scores(text) each label&#x27;s best score, .each(text) every model&#x27;s label, .vote(text) the label most models give, .ask(text) every raw answer, .combined(text) each model&#x27;s labels with the merge and the vote from one asking, .close()</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-groups">groups</h4>
+      <p class="entry-sig"><code>groups: ModelGroups</code></p>
+      <p>The model groups of the envs: groups.print(), groups.names(), groups.create(&quot;name&quot;, listOf(&quot;a&quot;, &quot;b&quot;)), groups.add(&quot;name&quot;, &quot;model&quot;), groups.remove(&quot;name&quot;, &quot;model&quot;), groups.delete(&quot;name&quot;), groups.closeAll()</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-packages">packages</h4>
+      <p class="entry-sig"><code>packages: JarPackages</code></p>
+      <p>Package jar sessions: packages.available(), packages.fetch(&quot;x.jar&quot;), packages.print(), packages.closeAll(); packages.github() the jars of the GitHub repositories in AMP/github.json (packages.github(&quot;owner/repo&quot;) one repository), packages.check(&quot;x.jar&quot;) whether a jar has a package class (no code of it runs); packages.meta(&quot;x.jar&quot;) what the jar says it needs (config files, env, Java, tests); packages.config(&quot;x.jar&quot;) the keys and values of its config files, packages.setConfig(&quot;x.jar&quot;, &quot;key&quot; to &quot;value&quot;) sets keys in the file that has them; packages.test(&quot;x.jar&quot;) runs the tests it declares on a fresh session and prints the report</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-implementation">implementation</h4>
+      <p class="entry-sig"><code>implementation(it: BuildSettings)</code></p>
+      <p>Evaluates Gradle build settings</p>
+      <p class="entry-sig"><code>implementation(notation: String)</code></p>
+      <p>Gradle-style dependency &quot;group:module:version&quot; or a jar file name, sourced before the script compiles</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-import">import</h4>
+      <p class="entry-sig"><code>import(it: SettingsEnv)</code></p>
+      <p>Selects the package environment the script is sourced with (read before the run)</p>
+      <p class="entry-sig"><code>import(notation: String)</code></p>
+      <p>Gradle-style dependency &quot;group:module:version&quot; or a jar file name, sourced before the script compiles</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-importplugin">importPlugin</h4>
+      <p class="entry-sig"><code>importPlugin(plugin: String)</code></p>
+      <p>Runs a plugin jar&#x27;s static run() or main; a missing jar or a failure is one Error line, never an exception</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-internalenv">internalEnv</h4>
+      <p class="entry-sig"><code>internalEnv(): List&lt;String&gt;</code></p>
+      <p>Prints the env being sourced, what this run sourced and everything in it; returns its packages</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-dependency">dependency</h4>
+      <p class="entry-sig"><code>dependency(notation: String)</code></p>
+      <p>Alias of implementation: adds &quot;group:module:version&quot; or a jar file name to the environment <em>(a script only: in a program, <code>AmieModels.run(name, env, block)</code>)</em></p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-environment">environment</h4>
+      <p class="entry-sig"><code>environment(it: SettingsEnv)</code></p>
+      <p>Alias of amie.import(SettingsEnv(...)): selects the package environment the script is sourced with <em>(a script only: in a program, <code>AmieModels.run(name, env, block)</code>)</em></p>
+    </div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="types-api-groups-and-envs">
+    <h2 id="the-types-these-calls-hand-you">The types these calls hand you</h2>
+    <p class="group-intro">What the calls above return and take, member by member.</p>
+    <h3 id="type-modelgroups">ModelGroups <span class="type-kind">object</span></h3>
+    <p><code>groups</code> in a run: the named sets of models you ask together. Create a group, add or remove models, list them, and close the groups that are open.</p>
+    <p class="field"><code>val currentEnv: String</code> The env a script is sourced in right now, else the default one: where a new group goes and where <code>group()</code> looks first</p>
+    <p class="field"><code>val openSwarms: List&lt;ModelSwarm&gt;</code> The groups open right now, one swarm each.</p>
+    <div class="entry">
+      <h4 class="entry-name">dirOf</h4>
+      <p class="entry-sig"><code>fun dirOf(env: String): File</code></p>
+      <p>The folder an env's groups are kept in, <code>AMP/env/&lt;env&gt;</code>.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">envs</h4>
+      <p class="entry-sig"><code>fun envs(): List&lt;String&gt;</code></p>
+      <p>Every env that has a folder, the default one first, plus the one a script is sourcing right now</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">of</h4>
+      <p class="entry-sig"><code>fun of(env: String): List&lt;ModelGroup&gt;</code></p>
+      <p>The groups of the env named.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">all</h4>
+      <p class="entry-sig"><code>fun all(): List&lt;ModelGroup&gt;</code></p>
+      <p>Every group of every env, the current env's first</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">names</h4>
+      <p class="entry-sig"><code>fun names(): List&lt;String&gt;</code></p>
+      <p>The names of the groups of the env in use.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">find</h4>
+      <p class="entry-sig"><code>fun find(name: String, env: String? = null): ModelGroup?</code></p>
+      <p>The group of that name: in <code>env</code> when given, else the current env first, then any env</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">ofModel</h4>
+      <p class="entry-sig"><code>fun ofModel(model: String, among: List&lt;ModelGroup&gt; = all()): List&lt;String&gt;</code></p>
+      <p>The groups a model is in, as "name" or "name (env)"</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">create</h4>
+      <p class="entry-sig"><code>fun create(name: String, models: List&lt;String&gt;, env: String = currentEnv, icon: String? = null): ModelGroup</code></p>
+      <p>Makes a group with these models in the env, or adds them to the one of that name; models that are not exported are refused</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">add</h4>
+      <p class="entry-sig"><code>fun add(group: String, model: String, env: String = currentEnv): ModelGroup</code></p>
+      <p>Puts a model in a group, creating the group when there is none; returns the group as it is now.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">remove</h4>
+      <p class="entry-sig"><code>fun remove(group: String, model: String, env: String = currentEnv): Boolean</code></p>
+      <p>Takes a model out of a group; true when it was in it.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">setIcon</h4>
+      <p class="entry-sig"><code>fun setIcon(group: String, icon: String?, env: String = currentEnv): Boolean</code></p>
+      <p>Sets the icon the Models page shows for a group (null for none); true when the group exists.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">delete</h4>
+      <p class="entry-sig"><code>fun delete(group: String, env: String = currentEnv): Boolean</code></p>
+      <p>Removes the group (its swarm is closed first); the models stay</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">forget</h4>
+      <p class="entry-sig"><code>fun forget(model: String, renamedTo: String? = null)</code></p>
+      <p>Takes a model out of every group, when the model is destroyed or renamed</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">open</h4>
+      <p class="entry-sig"><code>fun open(name: String, env: String? = null): ModelSwarm</code></p>
+      <p>The swarm of the group: the one already open on it, else one opened now with a session per model (each the model's one session, reused when it is open already). A model that cannot be opened is skipped with an error line; a group with no openable model is an error. An open swarm one of whose models was closed since (Terminate on the page, a script's close) is not handed out again: a new one takes its place, opening that model anew and taking over the sessions the old one opened, so it closes them in turn.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">acquire</h4>
+      <p class="entry-sig"><code>fun acquire(name: String, env: String? = null): Pair&lt;ModelSwarm, Boolean&gt;</code></p>
+      <p>The swarm of the group and whether this call opened it, for a caller that closes only what it opened</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">closeSwarm</h4>
+      <p class="entry-sig"><code>fun closeSwarm(id: Int): Boolean</code></p>
+      <p>Closes the swarm with that session id; true when there was one.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">closeAll</h4>
+      <p class="entry-sig"><code>fun closeAll()</code></p>
+      <p>Closes every open swarm.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">print</h4>
+      <p class="entry-sig"><code>fun print(): List&lt;String&gt;</code></p>
+      <p>The groups of every env in the console, with their models and whether a swarm is open on them</p>
+    </div>
+    <h3 id="type-modelgroup">ModelGroup <span class="type-kind">data class</span></h3>
+    <p>A group as it is saved: its name, its models and the env it belongs to.</p>
+    <p class="field"><code>val name: String</code> The group's name.</p>
+    <p class="field"><code>val models: List&lt;String&gt;</code> Its models' names.</p>
+    <p class="field"><code>val icon: String?</code> Its icon on the Models page.</p>
+    <p class="field"><code>val env: String</code> The env it belongs to.</p>
+    <p class="field"><code>val createdAt: String</code> When it was created.</p>
+    <h3 id="type-modelswarm">ModelSwarm <span class="type-kind">class</span></h3>
+    <p>A group opened as one model, what <code>group("name")</code> gives you. Ask it like a model: <code>predict</code> gives the best label across its models, <code>vote</code> the label most of them give, <code>each</code> every model's own answer. Close it when you are done.</p>
+    <p class="field"><code>val id: Int</code> The swarm's session id, as amie session list shows it.</p>
+    <p class="field"><code>val group: ModelGroup</code> The group it was opened from: its name, models, icon and env.</p>
+    <p class="field"><code>val name: String</code> The group's name.</p>
+    <p class="field"><code>val models: List&lt;ModelSession&gt;</code> The sessions of its models, one each.</p>
+    <p class="field"><code>val names: List&lt;String&gt;</code> Its models' names.</p>
+    <p class="field"><code>val openedAt: Instant</code> When it was opened.</p>
+    <p class="field"><code>val keepTexts: Boolean</code> False when one of its models keeps no texts (it answers other people): the swarm's own log, console lines and errors then say each text's length, as that model's do. Each model's session logs as its own manifest says.</p>
+    <p class="field"><code>val log</code> What the swarm was asked and answered; also appended to AMP/env/&lt;env&gt;/&lt;group&gt;.sessions.log</p>
+    <p class="field"><code>val running: Int</code> How many questions its models are answering at this moment.</p>
+    <p class="field"><code>val runs: Int</code> How many questions it has answered.</p>
+    <p class="field"><code>val answerMillis: Long</code> The time a question took, every model asked in turn, over every run</p>
+    <p class="field"><code>val closed: Boolean</code> Closed, or being closed</p>
+    <div class="entry">
+      <h4 class="entry-name">ask</h4>
+      <p class="entry-sig"><code>fun ask(text: String): Map&lt;String, List&lt;String&gt;&gt;</code></p>
+      <p>Every model's raw answer (<code>label:score</code> lines, best first), by model name; a model that fails is left out with an error line</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">each</h4>
+      <p class="entry-sig"><code>fun each(text: String): Map&lt;String, String&gt;</code></p>
+      <p>Each model's own label</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">vote</h4>
+      <p class="entry-sig"><code>fun vote(text: String): String</code></p>
+      <p>The label most of the models answer; a tie goes to the higher best score</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">combined</h4>
+      <p class="entry-sig"><code>fun combined(text: String): SwarmAnswer</code></p>
+      <p>Every model asked <code>text</code> once: what each answered, and that put together as <code>inference</code> and <code>vote</code> do</p>
+    </div>
+    <h3 id="type-modelsession">ModelSession <span class="type-kind">class</span></h3>
+    <p>One model inside an open group, with how many questions it has answered.</p>
+    <p class="field"><code>val id: Int</code> The session's id.</p>
+    <p class="field"><code>val name: String</code> The model's name.</p>
+    <p class="field"><code>val kind: String</code> "intent model", or "collection" when the name is a collection of models opened together</p>
+    <p class="field"><code>val keepTexts: Boolean</code> False when the model's manifest says so: the log keeps each text's length, not the text</p>
+    <p class="field"><code>val openedAt: Instant</code> When it was opened.</p>
+    <p class="field"><code>val headSwaps: Int</code> How many times a new head took the place of the one the session answered with</p>
+    <p class="field"><code>val log</code> What this session was asked and answered; also appended to AMP/models/intents/&lt;name&gt;/sessions.log</p>
+    <p class="field"><code>val running: Int</code> Calls of inference in flight right now</p>
+    <p class="field"><code>val runs: Int</code> How many questions it has answered.</p>
+    <p class="field"><code>val answerMillis: Long</code> The time it took to answer, over every run</p>
+    <p class="field"><code>val closed: Boolean</code> Closed, or being closed: such a session is never handed out again</p>
+    <div class="entry">
+      <h4 class="entry-name">swap</h4>
+      <p class="entry-sig"><code>fun swap(next: InteractionModel, note: String): Boolean</code></p>
+      <p><code>next</code> answers this session from now on, and the model before is closed once the answers in flight on it are done: what a fine-tune, a build or a rollback of the model does to its open session, so a script or a swarm holding it goes on with the new head under the same id. <code>note</code> goes to the session's log. False, and <code>next</code> closed, when the session is closed already.</p>
+    </div>
+    <h3 id="type-swarmanswer">SwarmAnswer <span class="type-kind">class</span></h3>
+    <p>Everything a group answered for one text, from <code>swarm.combined(text)</code>: each model's answers, the labels merged by best score, and the vote.</p>
+    <p class="field"><code>val each: Map&lt;String, List&lt;Prediction&gt;&gt;</code> Each model's answers, by model.</p>
+    <p class="field"><code>val merged: List&lt;Prediction&gt;</code> Every label with its best score across the models, best first.</p>
+    <p class="field"><code>val vote: String?</code> The label most models gave; null on a tie.</p>
+    <h3 id="type-buildsettings">BuildSettings <span class="type-kind">data class</span></h3>
+    <p>Settings handed to <code>implementation(BuildSettings(...))</code> in a script.</p>
+    <p class="field"><code>val customKeys: Map&lt;String, String&gt;</code> The settings, by key.</p>
+    <h3 id="type-settingsenv">SettingsEnv <span class="type-kind">data class</span></h3>
+    <p>Which env to source a script with: <code>import(SettingsEnv("prod", "default"))</code>. In a program, name the env in <code>AmieModels.run(name, env, block)</code> instead.</p>
+    <p class="field"><code>val envName: String</code> The env's name (AMP/env/&lt;name&gt;).</p>
+    <p class="field"><code>val activeProfile: String</code> The profile of it to use.</p>
+    </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="libraryApiSessions.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">API: sessions and errors</span></a>
+      <a class="pager-next" href="libraryApiPackages.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">API: packages</span></a>
+    </div>
+
+    </div>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>
+
+</body>

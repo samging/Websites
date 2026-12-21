@@ -1,0 +1,259 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html" class="site-active">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="nav-group"><details><summary>Learn</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="library.html"><button class="butt-restyle">Overview</button></a></li>
+            <li class="start-content-zero space1"><a href="firstRun.html"><button class="butt-restyle">First run</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="firstRun-the-first-prediction.html"><button class="butt-restyle">The first prediction</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryAmieModels.html"><button class="butt-restyle">AmieModels</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryModels.html"><button class="butt-restyle">Asking a model</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryRuns.html"><button class="butt-restyle">Runs and sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="validModels.html"><button class="butt-restyle">Valid models</button></a></li>
+            <li class="start-content-zero space1"><a href="claudePrompt.html"><button class="butt-restyle">Build with Claude</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details open><summary>Examples</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="exampleSpring.html"><button class="butt-restyle">Spring Boot service</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleKtor.html"><button class="butt-restyle nav-current">Ktor server</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="ktor-build-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#ktor-build-redirect">
+                      <button onclick="moveArrow('ktor-build-icon')" class="butt-restyle">
+                          The build
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="ktor-server-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#ktor-server-redirect">
+                      <button onclick="moveArrow('ktor-server-icon')" class="butt-restyle">
+                          The server
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="ktor-run-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#ktor-run-redirect">
+                      <button onclick="moveArrow('ktor-run-icon')" class="butt-restyle">
+                          Run it
+                      </button>
+                      </a>
+                  </li>
+                </div>
+            <li class="start-content-zero space1"><a href="exampleBatch.html"><button class="butt-restyle">Batch job</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleTraining.html"><button class="butt-restyle">Training a model</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Library API</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="libraryApiConsole.html"><button class="butt-restyle">Console and models</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiSessions.html"><button class="butt-restyle">Sessions and errors</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiGroups.html"><button class="butt-restyle">Groups and envs</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiPackages.html"><button class="butt-restyle">Packages</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiTraining.html"><button class="butt-restyle">Data and training</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiBuilds.html"><button class="butt-restyle">Builds and versions</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMetrics.html"><button class="butt-restyle">Metrics</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMore.html"><button class="butt-restyle">State, serving, templates, system</button></a></li>
+                </ul>
+            </details></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+
+    <div class="center-content inner-hero-padding" id="example-ktor-server-top">
+      <h1 id="page-example-ktor-server">A Ktor server</h1>
+      <p>The same service in Kotlin, on Ktor: <code>POST /sentiment</code> says whether a review is positive or negative. The model is opened once before the server starts, and every request asks it.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="ktor-build-redirect">
+    <h2 id="the-build">The build</h2>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/gradle.svg" alt="">settings.gradle.kts</span></div>
+<pre><code class="lang-kotlin">rootProject.name = "sentiment-ktor"</code></pre>
+</div>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/gradle.svg" alt="">build.gradle.kts</span></div>
+<pre><code class="lang-kotlin">plugins {
+    kotlin("jvm") version "2.3.21"
+    kotlin("plugin.serialization") version "2.3.21"
+    application
+}
+
+repositories { mavenCentral() }
+
+// The installed interpreter's jars: `amie lib` prints their folder (amie.bat on Windows, run through cmd)
+val amie = if (System.getProperty("os.name").startsWith("Windows")) listOf("cmd", "/c", "amie") else listOf("amie")
+val amieLib = providers.exec { commandLine(amie + "lib") }.standardOutput.asText.get().trim()
+
+// Ktor at the version amie ships: its ktor-*-3.1.0 jars are on the same classpath
+val ktor = "3.1.0"
+
+dependencies {
+    implementation("io.ktor:ktor-server-netty:$ktor")
+    implementation("io.ktor:ktor-server-content-negotiation:$ktor")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:$ktor")
+    implementation(fileTree(amieLib) { include("*.jar") })
+}
+
+kotlin { jvmToolchain(25) }
+
+application {
+    mainClass.set("demo.MainKt")
+    // Netty allocates memory through sun.misc.Unsafe, which Java 25 warns about unless it is allowed
+    applicationDefaultJvmArgs = listOf("--enable-native-access=ALL-UNNAMED", "--sun-misc-unsafe-memory-access=allow")
+}</code></pre>
+</div>
+    <div class="entry">
+      <h4 class="entry-name"><code>val ktor = "3.1.0"</code></h4>
+      <p>amie's own jars hold Ktor 3.1.0, and they are on the same classpath. Two versions of one library on a classpath can clash, so the server uses the Ktor amie ships.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>kotlin("plugin.serialization")</code></h4>
+      <p>Turns the <code>@Serializable</code> classes into JSON and back.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>val amieLib = providers.exec { ... }</code></h4>
+      <p>Asks the installed amie where its jars are (<code>amie lib</code>) when Gradle reads the build. The program compiles and runs against those jars, so it runs the same amie as the <code>amie</code> command, and installing a new amie updates it. On Windows the command is <code>amie.bat</code>, which Java can only start through <code>cmd /c</code>.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>--enable-native-access=ALL-UNNAMED</code></h4>
+      <p>ONNX Runtime, which runs the model, loads native code. Java 25 warns about that unless it is allowed.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>--sun-misc-unsafe-memory-access=allow</code></h4>
+      <p>Netty, Ktor's engine, manages memory through <code>sun.misc.Unsafe</code>, which Java 25 warns about unless it is allowed.</p>
+    </div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="ktor-server-redirect">
+    <h2 id="the-server">The server</h2>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/kotlin.svg" alt="">Main.kt</span></div>
+<pre><code class="lang-kotlin">package demo
+
+import io.ktor.serialization.kotlinx.json.json
+import io.ktor.server.application.ApplicationStopped
+import io.ktor.server.application.install
+import io.ktor.server.engine.embeddedServer
+import io.ktor.server.netty.Netty
+import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.server.request.receive
+import io.ktor.server.response.respond
+import io.ktor.server.routing.post
+import io.ktor.server.routing.routing
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import org.amie.api.AmieModels
+
+@Serializable
+data class Review(val text: String)
+
+@Serializable
+data class Sentiment(val label: String, val scores: Map&lt;String, Float&gt;)
+
+fun main() {
+    val name = AmieModels.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    val model = AmieModels.open(name)
+
+    embeddedServer(Netty, port = 8080) {
+        install(ContentNegotiation) { json() }
+        monitor.subscribe(ApplicationStopped) { model.close() }
+        routing {
+            post("/sentiment") {
+                val review = call.receive&lt;Review&gt;()
+                val scores = withContext(Dispatchers.IO) { model.scores(review.text) }
+                call.respond(Sentiment(scores.keys.first(), scores))
+            }
+        }
+    }.start(wait = true)
+}</code></pre>
+</div>
+    <div class="entry">
+      <h4 class="entry-name"><code>importFromHub</code>, <code>AmieModels.open</code></h4>
+      <p>Run once, before the server starts. The first start downloads the model; the later ones open it at once.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>withContext(Dispatchers.IO) { ... }</code></h4>
+      <p>Asking the model holds its thread while ONNX Runtime works. Ktor's own threads handle every connection, so the question is moved to the IO pool, and the server keeps taking requests meanwhile. All of them ask the one open model, which answers from several threads at once.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>scores.keys.first()</code></h4>
+      <p>The scores come best first, so the first label is the answer.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>monitor.subscribe(ApplicationStopped)</code></h4>
+      <p>Closes the model when the server stops.</p>
+    </div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="ktor-run-redirect">
+    <h2 id="run-it">Run it</h2>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell">gradle run -q</code></pre>
+</div>
+    <p>It uses the app's own AMP folder, the one the <code>amie</code> command uses; <code>AMIE_AMP_DIR=/path/to/AMP</code> in the environment names another. Once the server listens on port 8080:</p>
+<div class="build-switch">
+  <div class="build-tabs" role="tablist"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span><span class="tab-gap"></span><button type="button" role="tab" data-os="mac"><img src="../resources/platform-icons/apple.svg" alt="">macOS</button><button type="button" role="tab" data-os="linux"><img src="../resources/platform-icons/linux.svg" alt="">Linux</button><button type="button" role="tab" data-os="windows"><img src="../resources/platform-icons/windows.svg" alt="">Windows</button></div>
+  <div class="build-panel" data-os="mac">
+<pre><code class="lang-shell" data-out="2,4">curl -s -X POST localhost:8080/sentiment -H 'Content-Type: application/json' -d '{"text":"I love this"}'
+{"label":"POSITIVE","scores":{"POSITIVE":0.9998832,"NEGATIVE":1.1682718E-4}}
+curl -s -X POST localhost:8080/sentiment -H 'Content-Type: application/json' -d '{"text":"This is terrible"}'
+{"label":"NEGATIVE","scores":{"NEGATIVE":0.9996912,"POSITIVE":3.088138E-4}}</code></pre>
+  </div>
+  <div class="build-panel" data-os="linux" hidden>
+<pre><code class="lang-shell" data-out="2,4">curl -s -X POST localhost:8080/sentiment -H 'Content-Type: application/json' -d '{"text":"I love this"}'
+{"label":"POSITIVE","scores":{"POSITIVE":0.9998832,"NEGATIVE":1.1682718E-4}}
+curl -s -X POST localhost:8080/sentiment -H 'Content-Type: application/json' -d '{"text":"This is terrible"}'
+{"label":"NEGATIVE","scores":{"NEGATIVE":0.9996912,"POSITIVE":3.088138E-4}}</code></pre>
+  </div>
+  <div class="build-panel" data-os="windows" hidden>
+<pre><code class="lang-shell" data-out="2,4">curl.exe -s -X POST localhost:8080/sentiment -H 'Content-Type: application/json' -d '{"text":"I love this"}'
+{"label":"POSITIVE","scores":{"POSITIVE":0.9998832,"NEGATIVE":1.1682718E-4}}
+curl.exe -s -X POST localhost:8080/sentiment -H 'Content-Type: application/json' -d '{"text":"This is terrible"}'
+{"label":"NEGATIVE","scores":{"NEGATIVE":0.9996912,"POSITIVE":3.088138E-4}}</code></pre>
+  </div>
+</div>
+    <p>The answers are the Spring Boot example's, to the digit: the same model and the same amie.</p>
+    </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="exampleSpring.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Example: Spring Boot service</span></a>
+      <a class="pager-next" href="exampleBatch.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Example: batch job</span></a>
+    </div>
+
+    </div>
+
+</body>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>

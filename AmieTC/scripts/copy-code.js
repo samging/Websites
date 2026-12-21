@@ -1,11 +1,17 @@
-// A copy button on every code box. A box of prompt lines (>>> ...) or shell lines ($ ...) copies only what is typed,
-// without the prompt and without what amie prints back; any other box copies as it is.
+// A copy button on every code box. A box of prompt lines (>>> ...) copies only what is typed, without the prompt and
+// what amie prints back; a shell box copies all but the lines its data-out numbers, which amie printed; any other as it is.
 (function () {
   // The same marks as the install box's copy button on the home page
   var COPY = "\u2750", COPIED = "\u29C9";
   function typed(pre) {
     var text = pre.innerText.replace(/\n$/, "");
     var lines = text.split("\n");
+    var code = pre.querySelector("code"), out = code && code.getAttribute("data-out");
+    if (out) {
+      var skip = {};
+      out.split(",").forEach(function (n) { skip[n] = true; });
+      return lines.filter(function (l, i) { return !skip[i + 1]; }).join("\n");
+    }
     var prompt = lines.filter(function (l) { return /^\s*>>> /.test(l); });
     if (prompt.length) return prompt.map(function (l) { return l.replace(/^\s*>>> /, ""); }).join("\n");
     var shell = lines.filter(function (l) { return /^\s*\$ /.test(l); });

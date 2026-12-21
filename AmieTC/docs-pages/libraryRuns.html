@@ -1,0 +1,272 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html" class="site-active">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="nav-group"><details open><summary>Learn</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="library.html"><button class="butt-restyle">Overview</button></a></li>
+            <li class="start-content-zero space1"><a href="firstRun.html"><button class="butt-restyle">First run</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="firstRun-the-first-prediction.html"><button class="butt-restyle">The first prediction</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryAmieModels.html"><button class="butt-restyle">AmieModels</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryModels.html"><button class="butt-restyle">Asking a model</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryRuns.html"><button class="butt-restyle nav-current">Runs and sessions</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryRuns-0" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#delegation-redirect">
+                      <button onclick="moveArrow('libraryRuns-0')" class="butt-restyle">
+                          Delegation
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryRuns-1" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#sessions-redirect">
+                      <button onclick="moveArrow('libraryRuns-1')" class="butt-restyle">
+                          Sessions, live
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryRuns-2" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#differences-redirect">
+                      <button onclick="moveArrow('libraryRuns-2')" class="butt-restyle">
+                          In a program, not a script
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryRuns-3" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#errors-redirect">
+                      <button onclick="moveArrow('libraryRuns-3')" class="butt-restyle">
+                          Errors and pitfalls
+                      </button>
+                      </a>
+                  </li>
+                </div>
+            <li class="start-content-zero space1"><a href="validModels.html"><button class="butt-restyle">Valid models</button></a></li>
+            <li class="start-content-zero space1"><a href="claudePrompt.html"><button class="butt-restyle">Build with Claude</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Examples</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="exampleSpring.html"><button class="butt-restyle">Spring Boot service</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleKtor.html"><button class="butt-restyle">Ktor server</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleBatch.html"><button class="butt-restyle">Batch job</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleTraining.html"><button class="butt-restyle">Training a model</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Library API</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="libraryApiConsole.html"><button class="butt-restyle">Console and models</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiSessions.html"><button class="butt-restyle">Sessions and errors</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiGroups.html"><button class="butt-restyle">Groups and envs</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiPackages.html"><button class="butt-restyle">Packages</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiTraining.html"><button class="butt-restyle">Data and training</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiBuilds.html"><button class="butt-restyle">Builds and versions</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMetrics.html"><button class="butt-restyle">Metrics</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMore.html"><button class="butt-restyle">State, serving, templates, system</button></a></li>
+                </ul>
+            </details></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+
+    <div class="center-content inner-hero-padding" id="libraryRuns-top">
+      <h1 id="page-runs-and-sessions">Runs and sessions</h1>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="delegation-redirect">
+    <h2 id="delegation">Delegation</h2>
+    <p>Two calls return a value a Kotlin <code>val … by</code> can hold. Each works inside a block as in a script:</p>
+    <div class="entry">
+      <h4 class="entry-name"><code>val shout by template("shout")</code><br><code>shout("hello")</code></h4>
+      <p>A saved template (<code>AMP/templates</code>) running in the background. Each call sends it one input and returns its next output. It starts on the first call and ends with the block.</p>
+      <p><span class="entry-label">From Java:</span> <code>try (TemplateDelegate shout = amie.template("shout")) { shout.invoke("hello"); }</code></p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>val m by sessionMod("intents")</code></h4>
+      <p>A snapshot of a model amie trained (<code>AMP/models/intents</code>), shared and read-only. It goes when the block's run ends.</p>
+      <p><span class="entry-label">From Java:</span> <code>try (SessionMod m = amie.sessionMod("intents")) { m.predict(text); }</code></p>
+    </div>
+    <p>The template above was saved by the installed interpreter, into the same AMP folder the program uses:</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell">amie template save shout shout.kts</code></pre>
+</div>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/kotlin.svg" alt="">Kotlin</span></div>
+<pre><code class="lang-kotlin">while (true) {                   // shout.kts
+    val line = input() ?: break
+    output(line.uppercase() + "!")
+}</code></pre>
+</div>
+    <p>Java has no <code>by</code>; it holds the same objects and closes them with <code>try</code>-with-resources. <code>TemplateDelegate</code> is in <code>org.example.project.components.terminal.window.controller.script</code>, <code>SessionMod</code> in <code>….controller.modules</code>.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="sessions-redirect">
+    <h2 id="sessions-live">Sessions, live</h2>
+    <p>From its first call to <code>AmieModels</code>, a program answers the interpreter on a socket of its own, as <code>amie run</code> and the prompt do. So <code>amie session list</code>, typed in any terminal, shows what every program using the same AMP folder holds right now, and <code>amie session terminate</code> closes a session inside a program, which keeps running. Nothing needs to stop to be looked at.</p>
+    <p>A program opens a model and keeps it (<code>ortStatic</code>), then checks every second whether it is still open:</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/kotlin.svg" alt="">Kotlin</span></div>
+<pre><code class="lang-kotlin">AmieModels.script().ortStatic("held") { AmieModels.script().initMod("sst2") }
+for (second in 1..40) {
+    Thread.sleep(1000)
+    if (AmieModels.sessions().isEmpty()) { println("closed from outside after ${second}s, and this program is still running"); break }
+}</code></pre>
+</div>
+    <p>While it runs, in another terminal:</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell" data-out="2,3,5">amie session list
+pid 59380 · library MainKt · since 00:12:40
+  #1  onnx:model_quantized · ONNX session · static held
+amie session terminate 59380#1
+1 session closed in process 59380</code></pre>
+</div>
+    <p>And the program printed:</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Output</span></div>
+<pre><code>closed from outside after 2s, and this program is still running</code></pre>
+</div>
+
+    <div class="entry">
+      <h4 class="entry-name"><code>amie session list</code></h4>
+      <p>Every process using this AMP folder, with its pid, what it is (<code>library &lt;main class&gt;</code>, <code>amie run main.kts</code>, <code>amie prompt</code>) and when it started, and the sessions each has open, with their scopes.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>amie session terminate &lt;pid&gt;#&lt;id&gt;</code></h4>
+      <p>Closes that session in that process. <code>&lt;pid&gt;:&lt;name&gt;</code> closes by name, <code>&lt;pid&gt;:all</code> every session of the process.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>:session</code>, <code>:terminate &lt;pid&gt;#&lt;id&gt;</code></h4>
+      <p>The same at the prompt, which lists its own sessions first.</p>
+    </div>
+
+    <p>From inside the program, the same views:</p>
+<div class="build-switch">
+  <div class="build-tabs" role="tablist"><button type="button" role="tab" data-lang="kotlin"><img src="../resources/platform-icons/kotlin.svg" alt="">Kotlin</button><button type="button" role="tab" data-lang="java"><img src="../resources/platform-icons/java.svg" alt="">Java</button></div>
+  <div class="build-panel" data-lang="kotlin">
+<pre><code class="lang-kotlin">AmieModels.onLog { line -&gt; println("[amie] $line") }   // the console's lines
+val open = AmieModels.sessions()                       // this process's sessions
+val closed = AmieModels.terminate("#3")                // or a name, or "all"</code></pre>
+  </div>
+  <div class="build-panel" data-lang="java" hidden>
+<pre><code class="lang-java">AmieModels.onLog(line -&gt; System.out.println("[amie] " + line));   // the console's lines
+List&lt;String&gt; open = AmieModels.sessions();                          // this process's sessions
+int closed = AmieModels.terminate("#3");                             // or a name, or "all"</code></pre>
+  </div>
+</div>
+    <p>Inside a block, <code>amie.getSessions()</code>, <code>amie.ortSessions()</code> and <code>amie.getOrtScopes()</code> give them as objects, with their scopes.</p>
+
+    <p>How it works: each process opens a Unix domain socket, <code>AMP/live/&lt;pid&gt;.sock</code>. When the AMP folder's path is too long for a socket, it goes in a short folder under <code>/tmp</code> named after the AMP folder instead. The folder is yours alone (mode 700). A socket answers two requests and nothing else: <code>list</code> and <code>terminate</code>. No code runs through it. It costs one idle thread per process, and nothing is loaded or kept in memory for it. A process that ends removes its socket, and one left by a process that died is removed the next time anyone lists.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="differences-redirect">
+    <h2 id="in-a-program-not-a-script">In a program, not a script</h2>
+    <p>The calls are the same objects as in a <code>main.kts</code>. A few things differ because there is no script around them:</p>
+    <div class="entry">
+      <h4 class="entry-name"><code>environment(SettingsEnv("ml"))</code> picks the env</h4>
+      <p><code>AmieModels.run(name, "ml", block)</code>. <code>environment</code> and <code>dependency</code> are names only a script has.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>implementation("g:m:v")</code> puts a package on the script's classpath</h4>
+      <p>It adds the package to the env, for the scripts and templates that run in it. Your program's own classpath comes from your build: add the dependency there.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">Every call needs no prefix</h4>
+      <p>Java calls them on the block's argument (<code>amie.initMod(...)</code>) and passes every argument, since Java has no default values. Kotlin calls them bare inside the block.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>error("…")</code> logs an error line</h4>
+      <p>The same inside a Kotlin block: <code>error</code> there is the interpreter's, not Kotlin's <code>error()</code>, so it doesn't throw. Use <code>throw</code> to stop the block.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">The run ends with the file</h4>
+      <p>It ends with the block. <code>serve(...)</code> keeps answering while your program runs; stop it with <code>stopServing</code>.</p>
+    </div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="errors-redirect">
+    <h2 id="errors-and-pitfalls">Errors and pitfalls</h2>
+    <div class="entry">
+      <h4 class="entry-name"><code>IllegalArgumentException: no model 'x' in …/models</code></h4>
+      <p>The name isn't in the AMP folder in use. <code>amie model list</code> shows what is there; <code>importFromHub</code> brings it.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">A model refused with its reason</h4>
+      <p>It failed its check on its first open, and stays refused until it passes. The reason says what it lacks, for example a <code>tokenizer.json</code>, and whose to put in its folder. <code>amie model check &lt;name&gt;</code> checks it again.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>IllegalStateException</code> from <code>useAmp</code></h4>
+      <p>Something already used the AMP folder. Call <code>useAmp</code> first in <code>main</code>.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">Gradle fails at once with only a Java version as the message</h4>
+      <p>Gradle 8 with a <code>build.gradle.kts</code> on Java 25 or newer. Use Gradle 9: see <a href="library.html#setup-redirect">Set it up</a>.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>IllegalStateException: amie's library runs from the installed interpreter</code></h4>
+      <p>The program's amie classes don't come from an install: from a build folder, an IDE or a copied jar. Install amie and use the jars <code>amie lib</code> names.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">The build fails running <code>amie lib</code></h4>
+      <p>amie isn't installed, or isn't on the <code>PATH</code> Gradle sees. Install it with <code>amie/install.sh</code>, or give the full path to <code>bin/amie</code>.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>amie session list</code> doesn't show a running program</h4>
+      <p>The program uses another AMP folder (give both the same <code>AMIE_AMP_DIR</code>), or it hasn't called <code>AmieModels</code> yet: it answers from its first call on.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">A model used after its block fails as closed</h4>
+      <p>The block closed it when it ended. Return the answer, not the model, or open the model with <code>AmieModels.open</code> and close it yourself.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>error("…")</code> in a Kotlin block doesn't stop it</h4>
+      <p>It is the interpreter's <code>error</code>, which logs. Use <code>throw</code>.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">An ExecuTorch model fails to load native code</h4>
+      <p>Add <code>--enable-native-access=ALL-UNNAMED</code> to the JVM arguments.</p>
+    </div>
+    <p>The classes a model hands back live in the runtime's internal packages (<code>org.example.project…</code>) for now. Only <code>org.amie.api.AmieModels</code> is meant as the stable entry point; the package names of the others may change.</p>
+    </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="libraryModels.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Asking a model</span></a>
+      <a class="pager-next" href="validModels.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Valid models</span></a>
+    </div>
+
+    </div>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>
+
+</body>

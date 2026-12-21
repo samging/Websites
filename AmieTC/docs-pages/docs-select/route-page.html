@@ -1,22 +1,109 @@
-<body> 
+<body>
 	<link rel="stylesheet" type="text/css" href="../../styles/style.css">
-      	
+
     <div>
       <ul class="navigationbar">
         <li><a href="../../index.html#install"><button>Install</button></a></li>
-        <li><a href="../../index.html#documentation"><button>Documentation</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../../docs-pages/library.html">Library docs</a></li>
+            <li><a href="../../docs-pages/gettingStarted.html">Interpreter docs</a></li>
+          </ul>
+        </li>
         <li><a href="../../index.html#contribution"><button>Contribution</button></a></li>
-      </ul>	
+      </ul>
     </div>
-    <br>
-    <h1 class="center-content-zero space-top">Navigation</h1>
-    <br>
-    <ul class="center-content space-top"> 
-        <li class="space-top"><a href="../gettingStarted.html"><button>Getting Started</button></a></li>
-        <li class="space-top"><a href="../template.html"><button>Learn Further</button></a></li>
-        <li class="space-top"><a href="../firstRun.html"><button>First Run</button></a></li>
-        <li class="space-top"><a href="../library.html"><button>Library (Java)</button></a></li>
-        <li class="space-top"><a href="../tcVersions.html"><button>Version Update</button></a></li>
-    </ul>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+        <li class="start-content-zero space1">
+                <a href="#docs-top">
+                <button class="butt-restyle" onclick="moveArrow('library-site-redirect-icon')">
+                Navigation
+                </button>
+                </a>
+            </li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="library-site-redirect-icon" src="../../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#library-site-redirect">
+                      <button onclick="moveArrow('library-site-redirect-icon')" class="butt-restyle">
+                          Library docs (recommended)
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="interpreter-site-redirect-icon" src="../../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#interpreter-site-redirect">
+                      <button onclick="moveArrow('interpreter-site-redirect-icon')" class="butt-restyle">
+                          Interpreter docs (not recommended)
+                      </button>
+                      </a>
+                  </li>
+                </div>
+        </ul>
+    </div>
+
+    <div class="cluster-dbg code-colors">
+    <div class="center-content inner-hero-padding" id="docs-top">
+      <h1>Navigation</h1>
+      <p>The documentation is two sites: one for amie as a library, the one to use, and one for the interpreter.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="library-site-redirect">
+    <h2>Library docs (recommended)</h2>
+    <p class="site-note site-recommended"><strong>Recommended.</strong> Use amie from a Java or Kotlin program.</p>
+    <div class="entry"><h4 class="entry-title"><a href="../library.html">Overview</a></h4><p>What the library is, how to put it on a program's classpath, and a first program.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../firstRun.html">First run</a></h4><p>From nothing to a first prediction in a Kotlin or Java program: install amie, the build file, a Hub import.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../firstRun-the-first-prediction.html">First run: The first prediction</a></h4><p>Continues the page above: The first prediction, If it fails, Next.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryAmieModels.html">AmieModels</a></h4><p>The entry point: every call of AmieModels, and AmieModels.run, the block with the whole API.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryModels.html">Asking a model</a></h4><p>What a model answers: predict, scores, text generation, tensors, asking in the background.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryRuns.html">Runs and sessions</a></h4><p>Delegates, the sessions a program holds and how to see them live, a program next to a script, errors.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../validModels.html">Valid models</a></h4><p>Every model tested one by one, searchable: 7 for text generation, 178 on ONNX.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../claudePrompt.html">Build with Claude</a></h4><p>A prompt that teaches Claude the library, so it can write and run amie programs for you.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../exampleSpring.html">Example: Spring Boot service</a></h4><p>A REST service on Spring Boot, in Kotlin or Java: one model opened at start-up, asked by every request.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../exampleKtor.html">Example: Ktor server</a></h4><p>The same service in Kotlin on Ktor, asking the model off Ktor's own threads.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../exampleBatch.html">Example: batch job</a></h4><p>A job that labels a CSV file of reviews in one run and closes what it opened.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../exampleTraining.html">Example: training a model</a></h4><p>Training an intent model from a CSV file of labeled texts, then asking it.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryApiConsole.html">API: console and models</a></h4><p>Printing to the console, opening and converting models, importing from Hugging Face.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryApiSessions.html">API: sessions and errors</a></h4><p>How long what you open stays open, the sessions open now, and handling errors.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryApiGroups.html">API: groups and envs</a></h4><p>Asking models as a group, and the libraries and envs a run is sourced with.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryApiPackages.html">API: packages</a></h4><p>Package jars: what a package session, its metadata and its tests hold.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryApiTraining.html">API: data and training</a></h4><p>Labeled data, building an intent model, its options, fine-tuning and calibrating.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryApiBuilds.html">API: builds and versions</a></h4><p>What a build and its versions are made of: candidates, curves, plans, the model's manifest.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryApiMetrics.html">API: metrics</a></h4><p>How good a built model is: validation, charts, mistakes, suspects, calibration.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryApiMore.html">API: state, serving, templates, system</a></h4><p>Saved states, serving a model over HTTP, templates, shell commands, exporting, older names.</p></div>
+    <p><a href="library-site.html">Library docs</a>, with the library's test results.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="interpreter-site-redirect">
+    <h2>Interpreter docs (not recommended)</h2>
+    <p class="site-note site-not-recommended"><strong>Not recommended.</strong> The prompt, scripts and the app.</p>
+    <div class="entry"><h4 class="entry-title"><a href="../gettingStarted.html">Getting Started</a></h4><p>The interpreter from the first line at the prompt to a model served over HTTP, one chapter at a time.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../gettingStarted-scripts-in-files.html">Getting Started: Scripts in files</a></h4><p>Continues the page above: Scripts in files, Train a model.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../gettingStarted-groups.html">Getting Started: Groups</a></h4><p>Continues the page above: Packages, Envs.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../gettingStarted-templates-and-the.html">Getting Started: Templates and the background</a></h4><p>Continues the page above: Templates and the background.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../gettingStarted-serve-a-model.html">Getting Started: Serve a model</a></h4><p>Continues the page above: Serve a model, Models from the Hub, Optimize models: ExecuTorch.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../gettingStarted-use-it-as.html">Getting Started: Use it as a library</a></h4><p>Continues the page above: Use it as a library, Sessions and housekeeping, When something goes wrong.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../template.html">CLI Reference</a></h4><p>The commands, the scripting API, the exit statuses and the interpreter's own JDK.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../furtherApi.html">Further API reading</a></h4><p>Scripts that run as they are: logging, asking a model, training, embeddings, packages, serving, errors.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../furtherApi-sessions-see-what.html">Further API reading: Sessions</a></h4><p>Continues the page above: Sessions: see what is open, close what you don't need, Packages: jars with run(text) and close(), A library from Maven Central, Remember something between runs: saveState and loadState, Serve a model and call it over HTTP.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../furtherApi-teach-a-model.html">Further API reading: Teach a model more</a></h4><p>Continues the page above: Teach a model more: fine-tune, versions, rollback, Scores you can trust: cross-validation, calibration, mistakes, When something goes wrong, From Java: AmieModels, Shell commands: look something up on the computer.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../sessionResources.html">Running sessions</a></h4><p>The models and packages held open in memory: opening, keeping warm, reading, closing.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../modelsFurther.html">Models and metrics</a></h4><p>Building an intent model, fine-tuning, versions, what to label next, and reading its metrics.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../modelsFurther-using-a-model.html">Models and metrics: Using a model from a script</a></h4><p>Continues the page above: Using a model from a script, The model card, Model card.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../servingModels.html">Serving a model</a></h4><p>Answering HTTP requests from the app: teaching while it listens, abstaining, who may ask.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../modelDirectory.html">The models folder</a></h4><p>What a model's folder holds, and the format of its metrics.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../ampDirectory.html">The AMP Directory</a></h4><p>Everything the app writes, in AMP/, and where that folder is on each system.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../appData.html">App Data</a></h4><p>Where the app's code and tests are, what must stay where it is, and the tests.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../tcVersions.html">What's new</a></h4><p>What each version changed, from 1.2.0 back.</p></div>
+    <p><a href="interpreter-site.html">Interpreter docs</a>.</p>
+    </div>
+    </div>
+
 </body>
-    
+
+<script src="../../scripts/docs-nav.js"></script>

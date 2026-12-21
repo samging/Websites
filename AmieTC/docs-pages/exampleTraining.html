@@ -1,0 +1,222 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html" class="site-active">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="nav-group"><details><summary>Learn</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="library.html"><button class="butt-restyle">Overview</button></a></li>
+            <li class="start-content-zero space1"><a href="firstRun.html"><button class="butt-restyle">First run</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="firstRun-the-first-prediction.html"><button class="butt-restyle">The first prediction</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryAmieModels.html"><button class="butt-restyle">AmieModels</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryModels.html"><button class="butt-restyle">Asking a model</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryRuns.html"><button class="butt-restyle">Runs and sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="validModels.html"><button class="butt-restyle">Valid models</button></a></li>
+            <li class="start-content-zero space1"><a href="claudePrompt.html"><button class="butt-restyle">Build with Claude</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details open><summary>Examples</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="exampleSpring.html"><button class="butt-restyle">Spring Boot service</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleKtor.html"><button class="butt-restyle">Ktor server</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleBatch.html"><button class="butt-restyle">Batch job</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleTraining.html"><button class="butt-restyle nav-current">Training a model</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="train-data-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#train-data-redirect">
+                      <button onclick="moveArrow('train-data-icon')" class="butt-restyle">
+                          The data
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="train-program-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#train-program-redirect">
+                      <button onclick="moveArrow('train-program-icon')" class="butt-restyle">
+                          The program
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="train-run-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#train-run-redirect">
+                      <button onclick="moveArrow('train-run-icon')" class="butt-restyle">
+                          Run it
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Library API</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="libraryApiConsole.html"><button class="butt-restyle">Console and models</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiSessions.html"><button class="butt-restyle">Sessions and errors</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiGroups.html"><button class="butt-restyle">Groups and envs</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiPackages.html"><button class="butt-restyle">Packages</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiTraining.html"><button class="butt-restyle">Data and training</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiBuilds.html"><button class="butt-restyle">Builds and versions</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMetrics.html"><button class="butt-restyle">Metrics</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMore.html"><button class="butt-restyle">State, serving, templates, system</button></a></li>
+                </ul>
+            </details></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+
+    <div class="center-content inner-hero-padding" id="example-training-a-model-top">
+      <h1 id="page-example-training-a-model">Training a model</h1>
+      <p>A model of your own, trained from a CSV file of labeled texts: here a home assistant's intents, <code>lights</code>, <code>weather</code> and <code>music</code>. One run trains it into the AMP folder; after that it opens by its name, like any model.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="train-data-redirect">
+    <h2 id="the-data">The data</h2>
+    <p>The build is <a href="firstRun.html">First run</a>'s Kotlin one, named <code>train-intents</code>.
+    The data is <code>intents.csv</code> beside it: a text and its label on each line, 12 texts for each label.</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/file.svg" alt="">intents.csv</span></div>
+<pre><code>text,label
+turn on the lights,lights
+switch the lights off,lights
+dim the living room lamp,lights
+make it brighter in here,lights
+lights off in the bedroom,lights
+can you turn the kitchen light on,lights
+set the lights to fifty percent,lights
+it's too dark in here,lights
+kill the lights,lights
+turn off every lamp,lights
+brighten the hallway,lights
+lights on please,lights
+what's the weather today,weather
+will it rain tomorrow,weather
+how cold is it outside,weather
+do I need an umbrella,weather
+what's the forecast for the weekend,weather
+is it going to snow,weather
+how hot will it get this afternoon,weather
+is it windy out,weather
+weather in Paris,weather
+will it be sunny on Saturday,weather
+what's the temperature right now,weather
+any storms coming tonight,weather
+play some music,music
+put on some jazz,music
+skip this song,music
+play my running playlist,music
+turn the volume up,music
+pause the music,music
+play something relaxing,music
+next track,music
+I want to hear the Beatles,music
+stop the song,music
+play the radio,music
+shuffle my favorites,music</code></pre>
+</div>
+    <p>Training needs the BERT encoder the models are built on, BAAI/bge-base-en as ONNX (about 420 MB), in
+    <code>AMP/models/bert/bge</code>. The amie pilot app's AMP folder has it; <code>AMIE_MODELS_DIR</code> names
+    another folder that holds it.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="train-program-redirect">
+    <h2 id="the-program">The program</h2>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/kotlin.svg" alt="">Main.kt</span></div>
+<pre><code class="lang-kotlin">package demo
+
+import org.amie.api.AmieModels
+import java.io.File
+
+fun main() {
+    // Train: read the labeled file, check it, build the model into AMP/models/intents/home
+    val report = AmieModels.run("train-home") {
+        val data = source(File("intents.csv").absolutePath)
+        check(checkData(data)) { "intents.csv can't be trained on: AMP/logs.txt says why" }
+        modelBuilder("home", data)
+        validateMetrics("home")
+    }
+    println("accuracy %.2f, macro F1 %.2f on the rows held out".format(report.accuracy, report.macroF1))
+
+    // Use: the model is in the AMP folder now, opened by its name like any other
+    AmieModels.open("home").use { model -&gt;
+        for (text in listOf("turn the lamp off", "is it going to be cold tonight", "play some rock")) {
+            println("$text -&gt; ${model.predict(text)}")
+        }
+    }
+}</code></pre>
+</div>
+    <div class="entry">
+      <h4 class="entry-name"><code>source(path)</code></h4>
+      <p>Reads the CSV file and finds which column is the text and which the label, from the header.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>checkData(data)</code></h4>
+      <p>Checks the data without training: it prints what it would clean, drop or refuse, and is false when a build couldn't start.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>modelBuilder("home", data)</code></h4>
+      <p>Trains. It turns each text into a vector with the encoder, trains a small classifier on the vectors, scores it on rows it held back, and writes the model to <code>AMP/models/intents/home</code>. The model is 84 KB: the encoder isn't copied into it.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>validateMetrics("home")</code></h4>
+      <p>The scores the build stored: accuracy, and macro F1, the F1 score averaged over the labels.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>AmieModels.open("home").use { ... }</code></h4>
+      <p>Opens the new model by its name, and closes it at the end of the block. <code>predict</code> gives the one best label.</p>
+    </div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="train-run-redirect">
+    <h2 id="run-it">Run it</h2>
+    <p>It uses the app's own AMP folder, the one the <code>amie</code> command uses; <code>AMIE_AMP_DIR=/path/to/AMP</code> in the environment names another.</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell" data-out="2,3,4,5">gradle run -q
+accuracy 1.00, macro F1 1.00 on the rows held out
+turn the lamp off -&gt; lights
+is it going to be cold tonight -&gt; weather
+play some rock -&gt; music</code></pre>
+</div>
+    <p>None of the three questions is in the data. The scores come from 6 of the 36 rows, the ones held back: too few to
+    trust much. With more rows the scores mean more; <a href="libraryApiMetrics.html">API: metrics</a> has the rest of
+    what a build stores.</p>
+    <p>Run it again and the model is built again, as the next version: the earlier one is kept, and
+    <code>rollback</code> brings it back (<a href="libraryApiBuilds.html">API: builds and versions</a>).</p>
+    </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="exampleBatch.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Example: batch job</span></a>
+      <a class="pager-next" href="libraryApiConsole.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">API: console and models</span></a>
+    </div>
+
+    </div>
+
+</body>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>

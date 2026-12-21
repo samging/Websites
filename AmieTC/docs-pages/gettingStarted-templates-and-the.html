@@ -1,0 +1,229 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html" class="site-active">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="start-content-zero space1"><a href="gettingStarted.html"><button class="butt-restyle">Getting Started</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-scripts-in-files.html"><button class="butt-restyle">Scripts in files</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-groups.html"><button class="butt-restyle">Groups</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-templates-and-the.html"><button class="butt-restyle nav-current">Templates and the background</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="coroutines-for-templates-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#coroutines-for-templates">
+                      <button onclick="moveArrow('coroutines-for-templates-icon')" class="butt-restyle">
+                          Coroutines for Templates
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="template-in-background-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#template-in-background">
+                      <button onclick="moveArrow('template-in-background-icon')" class="butt-restyle">
+                          Coroutines for Template
+                      </button>
+                      </a>
+                  </li>
+                </div>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-serve-a-model.html"><button class="butt-restyle">Serve a model</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-use-it-as.html"><button class="butt-restyle">Use it as a library</button></a></li>
+            <li class="start-content-zero space1"><a href="template.html"><button class="butt-restyle">CLI Reference</button></a></li>
+            <li class="start-content-zero space1"><a href="furtherApi.html"><button class="butt-restyle">Further API reading</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="furtherApi-sessions-see-what.html"><button class="butt-restyle">Sessions</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="furtherApi-teach-a-model.html"><button class="butt-restyle">Teach a model more</button></a></li>
+            <li class="start-content-zero space1"><a href="sessionResources.html"><button class="butt-restyle">Running sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="modelsFurther.html"><button class="butt-restyle">Models and metrics</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="modelsFurther-using-a-model.html"><button class="butt-restyle">Using a model from a script</button></a></li>
+            <li class="start-content-zero space1"><a href="servingModels.html"><button class="butt-restyle">Serving a model</button></a></li>
+            <li class="start-content-zero space1"><a href="modelDirectory.html"><button class="butt-restyle">The models folder</button></a></li>
+            <li class="start-content-zero space1"><a href="ampDirectory.html"><button class="butt-restyle">The AMP Directory</button></a></li>
+            <li class="start-content-zero space1"><a href="appData.html"><button class="butt-restyle">App Data</button></a></li>
+            <li class="start-content-zero space1"><a href="tcVersions.html"><button class="butt-restyle">What's new</button></a></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+    <div class="center-content site-note site-not-recommended"><p><strong>Interpreter docs: not recommended.</strong> The recommended way to use amie is the library: <a href="library.html">amie as a library</a>, <a href="firstRun.html">First run</a>. <a href="docs-select/interpreter-site.html">All interpreter pages</a></p></div>
+
+    <div class="center-content inner-hero-padding">
+        <h1 id="getting-started-4">Getting Started</h1>
+    </div>
+
+    <div class="center-content inner-hero-padding">
+        <h2 id="coroutines-for-templates">Templates and the background</h2>
+        <p>A template is a script saved under a name in <code>AMP/templates</code>: the starters that come with amie, and the scripts you save.</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell" data-out="2,3,4">amie template list
+Hello: log at every level          first steps, starter
+Train a model from a csv           models, starter
+Serve a model and call it          serving, starter
+amie template show "Train a model from a csv"
+amie template run "Train a model from a csv"</code></pre>
+</div>
+
+<p><code>export</code> turns a template into a bundle that runs on its own, a folder with a <code>run.jar</code>:</p>
+
+<div class="build-switch">
+  <div class="build-tabs" role="tablist"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span><span class="tab-gap"></span><button type="button" role="tab" data-os="mac"><img src="../resources/platform-icons/apple.svg" alt="">macOS</button><button type="button" role="tab" data-os="linux"><img src="../resources/platform-icons/linux.svg" alt="">Linux</button><button type="button" role="tab" data-os="windows"><img src="../resources/platform-icons/windows.svg" alt="">Windows</button></div>
+  <div class="build-panel" data-os="mac">
+<pre><code class="lang-shell">amie template save reader ~/reader.kts   # keeps the file as the template "reader"; a name taken is saved again
+amie template edit reader                # opens it in $VISUAL or $EDITOR, or prints the path when neither is set
+amie template delete reader              # removes it</code></pre>
+  </div>
+  <div class="build-panel" data-os="linux" hidden>
+<pre><code class="lang-shell">amie template save reader ~/reader.kts   # keeps the file as the template "reader"; a name taken is saved again
+amie template edit reader                # opens it in $VISUAL or $EDITOR, or prints the path when neither is set
+amie template delete reader              # removes it</code></pre>
+  </div>
+  <div class="build-panel" data-os="windows" hidden>
+<pre><code class="lang-shell">amie template save reader $HOME\reader.kts   # keeps the file as the template "reader"; a name taken is saved again
+amie template edit reader                    # opens it in $VISUAL or $EDITOR, or prints the path when neither is set
+amie template delete reader                  # removes it</code></pre>
+  </div>
+</div>
+
+<div class="build-switch">
+  <div class="build-tabs" role="tablist"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span><span class="tab-gap"></span><button type="button" role="tab" data-os="mac"><img src="../resources/platform-icons/apple.svg" alt="">macOS</button><button type="button" role="tab" data-os="linux"><img src="../resources/platform-icons/linux.svg" alt="">Linux</button><button type="button" role="tab" data-os="windows"><img src="../resources/platform-icons/windows.svg" alt="">Windows</button></div>
+  <div class="build-panel" data-os="mac">
+<pre><code class="lang-shell">amie template export talk --out ~/bundles/talk
+java -jar ~/bundles/talk/run.jar</code></pre>
+  </div>
+  <div class="build-panel" data-os="linux" hidden>
+<pre><code class="lang-shell">amie template export talk --out ~/bundles/talk
+java -jar ~/bundles/talk/run.jar</code></pre>
+  </div>
+  <div class="build-panel" data-os="windows" hidden>
+<pre><code class="lang-shell">amie template export talk --out $HOME\bundles\talk
+java -jar $HOME\bundles\talk\run.jar</code></pre>
+  </div>
+</div>
+
+<p>The bundle carries the env's Maven jars and the package jars the script uses. <code>--no-jars</code> leaves them out, for a bundle to send where they are already, or to keep it small: <code>require.txt</code> then lists each file with the path to put it at under the bundle (a Maven jar from Maven Central or the exporting machine's <code>AMP/env/caches</code>, a package jar from its <code>AMP/pluginDir</code>), <code>run.jar --check</code> says which are still missing, and a run with a Maven jar missing fetches it from Maven Central when it can reach it; with a package jar missing it stops and names it.</p>
+
+<div class="build-switch">
+  <div class="build-tabs" role="tablist"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span><span class="tab-gap"></span><button type="button" role="tab" data-os="mac"><img src="../resources/platform-icons/apple.svg" alt="">macOS</button><button type="button" role="tab" data-os="linux"><img src="../resources/platform-icons/linux.svg" alt="">Linux</button><button type="button" role="tab" data-os="windows"><img src="../resources/platform-icons/windows.svg" alt="">Windows</button></div>
+  <div class="build-panel" data-os="mac">
+<pre><code class="lang-shell">amie template export talk --out ~/bundles/talk --no-jars
+cat ~/bundles/talk/require.txt
+java -jar ~/bundles/talk/run.jar --check</code></pre>
+  </div>
+  <div class="build-panel" data-os="linux" hidden>
+<pre><code class="lang-shell">amie template export talk --out ~/bundles/talk --no-jars
+cat ~/bundles/talk/require.txt
+java -jar ~/bundles/talk/run.jar --check</code></pre>
+  </div>
+  <div class="build-panel" data-os="windows" hidden>
+<pre><code class="lang-shell">amie template export talk --out $HOME\bundles\talk --no-jars
+Get-Content $HOME\bundles\talk\require.txt
+java -jar $HOME\bundles\talk\run.jar --check</code></pre>
+  </div>
+</div>
+    </div>
+
+    <div class="center-content inner-hero-padding">
+        <h3 id="projects">Templates grouped into a project</h3>
+        <p>The templates are what you write; a project groups them. <code>amie template new</code> makes a template and opens it in <code>$VISUAL</code> or <code>$EDITOR</code> (with neither set, it prints the file's path to open yourself), and <code>--project</code> puts it at the end of a project, running in the project's env:</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell" data-out="6,7,8,10,11">amie new house                               # a project: AMP/projects/house, in an env named house
+amie template new reader --project house     # writes the template "reader", the first of house
+amie template new notifier --project house   # and "notifier", the second
+amie template edit reader                    # opens it again
+amie project show house
+project: house  env: house
+1. reader  3 lines
+2. notifier  3 lines
+amie run house
+house: 1/2 reader
+house: 2/2 notifier</code></pre>
+</div>
+
+<p><code>amie run house</code> runs the templates one after another in the env <code>house</code>, then the project's own <code>main.kts</code> when you wrote more in it than the line <code>amie new</code> puts there, and stops at the first that fails. Background templates they start are waited for, and a model one of them left serving keeps the run up, as with a single script.</p>
+
+<p>A template can be in several projects, and taking one out of a project leaves the template itself in <code>AMP/templates</code>:</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell">amie new garden reader notifier         # a project made with two templates already in it
+amie project add house speaker          # puts "speaker" at the end of house
+amie project add house speaker --at 1   # moves it to the front
+amie project remove house notifier      # takes it out of house
+amie project edit house                 # the order itself, templates.txt, in your editor
+amie project list</code></pre>
+</div>
+
+<p>The order is <code>AMP/projects/&lt;name&gt;/templates.txt</code>, one template id a line, so it can be edited by hand too.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding">
+        <h3 id="template-in-background">A template in the background</h3>
+        <p>A script can start a template beside itself and talk to it. The template reads its caller's lines with <code>input()</code> and answers with <code>output(...)</code>; the caller sends and receives.</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/kotlin.svg" alt="">Kotlin</span></div>
+<pre><code class="lang-kotlin">// the template, saved as "reader"
+val model = initMod("intents")
+while (true) {
+    val text = input() ?: break        // null once the caller closes its input
+    output(model.predict(text))
+}</code></pre>
+</div>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">amie</span></div>
+<pre><code class="lang-prompt"><span class="code-segment">&gt;&gt;&gt; val job = coroutineTemplate("reader")</span>
+<span class="code-segment">&gt;&gt;&gt; job.send("turn the lights on")</span>
+<span class="code-segment">&gt;&gt;&gt; job.receive()</span>
+lights
+<span class="code-segment">&gt;&gt;&gt; job.closeInput()</span>
+<span class="code-segment">&gt;&gt;&gt; job.await()</span>
+finished</code></pre>
+</div>
+
+<p>By delegation the same template is called like a function, started on the first call and reused after:</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">amie</span></div>
+<pre><code class="lang-prompt"><span class="code-segment">&gt;&gt;&gt; val reader by template("reader")</span>
+<span class="code-segment">&gt;&gt;&gt; reader("is it raining")</span>
+weather
+<span class="code-segment">&gt;&gt;&gt; reader.close()</span></code></pre>
+</div>
+
+<p>A template that fails makes the call throw, with its name and its error, so a failure never passes for an answer. <code>:session</code> lists the runs in the background, and a script that ends waits for the ones it started.</p>
+    </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="gettingStarted-groups.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Getting Started: Groups</span></a>
+      <a class="pager-next" href="gettingStarted-serve-a-model.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Getting Started: Serve a model</span></a>
+    </div>
+
+    </div>
+
+</body>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>

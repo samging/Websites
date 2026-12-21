@@ -1,0 +1,127 @@
+<body>
+	<link rel="stylesheet" type="text/css" href="../../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../../docs-pages/library.html" class="site-active">Library docs</a></li>
+            <li><a href="../../docs-pages/gettingStarted.html">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+        <li class="start-content-zero space1">
+                <a href="#docs-top">
+                <button class="butt-restyle" onclick="moveArrow('tests-redirect-icon')">
+                Library docs
+                </button>
+                </a>
+            </li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="tests-redirect-icon" src="../../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#tests-redirect">
+                      <button onclick="moveArrow('tests-redirect-icon')" class="butt-restyle">
+                          Tests
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="learn-redirect-icon" src="../../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#learn-redirect">
+                      <button onclick="moveArrow('learn-redirect-icon')" class="butt-restyle">
+                          Learn
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="examples-redirect-icon" src="../../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#examples-redirect">
+                      <button onclick="moveArrow('examples-redirect-icon')" class="butt-restyle">
+                          Examples
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="library-api-redirect-icon" src="../../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#library-api-redirect">
+                      <button onclick="moveArrow('library-api-redirect-icon')" class="butt-restyle">
+                          Library API
+                      </button>
+                      </a>
+                  </li>
+                </div>
+        </ul>
+    </div>
+
+    <div class="cluster-dbg code-colors">
+    <div class="center-content inner-hero-padding" id="docs-top">
+      <h1>Library docs</h1>
+      <p class="site-note site-recommended"><strong>Recommended.</strong> amie as a library: a Java or Kotlin program opens the same models as the interpreter, with the same AMP folder and the same check on a model's first open, and no script, prompt or app around it.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="tests-redirect">
+    <h2>Tests</h2>
+    <table class="coverage-table">
+      <thead><tr><th>The library's tests</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Tests</td><td>98: 94 passed, 4 skipped, 0 failed</td></tr>
+        <tr><td>Lines covered</td><td><strong>20.2%</strong> (3,042 of 15,082)</td></tr>
+        <tr><td>Instructions covered</td><td>16.9% (30,062 of 177,814)</td></tr>
+        <tr><td>Branches covered</td><td>13.0% (2,000 of 15,340)</td></tr>
+        <tr><td>Methods covered</td><td>22.3% (1,206 of 5,418)</td></tr>
+        <tr><td>Classes covered</td><td>34.0% (205 of 603)</td></tr>
+      </tbody>
+    </table>
+    <p>The runtime's own test suite with JaCoCo, December 2026. The library is still being tested: these numbers grow as the tests do.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="learn-redirect">
+    <h2>Learn</h2>
+    <div class="entry"><h4 class="entry-title"><a href="../library.html">Overview</a></h4><p>What the library is, how to put it on a program's classpath, and a first program.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../firstRun.html">First run</a></h4><p>From nothing to a first prediction in a Kotlin or Java program: install amie, the build file, a Hub import.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../firstRun-the-first-prediction.html">First run: The first prediction</a></h4><p>Continues the page above: The first prediction, If it fails, Next.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryAmieModels.html">AmieModels</a></h4><p>The entry point: every call of AmieModels, and AmieModels.run, the block with the whole API.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryModels.html">Asking a model</a></h4><p>What a model answers: predict, scores, text generation, tensors, asking in the background.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryRuns.html">Runs and sessions</a></h4><p>Delegates, the sessions a program holds and how to see them live, a program next to a script, errors.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../validModels.html">Valid models</a></h4><p>Every model tested one by one, searchable: 7 for text generation, 178 on ONNX.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../claudePrompt.html">Build with Claude</a></h4><p>A prompt that teaches Claude the library, so it can write and run amie programs for you.</p></div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="examples-redirect">
+    <h2>Examples</h2>
+    <div class="entry"><h4 class="entry-title"><a href="../exampleSpring.html">Example: Spring Boot service</a></h4><p>A REST service on Spring Boot, in Kotlin or Java: one model opened at start-up, asked by every request.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../exampleKtor.html">Example: Ktor server</a></h4><p>The same service in Kotlin on Ktor, asking the model off Ktor's own threads.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../exampleBatch.html">Example: batch job</a></h4><p>A job that labels a CSV file of reviews in one run and closes what it opened.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../exampleTraining.html">Example: training a model</a></h4><p>Training an intent model from a CSV file of labeled texts, then asking it.</p></div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="library-api-redirect">
+    <h2>Library API</h2>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryApiConsole.html">API: console and models</a></h4><p>Printing to the console, opening and converting models, importing from Hugging Face.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryApiSessions.html">API: sessions and errors</a></h4><p>How long what you open stays open, the sessions open now, and handling errors.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryApiGroups.html">API: groups and envs</a></h4><p>Asking models as a group, and the libraries and envs a run is sourced with.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryApiPackages.html">API: packages</a></h4><p>Package jars: what a package session, its metadata and its tests hold.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryApiTraining.html">API: data and training</a></h4><p>Labeled data, building an intent model, its options, fine-tuning and calibrating.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryApiBuilds.html">API: builds and versions</a></h4><p>What a build and its versions are made of: candidates, curves, plans, the model's manifest.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryApiMetrics.html">API: metrics</a></h4><p>How good a built model is: validation, charts, mistakes, suspects, calibration.</p></div>
+    <div class="entry"><h4 class="entry-title"><a href="../libraryApiMore.html">API: state, serving, templates, system</a></h4><p>Saved states, serving a model over HTTP, templates, shell commands, exporting, older names.</p></div>
+    </div>
+    </div>
+
+</body>
+
+<script src="../../scripts/docs-nav.js"></script>

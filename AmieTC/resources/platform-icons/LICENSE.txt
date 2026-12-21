@@ -1,0 +1,2 @@
+kotlin.svg, gradle.svg and maven.svg are from Simple Icons (simple-icons 13, https://simpleicons.org),
+under CC0 1.0 Universal; only a fill color was added. The marks themselves are the trademarks of their owners.

@@ -1,0 +1,348 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html" class="site-active">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="start-content-zero space1"><a href="gettingStarted.html"><button class="butt-restyle">Getting Started</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-scripts-in-files.html"><button class="butt-restyle">Scripts in files</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-groups.html"><button class="butt-restyle">Groups</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-templates-and-the.html"><button class="butt-restyle">Templates and the background</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-serve-a-model.html"><button class="butt-restyle nav-current">Serve a model</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="serve-model-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#serve-model">
+                      <button onclick="moveArrow('serve-model-icon')" class="butt-restyle">
+                          Serve over REST
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="models-from-hub-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#models-from-hub">
+                      <button onclick="moveArrow('models-from-hub-icon')" class="butt-restyle">
+                          Models from Hub
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="encoder-decoder-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#encoder-decoder">
+                      <button onclick="moveArrow('encoder-decoder-icon')" class="butt-restyle">
+                          Encoder/Decoder
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="optimize-models-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#optimize-models">
+                      <button onclick="moveArrow('optimize-models-icon')" class="butt-restyle">
+                          Optimize models
+                      </button>
+                      </a>
+                  </li>
+                </div>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-use-it-as.html"><button class="butt-restyle">Use it as a library</button></a></li>
+            <li class="start-content-zero space1"><a href="template.html"><button class="butt-restyle">CLI Reference</button></a></li>
+            <li class="start-content-zero space1"><a href="furtherApi.html"><button class="butt-restyle">Further API reading</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="furtherApi-sessions-see-what.html"><button class="butt-restyle">Sessions</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="furtherApi-teach-a-model.html"><button class="butt-restyle">Teach a model more</button></a></li>
+            <li class="start-content-zero space1"><a href="sessionResources.html"><button class="butt-restyle">Running sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="modelsFurther.html"><button class="butt-restyle">Models and metrics</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="modelsFurther-using-a-model.html"><button class="butt-restyle">Using a model from a script</button></a></li>
+            <li class="start-content-zero space1"><a href="servingModels.html"><button class="butt-restyle">Serving a model</button></a></li>
+            <li class="start-content-zero space1"><a href="modelDirectory.html"><button class="butt-restyle">The models folder</button></a></li>
+            <li class="start-content-zero space1"><a href="ampDirectory.html"><button class="butt-restyle">The AMP Directory</button></a></li>
+            <li class="start-content-zero space1"><a href="appData.html"><button class="butt-restyle">App Data</button></a></li>
+            <li class="start-content-zero space1"><a href="tcVersions.html"><button class="butt-restyle">What's new</button></a></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+    <div class="center-content site-note site-not-recommended"><p><strong>Interpreter docs: not recommended.</strong> The recommended way to use amie is the library: <a href="library.html">amie as a library</a>, <a href="firstRun.html">First run</a>. <a href="docs-select/interpreter-site.html">All interpreter pages</a></p></div>
+
+    <div class="center-content inner-hero-padding">
+        <h1 id="getting-started-5">Getting Started</h1>
+    </div>
+
+    <div class="center-content inner-hero-padding">
+        <h2 id="serve-model">Serve a model</h2>
+        <p>A script can start a template beside itself and talk to it. The template reads its caller's lines with <code>input()</code> and answers with <code>output(...)</code>; the caller sends and receives.</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/kotlin.svg" alt="">Kotlin</span></div>
+<pre><code class="lang-kotlin">// the template, saved as "reader"
+val model = initMod("intents")
+while (true) {
+    val text = input() ?: break        // null once the caller closes its input
+    output(model.predict(text))
+}</code></pre>
+</div>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">amie</span></div>
+<pre><code class="lang-prompt"><span class="code-segment">&gt;&gt;&gt; val job = coroutineTemplate("reader")</span>
+<span class="code-segment">&gt;&gt;&gt; job.send("turn the lights on")</span>
+<span class="code-segment">&gt;&gt;&gt; job.receive()</span>
+lights
+<span class="code-segment">&gt;&gt;&gt; job.closeInput()</span>
+<span class="code-segment">&gt;&gt;&gt; job.await()</span>
+finished</code></pre>
+</div>
+
+<p>By delegation the same template is called like a function, started on the first call and reused after:</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">amie</span></div>
+<pre><code class="lang-prompt"><span class="code-segment">&gt;&gt;&gt; val reader by template("reader")</span>
+<span class="code-segment">&gt;&gt;&gt; reader("is it raining")</span>
+weather
+<span class="code-segment">&gt;&gt;&gt; reader.close()</span></code></pre>
+</div>
+
+<p>A template that fails makes the call throw, with its name and its error, so a failure never passes for an answer. <code>:session</code> lists the runs in the background, and a script that ends waits for the ones it started.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding">
+        <h2 id="models-from-hub">Models from the Hub</h2>
+        <p>Models of the Hugging Face Hub that run here, ONNX among them, are searched, looked at and imported into the folder of their type, <code>AMP/models/&lt;type&gt;/&lt;name&gt;</code> (<code>onnx</code>, <code>text</code> for a chat model, <code>speech</code> for a voice):</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell">amie hf search sentiment --format onnx
+amie hf search whisper --task asr --limit 5
+amie hf info onnx-community/whisper-tiny.en
+amie hf import onnx-community/whisper-tiny.en --model-name whisper-tiny</code></pre>
+</div>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">amie</span></div>
+<pre><code class="lang-prompt"><span class="code-segment">&gt;&gt;&gt; val whisper = initMod("whisper-tiny")</span>
+<span class="code-segment">&gt;&gt;&gt; huggingFace.search("bert", format = "onnx")</span>
+<span class="code-segment">&gt;&gt;&gt; val m = huggingFace("owner/repo")</span></code></pre>
+</div>
+
+<p>The tasks narrow a search: text-classification, ner, tts, asr, embeddings and more; <code>info</code> says which files run here, each with its whole size (its external data, <code>.onnx_data</code>, included), and which one an import takes. A repo with several files that run here (a full <code>model.onnx</code> beside quantized and fp16 ones, say) is picked at the terminal with the arrow keys: the same list, the one import takes under the cursor, up and down move it, Enter imports, <code>n</code> leaves. <code>--take 3</code> picks for a pipe or a script. A gated repo needs <a href="hfToken.html"><code>HF_TOKEN</code></a> in the environment. An ONNX, TorchScript or TensorFlow model already on disk is opened by its path with <code>importModel("/path/model.onnx")</code>.</p>
+
+<p>The first <code>initMod</code> of a model checks it, as <code>amie model check &lt;name&gt;</code> does again: an encoder (BERT, RoBERTa, DeBERTa, XLM-RoBERTa, ModernBERT) answers a text, a pair encodes an input of its kind and takes a decoder step, a model on tensors runs zeros in its shapes. Very roughly 5,000 ONNX models of the Hub answer this way, 7,000 with those that only run on tensors; an ONNX Runtime GenAI build (a <code>genai_config.json</code>) chats in <code>AMP/models/text</code>, and so does a decoder-only export (<code>onnx/model.onnx</code> with <code>position_ids</code> and a KV cache, as onnx-community and Xenova publish them): <code>initMod</code> runs it a token at a time, its keys and values fed back, with the chat template, end tokens and tokenizer of its repo.</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">amie</span></div>
+<pre><code class="lang-prompt"><span class="code-segment">&gt;&gt;&gt; val q = initMod("qwen2.5-0.5b-instruct")        // amie hf import onnx-community/Qwen2.5-0.5B-Instruct</span>
+<span class="code-segment">&gt;&gt;&gt; q.inference("""{"messages":[{"role":"user","content":"Name three colors."}],"temperature":0,"max_tokens":20}""")</span>
+[Three colors are red, blue, and yellow.]</code></pre>
+</div>
+
+<p>Feeds take the type the graph declares, float16 and bfloat16 among them (a q4f16 export, Phi-3's GenAI builds). A base model with no chat template (distilgpt2, llama2.c) continues the text it is given. A model whose single file is an encoder and a decoder at once (long-t5) answers a text too, one greedy token a run. A <code>tokenizer.json</code> written by a newer <code>tokenizers</code> than the app's (Kokoro, MMS-TTS, Supertonic, M2M100) is read in the older forms it knows. A model that takes token ids but came without a <code>tokenizer.json</code> says so, and names the model its <code>config.json</code> says it was trained from, whose <code>tokenizer.json</code> to put beside it. The estimate by architecture and the list to check are <code>amie/ONNX_MODELS.txt</code> in the repository; the 152 of 200 tested models that pass are listed, with a search, on the <a href="../index.html">home page</a>. From Java, without a script, <code>AmieModels.open(name)</code> opens a model the same way (<a href="furtherApi-teach-a-model.html#from-java">From Java</a>).</p>
+    </div>
+
+        <div class="center-content inner-hero-padding">
+            <h3 id="encoder-decoder">Encoder and decoder pairs</h3>
+            <p>A sequence-to-sequence export (T5, BART, Marian translation, Whisper) is two ONNX files in one folder, <code>encoder_model.onnx</code> with <code>decoder_model.onnx</code> and often <code>decoder_with_past_model.onnx</code>. Neither answers a text alone: the encoder turns the input into hidden states, the decoder takes those with the ids written so far and gives the next token's scores, one step at a time. The import offers every encoder and decoder of the folder as a numbered menu, the companion files beneath, and at a terminal waits for the choice:</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell" data-out="2,3,4,5,6,7,8,9,10,11,12,13,14,15">amie hf import google-t5/t5-small
+google-t5/t5-small is an encoder and decoder pair; the import takes the files marked:
+  encoders
+  [x]  1  onnx/encoder_model.onnx (134.9 MB)
+&gt; [ ]  2  onnx/encoder_model_quantized.onnx (33.9 MB)
+  decoders
+  [x]  3  onnx/decoder_model.onnx (221.7 MB)
+  [ ]  4  onnx/decoder_model_merged.onnx (221.9 MB)
+  [ ]  5  onnx/decoder_model_merged_quantized.onnx (56.0 MB)
+  [ ]  6  onnx/decoder_model_quantized.onnx (55.7 MB)
+  [x]  7  onnx/decoder_with_past_model.onnx (209.7 MB)
+  [ ]  8  onnx/decoder_with_past_model_quantized.onnx (52.7 MB)
+  with: config.json, generation_config.json, spiece.model, tokenizer.json, tokenizer_config.json
+Take 1 3 7, 568.3 MB
+up and down move, space takes or leaves a file, Enter imports, n leaves</code></pre>
+</div>
+
+<p>The marked files are the default: the full variant, with the merged decoder left out when the plain and the with-past ones are there. Space takes or leaves the file under the cursor, the quantized ones here, at least one encoder and one decoder; the size line follows. <code>--take "2 6 8"</code> picks for a pipe or a script's <code>huggingFace("…")</code>, which otherwise take the marked files without asking.</p>
+
+<p><code>initMod("opus-mt-en-de")</code> then opens both sessions (its check encodes a text, a second of silence or a white image, as the encoder takes, and runs one decoder step), and the script wires them. <code>.inference</code>, <code>.predict</code> and <code>.answer</code> refuse on a pair, saying how.</p>
+
+    <div class="entry">
+      <h4 class="entry-name"><code>m.encoder</code></h4>
+      <p>The encoder session, run with tensors: <code>.inputs</code>, <code>.outputs</code>, <code>.run(mapOf(…))</code></p>
+      <p><span class="entry-label">Comes from:</span> <code>encoder_model.onnx</code></p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>m.decoder</code></h4>
+      <p>The decoder session, the same way</p>
+      <p><span class="entry-label">Comes from:</span> <code>decoder_model.onnx</code></p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>m.decoderWithPast</code></h4>
+      <p>The decoder that takes the past attention state back, or null when the export has none</p>
+      <p><span class="entry-label">Comes from:</span> <code>decoder_with_past_model.onnx</code></p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>m.tokens(text)</code></h4>
+      <p>The token ids and the attention mask of a text, as <code>.ids</code> and <code>.mask</code></p>
+      <p><span class="entry-label">Comes from:</span> <code>tokenizer.json</code> beside the models</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>m.text(ids)</code></h4>
+      <p>The words of a list of ids</p>
+      <p><span class="entry-label">Comes from:</span> The same tokenizer</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>m.startToken</code></h4>
+      <p>The id the decoder starts from, or null when no config names one</p>
+      <p><span class="entry-label">Comes from:</span> <code>decoder_start_token_id</code>, else <code>bos_token_id</code>, of <code>generation_config.json</code>, then <code>config.json</code></p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>m.endToken</code></h4>
+      <p>The id that ends the decoding, or null</p>
+      <p><span class="entry-label">Comes from:</span> <code>eos_token_id</code> of the same files</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>m.encode(text)</code>, <code>m.encode(file)</code></h4>
+      <p>The encoder run: a text through the tokenizer, or an audio or image file through the preprocessor; <code>.hidden</code> the states, <code>.mask</code> the text's mask</p>
+      <p><span class="entry-label">Comes from:</span> <code>tokenizer.json</code>, or <code>preprocessor_config.json</code></p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>m.decoderFeeds(encoded, ids)</code></h4>
+      <p>The decoder's inputs for one step: the ids so far, the hidden states, and the encoder's mask when the decoder names one</p>
+      <p><span class="entry-label">Comes from:</span> <code>m.decoder.inputs</code></p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>m.startTokens(encoded?, vararg tokens)</code></h4>
+      <p>The ids the decoder starts from: the start id and the forced ones after it, each replaceable by a name the config knows: a language (<code>"de"</code>), a task (<code>"translate"</code>, <code>"transcribe"</code>), <code>"timestamps"</code> or <code>"notimestamps"</code>. A language left open and not named is detected from the encoding, else English</p>
+      <p><span class="entry-label">Comes from:</span> <code>forced_decoder_ids</code>, <code>lang_to_id</code>, <code>task_to_id</code>, <code>no_timestamps_token_id</code> of the config files</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>m.preprocessor</code></h4>
+      <p>The <code>preprocessor_config.json</code> as JSON: sampling rate, mel bins, image size, mean and std</p>
+      <p><span class="entry-label">Comes from:</span> That file</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>m.abilities</code></h4>
+      <p><code>encoder</code>, <code>decoder</code>, and <code>decoderWithPast</code>, <code>tokens</code>, <code>startToken</code> when the folder has them; <code>text</code>, <code>audio</code> or <code>image</code> for what the encoder takes</p>
+      <p><span class="entry-label">Comes from:</span> The folder</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>m.getStatus()</code>, <code>m.close()</code></h4>
+      <p>Each session's status by name; every session closed</p>
+      <p><span class="entry-label">Comes from:</span> Both sessions</p>
+    </div>
+
+<p>What the encoder takes is read off the folder: a text pair has no <code>preprocessor_config.json</code> and takes text through its tokenizer; one whose file names a feature extractor (Whisper) takes an audio file, wav or aiff at any rate, turned into the log-mel spectrogram that file describes; one naming an image processor (TrOCR, Donut, Nougat) takes an image file, resized and normalized as it says. <code>encode</code> does whichever applies, and <code>decoderFeeds</code> fills the decoder's inputs by their names, Marian's <code>encoder_attention_mask</code> among them. The same greedy loop then translates or transcribes:</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">amie</span></div>
+<pre><code class="lang-prompt"><span class="code-segment">&gt;&gt;&gt; val m = initMod("t5-small")                 // or "whisper-tiny", with a wav in place of the text</span>
+<span class="code-segment">&gt;&gt;&gt; val e = m.encode("translate English to German: The house is wonderful.")</span>
+<span class="code-segment">&gt;&gt;&gt; val starts = m.startTokens(e)               // Whisper: start, language (detected, or startTokens(e, "de")), transcribe, no timestamps</span>
+<span class="code-segment">&gt;&gt;&gt; val ids = starts.toMutableList()</span>
+<span class="code-segment">&gt;&gt;&gt; for (i in 1..40) { 
+...     val logits = m.decoder.run(m.decoderFeeds(e, ids.toLongArray())).getValue("logits")   // [1, ids so far, vocabulary]
+...     val vocab = logits.shape.last().toInt()
+...     val last = logits.floats().takeLast(vocab)                 // the scores at the last place
+...     val best = last.indices.maxBy { last[it] }
+...     if (best.toLong() == m.endToken) break
+...     ids.add(best.toLong())
+... }</span>
+<span class="code-segment">&gt;&gt;&gt; log(m.text(ids.drop(starts.size).toLongArray()))</span>
+Das Haus ist wunderbar.</code></pre>
+</div>
+
+<p>The sessions are still there raw: <code>m.tokens(text)</code> and <code>m.encoder.run(mapOf("input_ids" to t.ids, "attention_mask" to t.mask))</code> are what <code>encode(text)</code> does, and <code>m.encoder.inputs</code> names what a file becomes (<code>input_ids</code>, <code>input_features</code>, <code>pixel_values</code>). Running the whole id list each step is simple, not fast. A faster loop runs <code>m.decoder</code> once, then <code>m.decoderWithPast</code> with each step's <code>present.*</code> outputs fed back as its <code>past_key_values.*</code> inputs, which its <code>.inputs</code> name.</p>
+        </div>
+
+        <div class="center-content inner-hero-padding">
+            <h2 id="optimize-models">Optimize models: ExecuTorch</h2>
+            <p><code>initMod</code> runs a model as it is, ONNX on ONNX Runtime. <code>initModOptim</code> runs it on ExecuTorch: converted once (ONNX, then <code>.pt2</code>, then <code>.pte</code> + <code>.ptd</code>), kept in <code>AMP/models/ptdPte/&lt;name&gt;</code> and never converted again while its source is unchanged, checked against its source on the first open. What can't be converted opens on ONNX Runtime, the reason in the console. It answers as <code>initMod</code>'s models do.</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">amie</span></div>
+<pre><code class="lang-prompt"><span class="code-segment">&gt;&gt;&gt; val e = initModOptim("mmbert-embed-32k-2d-matryoshka")      // an ONNX model, converted once</span>
+<span class="code-segment">&gt;&gt;&gt; val q = initModOptim("qwen3-0.6b")                          // a text model the app knows</span>
+<span class="code-segment">&gt;&gt;&gt; val t = initModOptim("tinyllama", from = "TinyLlama/TinyLlama-1.1B-Chat-v1.0")</span>
+<span class="code-segment">&gt;&gt;&gt; convertMod("mmbert-embed-32k-2d-matryoshka", "mlpackage")  // by hand: pt2, pte, mlpackage, aoti</span></code></pre>
+</div>
+
+<p>A text model of <code>AMP/models/text</code> (an ONNX Runtime GenAI build) is exported from the Hugging Face weights it was built from, <code>from</code> naming them when the app doesn't know them: the KV cache inside the program, 1024 tokens, int4 linear layers. qwen3-0.6b answers 60 tokens in 1.1 s there, 2.6 s on ONNX Runtime. The first open downloads, exports (two to twelve minutes) and checks the program against the original weights in float32. A broken program is removed and the model opens on ONNX Runtime; one that works but answers less like the original is kept, with a warning each time it opens. A gated repo (Llama, Gemma) needs <a href="hfToken.html"><code>HF_TOKEN</code></a> and its licence accepted on the Hub.</p>
+
+    <div class="entry">
+      <h4 class="entry-title">Qwen2.5, Qwen3</h4>
+      <p>Qwen2.5-0.5B-Instruct, Qwen3-0.6B</p>
+      <p><span class="entry-label">Hub models under 2B, roughly:</span> 38,000</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">Llama architecture</h4>
+      <p>TinyLlama-1.1B-Chat, SmolLM2-360M; SmolLM2-135M with a warning</p>
+      <p><span class="entry-label">Hub models under 2B, roughly:</span> 22,000</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">GPT-NeoX</h4>
+      <p>Pythia-160M (a base model: it continues text)</p>
+      <p><span class="entry-label">Hub models under 2B, roughly:</span> 4,600</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">OLMo-2</h4>
+      <p>OLMo-2-0425-1B-Instruct</p>
+      <p><span class="entry-label">Hub models under 2B, roughly:</span> 500</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">GPT-2, LFM2, OPT</h4>
+      <p>don't export (GPT-2, LFM2) or have no <code>tokenizer.json</code> (OPT)</p>
+    </div>
+
+<p>How they perform, measured on macOS arm64 with 16 GB: the export is done once (download, export and check), the answer is "Name three colors." at temperature 0, at most 40 tokens, timed on the second ask. The cosine compares the program's logits with the float32 original's.</p>
+
+<table>
+  <thead>
+    <tr><th>Model</th><th>Parameters</th><th>Export, once</th><th>Answer</th><th>Cosine</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Qwen/Qwen3-0.6B</td><td>752M</td><td>7:27</td><td>786 ms</td><td>0.9653</td></tr>
+    <tr><td>Qwen/Qwen2.5-0.5B-Instruct</td><td>494M</td><td>5:36</td><td>655 ms</td><td>0.9562</td></tr>
+    <tr><td>HuggingFaceTB/SmolLM2-360M-Instruct</td><td>362M</td><td>6:10</td><td>384 ms</td><td>0.9572</td></tr>
+    <tr><td>HuggingFaceTB/SmolLM2-135M-Instruct</td><td>135M</td><td>4:20</td><td>404 ms</td><td>0.9453, with a warning</td></tr>
+    <tr><td>TinyLlama/TinyLlama-1.1B-Chat-v1.0</td><td>1.10B</td><td>9:42</td><td>1220 ms</td><td>0.9959</td></tr>
+    <tr><td>allenai/OLMo-2-0425-1B-Instruct</td><td>1.48B</td><td>12:14</td><td>1249 ms</td><td>0.9970</td></tr>
+    <tr><td>EleutherAI/pythia-160m</td><td>213M</td><td>2:10</td><td>718 ms</td><td>1.0000</td></tr>
+  </tbody>
+</table>
+
+<p>Exporting needs RAM: the original weights are loaded in float32, about 4 bytes a parameter, so about 1.5B parameters on 6 GB (OLMo-2 1B peaked at 5.0 GB). The program that runs needs far less. The full list is <code>AmieConversion/llm2pte/SUPPORTED_MODELS.txt</code>.</p>
+        </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="gettingStarted-templates-and-the.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Getting Started: Templates and the background</span></a>
+      <a class="pager-next" href="gettingStarted-use-it-as.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Getting Started: Use it as a library</span></a>
+    </div>
+
+    </div>
+
+</body>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>

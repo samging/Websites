@@ -1,0 +1,325 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html" class="site-active">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="nav-group"><details><summary>Learn</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="library.html"><button class="butt-restyle">Overview</button></a></li>
+            <li class="start-content-zero space1"><a href="firstRun.html"><button class="butt-restyle">First run</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="firstRun-the-first-prediction.html"><button class="butt-restyle">The first prediction</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryAmieModels.html"><button class="butt-restyle">AmieModels</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryModels.html"><button class="butt-restyle">Asking a model</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryRuns.html"><button class="butt-restyle">Runs and sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="validModels.html"><button class="butt-restyle">Valid models</button></a></li>
+            <li class="start-content-zero space1"><a href="claudePrompt.html"><button class="butt-restyle">Build with Claude</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Examples</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="exampleSpring.html"><button class="butt-restyle">Spring Boot service</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleKtor.html"><button class="butt-restyle">Ktor server</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleBatch.html"><button class="butt-restyle">Batch job</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleTraining.html"><button class="butt-restyle">Training a model</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details open><summary>Library API</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="libraryApiConsole.html"><button class="butt-restyle">Console and models</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiSessions.html"><button class="butt-restyle">Sessions and errors</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiGroups.html"><button class="butt-restyle">Groups and envs</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiPackages.html"><button class="butt-restyle">Packages</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiTraining.html"><button class="butt-restyle nav-current">Data and training</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryApiTraining-0" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#ref-data-and-training">
+                      <button onclick="moveArrow('libraryApiTraining-0')" class="butt-restyle">
+                          Data and training
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryApiTraining-1" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#types-api-data-and-training">
+                      <button onclick="moveArrow('libraryApiTraining-1')" class="butt-restyle">
+                          The types these calls hand you
+                      </button>
+                      </a>
+                  </li>
+                </div>
+            <li class="start-content-zero space1"><a href="libraryApiBuilds.html"><button class="butt-restyle">Builds and versions</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMetrics.html"><button class="butt-restyle">Metrics</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMore.html"><button class="butt-restyle">State, serving, templates, system</button></a></li>
+                </ul>
+            </details></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+
+    <div class="center-content inner-hero-padding" id="libraryApiTraining-top">
+      <h1 id="page-api-data-and-training">API: data and training</h1>
+      <p>Calls of the interpreter's API, as the block of <code>AmieModels.run</code> and <code>AmieModels.script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="ref-data-and-training">
+    <h2 id="data-and-training">Data and training</h2>
+    <p class="group-intro">Building your own intent model from labeled text, and improving it. <code>source</code> reads a labeled file and <code>checkData</code> says what the preprocessor would do with it. <code>modelBuilder</code> trains the model and exports it; <code>buildOptions</code>, <code>architecture</code> and <code>searchSpace</code> choose the heads it compares. <code>fineTune</code> teaches a trained model more, <code>calibrate</code> makes its scores honest, and <code>versions</code> and <code>rollback</code> undo. <code>textsToLabel</code>, <code>teach</code>, <code>queue</code>, <code>planFineTune</code> and <code>regradeQueue</code> keep the queue of texts for the next fine-tune.</p>
+    <div class="entry">
+      <h4 class="entry-name" id="call-source">source</h4>
+      <p class="entry-sig"><code>source(path: String): DataSource?</code></p>
+      <p>Labeled data file with its text/label columns inferred; log(it) or it.info() lays it out as pandas&#x27; df.info() does, no !! needed</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-sourcefile">sourceFile</h4>
+      <p class="entry-sig"><code>sourceFile(it: String, column: String = &quot;&quot;): Pair&lt;Int, Map&lt;Int, List&lt;String&gt;&gt;&gt;</code></p>
+      <p>Rows of the file keyed by row index with their count; a named column keeps only that cell per row</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-relate">relate</h4>
+      <p class="entry-sig"><code>relate(train: DataSource?, test: String): DataSource?</code></p>
+      <p>Gives the model a test file to validate on after training on train</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-checkdata">checkData</h4>
+      <p class="entry-sig"><code>checkData(data: Any?): Boolean</code></p>
+      <p>Runs the preprocessor without training: what it would clean, drop and refuse, and whether a build could start</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-modelbuilder">modelBuilder</h4>
+      <p class="entry-sig"><code>modelBuilder(modelName: String, data: DataSource?): ModelCreationalInterface</code></p>
+      <p>Preprocesses the data, trains the candidate heads, keeps the best and exports it to AMP/models/intents/&lt;modelName&gt;</p>
+      <p class="entry-sig"><code>modelBuilder(modelName: String, data: DataSource?, options: BuildOptions): ModelCreationalInterface</code></p>
+      <p>The same build with your own options: buildOptions(candidates = listOf(architecture(...)), pickBy, preprocess, validationFraction)</p>
+      <p class="entry-sig"><code>modelBuilder(modelName: String, it: (Any) -&gt; Any): ModelCreationalInterface</code></p>
+      <p>Trains a classifier on the labeled data the lambda supplies</p>
+      <p class="entry-sig"><code>modelBuilder(modelName: String, options: BuildOptions, it: (Any) -&gt; Any): ModelCreationalInterface</code></p>
+      <p>The lambda form with options</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-architecture">architecture</h4>
+      <p class="entry-sig"><code>architecture(hidden: List&lt;Int&gt; = listOf(16), epochs: Int = 150, batchSize: Int = 16, learningRate: Double = 0.01, activation: String = &quot;Relu&quot;, weightDecay: Double = 0.0, dropout: Double = 0.0, labelSmoothing: Double = 0.0, schedule: String = &quot;constant&quot;, warmupEpochs: Int = 0, patience: Int = 0, name: String? = null): Architecture</code></p>
+      <p>One head to try: hidden layer widths (empty list = linear), epochs, batch size, learning rate, Relu or Tanh; weight decay, dropout and label smoothing against memorising, a constant, cosine or linear rate with a warm-up, early stopping after patience epochs without progress, a name of your own</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-buildoptions">buildOptions</h4>
+      <p class="entry-sig"><code>buildOptions(candidates: List&lt;Architecture&gt; = Architecture.DEFAULT_CANDIDATES, pickBy: String = &quot;macroF1&quot;, preprocess: Boolean = true, validationFraction: Double = 0.2, seed: Int = 42, balanceClasses: Boolean = false, keepTexts: Boolean = true, folds: Int = 0, calibrate: Boolean = false, cacheEmbeddings: Boolean = true, keepMistakes: Int = 25): BuildOptions</code></p>
+      <p>How a build goes: the heads to compare, macroF1 or accuracy to pick by, preprocessing on or off, the validation share, keepTexts off for other people&#x27;s data (no row text in the logs); folds cross-validates every head and finds rows that look mislabeled, calibrate makes the scores honest, cacheEmbeddings keeps the sentence vectors on disk</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-searchspace">searchSpace</h4>
+      <p class="entry-sig"><code>searchSpace(hidden: List&lt;List&lt;Int&gt;&gt; = SEARCH_HIDDEN, learningRates: List&lt;Double&gt; = SEARCH_RATES, epochs: List&lt;Int&gt; = listOf(150), batchSizes: List&lt;Int&gt; = listOf(16), activations: List&lt;String&gt; = listOf(&quot;Relu&quot;), dropouts: List&lt;Double&gt; = listOf(0.0), weightDecays: List&lt;Double&gt; = listOf(0.0), patience: Int = 0, trials: Int = 0, seed: Int = 42): List&lt;Architecture&gt;</code></p>
+      <p>Heads for buildOptions(candidates = ...) from every combination of the values given, or trials of them drawn at random</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-finetune">fineTune</h4>
+      <p class="entry-sig"><code>fineTune(modelName: String, data: Any?, options: FineTuneOptions = FineTuneOptions()): ModelCreationalInterface</code></p>
+      <p>Teaches a trained model more without starting over: rows of labels it knows correct it, a new label is added to its head, its earlier data is replayed so it keeps what it knew; the model before stays a version (versions, rollback)</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-finetuneoptions">fineTuneOptions</h4>
+      <p class="entry-sig"><code>fineTuneOptions(epochs: Int = 40, learningRate: Double = 0.002, batchSize: Int = 16, stayNear: Double = 0.01, replay: Boolean = true, replayPerLabel: Int = 200, freeze: Int = 0, balanceClasses: Boolean = true, validationFraction: Double = 0.2, seed: Int = 42, preprocess: Boolean = true, patience: Int = 0, calibrate: Boolean = false, cacheEmbeddings: Boolean = true, keepMistakes: Int = 25, minNewLabelRows: Int = 3): FineTuneOptions</code></p>
+      <p>How a fine-tune goes: epochs and rate, how near the head stays to where it was (stayNear), replaying the earlier data, the first layers kept as they are (freeze)</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-calibrate">calibrate</h4>
+      <p class="entry-sig"><code>calibrate(modelName: String, data: Any?): ModelCreationalInterface</code></p>
+      <p>Fits a temperature on labeled rows the model hasn&#x27;t seen, so a score of 0.8 is right about 80% of the time; the answers stay the same</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-versions">versions</h4>
+      <p class="entry-sig"><code>versions(modelName: String): List&lt;ModelVersions.Version&gt;</code></p>
+      <p>The model&#x27;s versions, the current one first, then the earlier heads kept in versions/ (the ten newest)</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-rollback">rollback</h4>
+      <p class="entry-sig"><code>rollback(modelName: String, version: Int): Boolean</code></p>
+      <p>Makes an earlier version the model again, as a new version (a rollback can be undone); true when it did</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-textstolabel">textsToLabel</h4>
+      <p class="entry-sig"><code>textsToLabel(modelName: String, path: String? = null, limit: Int = 50, diverse: Boolean = false): String?</code></p>
+      <p>The texts the model is least sure about (a csv&#x27;s text column, a text file&#x27;s lines, else what it was asked over HTTP), written with its guess to AMP/&lt;modelName&gt;-to-label.csv; returns the file. diverse = true picks texts unlike each other among its closest calls</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-teach">teach</h4>
+      <p class="entry-sig"><code>teach(modelName: String, text: String, label: String): String?</code></p>
+      <p>A text the model answers wrongly with the label it should give, written labeled at the top of its queue (AMP/&lt;modelName&gt;-to-label.csv) for the next fineTune on it; returns the queue&#x27;s path, null when it isn&#x27;t written (a model that keeps no texts has no queue)</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-queue">queue</h4>
+      <p class="entry-sig"><code>queue(modelName: String): List&lt;LabelQueue.Row&gt;</code></p>
+      <p>The rows of the model&#x27;s queue in order, labeled or not, with what the model answered: .text, .label (empty while unlabeled), .labeled, .guess, .score, .runnerUp; printed as a table</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-planfinetune">planFineTune</h4>
+      <p class="entry-sig"><code>planFineTune(modelName: String, data: Any? = null, options: FineTuneOptions = FineTuneOptions()): FineTunePlan</code></p>
+      <p>What a fine-tune on the data (without it, the labeled rows of the model&#x27;s queue) would do, in the words of the Models page&#x27;s plan strip; nothing is trained. .ok says whether fineTune would start; .rows, .newLabels, .tooFew, .nearMisses, .replayRows, .problems</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-regradequeue">regradeQueue</h4>
+      <p class="entry-sig"><code>regradeQueue(modelName: String): List&lt;LabelQueue.Row&gt;</code></p>
+      <p>What the model answers now to every text of its queue, after a fineTune, rollback or calibrate: each row&#x27;s guess, score and runner-up written again, the labels kept; returns the rows</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-embeddingcache">embeddingCache</h4>
+      <p class="entry-sig"><code>embeddingCache: EmbeddingCache</code></p>
+      <p>Sentence vectors kept on disk so a text is embedded once: embeddingCache.print(), embeddingCache.clear(), embeddingCache.sizeOnDisk()</p>
+    </div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="types-api-data-and-training">
+    <h2 id="the-types-these-calls-hand-you">The types these calls hand you</h2>
+    <p class="group-intro">What the calls above return and take, member by member.</p>
+    <h3 id="type-datasource">DataSource <span class="type-kind">class</span></h3>
+    <p>A labeled data file, what <code>source("train.csv")</code> gives you: its columns, rows and labels, with the text and label columns found for you. Hand it to <code>modelBuilder</code>, <code>checkData</code> or <code>fineTune</code>; <code>relate(train, "test.csv")</code> gives it a test file to validate on.</p>
+    <p class="field"><code>val file: File</code> The file it was read from.</p>
+    <p class="field"><code>val headers: List&lt;String&gt;</code> The file's column names.</p>
+    <p class="field"><code>val rows: List&lt;List&lt;String&gt;&gt;</code> Its rows, each a list of cells.</p>
+    <p class="field"><code>val structure: DataStructure</code> Which columns are the text and the label.</p>
+    <p class="field"><code>var related: DataSource?</code> The test file relate gave it; null until relate.</p>
+    <p class="field"><code>val name: String</code> The file's name.</p>
+    <p class="field"><code>val labels: List&lt;String&gt;</code> The labels its rows have.</p>
+    <div class="entry">
+      <h4 class="entry-name">samples</h4>
+      <p class="entry-sig"><code>fun samples(): List&lt;LabeledText&gt;</code></p>
+      <p>Its rows as labeled texts.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">relate</h4>
+      <p class="entry-sig"><code>fun relate(test: String): DataSource</code></p>
+      <p>Relates a test file read with this source's structure; it validates the model trained on this one</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">info</h4>
+      <p class="entry-sig"><code>fun info(): String</code></p>
+      <p>The file as pandas' <code>df.info()</code> lays a DataFrame out: the entries, each column with its non-null count and dtype (int64, float64, bool or object, read off its values) and the role amie gave it, the dtypes, the size, and the labels with their rows. What <code>log(source("x.csv"))</code> prints</p>
+    </div>
+    <h3 id="type-datastructure">DataStructure <span class="type-kind">data class</span></h3>
+    <p>Which column of a data file holds the text and which the label.</p>
+    <p class="field"><code>val textColumn: String</code> The text column's name.</p>
+    <p class="field"><code>val labelColumn: String</code> The label column's name.</p>
+    <h3 id="type-labeledtext">LabeledText <span class="type-kind">data class</span></h3>
+    <p>One labeled row: a text and its label.</p>
+    <p class="field"><code>val text: String</code> The text.</p>
+    <p class="field"><code>val label: String</code> Its label.</p>
+    <h3 id="type-modelcreationalinterface">ModelCreationalInterface <span class="type-kind">class</span></h3>
+    <p>What <code>modelBuilder</code>, <code>fineTune</code> and <code>calibrate</code> give back: the model they wrote. <code>modelStatus()</code> and <code>modelChart()</code> print it; open it with <code>initMod(name)</code>.</p>
+    <p class="field"><code>val modelName: String?</code> Set when modelBuilder exported a module; its status is the last stored validation</p>
+    <div class="entry">
+      <h4 class="entry-name">modelStatus</h4>
+      <p class="entry-sig"><code>fun modelStatus(): Unit</code></p>
+      <p>Prints the built model's status: its labels, files and validation.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">modelChart</h4>
+      <p class="entry-sig"><code>fun modelChart(): Unit</code></p>
+      <p>The stored validation as ASCII charts: bars per label, the build history and the confusion matrix</p>
+    </div>
+    <h3 id="type-buildoptions">BuildOptions <span class="type-kind">data class</span></h3>
+    <p>How <code>modelBuilder</code> builds, from <code>buildOptions(...)</code>: which heads it tries and how it picks one, whether it cleans the data, how much it holds out to validate, and whether the model may keep the texts it is asked.</p>
+    <p class="field"><code>val candidates: List&lt;Architecture&gt;</code> The heads to train; with one, nothing is compared</p>
+    <p class="field"><code>val pickBy: String</code> <code>macroF1</code> (every label counts the same) or <code>accuracy</code> (every row counts the same) on the validation set</p>
+    <p class="field"><code>val preprocess: Boolean</code> Clean and check the data first; off, rows go to the encoder as they are and only the hard checks run</p>
+    <p class="field"><code>val validationFraction: Double</code> The share of the rows held out when there is no related test file</p>
+    <p class="field"><code>val seed: Int</code> The seed of the split, the weights and the shuffles: the same data and seed give the same model</p>
+    <p class="field"><code>val balanceClasses: Boolean</code> Weight the loss so every label counts the same, for imbalanced data (a rare label is otherwise learned last)</p>
+    <p class="field"><code>val keepTexts: Boolean</code> Off for models trained on other people's data (the model site): no row text reaches the console or dropped.csv, and the model's manifest says so, so its sessions log answers without the texts asked</p>
+    <p class="field"><code>val folds: Int</code> Cross-validation: with 2 to 10, every candidate is also trained <code>folds</code> times, each time scored on the fold it did not see, and the best mean is picked (steadier than one split on small data); the rows every fold head doubts are reported as possibly mislabeled. 0 compares the heads on the one validation split</p>
+    <p class="field"><code>val calibrate: Boolean</code> Fit a temperature on the validation rows and fold it into the head, so a score of 0.8 is right about 80% of the time; the answers stay the same</p>
+    <p class="field"><code>val cacheEmbeddings: Boolean</code> Keep every text's sentence vector in AMP/cache/embeddings, so building again or fine-tuning embeds only new texts; never with keepTexts off</p>
+    <p class="field"><code>val keepMistakes: Int</code> How many of the validation rows the model got wrong are kept with the run (the surest mistakes first); 0 keeps none</p>
+    <p class="field"><code>val cachesEmbeddings: Boolean</code> Whether vectors go to the disk cache: asked for, and allowed (texts of other people's data leave no trace)</p>
+    <h3 id="type-architecture">Architecture <span class="type-kind">data class</span></h3>
+    <p>One head for <code>modelBuilder</code> to try on top of the encoder, from <code>architecture(...)</code>: its hidden layers and how it is trained. Give several in <code>buildOptions(candidates = ...)</code> and the build keeps the best.</p>
+    <p class="field"><code>val hidden: List&lt;Int&gt;</code> The hidden layers' widths; empty is a linear head.</p>
+    <p class="field"><code>val epochs: Int</code> How many passes over the data.</p>
+    <p class="field"><code>val batchSize: Int</code> Rows per training step.</p>
+    <p class="field"><code>val learningRate: Double</code> The step size.</p>
+    <p class="field"><code>val activation: String</code> The activation between the hidden layers: Relu or Tanh</p>
+    <p class="field"><code>val weightDecay: Double</code> Decoupled weight decay (AdamW) on the weights: a gentle pull towards small weights, against memorising</p>
+    <p class="field"><code>val dropout: Double</code> The share of hidden units switched off for each row while training, against memorising; a linear head has none</p>
+    <p class="field"><code>val labelSmoothing: Double</code> The share of each target spread over every label, so the head is less sure of itself on rows like the training rows</p>
+    <p class="field"><code>val schedule: String</code> How the learning rate moves over the epochs: constant, cosine or linear (both ease down to a hundredth)</p>
+    <p class="field"><code>val warmupEpochs: Int</code> Epochs at the start over which the learning rate climbs to its value</p>
+    <p class="field"><code>val patience: Int</code> Early stopping: a tenth of the training rows is put aside and the fit stops once their loss has not improved for this many epochs, keeping the best epoch; 0 runs every epoch</p>
+    <p class="field"><code>val name: String?</code> A name of your own for the head in the console and the charts; otherwise it is named after its layers and settings</p>
+    <p class="field"><code>val label: String</code> <code>linear</code>, <code>dense<code>16</code></code>, <code>dense[64, 16]</code>; a head with settings of its own says them: <code>dense<code>32</code> · lr 0.003 · dropout 0.2</code></p>
+    <div class="entry">
+      <h4 class="entry-name">describe</h4>
+      <p class="entry-sig"><code>fun describe(inputDim: Long, labels: Int): String</code></p>
+      <p>The head as written in the manifest, with the input and output sizes filled in</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">fitSettings</h4>
+      <p class="entry-sig"><code>fun fitSettings(): FitSettings</code></p>
+      <p>What the fit does beyond epochs, batch and rate; all off for a plain head</p>
+    </div>
+    <h3 id="type-fitsettings">FitSettings <span class="type-kind">data class</span></h3>
+    <p>The training settings of a head beyond epochs, batch size and rate. All off by default.</p>
+    <p class="field"><code>val weightDecay: Float</code> Decoupled weight decay (AdamW): every step shrinks each weight by the rate times this; biases are left alone</p>
+    <p class="field"><code>val dropout: Float</code> The share of hidden units dropped for each row while training (inverted dropout); answers use every unit</p>
+    <p class="field"><code>val labelSmoothing: Float</code> The target gives this much of its mass evenly to every label, so the head learns to be less sure</p>
+    <p class="field"><code>val schedule: String</code> How the rate moves over the epochs: constant, cosine (eases down to a hundredth) or linear (straight down to a hundredth)</p>
+    <p class="field"><code>val warmupEpochs: Int</code> The rate climbs to its value over these first epochs</p>
+    <p class="field"><code>val patience: Int</code> Stops when the loss on the monitor rows has not improved for this many epochs and keeps the best epoch's weights; 0 never stops</p>
+    <p class="field"><code>val anchor: List&lt;FloatArray&gt;?</code> The weights a fine-tune stays near (the head it started from); NaN marks a weight that is free.</p>
+    <p class="field"><code>val anchorStrength: Float</code> How hard <code>anchor</code> pulls: the loss gains strength / 2 times the squared distance to it</p>
+    <p class="field"><code>val frozenLayers: Int</code> The first n layers keep their weights; only the layers after them learn</p>
+    <div class="entry">
+      <h4 class="entry-name">rateFactor</h4>
+      <p class="entry-sig"><code>fun rateFactor(epoch: Int, epochs: Int): Float</code></p>
+      <p>The rate's factor in <code>epoch</code> (from 1) of <code>epochs</code>: exactly 1 for a constant schedule without warm-up</p>
+    </div>
+    <h3 id="type-finetuneoptions">FineTuneOptions <span class="type-kind">data class</span></h3>
+    <p>How <code>fineTune</code> goes, from <code>fineTuneOptions(...)</code>. The defaults suit a few dozen new rows or a new label on a trained model.</p>
+    <p class="field"><code>val epochs: Int</code> How many passes over the rows.</p>
+    <p class="field"><code>val learningRate: Double</code> Lower than a build's 0.01: the head is nearly where it should be already</p>
+    <p class="field"><code>val batchSize: Int</code> Rows per training step.</p>
+    <p class="field"><code>val stayNear: Double</code> How hard the head is pulled back to the weights it starts from (L2-SP): higher forgets less and learns the new rows less; 0 lets it go anywhere</p>
+    <p class="field"><code>val replay: Boolean</code> Train on rows of the model's earlier data too (its data file and the files it was fine-tuned on, when they are still in AMP/)</p>
+    <p class="field"><code>val replayPerLabel: Int</code> At most this many earlier rows per label are replayed</p>
+    <p class="field"><code>val freeze: Int</code> The first n layers keep their weights: with 1 on a dense<code>32</code> head only the last layer learns; 0 trains every layer</p>
+    <p class="field"><code>val balanceClasses: Boolean</code> Weight the loss so every label counts the same: a new label of a few rows beside many replayed ones is otherwise learned last</p>
+    <p class="field"><code>val validationFraction: Double</code> The share of the new rows, and of the replayed rows, held out to score the head before and after</p>
+    <p class="field"><code>val seed: Int</code> The random seed.</p>
+    <p class="field"><code>val preprocess: Boolean</code> Clean the new rows as a build does; a fine-tune accepts one label, or a single row of a label the model knows</p>
+    <p class="field"><code>val patience: Int</code> Early stopping on a tenth of the training rows; 0 runs every epoch</p>
+    <p class="field"><code>val calibrate: Boolean</code> Fit a temperature on the held-out rows afterwards, as buildOptions(calibrate = true) does</p>
+    <p class="field"><code>val cacheEmbeddings: Boolean</code> Vectors of texts seen before come from AMP/cache/embeddings (never for a model that doesn't keep texts)</p>
+    <p class="field"><code>val keepMistakes: Int</code> How many held-out rows it got wrong are kept with the run</p>
+    <p class="field"><code>val minNewLabelRows: Int</code> A label the model doesn't know yet needs at least this many rows to be added</p>
+    </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="libraryApiPackages.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">API: packages</span></a>
+      <a class="pager-next" href="libraryApiBuilds.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">API: builds and versions</span></a>
+    </div>
+
+    </div>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>
+
+</body>

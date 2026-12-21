@@ -1,0 +1,242 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html" class="site-active">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="start-content-zero space1"><a href="gettingStarted.html"><button class="butt-restyle">Getting Started</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-scripts-in-files.html"><button class="butt-restyle">Scripts in files</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-groups.html"><button class="butt-restyle">Groups</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-templates-and-the.html"><button class="butt-restyle">Templates and the background</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-serve-a-model.html"><button class="butt-restyle">Serve a model</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-use-it-as.html"><button class="butt-restyle nav-current">Use it as a library</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="use-as-library-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#use-as-library">
+                      <button onclick="moveArrow('use-as-library-icon')" class="butt-restyle">
+                          Use as a library
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="sessions-housekeeping-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#sessions-housekeeping">
+                      <button onclick="moveArrow('sessions-housekeeping-icon')" class="butt-restyle">
+                          Housekeeping Model
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="troubleshooting-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#troubleshooting">
+                      <button onclick="moveArrow('troubleshooting-icon')" class="butt-restyle">
+                          Troubleshooting
+                      </button>
+                      </a>
+                  </li>
+                </div>
+            <li class="start-content-zero space1"><a href="template.html"><button class="butt-restyle">CLI Reference</button></a></li>
+            <li class="start-content-zero space1"><a href="furtherApi.html"><button class="butt-restyle">Further API reading</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="furtherApi-sessions-see-what.html"><button class="butt-restyle">Sessions</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="furtherApi-teach-a-model.html"><button class="butt-restyle">Teach a model more</button></a></li>
+            <li class="start-content-zero space1"><a href="sessionResources.html"><button class="butt-restyle">Running sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="modelsFurther.html"><button class="butt-restyle">Models and metrics</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="modelsFurther-using-a-model.html"><button class="butt-restyle">Using a model from a script</button></a></li>
+            <li class="start-content-zero space1"><a href="servingModels.html"><button class="butt-restyle">Serving a model</button></a></li>
+            <li class="start-content-zero space1"><a href="modelDirectory.html"><button class="butt-restyle">The models folder</button></a></li>
+            <li class="start-content-zero space1"><a href="ampDirectory.html"><button class="butt-restyle">The AMP Directory</button></a></li>
+            <li class="start-content-zero space1"><a href="appData.html"><button class="butt-restyle">App Data</button></a></li>
+            <li class="start-content-zero space1"><a href="tcVersions.html"><button class="butt-restyle">What's new</button></a></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+    <div class="center-content site-note site-not-recommended"><p><strong>Interpreter docs: not recommended.</strong> The recommended way to use amie is the library: <a href="library.html">amie as a library</a>, <a href="firstRun.html">First run</a>. <a href="docs-select/interpreter-site.html">All interpreter pages</a></p></div>
+
+    <div class="center-content inner-hero-padding">
+        <h1 id="getting-started-6">Getting Started</h1>
+    </div>
+
+        <div class="center-content inner-hero-padding">
+            <h2 id="use-as-library">Use it as a library</h2>
+            <p>Everything a script calls, a program calls too: the runtime is a library for Java, Kotlin or any JVM language, with the same AMP folder, the same check on a model's first open and the same answers, and no script, prompt or app around it. The library is the installed interpreter's own jars, so install amie first; <code>amie lib</code> says where the jars are. <a href="firstRun.html">First run</a> walks through it in Kotlin, with Gradle or Maven and a Hub import. In a <code>build.gradle.kts</code> (Java 25, Gradle 9):</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/kotlin.svg" alt="">Kotlin</span></div>
+<pre><code class="lang-kotlin">val amieLib = providers.exec { commandLine("amie", "lib") }.standardOutput.asText.get().trim()
+dependencies { implementation(fileTree(amieLib) { include("*.jar") }) }</code></pre>
+</div>
+
+            <p>Its entry is <code>org.amie.api.AmieModels</code>. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code> and <code>inputs</code>.</p>
+
+<div class="build-switch">
+  <div class="build-tabs" role="tablist"><button type="button" role="tab" data-lang="kotlin"><img src="../resources/platform-icons/kotlin.svg" alt="">Kotlin</button><button type="button" role="tab" data-lang="java"><img src="../resources/platform-icons/java.svg" alt="">Java</button></div>
+  <div class="build-panel" data-lang="kotlin">
+<pre><code class="lang-kotlin">import org.amie.api.AmieModels
+import java.io.File
+
+AmieModels.useAmp(File("/path/to/AMP"))       // optional, first: the app's AMP folder otherwise
+val name = AmieModels.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+AmieModels.open(name).use { m -&gt;                // as initMod: checked on its first open
+    println(m.predict("I love this library"))   // POSITIVE
+    println(m.scores("This is terrible"))       // {NEGATIVE=0.9997, POSITIVE=0.0003}
+}</code></pre>
+  </div>
+  <div class="build-panel" data-lang="java" hidden>
+<pre><code class="lang-java">import org.amie.api.AmieModels;
+import java.io.File;
+import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
+
+AmieModels.useAmp(new File("/path/to/AMP"));   // optional, first: the app's AMP folder otherwise
+String name = AmieModels.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+try (InteractionModel m = AmieModels.open(name)) {           // as initMod: checked on its first open
+    System.out.println(m.predict("I love this library"));     // POSITIVE
+    System.out.println(m.scores("This is terrible"));         // {NEGATIVE=0.9997, POSITIVE=0.0003}
+}</code></pre>
+  </div>
+</div>
+
+    <div class="entry">
+      <h4 class="entry-name"><code>useAmp(File)</code></h4>
+      <p>The AMP folder, before anything else; one per process</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>amp()</code></h4>
+      <p>The AMP folder in use: the one <code>useAmp</code> gave, else <code>AMIE_AMP_DIR</code>, else the app's</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>open(name)</code></h4>
+      <p>A model of <code>AMP/models</code>, or an ONNX, .pt2 or .pte file by its path, as <code>initMod</code> opens it</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>openOptim(name)</code></h4>
+      <p>The same on ExecuTorch when it converts, kept converted; else on ONNX Runtime, as <code>initModOptim</code></p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>importFromHub(repo, name)</code></h4>
+      <p>A Hub repo into <code>AMP/models</code> (its default files), nothing downloaded when it is there already; answers the name to open it by</p>
+    </div>
+
+            <p>A model that failed its check is refused here as at the prompt, with the reason. ExecuTorch needs <code>--enable-native-access=ALL-UNNAMED</code> on the <code>java</code> command line. The whole of it, with setup, text generation, tensors and the pitfalls: <a href="library.html">amie as a library</a>.</p>
+        </div>
+
+        <div class="center-content inner-hero-padding">
+            <h2 id="sessions-housekeeping">Sessions and housekeeping</h2>
+            <p>Whatever a script opens is a session: a model, a group, a package, a template in the background. Sessions stay open after the line that opened them, which is what makes the second <code>predict</code> fast.</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">amie</span></div>
+<pre><code class="lang-prompt"><span class="code-segment">&gt;&gt;&gt; :session</span>
+#1  intents  model    running  opened 14:02:11
+#2  house    group    running  opened 14:05:40
+<span class="code-segment">&gt;&gt;&gt; :terminate house</span>
+<span class="code-segment">&gt;&gt;&gt; :terminate all</span></code></pre>
+</div>
+
+<p>From the command line, <code>amie session list</code> shows the sessions of that process, and <code>amie session runs</code> the recorded runs of <code>main.kts</code>.</p>
+
+<h3 id="scope-functions">Scope functions</h3>
+
+<p>A block decides how long what it opens lives:</p>
+
+    <div class="entry">
+      <h4 class="entry-name"><code>ortClosable { }</code></h4>
+      <p>Closed with the block</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>ortStatic("name") { }</code></h4>
+      <p>Kept across runs under that name</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>ortRequired("name") { }</code></h4>
+      <p>Kept while anything else is in session, freed once nothing else is open; its block opens it again</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>ortLimited("name", 3) { }</code></h4>
+      <p>Capped at that many</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>ortAsync { }</code></h4>
+      <p>Run in the background</p>
+    </div>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">amie</span></div>
+<pre><code class="lang-prompt"><span class="code-segment">&gt;&gt;&gt; fun labels(texts: List&lt;String&gt;) = ortClosable {
+...     val m = initMod("intents")
+...     texts.map { m.predict(it) }
+... }
+&gt;&gt;&gt; labels(listOf("hi", "lights off"))</span>
+[greeting, lights]</code></pre>
+</div>
+
+<p>A scope goes around a function's body, as here: each call opens the model and closes it when it returns. A model a script only asks needs no block: <code>val m by sessionMod("intents")</code>.</p>
+
+<p>Every answer a model gives is a console line of its own, which is what you want for a few questions and too much when a script asks thousands to measure a model. <code>quietly { }</code> runs its block without those lines; the script's own <code>log</code> lines show as always, and the session logs still record every answer:</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">amie</span></div>
+<pre><code class="lang-prompt"><span class="code-segment">&gt;&gt;&gt; val m by sessionMod("intents")
+&gt;&gt;&gt; val right = quietly {
+...     sourceFile("intents-test.csv").second.values.count { (text, label) -&gt; m.predict(text) == label }
+... }</span>
+<span class="code-segment">&gt;&gt;&gt; log("$right right")</span>
+412 right</code></pre>
+</div>
+        </div>
+
+        <div class="center-content inner-hero-padding">
+            <h2 id="troubleshooting">When something goes wrong</h2>
+            <p><code>initMod</code> and <code>database</code> throw when what they name isn't there, so a script doesn't go on without data. Wrap what may be missing:</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/kotlin.svg" alt="">Kotlin</span></div>
+<pre><code class="lang-kotlin">val m = runCatching { initMod("intents") }.getOrElse { e -&gt;
+    error("no intents model yet (${e.message}); building one")
+    modelBuilder("intents", source("intents.csv"))
+    initMod("intents")
+}</code></pre>
+</div>
+
+<p><code>importModel</code>, <code>importPlugin</code> and the save and load of states never throw: they log one error line and return nothing, so test their value.</p>
+
+<p>At the prompt an error prints and the prompt comes back, with everything defined before it still there. In a file the run stops, the line is on standard error and the exit code is 1. <code>handleBy(handler) { }</code> runs a block on after an error with the handler's value, and <code>errorLog()</code> is what the local text model makes of the last one.</p>
+
+<p>When a build or a run does something you didn't expect, <code>-v</code> shows the internal lines: which env was sourced, the build's phases, what the run used.</p>
+
+<p>The <a href="amie-reference.md">amie reference</a> has the command line, every command, the script API in brief and the exit codes; the <a href="sandbox-scripting.md">Scripting API</a> has every function in full.</p>
+        </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="gettingStarted-serve-a-model.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Getting Started: Serve a model</span></a>
+      <a class="pager-next" href="template.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">CLI Reference</span></a>
+    </div>
+
+    </div>
+
+</body>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>

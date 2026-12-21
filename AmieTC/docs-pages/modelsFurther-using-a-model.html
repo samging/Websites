@@ -1,0 +1,137 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html" class="site-active">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="start-content-zero space1"><a href="gettingStarted.html"><button class="butt-restyle">Getting Started</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-scripts-in-files.html"><button class="butt-restyle">Scripts in files</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-groups.html"><button class="butt-restyle">Groups</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-templates-and-the.html"><button class="butt-restyle">Templates and the background</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-serve-a-model.html"><button class="butt-restyle">Serve a model</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-use-it-as.html"><button class="butt-restyle">Use it as a library</button></a></li>
+            <li class="start-content-zero space1"><a href="template.html"><button class="butt-restyle">CLI Reference</button></a></li>
+            <li class="start-content-zero space1"><a href="furtherApi.html"><button class="butt-restyle">Further API reading</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="furtherApi-sessions-see-what.html"><button class="butt-restyle">Sessions</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="furtherApi-teach-a-model.html"><button class="butt-restyle">Teach a model more</button></a></li>
+            <li class="start-content-zero space1"><a href="sessionResources.html"><button class="butt-restyle">Running sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="modelsFurther.html"><button class="butt-restyle">Models and metrics</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="modelsFurther-using-a-model.html"><button class="butt-restyle nav-current">Using a model from a script</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="using-a-model-from-a-script-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#using-a-model-from-a-script">
+                      <button onclick="moveArrow('using-a-model-from-a-script-icon')" class="butt-restyle">
+                          Using a model from a script
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="the-model-card-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#the-model-card">
+                      <button onclick="moveArrow('the-model-card-icon')" class="butt-restyle">
+                          The model card
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="model-card-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#model-card">
+                      <button onclick="moveArrow('model-card-icon')" class="butt-restyle">
+                          Model card
+                      </button>
+                      </a>
+                  </li>
+                </div>
+            <li class="start-content-zero space1"><a href="servingModels.html"><button class="butt-restyle">Serving a model</button></a></li>
+            <li class="start-content-zero space1"><a href="modelDirectory.html"><button class="butt-restyle">The models folder</button></a></li>
+            <li class="start-content-zero space1"><a href="ampDirectory.html"><button class="butt-restyle">The AMP Directory</button></a></li>
+            <li class="start-content-zero space1"><a href="appData.html"><button class="butt-restyle">App Data</button></a></li>
+            <li class="start-content-zero space1"><a href="tcVersions.html"><button class="butt-restyle">What's new</button></a></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+    <div class="center-content site-note site-not-recommended"><p><strong>Interpreter docs: not recommended.</strong> The recommended way to use amie is the library: <a href="library.html">amie as a library</a>, <a href="firstRun.html">First run</a>. <a href="docs-select/interpreter-site.html">All interpreter pages</a></p></div>
+
+    <div class="center-content inner-hero-padding">
+        <h1 id="models-and-metrics-2">Models and metrics</h1>
+    </div>
+
+    <div class="center-content inner-hero-padding">
+    <h2 id="using-a-model-from-a-script">Using a model from a script</h2>
+    <div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/kotlin.svg" alt="">Kotlin</span></div>
+<pre><code class="lang-kotlin">val m = initMod("intents")
+log(m.predict("turn the lights on"))             // "lights"
+log(m.inference("turn the lights on").first())   // "lights:0.97"
+m.close()</code></pre>
+</div>
+
+<p><code>initMod()</code> with no name opens the bundled NER model; <code>importModelOnnx("path.onnx")</code> opens any ONNX model behind the same <code>inference / getStatus / close</code> interface. Models made elsewhere open the same way: <code>initMod("&lt;name&gt;")</code> for a folder of <code>AMP/models/imported</code> (a Hugging Face repo), <code>importModel("path")</code> or <code>initMod("path")</code> for a file or folder: ONNX, TorchScript on PyTorch, or a TensorFlow SavedModel, with text in through its <code>tokenizer.json</code>, labels from its <code>config.json</code> and a tensor API (<code>.inputs</code>, <code>.outputs</code>, <code>.run(floatArrayOf(…))</code>). TFLite and weights alone (safetensors, <code>pytorch_model.bin</code>, gguf, h5) are refused with the way to ONNX. See <a href="sandbox-scripting.md#models-from-outside">Models from outside</a>. Every <code>initMod("name")</code> is a session the Models page lists and can terminate; what it was asked and answered is logged per session (behind <strong>Log</strong> on the page and in <code>AMP/models/intents/&lt;name&gt;/sessions.log</code>). ORT sessions are also printed with <code>sessions.print()</code>. A blank text has no answer (a listener answers <code>400</code> for one): <code>inference</code> gives an empty list, <code>scores</code> an empty map and <code>predict</code> fails with "the model answered nothing", and the console says the text was empty.</p>
+
+<p><code>initModOptim("name")</code> opens the same model on ExecuTorch: an ONNX model is converted once (ONNX, then <code>.pt2</code>, then <code>.pte</code> + <code>.ptd</code>) and kept in <code>AMP/models/ptdPte/&lt;name&gt;</code>, and one that can't be converted opens on ONNX Runtime with the reason said. A text model is exported from the Hugging Face weights it was built from, <code>initModOptim("qwen3-0.6b")</code> or <code>initModOptim("name", from = "owner/repo")</code>; Qwen2.5, Qwen3, SmolLM2, TinyLlama, OLMo-2 and Pythia are supported (<a href="tcVersions.html#executorch-text">Text generation models on ExecuTorch</a>). <code>convertMod("name", "pte")</code> converts by hand, also to <code>pt2</code>, <code>mlpackage</code> or <code>aoti</code>.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding">
+    <h2 id="the-model-card">The model card</h2>
+    <p>A model's guide (<code>AMP/models/intents/&lt;name&gt;/guide.md</code>, its <strong>Guide</strong> tab, published with it) holds a short model card between two marker lines (<code>metrics/ModelCard.kt</code>), written again after every run of the model (a build, fine-tune, calibration, validation or rollback) and when the guide is saved on the page:</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/file.svg" alt="">XML</span></div>
+<pre><code class="lang-xml">&lt;!-- amie:model-card: written again after every run of the model; your own text goes outside these two lines --&gt;</code></pre>
+</div>
+    </div>
+
+    <div class="center-content inner-hero-padding">
+    <h2 id="model-card">Model card</h2>
+    <div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Output</span></div>
+<pre><code>- version: v2, fine-tune of v1, 2026-10-21
+- data: intents.csv, 45 rows (greeting 15, lights 15, weather 15)
+- fine-tuned on: music.csv, 12 rows (music 12)
+- earlier versions: v1 (build)
+- last run: validation of v2, 2026-10-21, on 45 rows (sample-intents.csv): accuracy 0.933 (0.867–0.978), macro F1 0.931 (0.862–0.977)
+- calibration: none; calibration error 0.041 on the last run
+- mixes up: “lights” taken for “weather” 2×
+- texts: kept; its logs, runs and queue show the texts it is asked and gets wrong
+&lt;!-- /amie:model-card --&gt;</code></pre>
+</div>
+
+<p>The ranges are <a href="modelsFurther.html#how-far-the-scores-hold">how far the scores hold</a>, shown when the resamples didn't all score the same; a last run whose rows repeat rows it learned from says how many (<a href="modelsFurther.html#rows-it-learned-from">rows it learned from</a>). The rows per label are the ones each version learned from, after cleaning, kept with its head when it was made (<code>dataRows</code> and <code>fineTunedRows</code> in <code>module.json</code>), so a queue that grew afterwards, an edited csv or a file that isn't on this machine doesn't change them; for a model from before they were kept the card counts the file as it is now, and names a file that isn't here without its rows. Rows a script gave without a file read <code>10 rows a script gave (music 10)</code>. The dates are UTC. The card holds no row texts, only counts and label names, so a model that keeps no texts has one too.</p>
+
+<p>Nothing outside the marker lines is changed: write your own text above or below them. A new guide has the card after its description; a guide from before (or written by hand) gets it at its end. What is written between the markers is replaced at the next run, and a guide whose markers don't pair up (one deleted, or a second card pasted in) is left as it is, with a line in the console. The Guide tab doesn't show the marker lines, and while the guide is being edited a run that writes the card leaves what is typed as it is; <strong>Save</strong> then writes it with the card brought up to date. Everything that writes the guide (Save, the card, a fine-tune adding its labels to the list, a rename changing the title) takes its turn, so none undoes another, and Save never holds the page up while a run writes the card.</p>
+    </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="modelsFurther.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Models and metrics</span></a>
+      <a class="pager-next" href="servingModels.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Serving a model</span></a>
+    </div>
+
+    </div>
+
+</body>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>

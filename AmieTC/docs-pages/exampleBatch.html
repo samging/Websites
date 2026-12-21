@@ -1,0 +1,206 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html" class="site-active">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="nav-group"><details><summary>Learn</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="library.html"><button class="butt-restyle">Overview</button></a></li>
+            <li class="start-content-zero space1"><a href="firstRun.html"><button class="butt-restyle">First run</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="firstRun-the-first-prediction.html"><button class="butt-restyle">The first prediction</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryAmieModels.html"><button class="butt-restyle">AmieModels</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryModels.html"><button class="butt-restyle">Asking a model</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryRuns.html"><button class="butt-restyle">Runs and sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="validModels.html"><button class="butt-restyle">Valid models</button></a></li>
+            <li class="start-content-zero space1"><a href="claudePrompt.html"><button class="butt-restyle">Build with Claude</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details open><summary>Examples</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="exampleSpring.html"><button class="butt-restyle">Spring Boot service</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleKtor.html"><button class="butt-restyle">Ktor server</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleBatch.html"><button class="butt-restyle nav-current">Batch job</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="batch-files-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#batch-files-redirect">
+                      <button onclick="moveArrow('batch-files-icon')" class="butt-restyle">
+                          The input
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="batch-program-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#batch-program-redirect">
+                      <button onclick="moveArrow('batch-program-icon')" class="butt-restyle">
+                          The program
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="batch-run-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#batch-run-redirect">
+                      <button onclick="moveArrow('batch-run-icon')" class="butt-restyle">
+                          Run it
+                      </button>
+                      </a>
+                  </li>
+                </div>
+            <li class="start-content-zero space1"><a href="exampleTraining.html"><button class="butt-restyle">Training a model</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Library API</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="libraryApiConsole.html"><button class="butt-restyle">Console and models</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiSessions.html"><button class="butt-restyle">Sessions and errors</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiGroups.html"><button class="butt-restyle">Groups and envs</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiPackages.html"><button class="butt-restyle">Packages</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiTraining.html"><button class="butt-restyle">Data and training</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiBuilds.html"><button class="butt-restyle">Builds and versions</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMetrics.html"><button class="butt-restyle">Metrics</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMore.html"><button class="butt-restyle">State, serving, templates, system</button></a></li>
+                </ul>
+            </details></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+
+    <div class="center-content inner-hero-padding" id="example-batch-job-top">
+      <h1 id="page-example-batch-job">A batch job</h1>
+      <p>A program that runs, labels a file and ends: it reads reviews from a CSV file, asks a model about each, and writes each review's label and score to another CSV file. Everything is done in one <code>AmieModels.run</code> block, which closes the model when the job is done.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="batch-files-redirect">
+    <h2 id="the-input">The input</h2>
+    <p>The build is <a href="firstRun.html">First run</a>'s Kotlin one, named <code>label-reviews</code>.
+    The input is <code>reviews.csv</code>, beside the build file: an id and a text on each line, after a header.</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/file.svg" alt="">reviews.csv</span></div>
+<pre><code>id,text
+1,The battery lasts all day and the screen is gorgeous
+2,Stopped working after a week
+3,Exactly what I ordered and it arrived early
+4,The worst customer service I have ever had
+5,Pretty good for the price
+6,I would not buy it again
+7,Setup took two minutes and everything just worked
+8,It broke the first time I dropped it</code></pre>
+</div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="batch-program-redirect">
+    <h2 id="the-program">The program</h2>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/kotlin.svg" alt="">Main.kt</span></div>
+<pre><code class="lang-kotlin">package demo
+
+import org.amie.api.AmieModels
+import java.io.File
+
+fun main() {
+    val input = File("reviews.csv")
+    val output = File("labeled.csv")
+
+    // id,text after the header line
+    val rows = input.readLines().drop(1).filter { it.isNotBlank() }
+        .map { it.substringBefore(',') to it.substringAfter(',') }
+
+    val counts = AmieModels.run("label-reviews") {
+        val model = initMod(huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"))
+        val counts = mutableMapOf&lt;String, Int&gt;()
+        output.printWriter().use { out -&gt;
+            out.println("id,label,score")
+            for ((id, text) in rows) {
+                val best = model.scores(text).entries.first()
+                out.println("$id,${best.key},${"%.4f".format(best.value)}")
+                counts.merge(best.key, 1, Int::plus)
+            }
+        }
+        counts
+    }
+    println("${rows.size} reviews labeled into ${output.name}: $counts")
+}</code></pre>
+</div>
+    <div class="entry">
+      <h4 class="entry-name"><code>AmieModels.run("label-reviews") { ... }</code></h4>
+      <p>A run: inside it the whole script API is there, and whatever the block opens is closed when it ends, however it ends. It returns the block's last value, here the counts.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>huggingFace(repo, "sst2")</code></h4>
+      <p><code>importFromHub</code> inside a run: it downloads the model the first time and returns its name.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>initMod(name)</code></h4>
+      <p>Opens the model, for this run.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>model.scores(text).entries.first()</code></h4>
+      <p>The best label and its score.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">When the block ends</h4>
+      <p>amie closes the model and logs it in the AMP folder's <code>logs.txt</code>: <code>closed when ortClosable 'library:label-reviews' ended: 1 session closed</code>. A job leaves nothing open.</p>
+    </div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="batch-run-redirect">
+    <h2 id="run-it">Run it</h2>
+    <p>It uses the app's own AMP folder, the one the <code>amie</code> command uses; <code>AMIE_AMP_DIR=/path/to/AMP</code> in the environment names another.</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell" data-out="2">gradle run -q
+8 reviews labeled into labeled.csv: {POSITIVE=3, NEGATIVE=5}</code></pre>
+</div>
+    <p>It writes <code>labeled.csv</code>:</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/file.svg" alt="">labeled.csv</span></div>
+<pre><code>id,label,score
+1,POSITIVE,0.9999
+2,NEGATIVE,0.9997
+3,POSITIVE,0.9909
+4,NEGATIVE,0.9998
+5,POSITIVE,0.9999
+6,NEGATIVE,0.9985
+7,NEGATIVE,0.9686
+8,NEGATIVE,0.7673</code></pre>
+</div>
+    <p>Row 7, <em>Setup took two minutes and everything just worked</em>, is a happy review, and the model says
+    NEGATIVE, 0.9686 sure. This model learned from film reviews and can be confidently wrong elsewhere: check a sample of a
+    model's answers on your own data before you trust it. Row 8's 0.7673 is the kind of low score worth a look too. For
+    labels of your own, <a href="exampleTraining.html">train a model</a>.</p>
+    </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="exampleKtor.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Example: Ktor server</span></a>
+      <a class="pager-next" href="exampleTraining.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Example: training a model</span></a>
+    </div>
+
+    </div>
+
+</body>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>

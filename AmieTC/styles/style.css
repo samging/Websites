@@ -221,11 +221,14 @@ button:hover{
     color: var(--background-color);
 }
 
+/* The hero's curves, drawn by the browser: nothing to download. Each layer is one curve, the first on top */
 .back-hero-image{
-  background-image: url("../resources/bgmg3.png");
-  background-size: cover;       /* Fills the area without stretching */
-  background-position: center;  /* Keeps the center of the image visible */
-  background-repeat: no-repeat;
+  background-color: #15405f;
+  background-image:
+    radial-gradient(ellipse 34% 95% at 14% -12%, #0a1f86 0%, #1336c0 72%, #1fa0b0 93%, #1a6f8a 99.5%, transparent 100%),
+    radial-gradient(ellipse 52% 125% at 50% -25%, #07166e 0%, #0f2fb8 60%, #2a63e6 84%, #6fe3e6 97.5%, transparent 100%),
+    radial-gradient(ellipse 48% 150% at 100% 40%, #a9dcf7 0%, #6fb6f0 30%, #2c6fe4 70%, #1a47d0 98%, transparent 100%),
+    linear-gradient(115deg, #15405f 0%, #164a73 45%, #1c58c8 100%);
   padding-bottom: 20em;
   padding-top: 20em;
 }
@@ -490,4 +493,648 @@ button:hover{
     background-color: #d2d6db;
     color: #23272f;
     border: 0;
+}
+
+/* Colored code in a thin grey frame with small rounded corners, on the pages that ask for it with class="code-colors" */
+.code-colors pre {
+    background-color: #f7f8fa;
+    border: 1px solid #dcdfe4;
+    border-radius: 4px;
+}
+.code-colors .copy-code {
+    border-radius: 4px;
+}
+.code-colors p code, .code-colors li code, .code-colors td code {
+    border-radius: 0;
+}
+.hl-keyword { color: #0033b3; font-weight: 600; }
+.hl-string { color: #067d17; }
+.hl-comment { color: #8c8c8c; font-style: italic; }
+.hl-number { color: #1750eb; }
+.hl-type { color: #0e6e6e; }
+.hl-call { color: #00627a; }
+.hl-annotation { color: #9e880d; }
+.hl-tag { color: #0033b3; }
+.hl-attr { color: #174ad4; }
+.hl-property { color: #871094; }
+.hl-flag { color: #871094; }
+.hl-prompt { color: #8c8c8c; user-select: none; }
+.hl-command { color: #00627a; font-weight: 600; }
+.hl-output { color: #5f6672; }
+
+/* A code box with tabs: the frame is the box's, the code inside it has none of its own */
+.build-switch {
+    margin: 1em 0 1.25em 0;
+    border: 1px solid #dcdfe4;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #f7f8fa;
+    text-align: left;
+}
+.build-switch pre {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+}
+.build-tabs {
+    display: flex;
+    align-items: stretch;
+    background-color: #eceef1;
+}
+.build-tabs .tab-gap {
+    margin-left: auto;
+}
+.build-tabs button, .build-tabs button:hover {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    font-family: GothamBold;
+    font-size: 13px;
+    background-color: transparent;
+    color: #5f6672;
+    border: 0;
+    border-radius: 0;
+    padding: 0.55em 1em;
+    transition: none;
+}
+.build-tabs button:hover {
+    color: #23272f;
+}
+.build-tabs button.active {
+    color: #23272f;
+    background-color: #f7f8fa;
+}
+.build-tabs img {
+    width: 14px;
+    height: 14px;
+}
+.build-tabs button:not(.active) img {
+    opacity: 0.55;
+}
+/* A file's name in a box of several files */
+.build-switch .code-file {
+    font-family: JetbrainsMono, monospace;
+    font-size: 12px;
+    color: #5f6672;
+    margin: 0;
+    padding: 0.7em 1.25em 0 1.25em;
+}
+.build-panel[hidden] {
+    display: none;
+}
+.center-content > .build-panel {
+    text-align: left;
+    line-height: 1.65;
+}
+
+/* One size for every button in the home page's sections */
+.home-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    font-size: 14px;
+    line-height: 1.2;
+    padding: 0.5em 0.95em;
+    margin: 0;
+    border-radius: 0;
+    vertical-align: middle;
+}
+.home-button .platform-icons {
+    height: 1em;
+}
+
+/* Docs pages: a long menu scrolls on its own, and a long entry wraps, so the menu never runs over the text */
+.navbar-docs {
+    max-height: calc(100vh - 6em);
+    overflow-y: auto;
+    max-width: 13em;
+}
+.navbar-docs .butt-restyle {
+    white-space: normal;
+    text-align: left;
+}
+
+/* Which docs site a page belongs to: the library, recommended, or the interpreter, not recommended */
+.site-note {
+    text-align: left;
+    padding: 0.7em 1em;
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+    border-radius: 4px;
+}
+.site-note p, p.site-note {
+    margin: 0;
+}
+.site-recommended {
+    background-color: #e6f4ea;
+}
+.site-not-recommended {
+    background-color: #fdf0e1;
+}
+p.site-note {
+    margin-top: 0.8em;
+}
+.navigationbar button.site-active {
+    background-color: var(--background-color);
+    color: var(--platform-color);
+}
+
+/* The home page shrinks with the window: each box keeps its width on a wide one and never grows past a narrow one;
+   code scrolls inside its box instead of widening it */
+.along-container-start {
+    max-width: calc(100% - 2em);
+    box-sizing: border-box;
+}
+.install-box, .exclusion, .under-label, .curl-install {
+    max-width: calc(100% - 2em);
+    box-sizing: border-box;
+}
+.library-code {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.coverage-table {
+    max-width: 100%;
+}
+.back-hero-image h1 {
+    font-size: clamp(32px, 7vw, 72px);
+}
+.cluster-dbg {
+    max-width: 100%;
+}
+.center-content {
+    max-width: calc(100% - 2em);
+    box-sizing: border-box;
+}
+.docs-choice {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5em;
+    margin: 0.8em auto;
+}
+
+/* ------------------------------------------------------------------------------------------------------------------
+   The dark theme, for every page: one page color, one panel color, one line color, two text colors, one link color.
+   Last in the file, so it decides over the light rules above.
+   ------------------------------------------------------------------------------------------------------------------ */
+:root {
+    --background-color: #0d1117;   /* the page */
+    --font-color: #e6edf3;         /* the text */
+    --platform-color: #e6edf3;
+    --exclusion-color: transparent;
+    --panel: #161b22;              /* code boxes, tab bars, tables' heads */
+    --line: #30363d;               /* the few lines left: code box frames, table rows */
+    --muted: #8b949e;              /* secondary text */
+    --link: #58a6ff;
+}
+body {
+    background-color: var(--background-color);
+    color: var(--font-color);
+    font-family: Gotham, sans-serif;
+}
+/* Text in Gotham, code in JetBrains Mono, everywhere */
+code, pre, pre code, .library-code, .curl-install {
+    font-family: JetbrainsMono, monospace;
+}
+p code, li code, td code {
+    font-size: 0.9em;
+    background-color: var(--panel);
+    padding: 0.1em 0.35em;
+}
+a, a:visited {
+    color: var(--link);
+}
+a button {
+    color: inherit;
+}
+
+/* The top bar: plain words, no boxes; the page's own site in white */
+.navigationbar {
+    background-color: #010409;
+    height: auto;
+    gap: 0.5em;
+    padding: 0;
+}
+.navigationbar li {
+    display: block;
+}
+.navigationbar button, .navigationbar button:hover {
+    background-color: transparent;
+    color: var(--muted);
+    border: 0;
+    border-radius: 0;
+    font-size: 15px;
+    padding: 0.75em 1em;
+    transition: color 0.15s;
+}
+.navigationbar button:hover, .navigationbar button.site-active {
+    color: #ffffff;
+    background-color: transparent;
+}
+
+/* Buttons: square, a panel's color, no frame */
+button {
+    background-color: #21262d;
+    color: var(--font-color);
+    border: 0;
+    border-radius: 0;
+}
+button:hover {
+    background-color: #30363d;
+    color: #ffffff;
+    border: 0;
+}
+.copy-button, .copy-button:hover {
+    background-color: transparent;
+}
+
+/* The home page, dark: its own layout as it was, only the colors change */
+.exception-color, .curl-install {
+    color: var(--font-color);
+}
+.inner-hero-padding {
+    background-color: var(--background-color);
+    border-color: var(--line);
+}
+.platforms-container, .exclusion {
+    background-color: var(--panel);
+}
+.platform-icons:not([src*="redirect"]) {
+    filter: invert(1);
+}
+
+/* Code boxes and tables, on every page */
+.library-code, .center-content pre, .code-colors pre {
+    background-color: var(--panel);
+    color: var(--font-color);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+.center-content p code, .center-content li code, .center-content td code {
+    background-color: var(--panel);
+    color: var(--font-color);
+}
+.center-content th, .perf-table th {
+    color: var(--font-color);
+}
+.center-content th, .center-content td, .perf-table th, .perf-table td {
+    border-bottom: 1px solid var(--line);
+}
+.model-count, .model-task, .code-file, .build-switch .code-file {
+    color: var(--muted);
+}
+.copy-code, .copy-code:hover {
+    background-color: #30363d;
+    color: var(--font-color);
+}
+.search-input {
+    background-color: var(--panel);
+    color: var(--font-color);
+}
+
+/* The docs: the side menu and the tabs on the dark page */
+.navbar-docs {
+    background-color: var(--background-color);
+}
+.butt-restyle {
+    background-color: transparent !important;
+    color: var(--font-color) !important;
+    border: 0 !important;
+}
+.butt-restyle:hover {
+    color: #ffffff !important;
+}
+.build-switch {
+    background-color: var(--panel);
+    border: 1px solid var(--line);
+}
+.build-tabs {
+    background-color: #0d1117;
+}
+.build-tabs button, .build-tabs button:hover {
+    color: var(--muted);
+    background-color: transparent;
+}
+.build-tabs button:hover {
+    color: var(--font-color);
+}
+.build-tabs button.active {
+    color: var(--font-color);
+    background-color: var(--panel);
+}
+.build-switch pre {
+    border: 0;
+}
+.build-tabs img[src*="java"], .build-tabs img[src*="gradle"] {
+    filter: invert(1);
+}
+.site-recommended {
+    background-color: rgba(46, 160, 67, 0.15);
+}
+.site-not-recommended {
+    background-color: rgba(187, 128, 9, 0.15);
+}
+
+/* Code colors for a dark box (GitHub's dark palette) */
+.hl-keyword { color: #ff7b72; font-weight: normal; }
+.hl-string { color: #a5d6ff; }
+.hl-comment { color: #8b949e; font-style: italic; }
+.hl-number { color: #79c0ff; }
+.hl-type { color: #ffa657; }
+.hl-call { color: #d2a8ff; }
+.hl-annotation { color: #ffa657; }
+.hl-tag { color: #7ee787; }
+.hl-attr { color: #79c0ff; }
+.hl-property { color: #ffa657; }
+.hl-flag { color: #79c0ff; }
+.hl-prompt { color: #8b949e; }
+.hl-command { color: #7ee787; font-weight: normal; }
+.hl-output { color: #8b949e; }
+/* Buttons keep the text color, also inside a link */
+a button, a:visited button {
+    color: var(--font-color);
+}
+/* The install command: one line, sized to fit its box; on a window narrower than the command it scrolls */
+.install-box {
+    width: fit-content;
+    max-width: calc(100% - 2em);
+    margin: 0 auto;
+    padding: 0.7em 1em;
+    gap: 1em;
+    justify-content: center;
+    box-sizing: border-box;
+}
+p.curl-install {
+    flex: 0 1 auto;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    overflow-x: auto;
+    text-align: center;
+}
+span.curl-install {
+    display: inline;
+    width: auto;
+    max-width: none;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* The top bar's Documentation dropdown: opens on hover, and on a click or the keyboard (focus), with no script */
+.navigationbar {
+    position: relative;
+    z-index: 10;
+}
+.nav-drop {
+    position: relative;
+}
+.nav-caret {
+    font-size: 11px;
+    margin-left: 0.25em;
+}
+.nav-drop-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    min-width: 12em;
+    margin: 0;
+    padding: 0.3em 0;
+    list-style: none;
+    background-color: var(--panel);
+    border: 1px solid var(--line);
+    text-align: left;
+}
+.nav-drop:hover .nav-drop-menu, .nav-drop:focus-within .nav-drop-menu {
+    display: block;
+}
+.nav-drop-menu li {
+    display: block;
+}
+.nav-drop-menu a, .nav-drop-menu a:visited {
+    display: block;
+    padding: 0.55em 1.1em;
+    color: var(--font-color);
+    font-family: GothamBold;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.nav-drop-menu a:hover, .nav-drop-menu a:focus {
+    background-color: #21262d;
+    color: #ffffff;
+}
+.nav-drop-menu a.site-active {
+    color: #ffffff;
+    background-color: #21262d;
+}
+/* The top bar's three items alike: Install, Documentation and Contribution in one font, size and color */
+.navigationbar li > a > button, .navigationbar li > button.nav-drop-toggle,
+.navigationbar li > a:visited > button, .navigationbar li > button.nav-drop-toggle.site-active {
+    font-family: GothamBold;
+    font-size: 15px;
+    font-weight: normal;
+    color: var(--muted);
+    background-color: transparent;
+    padding: 0.75em 1em;
+    line-height: normal;
+}
+.navigationbar li > a > button:hover, .navigationbar li > button.nav-drop-toggle:hover, .nav-drop:focus-within > button.nav-drop-toggle {
+    color: #ffffff;
+}
+/* Docs entries, in place of tables of explanations: a name, its signature in a line of code, the words under it */
+.center-content .group-intro {
+    text-align: left;
+    line-height: 1.7;
+    margin: 0.4em 0 1.2em 0;
+}
+.entry {
+    text-align: left;
+    margin: 0 0 1.3em 0;
+}
+.center-content h4.entry-name {
+    font-family: JetbrainsMono, monospace;
+    font-size: 15px;
+    color: var(--font-color);
+    margin: 0 0 0.3em 0;
+}
+.entry p {
+    margin: 0 0 0.35em 0;
+    line-height: 1.65;
+}
+.entry p.entry-sig, .center-content p.field code {
+    font-size: 13px;
+}
+.entry p.entry-sig code {
+    color: #d2a8ff;
+    background: transparent;
+    padding: 0;
+    white-space: pre-wrap;
+}
+.entry-label {
+    font-family: GothamBold;
+    color: var(--muted);
+}
+/* A type's field: its signature and its words on one line */
+.center-content p.field {
+    text-align: left;
+    margin: 0 0 0.45em 0;
+    line-height: 1.6;
+}
+.center-content p.field code {
+    color: #79c0ff;
+    margin-right: 0.5em;
+}
+.center-content h3 .type-kind {
+    font-family: Gotham;
+    font-size: 13px;
+    color: var(--muted);
+    margin-left: 0.4em;
+}
+/* The side menu: the page you are on, in white */
+.navbar-docs button.nav-current {
+    color: #ffffff;
+}
+
+/* Docs: room above every section's subheading */
+.center-content h3 {
+    margin-top: 2em;
+    margin-bottom: 0.4em;
+}
+
+/* The home page's notices (built on, 32bit, maintenance): green, GitHub's dark success colors */
+.exclusion, .exclusion.exception-color, .platforms-container, .platforms-container.exception-color {
+    background-color: rgba(46, 160, 67, 0.15);
+    color: #3fb950;
+    padding: 0.5em 1em;
+}
+.center-content h4.entry-title {
+    font-family: GothamBold;
+    font-size: 15px;
+    color: var(--font-color);
+    margin: 0 0 0.3em 0;
+}
+/* The side menu: a page split in parts lists its parts under it, indented */
+.navbar-docs li.nav-part {
+    padding-left: 1em;
+}
+.navbar-docs li.nav-part button.butt-restyle {
+    font-family: Gotham;
+}
+.navbar-docs li button.butt-restyle.nav-current {
+    color: #ffffff;
+}
+
+/* The page you are on, in white in the side menu (.butt-restyle sets its color with !important) */
+.navbar-docs button.butt-restyle.nav-current {
+    color: #ffffff !important;
+}
+
+/* Previous and Next at the end of a docs page: the page before on the left, the one after on the right */
+.center-content.docs-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    margin-top: 3em;
+    margin-bottom: 3em;
+}
+.docs-pager a, .docs-pager a:visited {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+    max-width: 48%;
+    padding: 0.8em 1.1em;
+    background-color: #21262d;
+    color: var(--font-color);
+    text-decoration: none;
+    border-radius: 0;
+}
+.docs-pager a:hover {
+    background-color: #30363d;
+}
+.docs-pager .pager-next {
+    margin-left: auto;
+    text-align: right;
+}
+.docs-pager .pager-dir {
+    font-size: 13px;
+    color: var(--muted);
+}
+.docs-pager .pager-title {
+    font-family: GothamBold;
+    font-size: 15px;
+}
+.docs-pager .pager-prev {
+    text-align: left;
+}
+
+/* The tab of a box with one kind of content: what it holds, as a tab that is always the current one */
+.build-tabs .box-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    font-family: GothamBold;
+    font-size: 13px;
+    color: var(--font-color);
+    background-color: var(--panel);
+    padding: 0.55em 1em;
+}
+.build-tabs .box-tab img {
+    width: 14px;
+    height: 14px;
+}
+/* Black system icons, white on the dark tabs */
+.build-tabs img[src*="apple"], .build-tabs img[src*="linux"], .build-tabs img[src*="windows"] {
+    filter: invert(1);
+}
+
+/* The library's side menu in groups that fold: Learn, Examples, Library API */
+.navbar-docs li.nav-group {
+    display: block;
+    margin-top: 1em;
+}
+.navbar-docs li.nav-group > details > summary {
+    list-style: none;
+    cursor: pointer;
+    font-family: GothamBold;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 0.3em 0;
+}
+.navbar-docs li.nav-group > details > summary::-webkit-details-marker {
+    display: none;
+}
+.navbar-docs li.nav-group > details > summary::before {
+    content: "\25B8";
+    display: inline-block;
+    width: 1.1em;
+}
+.navbar-docs li.nav-group > details[open] > summary::before {
+    content: "\25BE";
+}
+.navbar-docs li.nav-group > details > summary:hover {
+    color: var(--font-color);
+}
+.navbar-docs li.nav-group li.space1 {
+    margin: 0.6em 0 0.6em 1.1em;
+}
+
+/* The docs' side menu: a shade of its own and square corners (only the round pointer stays round) */
+.navbar-docs {
+    background-color: var(--panel);
+    border-radius: 0;
+    padding: 0.75em 1.5em 1.5em 0.5em;
+}
+
+/* The prompt for Claude: prose, so its lines wrap, and a box of its own height that scrolls */
+pre.prompt-box {
+    max-height: 32em;
+    overflow-y: auto;
+}
+pre.prompt-box code {
+    white-space: pre-wrap;
 }

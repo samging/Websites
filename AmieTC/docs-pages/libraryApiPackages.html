@@ -1,0 +1,302 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html" class="site-active">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="nav-group"><details><summary>Learn</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="library.html"><button class="butt-restyle">Overview</button></a></li>
+            <li class="start-content-zero space1"><a href="firstRun.html"><button class="butt-restyle">First run</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="firstRun-the-first-prediction.html"><button class="butt-restyle">The first prediction</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryAmieModels.html"><button class="butt-restyle">AmieModels</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryModels.html"><button class="butt-restyle">Asking a model</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryRuns.html"><button class="butt-restyle">Runs and sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="validModels.html"><button class="butt-restyle">Valid models</button></a></li>
+            <li class="start-content-zero space1"><a href="claudePrompt.html"><button class="butt-restyle">Build with Claude</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Examples</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="exampleSpring.html"><button class="butt-restyle">Spring Boot service</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleKtor.html"><button class="butt-restyle">Ktor server</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleBatch.html"><button class="butt-restyle">Batch job</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleTraining.html"><button class="butt-restyle">Training a model</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details open><summary>Library API</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="libraryApiConsole.html"><button class="butt-restyle">Console and models</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiSessions.html"><button class="butt-restyle">Sessions and errors</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiGroups.html"><button class="butt-restyle">Groups and envs</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiPackages.html"><button class="butt-restyle nav-current">Packages</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryApiPackages-0" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#types-api-packages">
+                      <button onclick="moveArrow('libraryApiPackages-0')" class="butt-restyle">
+                          Types
+                      </button>
+                      </a>
+                  </li>
+                </div>
+            <li class="start-content-zero space1"><a href="libraryApiTraining.html"><button class="butt-restyle">Data and training</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiBuilds.html"><button class="butt-restyle">Builds and versions</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMetrics.html"><button class="butt-restyle">Metrics</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMore.html"><button class="butt-restyle">State, serving, templates, system</button></a></li>
+                </ul>
+            </details></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+
+    <div class="center-content inner-hero-padding" id="libraryApiPackages-top">
+      <h1 id="page-api-packages">API: packages</h1>
+      <p>The types of package jars: <code>packages</code> (on <a href="libraryApiGroups.html">groups and envs</a>) hands them to you.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="types-api-packages">
+    <h2 id="types">Types</h2>
+    <p class="group-intro">What the calls above return and take, member by member.</p>
+    <h3 id="type-jarpackages">JarPackages <span class="type-kind">object</span></h3>
+    <p><code>packages</code> in a run: package jars, plugins that answer like a model (a jar with a <code>run(text)</code>). List the ones on offer, fetch one, check or test it, read what it says about itself; open one with <code>initMod("x.jar")</code>.</p>
+    <p class="field"><code>val open: List&lt;JarPackageSession&gt;</code> Opens a new session on the jar, as <code>initMod("x.jar")</code> does.</p>
+    <div class="entry">
+      <h4 class="entry-name">open</h4>
+      <p class="entry-sig"><code>fun open(name: String): JarPackageSession</code></p>
+      <p>Opens a new session on the jar, as <code>initMod("x.jar")</code> does.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">meta</h4>
+      <p class="entry-sig"><code>fun meta(name: String): PackageMeta?</code></p>
+      <p>What the jar says it needs, from inside it and from the sidecar beside it; null when it says nothing</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">config</h4>
+      <p class="entry-sig"><code>fun config(name: String): Map&lt;String, Map&lt;String, String&gt;&gt;</code></p>
+      <p>The keys of the jar's .properties config files, each file name to its keys and values, the templates written first: <code>packages.config("spotify.jar")["spotify.properties"]?.get("clientId")</code>. Empty for a jar that declares none</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">setConfig</h4>
+      <p class="entry-sig"><code>fun setConfig(name: String, vararg values: Pair&lt;String, String&gt;): List&lt;String&gt;</code></p>
+      <p>Sets keys in the jar's config files, each in the file that has a line for it, every comment and other line kept: <code>packages.setConfig("spotify.jar", "clientId" to "abc", "clientSecret" to "xyz")</code>. A key no file has is not written, a typo would only add a line no one reads; those keys are returned and said as an error</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">test</h4>
+      <p class="entry-sig"><code>fun test(name: String): PackageTestReport</code></p>
+      <p>Runs the tests the jar declares on a fresh session (opened as initMod would, configuration and all) and closes it: every test's input through run, the answer checked against expect, contains and lines. With no tests declared, one call with "hello" that must not throw. The report is printed, kept beside the jar as &lt;jar&gt;.tests.json and returned.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">resolve</h4>
+      <p class="entry-sig"><code>fun resolve(name: String): Pair&lt;File, String&gt;?</code></p>
+      <p>The jar as a file with where it was found, downloading it from the GitHub repositories of AMP/github.json when it is nowhere local. A <code>github:owner/repo/x.jar</code> name (or a github.com address) always means that repository's jar; it throws with the reason when that cannot be had.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">fetch</h4>
+      <p class="entry-sig"><code>fun fetch(name: String, problems: MutableList&lt;String&gt; = mutableListOf()): File?</code></p>
+      <p>Downloads a jar from the GitHub repositories of AMP/github.json into <code>AMP/pluginDir</code>. Null when none has it; a name that is no jar is added to <code>problems</code> for a page that shows the reason.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">check</h4>
+      <p class="entry-sig"><code>fun check(file: File): JarCheck</code></p>
+      <p>Whether the jar can be opened as a package, without running it: it reads as a jar, its classes load on this Java, what its metadata asks of Java holds, and a class satisfies the contract (public, a no-arg constructor, run(String) returning something, close()); when the metadata names the entry class, that class must be it.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">available</h4>
+      <p class="entry-sig"><code>fun available(refresh: Boolean = false): List&lt;ServerJar&gt;</code></p>
+      <p>The package jars the GitHub repositories of AMP/github.json offer, cached for a minute</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">listing</h4>
+      <p class="entry-sig"><code>fun listing(refresh: Boolean = false): JarListing</code></p>
+      <p><code>available</code> as a listing, cached for as long</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">origin</h4>
+      <p class="entry-sig"><code>fun origin(name: String): JarOrigin?</code></p>
+      <p>Where the jar was fetched from, when it was fetched from GitHub; null for a jar that was added locally</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">sessionsLogFile</h4>
+      <p class="entry-sig"><code>fun sessionsLogFile(fileName: String): File</code></p>
+      <p>Where the sessions of a jar log what they were asked and answered</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">entryClassName</h4>
+      <p class="entry-sig"><code>fun entryClassName(file: File): String?</code></p>
+      <p>The name of the class a session would be opened on, found with a throwaway loader; null when no class in the jar satisfies the contract. Used by the Models page to describe a jar without opening it.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">close</h4>
+      <p class="entry-sig"><code>fun close(id: Int): Boolean</code></p>
+      <p>Closes the session with that id</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">closeAll</h4>
+      <p class="entry-sig"><code>fun closeAll()</code></p>
+      <p>Closes every package session.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">check</h4>
+      <p class="entry-sig"><code>fun check(name: String): JarCheck</code></p>
+      <p><code>check</code> for a jar by name (found, or fetched, as initMod would), with the verdict printed</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">github</h4>
+      <p class="entry-sig"><code>fun github(repo: String? = null): List&lt;String&gt;</code></p>
+      <p>The jars the GitHub repositories offer, one line each, also printed: those of AMP/github.json, or of <code>repo</code> ("owner/repo"). Open one with initMod("x.jar"), or initMod("github:owner/repo/x.jar") for that repository's.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name">print</h4>
+      <p class="entry-sig"><code>fun print(): List&lt;String&gt;</code></p>
+      <p>One line per open session, also printed to the console</p>
+    </div>
+    <h3 id="type-jarpackagesession">JarPackageSession <span class="type-kind">class</span></h3>
+    <p>One open package jar, what <code>initMod("x.jar")</code> opens: ask it like a model with <code>run(text)</code> and close it when you are done. Each <code>initMod</code> of a jar opens a new one.</p>
+    <p class="field"><code>val id: Int</code> The session's id.</p>
+    <p class="field"><code>val jarName: String</code> The jar's file name.</p>
+    <p class="field"><code>val file: File</code> The jar.</p>
+    <p class="field"><code>val className: String</code> The class whose run(text) answers.</p>
+    <p class="field"><code>val source: String</code> Where the jar came from: env, pluginDir, path or github</p>
+    <p class="field"><code>val meta: PackageMeta?</code> What the jar says it needs, when it says anything</p>
+    <p class="field"><code>val configDir: File</code> The folder its configuration files are read from</p>
+    <p class="field"><code>val openedAt: Instant</code> When it was opened.</p>
+    <p class="field"><code>val shownName: String</code> The name the console shows.</p>
+    <p class="field"><code>val log</code> What this session was asked and answered; also appended to AMP/pluginDir/&lt;jar&gt;.sessions.log</p>
+    <p class="field"><code>val runs: Int</code> Finished calls of run(text)</p>
+    <p class="field"><code>val running: Int</code> Calls of run(text) in flight right now</p>
+    <p class="field"><code>val answerMillis: Long</code> The time run(text) took, over every call</p>
+    <p class="field"><code>var closed: Boolean</code> Whether it is closed.</p>
+    <h3 id="type-jarcheck">JarCheck <span class="type-kind">data class</span></h3>
+    <p>Whether a jar can be opened as a package, as <code>packages.check("x.jar")</code> finds out without running any of its code, and what is wrong when it can't.</p>
+    <p class="field"><code>val entryClass: String?</code> The class found to run.</p>
+    <p class="field"><code>val amiePackage: Boolean</code> Whether it is an amie package.</p>
+    <p class="field"><code>val problem: String?</code> What is wrong with it; null when nothing.</p>
+    <p class="field"><code>val ok: Boolean</code> Whether it can be opened.</p>
+    <p class="field"><code>val describe: String</code> The check in words.</p>
+    <h3 id="type-jarlisting">JarListing <span class="type-kind">data class</span></h3>
+    <p>What the GitHub repositories in <code>AMP/github.json</code> offer: the jars, or why a list couldn't be read.</p>
+    <p class="field"><code>val jars: List&lt;ServerJar&gt;</code> The jars listed.</p>
+    <p class="field"><code>val problem: String?</code> Why the listing failed; null when it didn't.</p>
+    <h3 id="type-serverjar">ServerJar <span class="type-kind">data class</span></h3>
+    <p>One jar a GitHub repository offers, with its version, size and download address.</p>
+    <p class="field"><code>val name: String</code> The jar's name.</p>
+    <p class="field"><code>val size: Long</code> Its size in bytes.</p>
+    <p class="field"><code>val version: String?</code> Its version.</p>
+    <p class="field"><code>val kind: String</code> What it is: a package or a library.</p>
+    <p class="field"><code>val lastModified: String?</code> When it last changed.</p>
+    <p class="field"><code>val where: String</code> Where it is offered: "github"</p>
+    <p class="field"><code>val author: String?</code> The repository it is released in</p>
+    <p class="field"><code>val downloadUrl: String?</code> The exact address the bytes come from, when the listing says</p>
+    <p class="field"><code>val page: String?</code> The page that shows it</p>
+    <h3 id="type-jarorigin">JarOrigin <span class="type-kind">data class</span></h3>
+    <p>Where a fetched jar came from: the address it was downloaded from, the page listing it and the checksum of what arrived.</p>
+    <p class="field"><code>val name: String</code> The jar's name.</p>
+    <p class="field"><code>val url: String</code> The exact URL the bytes were downloaded from</p>
+    <p class="field"><code>val page: String</code> The page that lists the jar (its GitHub release), where its description lives</p>
+    <p class="field"><code>val version: String?</code> Its version.</p>
+    <p class="field"><code>val size: Long</code> Its size in bytes.</p>
+    <p class="field"><code>val lastModified: String?</code> When it last changed there.</p>
+    <p class="field"><code>val fetchedAt: String</code> When it was downloaded.</p>
+    <p class="field"><code>val repo: String?</code> owner/repo, for a jar taken from GitHub</p>
+    <p class="field"><code>val sha: String?</code> Which version of it: the file's blob sha, or the release asset's id and update time</p>
+    <h3 id="type-packagemeta">PackageMeta <span class="type-kind">data class</span></h3>
+    <p>What a package jar says about itself: its name and version, what it does, the Java it needs, the config files and environment variables it reads, and its own tests. <code>packages.meta("x.jar")</code> reads it.</p>
+    <p class="field"><code>val name: String?</code> The package's name.</p>
+    <p class="field"><code>val version: String?</code> Its version.</p>
+    <p class="field"><code>val description: String?</code> What it does.</p>
+    <p class="field"><code>val java: Int?</code> The Java feature version it needs, e.g. 21</p>
+    <p class="field"><code>val entry: String?</code> The package class, when the jar holds more than one class with run(String) and close()</p>
+    <p class="field"><code>val config: List&lt;PackageConfig&gt;</code> The config files it reads.</p>
+    <p class="field"><code>val env: List&lt;PackageEnvVar&gt;</code> The environment variables it reads.</p>
+    <p class="field"><code>val tests: List&lt;PackageTest&gt;</code> Its own tests.</p>
+    <p class="field"><code>val notes: String?</code> Notes from its author.</p>
+    <p class="field"><code>val flags: List&lt;PackageFlag&gt;</code> What the jar works with, as coloured tags: the ones in the jar and the ones added on the Models page (kept in the sidecar)</p>
+    <div class="entry">
+      <h4 class="entry-name">overlay</h4>
+      <p class="entry-sig"><code>fun overlay(over: PackageMeta): PackageMeta</code></p>
+      <p>The sidecar's fields over the jar's: a field the sidecar sets replaces the jar's; flags add up</p>
+    </div>
+    <h3 id="type-packageconfig">PackageConfig <span class="type-kind">data class</span></h3>
+    <p>A config file a package reads, and whether it needs it.</p>
+    <p class="field"><code>val file: String</code> The file's name.</p>
+    <p class="field"><code>val required: Boolean</code> Whether the package needs it.</p>
+    <p class="field"><code>val description: String?</code> What goes in it.</p>
+    <p class="field"><code>val template: String?</code> The text the file starts with when it is not there yet, for the person to fill in</p>
+    <h3 id="type-packageenvvar">PackageEnvVar <span class="type-kind">data class</span></h3>
+    <p>An environment variable a package reads, and whether it needs it.</p>
+    <p class="field"><code>val name: String</code> The variable's name.</p>
+    <p class="field"><code>val required: Boolean</code> Whether the package needs it.</p>
+    <p class="field"><code>val description: String?</code> What it is for.</p>
+    <h3 id="type-packagetest">PackageTest <span class="type-kind">data class</span></h3>
+    <p>One test a package ships: a text to give it and what the answer must be.</p>
+    <p class="field"><code>val name: String?</code> The test's name.</p>
+    <p class="field"><code>val input: String</code> The text run(text) is given.</p>
+    <p class="field"><code>val expect: String?</code> The answer it must give exactly.</p>
+    <p class="field"><code>val contains: String?</code> Text its answer must contain.</p>
+    <p class="field"><code>val lines: Int?</code> How many lines it must answer.</p>
+    <p class="field"><code>val title: String</code> Its name, else its input.</p>
+    <div class="entry">
+      <h4 class="entry-name">check</h4>
+      <p class="entry-sig"><code>fun check(answer: List&lt;String&gt;): String?</code></p>
+      <p>Null when the answer passes, else why it does not</p>
+    </div>
+    <h3 id="type-packageflag">PackageFlag <span class="type-kind">data class</span></h3>
+    <p>A colored tag a package shows, such as stable or needs key.</p>
+    <p class="field"><code>val text: String</code> The tag's text.</p>
+    <p class="field"><code>val color: String</code> Its color: slate, green, amber, red, violet or blue.</p>
+    <h3 id="type-packagetestreport">PackageTestReport <span class="type-kind">data class</span></h3>
+    <p>What <code>packages.test("x.jar")</code> came to: each test's result, how many passed, and why the run failed when it couldn't start.</p>
+    <p class="field"><code>val jar: String</code> The jar tested.</p>
+    <p class="field"><code>val ranAt: String</code> When.</p>
+    <p class="field"><code>val results: List&lt;PackageTestResult&gt;</code> Each test's result.</p>
+    <p class="field"><code>val error: String?</code> The jar could not be opened, or the tests did not run: why</p>
+    <p class="field"><code>val smoke: Boolean</code> No tests were declared, so one call with "hello" was made, checked only for not throwing</p>
+    <p class="field"><code>val entryClass: String?</code> The class tested.</p>
+    <p class="field"><code>val passed: Int</code> How many passed.</p>
+    <p class="field"><code>val failed: Int</code> How many failed.</p>
+    <p class="field"><code>val ok: Boolean</code> Whether everything passed.</p>
+    <div class="entry">
+      <h4 class="entry-name">summary</h4>
+      <p class="entry-sig"><code>fun summary(): String</code></p>
+      <p>The result in one line.</p>
+    </div>
+    <h3 id="type-packagetestresult">PackageTestResult <span class="type-kind">data class</span></h3>
+    <p>One test's result: passed or not, what the package answered and how long it took.</p>
+    <p class="field"><code>val name: String</code> The test's name.</p>
+    <p class="field"><code>val input: String</code> Its input.</p>
+    <p class="field"><code>val passed: Boolean</code> Whether it passed.</p>
+    <p class="field"><code>val answer: List&lt;String&gt;</code> What the package answered.</p>
+    <p class="field"><code>val reason: String?</code> Why it failed.</p>
+    <p class="field"><code>val millis: Long</code> How long it took, in ms.</p>
+    </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="libraryApiGroups.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">API: groups and envs</span></a>
+      <a class="pager-next" href="libraryApiTraining.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">API: data and training</span></a>
+    </div>
+
+    </div>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>
+
+</body>

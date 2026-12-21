@@ -1,0 +1,284 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html" class="site-active">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="start-content-zero space1"><a href="gettingStarted.html"><button class="butt-restyle">Getting Started</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-scripts-in-files.html"><button class="butt-restyle">Scripts in files</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-groups.html"><button class="butt-restyle nav-current">Groups</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="group-models-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#group-models">
+                      <button onclick="moveArrow('group-models-icon')" class="butt-restyle">
+                          Grouping models
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="jar-extensions-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#jar-extensions">
+                      <button onclick="moveArrow('jar-extensions-icon')" class="butt-restyle">
+                          Using extensions
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="writing-own-extension-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#writing-own-extension">
+                      <button onclick="moveArrow('writing-own-extension-icon')" class="butt-restyle">
+                          Writing extension expander
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="import-from-maven-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#import-from-maven">
+                      <button onclick="moveArrow('import-from-maven-icon')" class="butt-restyle">
+                          Maven Repository
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="virtual-environments-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#virtual-environments">
+                      <button onclick="moveArrow('virtual-environments-icon')" class="butt-restyle">
+                          Virtual Environments
+                      </button>
+                      </a>
+                  </li>
+                </div>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-templates-and-the.html"><button class="butt-restyle">Templates and the background</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-serve-a-model.html"><button class="butt-restyle">Serve a model</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="gettingStarted-use-it-as.html"><button class="butt-restyle">Use it as a library</button></a></li>
+            <li class="start-content-zero space1"><a href="template.html"><button class="butt-restyle">CLI Reference</button></a></li>
+            <li class="start-content-zero space1"><a href="furtherApi.html"><button class="butt-restyle">Further API reading</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="furtherApi-sessions-see-what.html"><button class="butt-restyle">Sessions</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="furtherApi-teach-a-model.html"><button class="butt-restyle">Teach a model more</button></a></li>
+            <li class="start-content-zero space1"><a href="sessionResources.html"><button class="butt-restyle">Running sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="modelsFurther.html"><button class="butt-restyle">Models and metrics</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="modelsFurther-using-a-model.html"><button class="butt-restyle">Using a model from a script</button></a></li>
+            <li class="start-content-zero space1"><a href="servingModels.html"><button class="butt-restyle">Serving a model</button></a></li>
+            <li class="start-content-zero space1"><a href="modelDirectory.html"><button class="butt-restyle">The models folder</button></a></li>
+            <li class="start-content-zero space1"><a href="ampDirectory.html"><button class="butt-restyle">The AMP Directory</button></a></li>
+            <li class="start-content-zero space1"><a href="appData.html"><button class="butt-restyle">App Data</button></a></li>
+            <li class="start-content-zero space1"><a href="tcVersions.html"><button class="butt-restyle">What's new</button></a></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+    <div class="center-content site-note site-not-recommended"><p><strong>Interpreter docs: not recommended.</strong> The recommended way to use amie is the library: <a href="library.html">amie as a library</a>, <a href="firstRun.html">First run</a>. <a href="docs-select/interpreter-site.html">All interpreter pages</a></p></div>
+
+    <div class="center-content inner-hero-padding">
+        <h1 id="getting-started-3">Getting Started</h1>
+    </div>
+
+    <div class="center-content inner-hero-padding">
+        <h3 id="group-models">Groups</h3>
+        <p>A group is a named set of models, kept in the env, that is asked as one. <code>vote</code> is the label most of them give, <code>predict</code> the best score across them, <code>each</code> every model's own answer.</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell" data-out="3,5,6,7">amie group add house intents dummy
+amie group list
+house    intents, dummy    env default
+amie group open house "turn the lights on"
+intents: lights
+dummy: lights
+vote: lights</code></pre>
+</div>
+
+<p>Without texts, <code>group open</code> reads them from standard input, a line each. <code>group remove house dummy</code> takes a model out, and without a model removes the group.</p>
+
+<p>In script:</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">amie</span></div>
+<pre><code class="lang-prompt"><span class="code-segment">&gt;&gt;&gt; val swarm = group("house")</span>
+<span class="code-segment">&gt;&gt;&gt; swarm.vote("is it raining")
+weather</span>
+<span class="code-segment">&gt;&gt;&gt; swarm.each("is it raining")
+{intents=weather, dummy=weather}</span>
+<span class="code-segment">&gt;&gt;&gt; swarm.close()</span></code></pre>
+</div>
+
+<p>Opening a group opens a session of each model; closing the swarm closes the ones it opened.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding">
+        <h2 id="jar-extensions">Packages</h2>
+        <p>A package is a jar with a class that answers text, kept in <code>AMP/pluginDir</code>. It is opened like a model, by its file name, and asked with <code>run</code> or <code>answer</code>, since it has no labels of its own:</p>
+
+<div class="build-switch">
+  <div class="build-tabs" role="tablist"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span><span class="tab-gap"></span><button type="button" role="tab" data-os="mac"><img src="../resources/platform-icons/apple.svg" alt="">macOS</button><button type="button" role="tab" data-os="linux"><img src="../resources/platform-icons/linux.svg" alt="">Linux</button><button type="button" role="tab" data-os="windows"><img src="../resources/platform-icons/windows.svg" alt="">Windows</button></div>
+  <div class="build-panel" data-os="mac">
+<pre><code class="lang-shell" data-out="2,5,9,10">amie package search google
+6 jars in samging/jar-jar matching 'google'
+amie package add spotify.jar
+amie package add ~/build/greeter.jar
+greeter.jar: Greeter 1.2, a package class found
+amie package test greeter.jar
+amie package info greeter.jar
+amie package setup spotify.jar
+    clientId: 
+    clientSecret: </code></pre>
+  </div>
+  <div class="build-panel" data-os="linux" hidden>
+<pre><code class="lang-shell" data-out="2,5,9,10">amie package search google
+6 jars in samging/jar-jar matching 'google'
+amie package add spotify.jar
+amie package add ~/build/greeter.jar
+greeter.jar: Greeter 1.2, a package class found
+amie package test greeter.jar
+amie package info greeter.jar
+amie package setup spotify.jar
+    clientId: 
+    clientSecret: </code></pre>
+  </div>
+  <div class="build-panel" data-os="windows" hidden>
+<pre><code class="lang-shell" data-out="2,5,9,10">amie package search google
+6 jars in samging/jar-jar matching 'google'
+amie package add spotify.jar
+amie package add $HOME\build\greeter.jar
+greeter.jar: Greeter 1.2, a package class found
+amie package test greeter.jar
+amie package info greeter.jar
+amie package setup spotify.jar
+    clientId: 
+    clientSecret: </code></pre>
+  </div>
+</div>
+
+<p>A jar's settings are files in <code>AMP/pluginDir/config/&lt;jar&gt;/</code>. <code>amie package setup</code> asks for each key with the hint the file gives, Enter keeping a value, and offers the values another jar already has, so one Google client fills every Google package. <code>amie package config spotify.jar clientId=abc</code> sets a key from a script, <code>--all-jars</code> sets it for every jar with that file, and <code>amie package config</code> alone shows every jar's files and whether each is filled in.</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">amie</span></div>
+<pre><code class="lang-prompt"><span class="code-segment">&gt;&gt;&gt; val greeter = initMod("greeter.jar")</span>
+<span class="code-segment">&gt;&gt;&gt; greeter.answer("hello")</span>
+Hello to you</code></pre>
+</div>
+
+<p><code>add</code> checks that the jar has a package class before copying it in. <code>test</code> runs the tests the jar declares in <code>META-INF/amie/package.json</code>, or one call with "hello" when it declares none. <code>info</code> says what the jar is, where it came from, whether it opens here and how its last test went.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding">
+        <h3 id="writing-own-extension">Writing a package: run and close</h3>
+       <p>A package class fulfils the <code>AmiePackage</code> interface: <code>List&lt;String&gt; run(String)</code> and <code>close()</code>, both required, and a public no-arg constructor. Implementing the interface is the easiest way, but any class with the same methods qualifies, so a jar needs no amie library to compile against:</p>
+
+    <div class="entry">
+      <h4 class="entry-title">The no-arg constructor</h4>
+      <p>Every <code>initMod("x.jar")</code> makes a new instance, in a class loader of its own</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>configure(File dir)</code>, if there</h4>
+      <p>Called after the constructor with <code>AMP/pluginDir/config/&lt;jar&gt;/</code>; <code>Path</code>, <code>String</code> and <code>Map</code> work too</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>List&lt;String&gt; run(String text)</code></h4>
+      <p>What <code>.run</code> and <code>.answer</code> call; each element is one line</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>void close()</code></h4>
+      <p>Called once, by <code>.close()</code>, <code>:terminate</code> or the end of a scope, to release what <code>run</code> opened; then the class loader is dropped</p>
+    </div>
+
+<div class="build-switch">
+  <div class="build-tabs" role="tablist"><button type="button" role="tab" data-lang="kotlin"><img src="../resources/platform-icons/kotlin.svg" alt="">Kotlin</button><button type="button" role="tab" data-lang="java"><img src="../resources/platform-icons/java.svg" alt="">Java</button></div>
+  <div class="build-panel" data-lang="kotlin">
+<pre><code class="lang-kotlin">class Greeter {
+    fun run(text: String): List&lt;String&gt; = listOf("Hello to you")
+
+    fun close() {}
+}</code></pre>
+  </div>
+  <div class="build-panel" data-lang="java" hidden>
+<pre><code class="lang-java">public class Greeter {
+    public java.util.List&lt;String&gt; run(String text) {
+        return java.util.List.of("Hello to you");
+    }
+
+    public void close() {}
+}</code></pre>
+  </div>
+</div>
+
+<p>Two sessions of one jar never share an instance or a static field. <code>run</code> runs on amie's <code>amie-package-call</code> thread while the script waits; Ctrl-C interrupts it, and an exception it throws becomes the script's error. The classes must be compiled for Java 25 or older, and a Kotlin package can rely on amie's own standard library. When a jar has several classes that fit, <code>"entry"</code> in its <code>META-INF/amie/package.json</code> names the one.</p> 
+    </div>
+
+    <div class="center-content inner-hero-padding">
+        <h3 id="import-from-maven">Maven packages</h3>
+        <p>A library from Maven Central goes into the env, so a script can import it:</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell">amie package maven org.jsoup:jsoup:1.17.2
+amie package list</code></pre>
+</div>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">amie</span></div>
+<pre><code class="lang-prompt"><span class="code-segment">&gt;&gt;&gt; import org.jsoup.Jsoup</span>
+<span class="code-segment">&gt;&gt;&gt; Jsoup.parse("&lt;p&gt;hi&lt;/p&gt;").text()</span>
+hi</code></pre>
+</div>
+
+<p>In a script file the same is one line, read before the script compiles: <code>implementation("org.jsoup:jsoup:1.17.2")</code>. What was ever imported into an env is kept in its lock file, like a virtualenv.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding">
+        <h2 id="virtual-environments">Envs</h2>
+        <p>A library from Maven Central goes into the env, so a script can import it:</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell">amie package maven org.jsoup:jsoup:1.17.2
+amie package list</code></pre>
+</div>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">amie</span></div>
+<pre><code class="lang-prompt"><span class="code-segment">&gt;&gt;&gt; import org.jsoup.Jsoup</span>
+<span class="code-segment">&gt;&gt;&gt; Jsoup.parse("&lt;p&gt;hi&lt;/p&gt;").text()</span>
+hi</code></pre>
+</div>
+
+<p>In a script file the same is one line, read before the script compiles: <code>implementation("org.jsoup:jsoup:1.17.2")</code>. What was ever imported into an env is kept in its lock file, like a virtualenv.</p>
+    </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="gettingStarted-scripts-in-files.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Getting Started: Scripts in files</span></a>
+      <a class="pager-next" href="gettingStarted-templates-and-the.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Getting Started: Templates and the background</span></a>
+    </div>
+
+    </div>
+
+</body>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>

@@ -1,0 +1,251 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html" class="site-active">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="nav-group"><details open><summary>Learn</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="library.html"><button class="butt-restyle">Overview</button></a></li>
+            <li class="start-content-zero space1"><a href="firstRun.html"><button class="butt-restyle">First run</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="firstRun-the-first-prediction.html"><button class="butt-restyle nav-current">The first prediction</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="first-predict" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#predict-redirect">
+                      <button onclick="moveArrow('first-predict')" class="butt-restyle">
+                          The first prediction
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="first-problems" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#problems-redirect">
+                      <button onclick="moveArrow('first-problems')" class="butt-restyle">
+                          If it fails
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="first-next" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <a href="#next-redirect">
+                      <button onclick="moveArrow('first-next')" class="butt-restyle">
+                          Next
+                      </button>
+                      </a>
+                  </li>
+                </div>
+            <li class="start-content-zero space1"><a href="libraryAmieModels.html"><button class="butt-restyle">AmieModels</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryModels.html"><button class="butt-restyle">Asking a model</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryRuns.html"><button class="butt-restyle">Runs and sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="validModels.html"><button class="butt-restyle">Valid models</button></a></li>
+            <li class="start-content-zero space1"><a href="claudePrompt.html"><button class="butt-restyle">Build with Claude</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Examples</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="exampleSpring.html"><button class="butt-restyle">Spring Boot service</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleKtor.html"><button class="butt-restyle">Ktor server</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleBatch.html"><button class="butt-restyle">Batch job</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleTraining.html"><button class="butt-restyle">Training a model</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Library API</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="libraryApiConsole.html"><button class="butt-restyle">Console and models</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiSessions.html"><button class="butt-restyle">Sessions and errors</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiGroups.html"><button class="butt-restyle">Groups and envs</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiPackages.html"><button class="butt-restyle">Packages</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiTraining.html"><button class="butt-restyle">Data and training</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiBuilds.html"><button class="butt-restyle">Builds and versions</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMetrics.html"><button class="butt-restyle">Metrics</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMore.html"><button class="butt-restyle">State, serving, templates, system</button></a></li>
+                </ul>
+            </details></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors">
+
+    <div class="center-content inner-hero-padding">
+        <h1 id="first-run-2">First run</h1>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="predict-redirect">
+    <h2 id="the-first-prediction">The first prediction</h2>
+    <p>The program imports the model, predicts with it, and does it once more through the whole script API in a <code>run</code> block:</p>
+    <div class="build-switch">
+      <div class="build-tabs" role="tablist">
+        <button type="button" role="tab" data-lang="kotlin"><img src="../resources/platform-icons/kotlin.svg" alt="">src/main/kotlin/demo/Main.kt</button>
+        <button type="button" role="tab" data-lang="java"><img src="../resources/platform-icons/java.svg" alt="">src/main/java/demo/Main.java</button>
+      </div>
+      <div class="build-panel" data-lang="kotlin">
+<pre><code class="lang-kotlin">package demo
+
+import org.amie.api.AmieModels
+
+fun main() {
+    // From Hugging Face into AMP/models/onnx/sst2: downloaded once, found there after
+    val name = AmieModels.importFromHub(&quot;Xenova/distilbert-base-uncased-finetuned-sst-2-english&quot;, &quot;sst2&quot;)
+
+    // The first prediction
+    AmieModels.open(name).use { m -&gt;
+        println(m.predict(&quot;I love this&quot;))
+        println(m.scores(&quot;This is terrible&quot;))
+    }
+
+    // The whole script API as the block&#x27;s receiver, closed when it ends
+    val label = AmieModels.run(&quot;first-run&quot;) { initMod(&quot;sst2&quot;).predict(&quot;What a great day&quot;) }
+    println(label)
+}</code></pre>
+      </div>
+      <div class="build-panel" data-lang="java" hidden>
+<pre><code class="lang-java">package demo;
+
+import org.amie.api.AmieModels;
+import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        // From Hugging Face into AMP/models/onnx/sst2: downloaded once, found there after
+        String name = AmieModels.importFromHub(&quot;Xenova/distilbert-base-uncased-finetuned-sst-2-english&quot;, &quot;sst2&quot;);
+
+        // The first prediction
+        try (InteractionModel m = AmieModels.open(name)) {
+            System.out.println(m.predict(&quot;I love this&quot;));
+            System.out.println(m.scores(&quot;This is terrible&quot;));
+        }
+
+        // The whole script API in a block, closed when it ends
+        String label = AmieModels.run(&quot;first-run&quot;, amie -&gt; amie.initMod(&quot;sst2&quot;).predict(&quot;What a great day&quot;));
+        System.out.println(label);
+    }
+}</code></pre>
+      </div>
+    </div>
+    <p>Run it:</p>
+    <div class="build-switch">
+      <div class="build-tabs" role="tablist">
+        <button type="button" role="tab" data-build="gradle"><img src="../resources/platform-icons/gradle.svg" alt="">Gradle</button>
+        <button type="button" role="tab" data-build="maven"><img src="../resources/platform-icons/maven.svg" alt="">Maven</button><span class="tab-gap"></span><button type="button" role="tab" data-os="mac"><img src="../resources/platform-icons/apple.svg" alt="">macOS</button><button type="button" role="tab" data-os="linux"><img src="../resources/platform-icons/linux.svg" alt="">Linux</button><button type="button" role="tab" data-os="windows"><img src="../resources/platform-icons/windows.svg" alt="">Windows</button>
+      </div>
+      <div class="build-panel" data-build="gradle" data-os="mac">
+<pre><code class="lang-shell">gradle run</code></pre>
+      </div>
+      <div class="build-panel" data-build="gradle" data-os="linux" hidden>
+<pre><code class="lang-shell">gradle run</code></pre>
+      </div>
+      <div class="build-panel" data-build="gradle" data-os="windows" hidden>
+<pre><code class="lang-shell">gradle run</code></pre>
+      </div>
+      <div class="build-panel" data-build="maven" data-lang="kotlin" data-os="mac" hidden>
+<pre><code class="lang-shell">mvn -q -Damie.lib="$(amie lib)" compile
+java -cp "target/classes:$(amie lib classpath)" demo.MainKt</code></pre>
+      </div>
+      <div class="build-panel" data-build="maven" data-lang="kotlin" data-os="linux" hidden>
+<pre><code class="lang-shell">mvn -q -Damie.lib="$(amie lib)" compile
+java -cp "target/classes:$(amie lib classpath)" demo.MainKt</code></pre>
+      </div>
+      <div class="build-panel" data-build="maven" data-lang="kotlin" data-os="windows" hidden>
+<pre><code class="lang-shell">mvn -q "-Damie.lib=$(amie lib)" compile
+java -cp "target/classes;$(amie lib classpath)" demo.MainKt</code></pre>
+      </div>
+      <div class="build-panel" data-build="maven" data-lang="java" data-os="mac" hidden>
+<pre><code class="lang-shell">mvn -q -Damie.lib="$(amie lib)" compile
+java -cp "target/classes:$(amie lib classpath)" demo.Main</code></pre>
+      </div>
+      <div class="build-panel" data-build="maven" data-lang="java" data-os="linux" hidden>
+<pre><code class="lang-shell">mvn -q -Damie.lib="$(amie lib)" compile
+java -cp "target/classes:$(amie lib classpath)" demo.Main</code></pre>
+      </div>
+      <div class="build-panel" data-build="maven" data-lang="java" data-os="windows" hidden>
+<pre><code class="lang-shell">mvn -q "-Damie.lib=$(amie lib)" compile
+java -cp "target/classes;$(amie lib classpath)" demo.Main</code></pre>
+      </div>
+    </div>
+    <p>On a new AMP folder, the first run downloads the model (65 MB), checks it on its first open and records the check. Then it prints:</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Output</span></div>
+<pre><code>POSITIVE
+{NEGATIVE=0.9996912, POSITIVE=3.088138E-4}
+POSITIVE</code></pre>
+</div>
+    <p>The library prints a few log lines of its own around these (ONNX Runtime, the tokenizer). <code>AmieModels.onLog</code> gives you amie's own console lines.</p>
+    <p>The same in a script, with no project at all:</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell" data-out="2">amie -c 'log(initMod("sst2").predict("I love this"))'
+POSITIVE</code></pre>
+</div>
+    <p>While a program runs, <code>amie session list</code> in another terminal shows the sessions it holds (<a href="libraryRuns.html#sessions-redirect">Sessions, live</a>).</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="problems-redirect">
+    <h2 id="if-it-fails">If it fails</h2>
+    <div class="entry">
+      <h4 class="entry-name"><code>amie: command not found</code>, or the build fails running <code>amie lib</code></h4>
+      <p>amie isn't installed, or <code>~/.local/bin</code> isn't on the <code>PATH</code> of that terminal or IDE: see <a href="firstRun.html#install-redirect">Install amie</a>.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">Gradle stops at once with only "25.0.2" (or another Java version) as the message</h4>
+      <p>Gradle 8 on Java 25: use Gradle 9.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">Maven: "Could not find artifact … at specified path …/runtime-1.2.0.jar"</h4>
+      <p>The jar has another version now: <code>ls "$(amie lib)"</code> and change the names in <code>pom.xml</code>.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>IllegalStateException: amie's library runs from the installed interpreter</code></h4>
+      <p>The program's amie classes came from somewhere other than the install, such as a copied jar or a build folder. Run with <code>amie lib classpath</code>.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">"… is gated: accept its terms …" or "HF_TOKEN can't read …"</h4>
+      <p>The repo needs a token: <a href="hfToken.html">set HF_TOKEN</a>, with the account that accepted the terms.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">"no model 'sst2' in …/models"</h4>
+      <p>The model is in another AMP folder. Import it there, or give the program and <code>amie</code> the same <code>AMIE_AMP_DIR</code>.</p>
+    </div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="next-redirect">
+    <h2 id="next">Next</h2>
+    <ul>
+      <li><a href="library.html">amie as a library</a>: everything a program calls, from Kotlin or Java, the <code>run</code> block, delegation, background work, and the live view of sessions.</li>
+      <li><a href="gettingStarted.html">Getting started</a>: the prompt, scripts and the app.</li>
+      <li><a href="modelDirectory.html">The model directory</a>: what an AMP folder holds.</li>
+    </ul>
+    </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="firstRun.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">First run</span></a>
+      <a class="pager-next" href="libraryAmieModels.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">AmieModels</span></a>
+    </div>
+
+    </div>
+
+</body>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>
