@@ -28,7 +28,7 @@
             <li class="start-content-zero space1"><a href="furtherApi.html"><button class="butt-restyle nav-current">Further API reading</button></a></li>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="logging-four-levels-four-toggles-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="logging-four-levels-four-toggles-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#logging-four-levels-four-toggles">
                       <button onclick="moveArrow('logging-four-levels-four-toggles-icon')" class="butt-restyle">
                           Logging: four levels, four toggles
@@ -38,7 +38,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="ask-a-model-initmod-and-its-interface-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="ask-a-model-initmod-and-its-interface-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#ask-a-model-initmod-and-its-interface">
                       <button onclick="moveArrow('ask-a-model-initmod-and-its-interface-icon')" class="butt-restyle">
                           Ask a model: initMod and its interface
@@ -48,7 +48,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="train-your-own-model-from-a-csv-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="train-your-own-model-from-a-csv-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#train-your-own-model-from-a-csv">
                       <button onclick="moveArrow('train-your-own-model-from-a-csv-icon')" class="butt-restyle">
                           Train your own model from a csv
@@ -58,7 +58,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="named-entities-initamie-and-initmod-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="named-entities-initamie-and-initmod-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#named-entities-initamie-and-initmod">
                       <button onclick="moveArrow('named-entities-initamie-and-initmod-icon')" class="butt-restyle">
                           Named entities: initAmie and initMod()
@@ -68,7 +68,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="embeddings-forwardcontext-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="embeddings-forwardcontext-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#embeddings-forwardcontext">
                       <button onclick="moveArrow('embeddings-forwardcontext-icon')" class="butt-restyle">
                           Embeddings: forwardContext
@@ -78,7 +78,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="any-onnx-model-importmodelonnx-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="any-onnx-model-importmodelonnx-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#any-onnx-model-importmodelonnx">
                       <button onclick="moveArrow('any-onnx-model-importmodelonnx-icon')" class="butt-restyle">
                           Any ONNX model: importModelOnnx
@@ -105,9 +105,9 @@
 
     <div class="center-content inner-hero-padding">
             <h1 id="further-api-reading">Further API reading</h1>
-            <p>Every script on this page runs as it is in the sandbox: paste it into <code>main.kts</code>, press <strong>Run</strong> (⌘↵), read the console. The shorter versions are one click away in the app: the disk icon on the strip over the editor (templates) lists them as starter templates and <strong>Load</strong> puts one in the editor (your own script is kept under <code>AMP/pluginDir/backup/</code>). Nothing here needs an account; the one call that does, <code>saveState</code>, says so. They are ordered from the first thing to try to the things you will do once a model exists. The exact signatures are in the <a href="sandbox-scripting.md">Scripting API</a>; this page is about <em>what to type</em>.</p>
+            <p>Every script on this page runs as it is in the sandbox: paste it into <code>main.kts</code>, press <strong>Run</strong> (⌘↵), read the console. The shorter versions are one click away in the app: the disk icon on the strip over the editor (templates) lists them as starter templates and <strong>Load</strong> puts one in the editor (your own script is kept under <code>AMP/pluginDir/backup/</code>). Nothing here needs an account; the one call that does, <code>saveState</code>, says so. They are ordered from the first thing to try to the things you will do once a model exists. The exact signatures are in the <a href="template.html#scripting-api-2">Scripting API</a>; this page is about <em>what to type</em>.</p>
 
-<p>One habit that saves time: open a model or a database once at the top of the script and keep it open between runs (see <a href="sessions.md">Running sessions</a>). The first run loads, every later run is instant.</p>
+<p>One habit that saves time: open a model or a database once at the top of the script and keep it open between runs (see <a href="sessionResources.html">Running sessions</a>). The first run loads, every later run is instant.</p>
         </div>
 
         <div class="center-content inner-hero-padding">
@@ -227,7 +227,7 @@ val m = initMod("intents")
 log(m.predict("switch off the kitchen light"))     // lights</code></pre>
 </div>
 
-<p>Before building, <code>checkData(train)</code> prints what the preprocessor would clean, drop and refuse, and whether a build could start. The console tells you what the preprocessor did to the rows (what it dropped and why), how every candidate head scored, which one was kept, and what the validation says about it (a head that memorises, one that barely beats the majority label, labels it confuses). When the data cannot give a classifier the build stops with the reason in red (<code>label 'weather' has 3 rows after cleaning, at least 5 are needed…</code>); the reasons and what to do about each are in <a href="models.md#before-training-the-preprocessor">Models and metrics</a>. Your own heads instead of the four defaults:</p>
+<p>Before building, <code>checkData(train)</code> prints what the preprocessor would clean, drop and refuse, and whether a build could start. The console tells you what the preprocessor did to the rows (what it dropped and why), how every candidate head scored, which one was kept, and what the validation says about it (a head that memorises, one that barely beats the majority label, labels it confuses). When the data cannot give a classifier the build stops with the reason in red (<code>label 'weather' has 3 rows after cleaning, at least 5 are needed…</code>); the reasons and what to do about each are in <a href="modelsFurther.html#before-training-the-preprocessor">Models and metrics</a>. Your own heads instead of the four defaults:</p>
 
 <div class="build-switch">
   <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/kotlin.svg" alt="">Kotlin</span></div>
@@ -256,7 +256,7 @@ metricsHistory("intents")                          // accuracy and macro F1 acro
 confusionMatrix("intents")</code></pre>
 </div>
 
-<p>The build's phases and progress show on the console strip; the Models page lists the model with its metrics as plots once it is exported. What happens inside: <a href="sandbox-scripting.md#what-modelbuilder-does">Building a model</a>.</p>
+<p>The build's phases and progress show on the console strip; the Models page lists the model with its metrics as plots once it is exported. What happens inside: <a href="modelsFurther.html#building-one">Building a model</a>.</p>
         </div>
 
         <div class="center-content inner-hero-padding">

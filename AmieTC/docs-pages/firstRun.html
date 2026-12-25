@@ -24,7 +24,7 @@
             <li class="start-content-zero space1"><a href="firstRun.html"><button class="butt-restyle nav-current">First run</button></a></li>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="first-install" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="first-install" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#install-redirect">
                       <button onclick="moveArrow('first-install')" class="butt-restyle">
                           Install amie
@@ -34,7 +34,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="first-project" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="first-project" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#project-redirect">
                       <button onclick="moveArrow('first-project')" class="butt-restyle">
                           The build file
@@ -44,7 +44,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="first-import" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="first-import" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#import-redirect">
                       <button onclick="moveArrow('first-import')" class="butt-restyle">
                           Import from Hugging Face
@@ -145,6 +145,34 @@ C:\Users\you\AmieCli\amie\build\install\amie\lib</code></pre>
   </div>
 </div>
     <p><code>amie lib</code> is the folder your project compiles against. Running <code>amie/install.sh</code> again (on Windows, the Gradle build) updates amie, and every program gets the new version the next time it starts.</p>
+
+    <h3 id="converters">The converters, for initModOptim</h3>
+    <p><code>initModOptim</code> converts a model before it runs it on ExecuTorch, with Python programs that each have an environment of their own. Nothing is installed into the system's Python. They need <a href="https://docs.astral.sh/uv/">uv</a>, and the two that ONNX models go through take about 1.3 GB. From the root of the AmieCli checkout:</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell"># brings them up to date, makes the two environments and converts a small model
+amie/sharedLibrariesImport.sh --envs
+# only says whether they work
+~/.local/share/amie/addOn/amieConvertor/setupEnvs.sh --check</code></pre>
+</div>
+    <!-- PENDING: installer -->
+    <div class="entry">
+      <h4 class="entry-name"><code>AOTI4onnx</code></h4>
+      <p>ONNX to a PyTorch program, <code>.pt2</code>. Needed for ONNX models</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>pt2Topte</code></h4>
+      <p>That program to ExecuTorch, <code>.pte</code> with its weights in a <code>.ptd</code>. Needed for ONNX models</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>llm2pte</code></h4>
+      <p>A text generation model to ExecuTorch from its Hugging Face weights: <code>setupEnvs.sh llm2pte</code></p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>pt2ToMlmodel</code></h4>
+      <p>A PyTorch program to CoreML, <code>.mlpackage</code>, for <code>convertMod</code>: <code>setupEnvs.sh pt2ToMlmodel</code></p>
+    </div>
+    <p>A model that computes in 8-bit integers isn't converted: ONNX Runtime runs it many times faster (<a href="gettingStarted-serve-a-model.html#eight-bit">why</a>).</p>
     </div>
 
     <div class="center-content inner-hero-padding" id="project-redirect">

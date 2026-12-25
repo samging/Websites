@@ -29,7 +29,7 @@
             <li class="start-content-zero space1 nav-part"><a href="furtherApi-sessions-see-what.html"><button class="butt-restyle nav-current">Sessions</button></a></li>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="sessions-see-what-is-open-close-what-you-dont-need-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="sessions-see-what-is-open-close-what-you-dont-need-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#sessions-see-what-is-open-close-what-you-dont-need">
                       <button onclick="moveArrow('sessions-see-what-is-open-close-what-you-dont-need-icon')" class="butt-restyle">
                           Sessions: see what is open, close what you don't need
@@ -39,7 +39,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="packages-jars-with-runtext-and-close-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="packages-jars-with-runtext-and-close-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#packages-jars-with-runtext-and-close">
                       <button onclick="moveArrow('packages-jars-with-runtext-and-close-icon')" class="butt-restyle">
                           Packages: jars with run(text) and close()
@@ -49,7 +49,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="a-library-from-maven-central-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="a-library-from-maven-central-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#a-library-from-maven-central">
                       <button onclick="moveArrow('a-library-from-maven-central-icon')" class="butt-restyle">
                           A library from Maven Central
@@ -59,7 +59,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="remember-something-between-runs-savestate-and-loadstate-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="remember-something-between-runs-savestate-and-loadstate-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#remember-something-between-runs-savestate-and-loadstate">
                       <button onclick="moveArrow('remember-something-between-runs-savestate-and-loadstate-icon')" class="butt-restyle">
                           Remember something between runs: saveState and loadState
@@ -69,7 +69,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="serve-a-model-and-call-it-over-http-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="serve-a-model-and-call-it-over-http-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#serve-a-model-and-call-it-over-http">
                       <button onclick="moveArrow('serve-a-model-and-call-it-over-http-icon')" class="butt-restyle">
                           Serve a model and call it over HTTP
@@ -124,7 +124,7 @@ log(m.scores("turn the lights on").toString())
 log("v${m.version}: ${m.labels}")</code></pre>
 </div>
 
-<p>The Sessions tab lists it as a <em>Session model</em>, and over the sessions <strong>Scripts</strong>: what each script running holds and has used. More in <a href="sessions.md#ask-without-touching-the-model-sessionmod">Running sessions</a>.</p>
+<p>The Sessions tab lists it as a <em>Session model</em>, and over the sessions <strong>Scripts</strong>: what each script running holds and has used. More in <a href="sessionResources.html#ask-without-touching-the-model-sessionmod">Running sessions</a>.</p>
         </div>
 
         <div class="center-content inner-hero-padding">
@@ -154,7 +154,7 @@ if (echo != null) {
 <pre><code class="lang-kotlin">importPlugin("tools.jar")                    // never throws: what its run() returned, or the failure, is one console line</code></pre>
 </div>
 
-<p>Building a package of your own: <a href="sandbox-scripting.md#building-a-package">Building a package</a>.</p>
+<p>Building a package of your own: <a href="gettingStarted-groups.html#writing-own-extension">Building a package</a>.</p>
         </div>
 
         <div class="center-content inner-hero-padding">
@@ -245,7 +245,7 @@ log(ask(""))                                        // 400
 stopServing("dummy")                                // and it stays off on the next start</code></pre>
 </div>
 
-<p>Every request is appended to <code>AMP/models/intents/&lt;name&gt;/incoming.jsonl</code> and counted on the Models page. Host, port, path, methods and a min score passed to <code>serve</code> are saved to <code>serving.json</code>, so the page shows them; <code>serve("dummy")</code> with no arguments reuses whatever the page saved. The HTTP side is described in <a href="serving.md">Serving a model</a>.</p>
+<p>Every request is appended to <code>AMP/models/intents/&lt;name&gt;/incoming.jsonl</code> and counted on the Models page. Host, port, path, methods and a min score passed to <code>serve</code> are saved to <code>serving.json</code>, so the page shows them; <code>serve("dummy")</code> with no arguments reuses whatever the page saved. The HTTP side is described in <a href="servingModels.html">Serving a model</a>.</p>
 
 <p>A client that sees a wrong answer can correct the model over the same port and have it retrained while it keeps answering, with the new head swapped in when it is ready:</p>
 
@@ -264,7 +264,7 @@ log(send("POST", "retrain?wait=true"))                                          
 log(ask("lamp please"))                                                         // answered by v2: "version": 2</code></pre>
 </div>
 
-<p><code>retrain</code> without <code>wait</code> answers <code>202</code> at once; <code>GET …/retrain</code> says <code>running</code>, <code>done</code> or <code>failed</code>. The rows go to the model's queue, <code>AMP/&lt;name&gt;-to-label.csv</code>, the same one <strong>Teach</strong> on the page fills, and the retrain is a fine-tune on it: <a href="serving.md#teaching-a-model-while-it-listens">Teaching a model while it listens</a>.</p>
+<p><code>retrain</code> without <code>wait</code> answers <code>202</code> at once; <code>GET …/retrain</code> says <code>running</code>, <code>done</code> or <code>failed</code>. The rows go to the model's queue, <code>AMP/&lt;name&gt;-to-label.csv</code>, the same one <strong>Teach</strong> on the page fills, and the retrain is a fine-tune on it: <a href="servingModels.html#teaching-a-model-while-it-listens">Teaching a model while it listens</a>.</p>
         </div>
 
     <div class="center-content docs-pager">

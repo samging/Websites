@@ -34,7 +34,7 @@
             <li class="start-content-zero space1"><a href="servingModels.html"><button class="butt-restyle nav-current">Serving a model</button></a></li>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="teaching-a-model-while-it-listens-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="teaching-a-model-while-it-listens-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#teaching-a-model-while-it-listens">
                       <button onclick="moveArrow('teaching-a-model-while-it-listens-icon')" class="butt-restyle">
                           Teaching a model while it listens
@@ -44,7 +44,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="answering-only-when-it-is-sure-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="answering-only-when-it-is-sure-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#answering-only-when-it-is-sure">
                       <button onclick="moveArrow('answering-only-when-it-is-sure-icon')" class="butt-restyle">
                           Answering only when it is sure
@@ -54,7 +54,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="who-may-ask-and-how-much-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="who-may-ask-and-how-much-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#who-may-ask-and-how-much">
                       <button onclick="moveArrow('who-may-ask-and-how-much-icon')" class="butt-restyle">
                           Who may ask and how much
@@ -64,7 +64,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="the-http-contract-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="the-http-contract-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#the-http-contract">
                       <button onclick="moveArrow('the-http-contract-icon')" class="butt-restyle">
                           The HTTP contract
@@ -74,10 +74,20 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="from-a-script-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="from-a-script-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#from-a-script">
                       <button onclick="moveArrow('from-a-script-icon')" class="butt-restyle">
                           From a script
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="adapters-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
+                      <a href="#adapters">
+                      <button onclick="moveArrow('adapters-icon')" class="butt-restyle">
+                          Adapters: one URL, any model
                       </button>
                       </a>
                   </li>
@@ -200,7 +210,7 @@ curl.exe http://127.0.0.1:8765/models/intents/retrain</code></pre>
   </div>
 </div>
 
-<p>What a retrain does is exactly a <a href="models.md#fine-tuning-teaching-a-model-more">fine-tune</a> on the queue with the default options, as <strong>Fine-tune on it</strong> under the queue on the page's Improve tab does: the rows it was trained on are replayed so it keeps what it knew, a label it doesn't know gets an output of its own, before and after are scored on the same held-out rows, and the console and the Metrics tab show the run. The rows stay in the queue after it (graded with the new head, so the Improve tab shows which it answers right now); take out of it what the model shouldn't learn again. A model that was fine-tuned on its queue names it under <em>fine-tuned on</em>, so the next retrain replays it.</p>
+<p>What a retrain does is exactly a <a href="modelsFurther.html#fine-tuning-teaching-a-model-more">fine-tune</a> on the queue with the default options, as <strong>Fine-tune on it</strong> under the queue on the page's Improve tab does: the rows it was trained on are replayed so it keeps what it knew, a label it doesn't know gets an output of its own, before and after are scored on the same held-out rows, and the console and the Metrics tab show the run. The rows stay in the queue after it (graded with the new head, so the Improve tab shows which it answers right now); take out of it what the model shouldn't learn again. A model that was fine-tuned on its queue names it under <em>fine-tuned on</em>, so the next retrain replays it.</p>
 
 <p>Lessons go through the <a href="#who-may-ask-and-how-much">access settings</a> as every request does: the key, the origins, the size and the minute all apply. Since a lesson changes the model, a request from another machine is answered <code>403 teaching from another machine needs a key</code> unless a <strong>Key</strong> is set; this machine's own requests teach as they are. One retrain runs at a time, over every model, and none while the page is building, fine-tuning or calibrating something (<code>409 busy fine-tuning weather</code>); the lessons meanwhile land in the queue and the next retrain takes them. The access log has a line per lesson (<code>taught: lights</code>, <code>forgot: weather</code>, <code>retrain: done v2 → v3</code>), never the text.</p>
     </div>
@@ -328,7 +338,76 @@ stopServing("intents")
 serve("intents", minScore = 0.75, fallbackLabel = "unknown")   // abstains under 0.75
 accessLog("intents", last = 5)                    // its last five access log lines, printed and returned</code></pre>
 </div>
-        <p><code>serve("name")</code> with no other argument reuses what the page saved in <code>serving.json</code>; a port, host, path, methods, min score or fallback given here are saved there too, and the access settings saved on the page stay as they are. <code>minScore = 0.0</code> turns a saved gate off, as emptying Min score on the page does, and <code>fallbackLabel = ""</code> takes a saved fallback away. The full example with the request code and every error handled is in the <a href="cookbook.md#12-serve-a-model-and-call-it-over-http">Cookbook</a>. Four reasons a start fails, each one Error line in the console: a min score outside 0 to 1, the model cannot be loaded, the port is already taken by another program, or the path is already served by another model on that port.</p>
+        <p><code>serve("name")</code> with no other argument reuses what the page saved in <code>serving.json</code>; a port, host, path, methods, min score or fallback given here are saved there too, and the access settings saved on the page stay as they are. <code>minScore = 0.0</code> turns a saved gate off, as emptying Min score on the page does, and <code>fallbackLabel = ""</code> takes a saved fallback away. The full example with the request code and every error handled is in the <a href="furtherApi-sessions-see-what.html#serve-a-model-and-call-it-over-http">Cookbook</a>. Four reasons a start fails, each one Error line in the console: a min score outside 0 to 1, the model cannot be loaded, the port is already taken by another program, or the path is already served by another model on that port.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding">
+        <h2 id="adapters">Adapters: one URL, any model</h2>
+        <p>An adapter is one local URL for whichever model answers now. The application keeps calling it while the model behind it changes, from any terminal:</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell">amie adapter serve app resnet-18        # answers until Ctrl-C at http://127.0.0.1:8770/adapters/app/predict
+amie adapter use app greetings          # from another terminal: another model answers from now on
+amie adapter use app resnet-18 --keep   # the same, the model before kept in memory to go back to at once
+amie adapter list                       # the adapters, their models, and which are answering
+amie adapter remove app                 # forgets one that isn't running</code></pre>
+</div>
+
+<p>The same request reaches a model of any kind, and the answer always has the same form:</p>
+
+<div class="build-switch">
+  <div class="build-tabs" role="tablist"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span><span class="tab-gap"></span><button type="button" role="tab" data-os="mac"><img src="../resources/platform-icons/apple.svg" alt="">macOS</button><button type="button" role="tab" data-os="linux"><img src="../resources/platform-icons/linux.svg" alt="">Linux</button><button type="button" role="tab" data-os="windows"><img src="../resources/platform-icons/windows.svg" alt="">Windows</button></div>
+  <div class="build-panel" data-os="mac">
+<pre><code class="lang-shell" data-out="2">curl --data-binary @cat.jpg http://127.0.0.1:8770/adapters/app/predict
+{"adapter":"app","model":"resnet-18","answer":"tabby","predictions":[{"label":"tabby","score":0.47},...],"outputs":{},"ms":21}
+curl -H 'Content-Type: application/json' -d '{"text": "turn the lights on"}' http://127.0.0.1:8770/adapters/app/predict</code></pre>
+  </div>
+  <div class="build-panel" data-os="linux" hidden>
+<pre><code class="lang-shell" data-out="2">curl --data-binary @cat.jpg http://127.0.0.1:8770/adapters/app/predict
+{"adapter":"app","model":"resnet-18","answer":"tabby","predictions":[{"label":"tabby","score":0.47},...],"outputs":{},"ms":21}
+curl -H 'Content-Type: application/json' -d '{"text": "turn the lights on"}' http://127.0.0.1:8770/adapters/app/predict</code></pre>
+  </div>
+  <div class="build-panel" data-os="windows" hidden>
+<pre><code class="lang-shell" data-out="2">curl.exe --data-binary '@cat.jpg' http://127.0.0.1:8770/adapters/app/predict
+{"adapter":"app","model":"resnet-18","answer":"tabby","predictions":[{"label":"tabby","score":0.47},...],"outputs":{},"ms":21}
+curl.exe -H 'Content-Type: application/json' -d '{"text": "turn the lights on"}' http://127.0.0.1:8770/adapters/app/predict</code></pre>
+  </div>
+</div>
+
+    <div class="entry">
+      <h4 class="entry-title">What a request holds</h4>
+      <p><code>{"text": "…"}</code>, <code>{"image": "&lt;base64&gt;"}</code>, <code>{"audio": "&lt;base64&gt;"}</code>, <code>{"inputs": {"name": [[…]]}}</code>, plain text, or the bytes of an image or a sound. It may hold several: each model gets what it takes, encoded as it wants it (tokens, a photo in its size, a spectrogram, a tensor of its shape and type). Images are png, jpeg, gif or bmp, sounds wav, aiff or au, 64 MB at most. <code>--field review=text</code> says what the application calls it</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">What it answers</h4>
+      <p><code>model</code>, <code>answer</code>, <code>predictions</code> and <code>outputs</code>, always. A classifier fills the first three and a text model <code>answer</code>. A model that is neither (a detector, an embedder) fills <code>outputs</code> with its tensors. A request the model can't take is a <code>422</code> that says what it does take</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">Changing the model</h4>
+      <p>The new model is opened beside the old one, which finishes the requests it has and is then closed. No request waits and none is refused; both are in memory for that moment. A model that doesn't open changes nothing</p>
+      <p>Over HTTP: <code>PUT http://127.0.0.1:8770/adapters/app/model</code> with <code>{"model": "name", "keep": true}</code>, by a name of the AMP folder and never a path. <code>GET http://127.0.0.1:8770/adapters/app</code> says which model answers, what it takes and which are in memory</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>--port</code>, <code>--path</code>, <code>--optim</code></h4>
+      <p>Another port than 8770; the address a <code>serve</code> had, such as <code>/models/greetings</code>, so an application's URL stays as it was; the model on ExecuTorch when it can be</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>--host</code>, <code>--key</code></h4>
+      <p>An adapter answers this machine only. Another host needs <code>--key '$ENV:NAME'</code>, a key read from the environment, which requests send as <code>Authorization: Bearer &lt;key&gt;</code></p>
+    </div>
+
+<p>The settings are kept in <code>AMP/adapters/&lt;name&gt;.json</code>, so <code>amie adapter serve app</code> starts again with the model it had. From a script or a program:</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/kotlin.svg" alt="">Kotlin</span></div>
+<pre><code class="lang-kotlin">val a = adapter("app", "resnet-18")
+log(a.url)                         // http://127.0.0.1:8770/adapters/app/predict
+a.use("greetings")                 // by name
+a.use(model, keep = true)          // a model the script has open; the one before stays in memory
+a.close()</code></pre>
+</div>
+        <!-- PENDING: served -->
     </div>
 
     <div class="center-content docs-pager">

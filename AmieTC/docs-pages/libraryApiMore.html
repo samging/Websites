@@ -50,7 +50,7 @@
             <li class="start-content-zero space1"><a href="libraryApiMore.html"><button class="butt-restyle nav-current">State, serving, templates, system</button></a></li>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="libraryApiMore-0" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="libraryApiMore-0" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#ref-state">
                       <button onclick="moveArrow('libraryApiMore-0')" class="butt-restyle">
                           State
@@ -60,7 +60,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="libraryApiMore-1" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="libraryApiMore-1" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#ref-serving-over-http">
                       <button onclick="moveArrow('libraryApiMore-1')" class="butt-restyle">
                           Serving over HTTP
@@ -70,7 +70,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="libraryApiMore-2" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="libraryApiMore-2" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#ref-templates">
                       <button onclick="moveArrow('libraryApiMore-2')" class="butt-restyle">
                           Templates
@@ -80,7 +80,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="libraryApiMore-3" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="libraryApiMore-3" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#ref-the-system">
                       <button onclick="moveArrow('libraryApiMore-3')" class="butt-restyle">
                           The system
@@ -90,7 +90,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="libraryApiMore-4" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="libraryApiMore-4" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#ref-older-names">
                       <button onclick="moveArrow('libraryApiMore-4')" class="butt-restyle">
                           Older names
@@ -100,7 +100,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="libraryApiMore-5" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="libraryApiMore-5" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#types-api-state-serving-templates-system">
                       <button onclick="moveArrow('libraryApiMore-5')" class="butt-restyle">
                           The types these calls hand you
@@ -143,7 +143,7 @@
 
     <div class="center-content inner-hero-padding" id="ref-serving-over-http">
     <h2 id="serving-over-http">Serving over HTTP</h2>
-    <p class="group-intro">Answering HTTP requests with a model. <code>serve</code> starts listening, <code>servingUrl</code> gives the address, <code>accessLog</code> the last requests, and <code>stopServing</code> ends it.</p>
+    <p class="group-intro">Answering HTTP requests with a model. <code>serve</code> starts listening, <code>servingUrl</code> gives the address, <code>accessLog</code> the last requests, and <code>stopServing</code> ends it. <code>adapter</code> is one URL whose model can change while it answers.</p>
     <div class="entry">
       <h4 class="entry-name" id="call-serve">serve</h4>
       <p class="entry-sig"><code>serve(modelName: String, port: Int? = null, host: String? = null, path: String? = null, methods: List&lt;String&gt;? = null, minScore: Double? = null, fallbackLabel: String? = null): String?</code></p>
@@ -163,6 +163,11 @@
       <h4 class="entry-name" id="call-accesslog">accessLog</h4>
       <p class="entry-sig"><code>accessLog(modelName: String, last: Int = 20): List&lt;String&gt;</code></p>
       <p>The last requests its listener answered (AMP/models/intents/&lt;name&gt;/access.log), printed: time, id, client, method, path, status, ms, bytes, outcome</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name" id="call-adapter">adapter</h4>
+      <p class="entry-sig"><code>adapter(name: String, modelName: String, port: Int? = null, optim: Boolean = false, path: String? = null, fields: Map&lt;String, String&gt; = emptyMap()): Adapter</code></p>
+      <p>One local address for whichever model answers now: <code>.url</code> takes POST <code>{"text"}</code>, <code>{"image": base64}</code>, <code>{"audio": base64}</code>, <code>{"inputs"}</code> or a file's bytes, and gives the model what it takes. <code>.use("other")</code> changes the model while it answers, <code>.use(model)</code> takes one that is open, and <code>keep = true</code> leaves the one before in memory. Also <code>.model</code>, <code>.takes</code>, <code>.loaded</code> and <code>.close()</code>. The requests and answers are on <a href="servingModels.html#adapters">Adapters: one URL, any model</a></p>
     </div>
     </div>
 

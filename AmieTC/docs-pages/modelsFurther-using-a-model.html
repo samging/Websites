@@ -33,7 +33,7 @@
             <li class="start-content-zero space1 nav-part"><a href="modelsFurther-using-a-model.html"><button class="butt-restyle nav-current">Using a model from a script</button></a></li>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="using-a-model-from-a-script-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="using-a-model-from-a-script-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#using-a-model-from-a-script">
                       <button onclick="moveArrow('using-a-model-from-a-script-icon')" class="butt-restyle">
                           Using a model from a script
@@ -43,7 +43,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="the-model-card-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="the-model-card-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#the-model-card">
                       <button onclick="moveArrow('the-model-card-icon')" class="butt-restyle">
                           The model card
@@ -53,7 +53,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="model-card-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="model-card-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#model-card">
                       <button onclick="moveArrow('model-card-icon')" class="butt-restyle">
                           Model card
@@ -87,7 +87,7 @@ log(m.inference("turn the lights on").first())   // "lights:0.97"
 m.close()</code></pre>
 </div>
 
-<p><code>initMod()</code> with no name opens the bundled NER model; <code>importModelOnnx("path.onnx")</code> opens any ONNX model behind the same <code>inference / getStatus / close</code> interface. Models made elsewhere open the same way: <code>initMod("&lt;name&gt;")</code> for a folder of <code>AMP/models/imported</code> (a Hugging Face repo), <code>importModel("path")</code> or <code>initMod("path")</code> for a file or folder: ONNX, TorchScript on PyTorch, or a TensorFlow SavedModel, with text in through its <code>tokenizer.json</code>, labels from its <code>config.json</code> and a tensor API (<code>.inputs</code>, <code>.outputs</code>, <code>.run(floatArrayOf(…))</code>). TFLite and weights alone (safetensors, <code>pytorch_model.bin</code>, gguf, h5) are refused with the way to ONNX. See <a href="sandbox-scripting.md#models-from-outside">Models from outside</a>. Every <code>initMod("name")</code> is a session the Models page lists and can terminate; what it was asked and answered is logged per session (behind <strong>Log</strong> on the page and in <code>AMP/models/intents/&lt;name&gt;/sessions.log</code>). ORT sessions are also printed with <code>sessions.print()</code>. A blank text has no answer (a listener answers <code>400</code> for one): <code>inference</code> gives an empty list, <code>scores</code> an empty map and <code>predict</code> fails with "the model answered nothing", and the console says the text was empty.</p>
+<p><code>initMod()</code> with no name opens the bundled NER model; <code>importModelOnnx("path.onnx")</code> opens any ONNX model behind the same <code>inference / getStatus / close</code> interface. Models made elsewhere open the same way: <code>initMod("&lt;name&gt;")</code> for a folder of <code>AMP/models/imported</code> (a Hugging Face repo), <code>importModel("path")</code> or <code>initMod("path")</code> for a file or folder: ONNX, TorchScript on PyTorch, or a TensorFlow SavedModel, with text in through its <code>tokenizer.json</code>, labels from its <code>config.json</code> and a tensor API (<code>.inputs</code>, <code>.outputs</code>, <code>.run(floatArrayOf(…))</code>). TFLite and weights alone (safetensors, <code>pytorch_model.bin</code>, gguf, h5) are refused with the way to ONNX. See <a href="libraryApiConsole.html#call-importmodel">Models from outside</a>. Every <code>initMod("name")</code> is a session the Models page lists and can terminate; what it was asked and answered is logged per session (behind <strong>Log</strong> on the page and in <code>AMP/models/intents/&lt;name&gt;/sessions.log</code>). ORT sessions are also printed with <code>sessions.print()</code>. A blank text has no answer (a listener answers <code>400</code> for one): <code>inference</code> gives an empty list, <code>scores</code> an empty map and <code>predict</code> fails with "the model answered nothing", and the console says the text was empty.</p>
 
 <p><code>initModOptim("name")</code> opens the same model on ExecuTorch: an ONNX model is converted once (ONNX, then <code>.pt2</code>, then <code>.pte</code> + <code>.ptd</code>) and kept in <code>AMP/models/ptdPte/&lt;name&gt;</code>, and one that can't be converted opens on ONNX Runtime with the reason said. A text model is exported from the Hugging Face weights it was built from, <code>initModOptim("qwen3-0.6b")</code> or <code>initModOptim("name", from = "owner/repo")</code>; Qwen2.5, Qwen3, SmolLM2, TinyLlama, OLMo-2 and Pythia are supported (<a href="tcVersions.html#executorch-text">Text generation models on ExecuTorch</a>). <code>convertMod("name", "pte")</code> converts by hand, also to <code>pt2</code>, <code>mlpackage</code> or <code>aoti</code>.</p>
     </div>

@@ -27,7 +27,7 @@
             <li class="start-content-zero space1"><a href="libraryModels.html"><button class="butt-restyle nav-current">Asking a model</button></a></li>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="libraryModels-0" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="libraryModels-0" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#ask-redirect">
                       <button onclick="moveArrow('libraryModels-0')" class="butt-restyle">
                           Asking a model
@@ -37,7 +37,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="libraryModels-1" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="libraryModels-1" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#chat-redirect">
                       <button onclick="moveArrow('libraryModels-1')" class="butt-restyle">
                           Text generation
@@ -47,7 +47,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="libraryModels-2" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="libraryModels-2" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#tensors-redirect">
                       <button onclick="moveArrow('libraryModels-2')" class="butt-restyle">
                           Tensors
@@ -57,7 +57,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="libraryModels-3" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="libraryModels-3" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#background-redirect">
                       <button onclick="moveArrow('libraryModels-3')" class="butt-restyle">
                           In the background
@@ -67,7 +67,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="libraryModels-4" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="libraryModels-4" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#types-asking-a-model">
                       <button onclick="moveArrow('libraryModels-4')" class="butt-restyle">
                           Types
@@ -136,6 +136,10 @@
     <div class="entry">
       <h4 class="entry-name"><code>run(text)</code></h4>
       <p>Every raw answer, a <code>List&lt;String&gt;</code></p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>inference("cat.jpg")</code></h4>
+      <p>A model with one image input takes the path of a photo (jpg, png, gif or bmp) and answers <code>label:probability</code> lines, the most likely first. A model that is no classifier describes its outputs, and <code>run</code> with tensors gives the numbers. <a href="validModels.html#image-models">100 image models</a> are tested</p>
     </div>
     <div class="entry">
       <h4 class="entry-name"><code>getAbilities()</code>, <code>can(what)</code></h4>

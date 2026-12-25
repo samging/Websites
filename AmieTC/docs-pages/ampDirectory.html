@@ -46,7 +46,7 @@
     <div class="center-content inner-hero-padding">
             <br>
             <h2 id="cli-commands">The AMP Directory</h2>
-            <p>Everything the app writes lives in <code>AMP/</code>. Both <code>./gradlew :desktopApp:run</code> and the packaged app (DMG, MSI, DEB) keep it in the user's application-data folder: <code>~/Library/Application Support/amie pilot/AMP</code> on macOS, <code>%APPDATA%\amie pilot\AMP</code> on Windows, <code>~/.local/share/amie-pilot/AMP</code> on Linux (under <code>$XDG_DATA_HOME</code> when that is set). The Gradle run task hands the app its resources folder, just as the packaged app has one, and that is what picks this folder. On its first start the folder is seeded from the <code>AMP/</code> shipped inside the app (<code>backend.json</code>, <code>keycloak.json</code>, <code>componentSettings.json</code>, <code>pluginDir/</code>, <code>env/</code>, <code>sample-intents.csv</code>), which is made from <code>amieApplication/desktopApp/AMP/</code> in the repository; the dummy model is written next. Started some other way, such as running <code>MainKt</code> straight from the IDE, the app keeps <code>AMP/</code> in its working directory instead. <code>AMIE_AMP_DIR</code> names another folder in every case; the tests use it to work in <code>amieApplication/desktopApp/build/test-amp</code>. The <code>amie.amp.dir</code> system property does the same when <code>AMIE_AMP_DIR</code> isn't set: an <a href="sandbox.md#exporting-a-script">exported bundle</a>'s runner uses it for the <code>AMP/</code> beside it, and <code>amie.models.dir</code> for its <code>models/bert/</code>. Every model lives under <code>models/</code>, one folder per kind (<a href="#the-models-folder">below</a>). Nothing is kept anywhere else on the machine, so copying this folder moves your scripts, models, metrics, plugins and sign-in to another checkout or machine.</p>
+            <p>Everything the app writes lives in <code>AMP/</code>. Both <code>./gradlew :desktopApp:run</code> and the packaged app (DMG, MSI, DEB) keep it in the user's application-data folder: <code>~/Library/Application Support/amie pilot/AMP</code> on macOS, <code>%APPDATA%\amie pilot\AMP</code> on Windows, <code>~/.local/share/amie-pilot/AMP</code> on Linux (under <code>$XDG_DATA_HOME</code> when that is set). The Gradle run task hands the app its resources folder, just as the packaged app has one, and that is what picks this folder. On its first start the folder is seeded from the <code>AMP/</code> shipped inside the app (<code>backend.json</code>, <code>keycloak.json</code>, <code>componentSettings.json</code>, <code>pluginDir/</code>, <code>env/</code>, <code>sample-intents.csv</code>), which is made from <code>amieApplication/desktopApp/AMP/</code> in the repository; the dummy model is written next. Started some other way, such as running <code>MainKt</code> straight from the IDE, the app keeps <code>AMP/</code> in its working directory instead. <code>AMIE_AMP_DIR</code> names another folder in every case; the tests use it to work in <code>amieApplication/desktopApp/build/test-amp</code>. The <code>amie.amp.dir</code> system property does the same when <code>AMIE_AMP_DIR</code> isn't set: an <a href="tcVersions.html#exporting">exported bundle</a>'s runner uses it for the <code>AMP/</code> beside it, and <code>amie.models.dir</code> for its <code>models/bert/</code>. Every model lives under <code>models/</code>, one folder per kind (<a href="modelDirectory.html#the-models-folder">The models folder</a>). Nothing is kept anywhere else on the machine, so copying this folder moves your scripts, models, metrics, plugins and sign-in to another checkout or machine.</p>
     <div class="entry">
       <h4 class="entry-name"><code>pluginDir/main.kts</code></h4>
       <p>The sandbox script, saved as you type</p>
@@ -59,7 +59,7 @@
     </div>
     <div class="entry">
       <h4 class="entry-name"><code>pluginDir/backup/main-&lt;yyyyMMdd-HHmmss&gt;.kts</code></h4>
-      <p>The script a template replaced in the editor; the Templates pane's <strong>Previous scripts</strong>. What a <a href="settings.md#backup">restore</a> replaces is kept here too, named the same way after the file</p>
+      <p>The script a template replaced in the editor; the Templates pane's <strong>Previous scripts</strong>. What a restore replaces is kept here too, named the same way after the file</p>
       <p><span class="entry-label">Tracked in git:</span> yes</p>
     </div>
     <div class="entry">
@@ -174,7 +174,7 @@
     </div>
     <div class="entry">
       <h4 class="entry-name"><code>models/intents/&lt;name&gt;/guide.md</code></h4>
-      <p>The model's guide, its <strong>Guide</strong> tab, published with it; between its two <code>amie:model-card</code> marker lines the <a href="models.md#the-model-card">model card</a>, written again after every run</p>
+      <p>The model's guide, its <strong>Guide</strong> tab, published with it; between its two <code>amie:model-card</code> marker lines the <a href="modelsFurther-using-a-model.html#the-model-card">model card</a>, written again after every run</p>
       <p><span class="entry-label">Tracked in git:</span> yes</p>
     </div>
     <div class="entry">
@@ -184,7 +184,7 @@
     </div>
     <div class="entry">
       <h4 class="entry-name"><code>models/intents/&lt;name&gt;/serving.json</code></h4>
-      <p>Host, port, path, methods, listening, the min score and fallback label when set, and who may ask when set (<code>apiKey</code>, <code>cors</code>, <code>maxBodyBytes</code>, <code>rateLimitPerMinute</code>: <a href="serving.md#who-may-ask-and-how-much">Serving a model</a>); an <code>apiKey</code> written <code>$ENV:NAME</code> is read from there when a request comes</p>
+      <p>Host, port, path, methods, listening, the min score and fallback label when set, and who may ask when set (<code>apiKey</code>, <code>cors</code>, <code>maxBodyBytes</code>, <code>rateLimitPerMinute</code>: <a href="servingModels.html#who-may-ask-and-how-much">Serving a model</a>); an <code>apiKey</code> written <code>$ENV:NAME</code> is read from there when a request comes</p>
       <p><span class="entry-label">Tracked in git:</span> yes (with a key set it holds the key, so keep the tracked seed's keyless)</p>
     </div>
     <div class="entry">
@@ -194,12 +194,12 @@
     </div>
     <div class="entry">
       <h4 class="entry-name"><code>models/intents/&lt;name&gt;/access.log</code> (<code>access.1.log</code>)</h4>
-      <p>One line per request its listener answered, whatever the status (time, request id, client, method, path without query, status, ms, text length, bytes, outcome; never a text), and its start and stop lines; moved to <code>access.1.log</code> past 2 MB (<a href="serving.md">Serving a model</a>)</p>
+      <p>One line per request its listener answered, whatever the status (time, request id, client, method, path without query, status, ms, text length, bytes, outcome; never a text), and its start and stop lines; moved to <code>access.1.log</code> past 2 MB (<a href="servingModels.html">Serving a model</a>)</p>
       <p><span class="entry-label">Tracked in git:</span> yes</p>
     </div>
     <div class="entry">
       <h4 class="entry-name"><code>templates/&lt;id&gt;.kts</code>, <code>templates/&lt;id&gt;.json</code></h4>
-      <p>The sandbox's <a href="sandbox.md#templates">script templates</a>: the code, and its name, about, tags, source, env, lines, what it opens, times and loads; <code>.seeded</code> marks the first seeding done</p>
+      <p>The sandbox's <a href="gettingStarted-templates-and-the.html">script templates</a>: the code, and its name, about, tags, source, env, lines, what it opens, times and loads; <code>.seeded</code> marks the first seeding done</p>
       <p><span class="entry-label">Tracked in git:</span> yes</p>
     </div>
     <div class="entry">

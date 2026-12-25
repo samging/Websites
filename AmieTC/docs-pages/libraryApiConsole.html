@@ -43,7 +43,7 @@
             <li class="start-content-zero space1"><a href="libraryApiConsole.html"><button class="butt-restyle nav-current">Console and models</button></a></li>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="libraryApiConsole-0" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="libraryApiConsole-0" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#ref-the-console">
                       <button onclick="moveArrow('libraryApiConsole-0')" class="butt-restyle">
                           The console
@@ -53,7 +53,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="libraryApiConsole-1" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="libraryApiConsole-1" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#ref-models">
                       <button onclick="moveArrow('libraryApiConsole-1')" class="butt-restyle">
                           Models
@@ -63,7 +63,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="libraryApiConsole-2" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="libraryApiConsole-2" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#ref-hugging-face">
                       <button onclick="moveArrow('libraryApiConsole-2')" class="butt-restyle">
                           Hugging Face
@@ -73,7 +73,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="libraryApiConsole-3" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="libraryApiConsole-3" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#types-api-console-and-models">
                       <button onclick="moveArrow('libraryApiConsole-3')" class="butt-restyle">
                           The types these calls hand you
@@ -164,7 +164,7 @@
     <div class="entry">
       <h4 class="entry-name" id="call-initmodoptim">initModOptim</h4>
       <p class="entry-sig"><code>initModOptim(modelName: String, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128, from: String? = null): InteractionModel</code></p>
-      <p>The model on ExecuTorch when it can be: AmieConversion digests it (ONNX IR and opset, inputs, outputs, operators), its rules plan the route, and it is converted (ONNX -&gt; .pt2 -&gt; .pte + .ptd, a .pt2 -&gt; .pte + .ptd, a .pte as it is; kept in AMP/models/ptdPte/&lt;name&gt; and converted again only when its source really changed) or, for ONNX they rule out, opened on ONNX Runtime as initMod does, saying why. The first open checks it against its source and as initMod checks hers. It answers as initMod&#x27;s models do, text in with its tokenizer; its shapes are fixed by the conversion (inputShape for the first input, else batch 1 and sequenceLength tokens). backend &quot;xnnpack&quot; or &quot;portable&quot;, dtype &quot;float32&quot;, &quot;float16&quot; or &quot;bfloat16&quot;</p>
+      <p>The model on ExecuTorch when it can be (an ONNX model that computes in 8-bit integers stays on ONNX Runtime, which runs it many times faster): AmieConversion digests it (ONNX IR and opset, inputs, outputs, operators), its rules plan the route, and it is converted (ONNX -&gt; .pt2 -&gt; .pte + .ptd, a .pt2 -&gt; .pte + .ptd, a .pte as it is; kept in AMP/models/ptdPte/&lt;name&gt; and converted again only when its source really changed) or, for ONNX they rule out, opened on ONNX Runtime as initMod does, saying why. The first open checks it against its source and as initMod checks hers. It answers as initMod&#x27;s models do, text in with its tokenizer; its shapes are fixed by the conversion (inputShape for the first input, else batch 1 and sequenceLength tokens). backend &quot;xnnpack&quot; or &quot;portable&quot;, dtype &quot;float32&quot;, &quot;float16&quot; or &quot;bfloat16&quot;</p>
     </div>
     <div class="entry">
       <h4 class="entry-name" id="call-convertmod">convertMod</h4>

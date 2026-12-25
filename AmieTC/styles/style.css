@@ -1138,3 +1138,41 @@ pre.prompt-box {
 pre.prompt-box code {
     white-space: pre-wrap;
 }
+
+/* The home page: what amie is built on, named, each with its icon where there is one */
+.built-on {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em 1.2em;
+}
+.built-on span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+}
+.built-on .platform-icons {
+    height: 1em;
+}
+.issue-line {
+    flex-wrap: wrap;
+    text-align: left;
+}
+.under-label {
+    box-sizing: border-box;
+}
+
+/* The docs' text keeps clear of the fixed side menu at every width: the pages' boxes are inside .cluster-dbg, which
+   the rule for .center-content beside the menu didn't reach, so the menu covered the text under about 1660px */
+.navbar-docs ~ .cluster-dbg > .center-content {
+    margin-left: max(calc(22em - max(0px, (100vw - 100em) / 2)), calc((100% - 60em) / 2));
+    max-width: calc(100% - 23em);
+}
+/* The home page's code boxes: the copy button beside the first line, not over it; a wrapped list line starts at the left */
+pre.library-code {
+    padding-right: 3.5em;
+}
+.flex-center-left {
+    text-align: left;
+}

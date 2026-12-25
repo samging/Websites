@@ -25,7 +25,7 @@
             <li class="start-content-zero space1 nav-part"><a href="gettingStarted-serve-a-model.html"><button class="butt-restyle nav-current">Serve a model</button></a></li>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="serve-model-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="serve-model-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#serve-model">
                       <button onclick="moveArrow('serve-model-icon')" class="butt-restyle">
                           Serve over REST
@@ -35,7 +35,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="models-from-hub-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="models-from-hub-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#models-from-hub">
                       <button onclick="moveArrow('models-from-hub-icon')" class="butt-restyle">
                           Models from Hub
@@ -45,7 +45,17 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="encoder-decoder-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="photos-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
+                      <a href="#photos">
+                      <button onclick="moveArrow('photos-icon')" class="butt-restyle">
+                          Photos
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="encoder-decoder-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#encoder-decoder">
                       <button onclick="moveArrow('encoder-decoder-icon')" class="butt-restyle">
                           Encoder/Decoder
@@ -55,10 +65,20 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="optimize-models-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="optimize-models-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#optimize-models">
                       <button onclick="moveArrow('optimize-models-icon')" class="butt-restyle">
                           Optimize models
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="onnx-graphs-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
+                      <a href="#onnx-graphs">
+                      <button onclick="moveArrow('onnx-graphs-icon')" class="butt-restyle">
+                          See and merge ONNX graphs
                       </button>
                       </a>
                   </li>
@@ -155,8 +175,21 @@ amie hf import onnx-community/whisper-tiny.en --model-name whisper-tiny</code></
 [Three colors are red, blue, and yellow.]</code></pre>
 </div>
 
-<p>Feeds take the type the graph declares, float16 and bfloat16 among them (a q4f16 export, Phi-3's GenAI builds). A base model with no chat template (distilgpt2, llama2.c) continues the text it is given. A model whose single file is an encoder and a decoder at once (long-t5) answers a text too, one greedy token a run. A <code>tokenizer.json</code> written by a newer <code>tokenizers</code> than the app's (Kokoro, MMS-TTS, Supertonic, M2M100) is read in the older forms it knows. A model that takes token ids but came without a <code>tokenizer.json</code> says so, and names the model its <code>config.json</code> says it was trained from, whose <code>tokenizer.json</code> to put beside it. The estimate by architecture and the list to check are <code>amie/ONNX_MODELS.txt</code> in the repository; the 152 of 200 tested models that pass are listed, with a search, on the <a href="../index.html">home page</a>. From Java, without a script, <code>AmieModels.open(name)</code> opens a model the same way (<a href="furtherApi-teach-a-model.html#from-java">From Java</a>).</p>
+<p>Feeds take the type the graph declares, float16 and bfloat16 among them (a q4f16 export, Phi-3's GenAI builds). A base model with no chat template (distilgpt2, llama2.c) continues the text it is given. A model whose single file is an encoder and a decoder at once (long-t5) answers a text too, one greedy token a run. A <code>tokenizer.json</code> written by a newer <code>tokenizers</code> than the app's (Kokoro, MMS-TTS, Supertonic, M2M100) is read in the older forms it knows. A model that takes token ids but came without a <code>tokenizer.json</code> says so, and names the model its <code>config.json</code> says it was trained from, whose <code>tokenizer.json</code> to put beside it. The estimate by architecture and the list to check are <code>amie/ONNX_MODELS.txt</code> in the repository; the 178 of 200 tested models that pass are listed, with a search, on <a href="validModels.html">Valid models</a>. From Java, without a script, <code>AmieModels.open(name)</code> opens a model the same way (<a href="furtherApi-teach-a-model.html#from-java">From Java</a>).</p>
     </div>
+
+        <div class="center-content inner-hero-padding">
+            <h3 id="photos">Photos</h3>
+            <p>A model with one image input takes the path of a photo (jpg, png, gif or bmp):</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">amie</span></div>
+<pre><code class="lang-prompt"><span class="code-segment">&gt;&gt;&gt; val m = initMod("resnet-18")</span>
+<span class="code-segment">&gt;&gt;&gt; m.inference("cat.jpg").first()      // "label:probability", the most likely first</span></code></pre>
+</div>
+
+<p>The labels are those of its <code>config.json</code>. The photo is resized, cropped and normalized as its <code>preprocessor_config.json</code> says; without that file its values go from 0 to 1. A size or a number of channels the model leaves open is read from its first convolution (1 for grayscale, 3 or 4) and its configs. For a model that is no classifier (a detector, a mask, an embedding) the answer describes the outputs, and <code>run(…)</code> gives the numbers. <code>initModOptim</code>'s models take photos too. The 100 image models tested are on <a href="validModels.html#image-models">Valid models</a>.</p>
+        </div>
 
         <div class="center-content inner-hero-padding">
             <h3 id="encoder-decoder">Encoder and decoder pairs</h3>
@@ -286,6 +319,10 @@ Das Haus ist wunderbar.</code></pre>
 <span class="code-segment">&gt;&gt;&gt; convertMod("mmbert-embed-32k-2d-matryoshka", "mlpackage")  // by hand: pt2, pte, mlpackage, aoti</span></code></pre>
 </div>
 
+<p id="eight-bit"><strong>8-bit models stay on ONNX Runtime.</strong> An ONNX model that computes in 8-bit integers (<code>model_quantized.onnx</code>, <code>model_int8.onnx</code>) isn't converted: on 45 image models ExecuTorch took 4 to 290 times as long, 33 times at the median. For ExecuTorch, import the full model, <code>amie hf import owner/repo --take onnx/model.onnx</code>. <code>convertMod</code> still converts an 8-bit one by hand.</p>
+
+<p>The converters are AmieConversion, with Python environments of their own: <a href="firstRun.html#converters">The converters</a> says how to set them up.</p>
+
 <p>A text model of <code>AMP/models/text</code> (an ONNX Runtime GenAI build) is exported from the Hugging Face weights it was built from, <code>from</code> naming them when the app doesn't know them: the KV cache inside the program, 1024 tokens, int4 linear layers. qwen3-0.6b answers 60 tokens in 1.1 s there, 2.6 s on ONNX Runtime. The first open downloads, exports (two to twelve minutes) and checks the program against the original weights in float32. A broken program is removed and the model opens on ONNX Runtime; one that works but answers less like the original is kept, with a warning each time it opens. A gated repo (Llama, Gemma) needs <a href="hfToken.html"><code>HF_TOKEN</code></a> and its licence accepted on the Hub.</p>
 
     <div class="entry">
@@ -331,6 +368,29 @@ Das Haus ist wunderbar.</code></pre>
 </table>
 
 <p>Exporting needs RAM: the original weights are loaded in float32, about 4 bytes a parameter, so about 1.5B parameters on 6 GB (OLMo-2 1B peaked at 5.0 GB). The program that runs needs far less. The full list is <code>AmieConversion/llm2pte/SUPPORTED_MODELS.txt</code>.</p>
+        </div>
+
+        <div class="center-content inner-hero-padding">
+            <h2 id="onnx-graphs">See and merge ONNX graphs</h2>
+            <p><code>amie onnx view</code> shows a model's graph in the browser, drawn by <a href="https://github.com/lutzroeder/netron">Netron</a>. <code>amie onnx merge</code> joins several models into one:</p>
+
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell">amie onnx view model.onnx                                  # a file, or a model of the AMP folder by its name
+amie onnx merge a.onnx b.onnx -o both.onnx                 # the outputs of a into the inputs of b they fit
+amie onnx merge a.onnx b.onnx -o both.onnx --map out=in    # or as you say
+amie onnx merge a.onnx b.onnx -o both.onnx --parallel      # side by side, each with its own inputs and outputs</code></pre>
+</div>
+
+    <div class="entry">
+      <h4 class="entry-name"><code>onnx view</code></h4>
+      <p>The page is at <code>http://localhost:8080</code> until Ctrl-C, or at a free port when that one is taken; <code>--port</code> picks one and <code>--no-open</code> doesn't open the browser. Only this machine can open it, and nothing of the model leaves it. Netron is downloaded the first time (4 MB, a pinned version checked by its SHA-256)</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>onnx merge</code></h4>
+      <p>Each model is run through <code>initModOptim</code> first, then the merged one, which takes minutes. When one can't run on ExecuTorch, nothing is written; an 8-bit one has to run on ONNX Runtime, where it stays. <code>--share-inputs</code> feeds inputs of the same name once when merging side by side, <code>--force</code> writes over an earlier result, <code>--view</code> shows it</p>
+      <p>Beside the model, <code>both.json</code> records the merge: each model under a key of its own, with its file, inputs, outputs and nodes</p>
+    </div>
         </div>
 
     <div class="center-content docs-pager">

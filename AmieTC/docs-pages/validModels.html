@@ -29,7 +29,7 @@
             <li class="start-content-zero space1"><a href="validModels.html"><button class="butt-restyle nav-current">Valid models</button></a></li>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="textgen-redirect-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="textgen-redirect-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#textgen-redirect">
                       <button onclick="moveArrow('textgen-redirect-icon')" class="butt-restyle">
                           Text generation (initModOptim)
@@ -39,7 +39,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="onnx-redirect-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="onnx-redirect-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#onnx-redirect">
                       <button onclick="moveArrow('onnx-redirect-icon')" class="butt-restyle">
                           ONNX (initMod)
@@ -49,7 +49,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="text-encoders-redirect-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="text-encoders-redirect-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#text-encoders-redirect">
                       <button onclick="moveArrow('text-encoders-redirect-icon')" class="butt-restyle">
                           Text encoders (76)
@@ -59,7 +59,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="encoder-and-decoder-pairs-redirect-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="encoder-and-decoder-pairs-redirect-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#encoder-and-decoder-pairs-redirect">
                       <button onclick="moveArrow('encoder-and-decoder-pairs-redirect-icon')" class="butt-restyle">
                           Encoder and decoder pairs (34)
@@ -69,7 +69,7 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="tensor-models-redirect-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="tensor-models-redirect-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#tensor-models-redirect">
                       <button onclick="moveArrow('tensor-models-redirect-icon')" class="butt-restyle">
                           Tensor models (42)
@@ -79,17 +79,17 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="speech-8-redirect-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="speech-8-redirect-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#speech-8-redirect">
                       <button onclick="moveArrow('speech-8-redirect-icon')" class="butt-restyle">
-                          Speech (8) (8)
+                          Speech (8)
                       </button>
                       </a>
                   </li>
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="decoder-only-text-generation-redirect-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="decoder-only-text-generation-redirect-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#decoder-only-text-generation-redirect">
                       <button onclick="moveArrow('decoder-only-text-generation-redirect-icon')" class="butt-restyle">
                           Decoder-only text generation (15)
@@ -99,10 +99,20 @@
                 </div>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
-                      <span> <img class="nav-icon" id="onnx-runtime-genai-builds-redirect-icon" src="../resources/platform-icons/point-icon.svg"> </span>
+                      <span> <img class="nav-icon" id="onnx-runtime-genai-builds-redirect-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
                       <a href="#onnx-runtime-genai-builds-redirect">
                       <button onclick="moveArrow('onnx-runtime-genai-builds-redirect-icon')" class="butt-restyle">
                           ONNX Runtime GenAI builds (3)
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="image-models-icon" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
+                      <a href="#image-models">
+                      <button onclick="moveArrow('image-models-icon')" class="butt-restyle">
+                          Image models (100)
                       </button>
                       </a>
                   </li>
@@ -362,6 +372,127 @@
 					<li>microsoft/Phi-3.5-mini-instruct-onnx <span class="model-task">(text-generation)</span></li>
 				</ul>
 			</div>
+			<h3 id="image-models">Tested image models: 100 with initMod, 94 of them on ExecuTorch</h3>
+			<div class="along-container-start">
+				<p>All 100 open and answer with <code>initMod</code> on ONNX Runtime. 94 ran on ExecuTorch in at least one file: 56 were shown in full precision, the other 38 only with an 8-bit file. Peak memory was 2.2 GB at the median and 6.6 GB at the highest.</p>
+				<p class="model-count">Each was given the same four photos (macOS arm64, 16 GB, December 2026). Full-precision files took 1.5 times as long on ExecuTorch as on ONNX Runtime at the median, and 8 of 49 were faster there. 8-bit files took 33 times as long, so <code>initModOptim</code> now leaves them on ONNX Runtime.</p>
+				<p class="model-count">A run was stopped at 6 GB of RAM. BEN2 converts and answers correctly by hand, but its check needs more than that.</p>
+				<p class="model-category">Classification (58)</p>
+				<ul>
+					<li>chriamue/bird-species-classifier <span class="model-task">(image-classification)</span></li>
+					<li>dennisjooo/Birds-Classifier-EfficientNetB2 <span class="model-task">(image-classification)</span></li>
+					<li>docling-project/DocumentFigureClassifier-v2.5 <span class="model-task">(image-classification)</span></li>
+					<li>flyswot/convnext-tiny-224_flyswot <span class="model-task">(image-classification)</span></li>
+					<li>fxmarty/resnet-tiny-beans <span class="model-task">(image-classification)</span></li>
+					<li>JoshuaKelleyDs/quickdraw-DeiT-Distilled-tiny-finetune <span class="model-task">(image-classification)</span></li>
+					<li>juan1211/pratos-convnext-tiny-food101 <span class="model-task">(image-classification)</span></li>
+					<li>LPX55/detection-model-3-ONNX <span class="model-task">(image-classification)</span></li>
+					<li>LPX55/detection-model-6-ONNX <span class="model-task">(image-classification)</span></li>
+					<li>MichalMlodawski/open-closed-eye-classification-mobilev2 <span class="model-task">(image-classification)</span></li>
+					<li>Mozilla/docornot <span class="model-task">(image-classification)</span></li>
+					<li>onnx-community/dinov2-with-registers-small-with-attentions <span class="model-task">(image-classification)</span></li>
+					<li>onnx-community/fairface_age_image_detection-ONNX <span class="model-task">(image-classification)</span></li>
+					<li>onnx-community/mobilenet_v2_1.0_224 <span class="model-task">(image-classification)</span></li>
+					<li>onnx-community/mobilenet_v2_1.0_224-plant-disease-identification-ONNX <span class="model-task">(image-classification)</span></li>
+					<li>onnx-community/resnet-50-ONNX <span class="model-task">(image-classification)</span></li>
+					<li>onnx-community/SMOGY-Ai-images-detector-ONNX <span class="model-task">(image-classification)</span></li>
+					<li>onnx-community/swin-finetuned-food101-ONNX <span class="model-task">(image-classification)</span></li>
+					<li>onnx-community/trained-gender-ONNX <span class="model-task">(image-classification)</span></li>
+					<li>onnx-community/vit-face-emotion-recognition-ONNX <span class="model-task">(image-classification)</span></li>
+					<li>optimum-intel-internal-testing/tiny-random-vit <span class="model-task">(image-classification)</span></li>
+					<li>Organika/sdxl-detector <span class="model-task">(image-classification)</span></li>
+					<li>Qdrant/clip-ViT-B-32-vision <span class="model-task">(image-classification)</span></li>
+					<li>Qdrant/resnet50-onnx <span class="model-task">(image-classification)</span></li>
+					<li>rodynaemad/plant-disease-dinov2-small <span class="model-task">(image-classification)</span></li>
+					<li>small-models-for-glam/historical-illustration-detector <span class="model-task">(image-classification)</span></li>
+					<li>Tamarillo/ai-image-forensics-guard-small <span class="model-task">(image-classification)</span></li>
+					<li>trpakov/vit-face-expression <span class="model-task">(image-classification)</span></li>
+					<li>warden123/BirdTrace-FastViT-MA36-10K <span class="model-task">(image-classification)</span></li>
+					<li>webnn/mobilenet-v2 <span class="model-task">(image-classification)</span></li>
+					<li>WinKawaks/vit-small-patch16-224 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/convnext-base-224 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/convnext-base-224-22k-1k <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/convnext-tiny-224 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/convnextv2-atto-1k-224 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/convnextv2-nano-1k-224 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/convnextv2-nano-22k-384 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/convnextv2-pico-1k-224 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/convnextv2-tiny-1k-224 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/convnextv2-tiny-22k-224 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/convnextv2-tiny-22k-384 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/deit-base-distilled-patch16-224 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/deit-base-distilled-patch16-384 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/deit-small-distilled-patch16-224 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/deit-tiny-distilled-patch16-224 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/dit-base-finetuned-rvlcdip <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/facial_emotions_image_detection <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/mobilevit-small <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/mobilevit-x-small <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/mobilevit-xx-small <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/quickdraw-mobilevit-small <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/resnet-101 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/resnet-18 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/resnet-34 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/resnet-50 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/swin-base-patch4-window7-224 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/swin-tiny-patch4-window7-224 <span class="model-task">(image-classification)</span></li>
+					<li>Xenova/vit-base-patch16-224 <span class="model-task">(image-classification)</span></li>
+				</ul>
+				<p class="model-category">Object detection (18)</p>
+				<ul>
+					<li>kurnie/yolo-realtime <span class="model-task">(object-detection)</span></li>
+					<li>kurnie/yolorealtime <span class="model-task">(object-detection, ONNX Runtime only)</span></li>
+					<li>morsetechlab/yolov11-license-plate-detection <span class="model-task">(object-detection)</span></li>
+					<li>NAKSTStudio/yolov8m-chess-piece-detection <span class="model-task">(object-detection)</span></li>
+					<li>onnx-community/dfine_n_coco-ONNX <span class="model-task">(object-detection)</span></li>
+					<li>onnx-community/dfine_s_coco-ONNX <span class="model-task">(object-detection)</span></li>
+					<li>onnx-community/rfdetr_medium-ONNX <span class="model-task">(object-detection)</span></li>
+					<li>onnx-community/rfdetr_nano-ONNX <span class="model-task">(object-detection)</span></li>
+					<li>onnx-community/rtdetr_r18vd <span class="model-task">(object-detection)</span></li>
+					<li>onnx-community/rtdetr_v2_r18vd-ONNX <span class="model-task">(object-detection)</span></li>
+					<li>onnx-community/yolov10m <span class="model-task">(object-detection)</span></li>
+					<li>onnx-community/yolov10n <span class="model-task">(object-detection)</span></li>
+					<li>TahaDouaji/detr-doc-table-detection <span class="model-task">(object-detection)</span></li>
+					<li>Xenova/detr-resnet-50 <span class="model-task">(object-detection)</span></li>
+					<li>Xenova/gelan-c_all <span class="model-task">(object-detection, ONNX Runtime only)</span></li>
+					<li>Xenova/table-transformer-detection <span class="model-task">(object-detection)</span></li>
+					<li>Xenova/yolos-small <span class="model-task">(object-detection)</span></li>
+					<li>Xenova/yolos-tiny <span class="model-task">(object-detection)</span></li>
+				</ul>
+				<p class="model-category">Segmentation and masks (12)</p>
+				<ul>
+					<li>briaai/RMBG-1.4 <span class="model-task">(image-segmentation)</span></li>
+					<li>BritishWerewolf/U-2-Netp <span class="model-task">(image-segmentation)</span></li>
+					<li>mattmdjaga/segformer_b2_clothes <span class="model-task">(image-segmentation)</span></li>
+					<li>meangrinch/rfdetr-seg-2xlarge-comic-layout <span class="model-task">(image-segmentation, ONNX Runtime only)</span></li>
+					<li>onnx-community/maskformer-swin-tiny-coco <span class="model-task">(image-segmentation)</span></li>
+					<li>onnx-community/mediapipe_selfie_segmentation_landscape <span class="model-task">(image-segmentation)</span></li>
+					<li>onnx-community/ormbg-ONNX <span class="model-task">(image-segmentation)</span></li>
+					<li>PramaLLC/BEN2 <span class="model-task">(image-segmentation, ONNX Runtime only)</span></li>
+					<li>studioludens/birefnet-lite-512 <span class="model-task">(image-segmentation)</span></li>
+					<li>Xenova/detr-resnet-50-panoptic <span class="model-task">(image-segmentation)</span></li>
+					<li>Xenova/modnet <span class="model-task">(image-segmentation)</span></li>
+					<li>ZhengPeng7/BiRefNet-V2_lite-DIS5K <span class="model-task">(image-segmentation, ONNX Runtime only)</span></li>
+				</ul>
+				<p class="model-category">Embeddings (8)</p>
+				<ul>
+					<li>jxtc/resnet-50-embeddings <span class="model-task">(image-feature-extraction)</span></li>
+					<li>olinesn/dinov3-vits16-lucid <span class="model-task">(image-feature-extraction)</span></li>
+					<li>onnx-community/dinov2-with-registers-small <span class="model-task">(image-feature-extraction)</span></li>
+					<li>plhery/mobileclip2-onnx <span class="model-task">(image-feature-extraction)</span></li>
+					<li>Xenova/dino-vits16 <span class="model-task">(image-feature-extraction)</span></li>
+					<li>Xenova/dinov2-small <span class="model-task">(image-feature-extraction)</span></li>
+					<li>Xenova/tiny-random-Swin2SRModel <span class="model-task">(image-feature-extraction)</span></li>
+					<li>xiyihan/AnimeFace-Unified-PE-Core-S16 <span class="model-task">(image-feature-extraction)</span></li>
+				</ul>
+				<p class="model-category">Depth (4)</p>
+				<ul>
+					<li>depthue/depthue-relief-1 <span class="model-task">(depth-estimation)</span></li>
+					<li>onnx-community/depth-anything-v2-small <span class="model-task">(depth-estimation)</span></li>
+					<li>onnx-community/metric3d-vit-small <span class="model-task">(depth-estimation, ONNX Runtime only)</span></li>
+					<li>Xenova/depth-anything-small-hf <span class="model-task">(depth-estimation)</span></li>
+				</ul>
+			</div>
 			</div>
 
     <div class="center-content docs-pager">
@@ -378,14 +509,16 @@ function filterVerified() {
 	const q = document.getElementById("verifiedSearch").value.trim().toLowerCase();
 	const words = q.split(/\s+/).filter(w => w);
 	const root = document.getElementById("verified");
-	let shown = 0, total = 0;
+	// a model in two lists (ONNX and image models) is counted once
+	const all = new Set(), found = new Set();
 	root.querySelectorAll("ul").forEach(ul => {
 		let inList = 0;
 		ul.querySelectorAll("li").forEach(li => {
-			total++;
+			const name = li.firstChild.textContent.trim();
+			all.add(name);
 			const hit = words.every(w => li.textContent.toLowerCase().includes(w));
 			li.style.display = hit ? "" : "none";
-			if (hit) { inList++; shown++; }
+			if (hit) { inList++; found.add(name); }
 		});
 		ul.style.display = inList ? "" : "none";
 		// the category line above a list goes with it
@@ -394,10 +527,11 @@ function filterVerified() {
 	});
 	root.querySelectorAll("table tr").forEach(tr => {
 		if (!tr.querySelector("td")) return;
-		total++;
+		const name = tr.cells[0].textContent.trim();
+		all.add(name);
 		const hit = words.every(w => tr.textContent.toLowerCase().includes(w));
 		tr.style.display = hit ? "" : "none";
-		if (hit) shown++;
+		if (hit) found.add(name);
 	});
 	root.querySelectorAll("h3").forEach(h => {
 		const box = h.nextElementSibling;
@@ -405,6 +539,7 @@ function filterVerified() {
 		h.style.display = any ? "" : "none";
 		if (box) box.style.display = any ? "" : "none";
 	});
+	const shown = found.size, total = all.size;
 	document.getElementById("verifiedCount").textContent =
 		words.length ? (shown ? shown + " of " + total + " verified models match" : "No verified model matches; it may still run, see amie/ONNX_MODELS.txt") : total + " verified models";
 }
