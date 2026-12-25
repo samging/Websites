@@ -325,24 +325,19 @@ scores float32 [1, 2]: 0.26894143, 0.7310586</code></pre>
       <h4 class="entry-title">A model that is gone</h4>
       <p>The downloaded <code>dummy-chain.json</code> names files in <code>/tmp/dummy-merge</code>, where the dummies were merged. After <code>amie group import dummy-chain.onnx</code> the graph opens, but <code>group check</code> says <code>left.onnx is gone</code>. Put <code>left.onnx</code> and <code>right.onnx</code> in that folder, or merge them yourself.</p>
     </div>
-    <h3 id="known-failures">Two merges that fail</h3>
+    <h3 id="sizes-and-weights">Image sizes and graphs with no weights</h3>
     <div class="entry">
       <h4 class="entry-title">Models that want images of different sizes</h4>
-      <p><code>mobilevit-xx-small</code> takes 256 pixels and <code>mobilenet_v2_1.0_224</code> takes 224, but both graphs leave the size open. In the merge mobilevit was tried with 224 too (50176 is 224 × 224), and the merge was refused:</p>
+      <p><code>mobilevit-xx-small</code> takes 256 pixels and <code>mobilenet_v2_1.0_224</code> takes 224. The merge reads each size from the model's own configs and notes it in the merged graph, so each input is converted with its own:</p>
 <div class="build-switch">
   <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Output</span></div>
-<pre><code>RuntimeError: shape '[1024, 2, 16, 2]' is invalid for input of size 50176</code></pre>
+<pre><code>inputs pixel_values float32 [1, 3, 256, 256], m2_pixel_values float32 [1, 3, 224, 224]</code></pre>
 </div>
-
+      <p>With <code>--share-inputs</code> there is one image for both, and it has the size of the first model that says one.</p>
     </div>
     <div class="entry">
       <h4 class="entry-title">A graph with no weights</h4>
-      <p>A graph that is only a <code>Softmax</code> has nothing to put in a weights file, and its ExecuTorch program is then refused for lacking one. Give the graph an operator with weights, as <code>right</code> has.</p>
-<div class="build-switch">
-  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Output</span></div>
-<pre><code>softmax.pte keeps its XNNPACK weights in a separate .ptd file; pass that file when loading</code></pre>
-</div>
-
+      <p>A graph that is only a <code>Softmax</code> merges as any other. It has no weights, so its <code>.ptd</code> holds one byte that nothing reads: ExecuTorch wants the file to be there.</p>
     </div>
     <p>Every option of the commands is in <a href="gettingStarted-serve-a-model.html#onnx-graphs">See and merge ONNX graphs</a>.</p>
     </div>
