@@ -26,6 +26,7 @@
             <li class="start-content-zero space1"><a href="libraryAmieModels.html"><button class="butt-restyle">AmieModels</button></a></li>
             <li class="start-content-zero space1"><a href="libraryModels.html"><button class="butt-restyle">Asking a model</button></a></li>
             <li class="start-content-zero space1"><a href="libraryRuns.html"><button class="butt-restyle">Runs and sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryMergedGraphs.html"><button class="butt-restyle">Merged graphs</button></a></li>
             <li class="start-content-zero space1"><a href="validModels.html"><button class="butt-restyle nav-current">Valid models</button></a></li>
                 <div class="dbg-block">
                   <li class="start-content-zero sub-section space-top dbg-center">
@@ -151,6 +152,7 @@
       <p>Every model here was imported with <code>amie hf import</code>, opened with its check and asked one thing of its kind.</p>
       <div class="verified-search">
 				<input id="verifiedSearch" class="search-input" type="search" placeholder="Search by repo, owner or task: whisper, Xenova, feature-extraction" oninput="filterVerified()" autocomplete="off">
+				<div id="verifiedTags"></div>
 				<p id="verifiedCount" class="model-count"></p>
 			</div>
     </div>
@@ -496,7 +498,7 @@
 			</div>
 
     <div class="center-content docs-pager">
-      <a class="pager-prev" href="libraryRuns.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Runs and sessions</span></a>
+      <a class="pager-prev" href="libraryMergedGraphs.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Merged graphs</span></a>
       <a class="pager-next" href="claudePrompt.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Build with Claude</span></a>
     </div>
 
@@ -505,45 +507,140 @@
 </body>
 
 <script>
-function filterVerified() {
-	const q = document.getElementById("verifiedSearch").value.trim().toLowerCase();
-	const words = q.split(/\s+/).filter(w => w);
+// The tags are read from the lists: a model's task in its brackets, and where it runs.
+// A new model gets its tags by itself; a task missing here is shown by its own name, last.
+const FEATURES = [
+	["text-generation", "Text generation"],
+	["feature-extraction", "Text embeddings"],
+	["sentence-similarity", "Sentence similarity"],
+	["text-classification", "Text classification"],
+	["zero-shot-classification", "Zero-shot classification"],
+	["token-classification", "Named entities (NER)"],
+	["question-answering", "Question answering"],
+	["fill-mask", "Fill mask"],
+	["translation", "Translation"],
+	["summarization", "Summarization"],
+	["image-classification", "Image classification"],
+	["object-detection", "Object detection"],
+	["image-segmentation", "Segmentation"],
+	["depth-estimation", "Depth"],
+	["image-feature-extraction", "Image embeddings"],
+	["image-to-text", "Image to text"],
+	["automatic-speech-recognition", "Speech to text"],
+	["text-to-speech", "Text to speech"],
+	["audio-classification", "Audio classification"]
+];
+const RUNTIMES = [["onnx", "ONNX Runtime"], ["executorch", "ExecuTorch"]];
+const picked = { feature: new Set(), runtime: new Set() };
+let rows = [];
+
+function readModels() {
 	const root = document.getElementById("verified");
-	// a model in two lists (ONNX and image models) is counted once
-	const all = new Set(), found = new Set();
-	root.querySelectorAll("ul").forEach(ul => {
-		let inList = 0;
-		ul.querySelectorAll("li").forEach(li => {
-			const name = li.firstChild.textContent.trim();
-			all.add(name);
-			const hit = words.every(w => li.textContent.toLowerCase().includes(w));
-			li.style.display = hit ? "" : "none";
-			if (hit) { inList++; found.add(name); }
-		});
-		ul.style.display = inList ? "" : "none";
-		// the category line above a list goes with it
-		const label = ul.previousElementSibling;
-		if (label && label.tagName === "P") label.style.display = inList ? "" : "none";
+	const runtimes = new Map(); // by name: a model in two lists runs wherever either list says
+	const add = (el, name, feature, ...where) => {
+		if (!runtimes.has(name)) runtimes.set(name, new Set());
+		where.forEach(w => runtimes.get(name).add(w));
+		rows.push({ el, name, feature, runtime: runtimes.get(name), text: el.textContent.toLowerCase() });
+	};
+	const images = document.getElementById("image-models").nextElementSibling;
+	root.querySelectorAll("li").forEach(li => {
+		const task = li.querySelector(".model-task").textContent.replace(/[()]/g, "");
+		const where = ["onnx"];
+		if (images.contains(li) && !task.includes("ONNX Runtime only")) where.push("executorch");
+		add(li, li.firstChild.textContent.trim(), task.split(",")[0].trim(), ...where);
 	});
 	root.querySelectorAll("table tr").forEach(tr => {
-		if (!tr.querySelector("td")) return;
-		const name = tr.cells[0].textContent.trim();
-		all.add(name);
-		const hit = words.every(w => tr.textContent.toLowerCase().includes(w));
-		tr.style.display = hit ? "" : "none";
-		if (hit) found.add(name);
+		if (tr.querySelector("td")) add(tr, tr.cells[0].textContent.trim(), "text-generation", "executorch");
+	});
+}
+
+function buildTags() {
+	const box = document.getElementById("verifiedTags");
+	const known = new Set(FEATURES.map(f => f[0]));
+	const others = [...new Set(rows.map(r => r.feature))].filter(f => !known.has(f)).map(f => [f, f]);
+	[["feature", "Feature", FEATURES.concat(others)], ["runtime", "Runs on", RUNTIMES]].forEach(([group, title, tags]) => {
+		const line = document.createElement("div");
+		line.className = "tag-group";
+		line.setAttribute("role", "group");
+		line.setAttribute("aria-label", title);
+		const label = document.createElement("span");
+		label.className = "tag-title";
+		label.textContent = title;
+		line.append(label);
+		tags.forEach(([tag, name]) => {
+			const b = document.createElement("button");
+			b.type = "button";
+			b.className = "tag-chip";
+			b.dataset.group = group;
+			b.dataset.tag = tag;
+			b.setAttribute("aria-pressed", "false");
+			const count = document.createElement("span");
+			count.className = "tag-count";
+			b.append(name + " ", count);
+			b.onclick = () => {
+				picked[group].has(tag) ? picked[group].delete(tag) : picked[group].add(tag);
+				filterVerified();
+			};
+			line.append(b);
+		});
+		box.append(line);
+	});
+	const clear = document.createElement("button");
+	clear.type = "button";
+	clear.id = "clearTags";
+	clear.className = "tag-chip";
+	clear.textContent = "Clear tags";
+	clear.onclick = () => {
+		picked.feature.clear();
+		picked.runtime.clear();
+		filterVerified();
+	};
+	box.lastElementChild.append(clear);
+}
+
+function filterVerified() {
+	const words = document.getElementById("verifiedSearch").value.toLowerCase().split(/\s+/).filter(w => w);
+	const root = document.getElementById("verified");
+	const inWords = r => words.every(w => r.text.includes(w));
+	// tags of one line widen the choice, the two lines and the search narrow it
+	const inFeature = r => !picked.feature.size || picked.feature.has(r.feature);
+	const inRuntime = r => !picked.runtime.size || [...picked.runtime].some(w => r.runtime.has(w));
+	// a model in two lists (ONNX and image models) is counted once
+	const count = test => new Set(rows.filter(test).map(r => r.name)).size;
+
+	rows.forEach(r => { r.el.style.display = inWords(r) && inFeature(r) && inRuntime(r) ? "" : "none"; });
+	const shows = box => rows.some(r => box.contains(r.el) && r.el.style.display !== "none");
+	root.querySelectorAll("ul").forEach(ul => {
+		ul.style.display = shows(ul) ? "" : "none";
+		// the category line above a list goes with it
+		const label = ul.previousElementSibling;
+		if (label && label.tagName === "P") label.style.display = ul.style.display;
 	});
 	root.querySelectorAll("h3").forEach(h => {
 		const box = h.nextElementSibling;
-		const any = box && [...box.querySelectorAll("li, tr")].some(el => el.querySelector && (el.tagName === "LI" || el.querySelector("td")) && el.style.display !== "none");
-		h.style.display = any ? "" : "none";
-		if (box) box.style.display = any ? "" : "none";
+		h.style.display = box.style.display = shows(box) ? "" : "none";
 	});
-	const shown = found.size, total = all.size;
-	document.getElementById("verifiedCount").textContent =
-		words.length ? (shown ? shown + " of " + total + " verified models match" : "No verified model matches; it may still run, see amie/ONNX_MODELS.txt") : total + " verified models";
+
+	// each tag says how many models it would show with the rest of the choice
+	document.querySelectorAll(".tag-chip[data-tag]").forEach(b => {
+		const { group, tag } = b.dataset;
+		const n = group === "feature"
+			? count(r => r.feature === tag && inWords(r) && inRuntime(r))
+			: count(r => r.runtime.has(tag) && inWords(r) && inFeature(r));
+		const on = picked[group].has(tag);
+		b.querySelector(".tag-count").textContent = n;
+		b.setAttribute("aria-pressed", on);
+		b.disabled = !n && !on;
+	});
+	const tagged = picked.feature.size + picked.runtime.size > 0;
+	document.getElementById("clearTags").style.display = tagged ? "" : "none";
+
+	const shown = count(r => r.el.style.display !== "none"), total = count(() => true);
+	document.getElementById("verifiedCount").textContent = !words.length && !tagged ? total + " verified models"
+		: shown ? shown + " of " + total + " verified models match"
+		: "No verified model matches; it may still run, see amie/ONNX_MODELS.txt";
 }
-document.addEventListener("DOMContentLoaded", filterVerified);
+document.addEventListener("DOMContentLoaded", () => { readModels(); buildTags(); filterVerified(); });
 </script>
 
 <script src="../scripts/docs-nav.js"></script>

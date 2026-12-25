@@ -1,0 +1,362 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html" class="site-active">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="nav-group"><details open><summary>Learn</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="library.html"><button class="butt-restyle">Overview</button></a></li>
+            <li class="start-content-zero space1"><a href="firstRun.html"><button class="butt-restyle">First run</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="firstRun-the-first-prediction.html"><button class="butt-restyle">The first prediction</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryAmieModels.html"><button class="butt-restyle">AmieModels</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryModels.html"><button class="butt-restyle">Asking a model</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryRuns.html"><button class="butt-restyle">Runs and sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryMergedGraphs.html"><button class="butt-restyle nav-current">Merged graphs</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryMergedGraphs-0" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
+                      <a href="#how-redirect">
+                      <button onclick="moveArrow('libraryMergedGraphs-0')" class="butt-restyle">
+                          How a merge works
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryMergedGraphs-1" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
+                      <a href="#make-redirect">
+                      <button onclick="moveArrow('libraryMergedGraphs-1')" class="butt-restyle">
+                          Make one
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryMergedGraphs-2" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
+                      <a href="#view-redirect">
+                      <button onclick="moveArrow('libraryMergedGraphs-2')" class="butt-restyle">
+                          Look inside
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryMergedGraphs-3" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
+                      <a href="#record-redirect">
+                      <button onclick="moveArrow('libraryMergedGraphs-3')" class="butt-restyle">
+                          The JSON record
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryMergedGraphs-4" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
+                      <a href="#kotlin-redirect">
+                      <button onclick="moveArrow('libraryMergedGraphs-4')" class="butt-restyle">
+                          From a program
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryMergedGraphs-5" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
+                      <a href="#debug-redirect">
+                      <button onclick="moveArrow('libraryMergedGraphs-5')" class="butt-restyle">
+                          Debug a merge
+                      </button>
+                      </a>
+                  </li>
+                </div>
+            <li class="start-content-zero space1"><a href="validModels.html"><button class="butt-restyle">Valid models</button></a></li>
+            <li class="start-content-zero space1"><a href="claudePrompt.html"><button class="butt-restyle">Build with Claude</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Examples</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="exampleSpring.html"><button class="butt-restyle">Spring Boot service</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleKtor.html"><button class="butt-restyle">Ktor server</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleBatch.html"><button class="butt-restyle">Batch job</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleTraining.html"><button class="butt-restyle">Training a model</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Library API</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="libraryApiConsole.html"><button class="butt-restyle">Console and models</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiSessions.html"><button class="butt-restyle">Sessions and errors</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiGroups.html"><button class="butt-restyle">Groups and envs</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiPackages.html"><button class="butt-restyle">Packages</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiTraining.html"><button class="butt-restyle">Data and training</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiBuilds.html"><button class="butt-restyle">Builds and versions</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMetrics.html"><button class="butt-restyle">Metrics</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMore.html"><button class="butt-restyle">State, serving, templates, system</button></a></li>
+                </ul>
+            </details></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors square-corners">
+
+    <div class="center-content inner-hero-padding" id="libraryMergedGraphs-top">
+      <h1 id="page-merged-graphs">Merged graphs</h1>
+      <p>Two ONNX models can be made into one file. This page does it with two dummy models, small enough to work out by hand, then looks inside the result and breaks it on purpose.</p>
+      <p>The files: <a href="../resources/dummy-merge/left.onnx" download>left.onnx</a>, <a href="../resources/dummy-merge/right.onnx" download>right.onnx</a>, <a href="../resources/dummy-merge/wrong.onnx" download>wrong.onnx</a>, the merged <a href="../resources/dummy-merge/dummy-chain.onnx" download>dummy-chain.onnx</a> with <a href="../resources/dummy-merge/dummy-chain.json" download>dummy-chain.json</a>, and <a href="../resources/dummy-merge/dummy-parallel.onnx" download>dummy-parallel.onnx</a> with <a href="../resources/dummy-merge/dummy-parallel.json" download>dummy-parallel.json</a>. <a href="../resources/dummy-merge/make_dummy.py" download>make_dummy.py</a> writes the first three; it needs the Python package <code>onnx</code>.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="how-redirect">
+    <h2 id="how-a-merge-works">How a merge works</h2>
+    <p>An ONNX file is a graph: operators, joined by the tensors one gives and the next takes. <code>left</code> turns four numbers into three, <code>right</code> turns three into two:</p>
+<svg class="graph-drawing" viewBox="0 0 500 222" width="500" role="img" aria-label="left.onnx turns x into features, right.onnx turns features into scores"><rect x="112" y="4" width="250" height="92" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/><text x="122" y="23" fill="var(--muted)">left.onnx</text><text x="55" y="49" text-anchor="middle" fill="var(--font-color)">x</text><text x="55" y="76" text-anchor="middle" fill="var(--muted)">[1, 4]</text><path d="M10 58H123" stroke="var(--muted)" fill="none"/><path d="M122 54L130 58L122 62Z" fill="var(--muted)"/><rect x="130" y="38" width="92" height="40" fill="var(--panel)" stroke="var(--link)"/><text x="176" y="63" text-anchor="middle" fill="var(--font-color)">Gemm</text><path d="M222 58H245" stroke="var(--muted)" fill="none"/><path d="M244 54L252 58L244 62Z" fill="var(--muted)"/><rect x="252" y="38" width="92" height="40" fill="var(--panel)" stroke="var(--link)"/><text x="298" y="63" text-anchor="middle" fill="var(--font-color)">Relu</text><path d="M344 58H467" stroke="var(--muted)" fill="none"/><path d="M466 54L474 58L466 62Z" fill="var(--muted)"/><text x="404" y="49" text-anchor="middle" fill="var(--font-color)">features</text><text x="404" y="76" text-anchor="middle" fill="var(--muted)">[1, 3]</text><rect x="112" y="122" width="250" height="92" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/><text x="122" y="141" fill="var(--muted)">right.onnx</text><text x="55" y="167" text-anchor="middle" fill="var(--font-color)">features</text><text x="55" y="194" text-anchor="middle" fill="var(--muted)">[1, 3]</text><path d="M10 176H123" stroke="var(--muted)" fill="none"/><path d="M122 172L130 176L122 180Z" fill="var(--muted)"/><rect x="130" y="156" width="92" height="40" fill="var(--panel)" stroke="#d2a8ff"/><text x="176" y="181" text-anchor="middle" fill="var(--font-color)">Gemm</text><path d="M222 176H245" stroke="var(--muted)" fill="none"/><path d="M244 172L252 176L244 180Z" fill="var(--muted)"/><rect x="252" y="156" width="92" height="40" fill="var(--panel)" stroke="#d2a8ff"/><text x="298" y="181" text-anchor="middle" fill="var(--font-color)">Softmax</text><path d="M344 176H467" stroke="var(--muted)" fill="none"/><path d="M466 172L474 176L466 180Z" fill="var(--muted)"/><text x="404" y="167" text-anchor="middle" fill="var(--font-color)">scores</text><text x="404" y="194" text-anchor="middle" fill="var(--muted)">[1, 2]</text></svg>
+    <p>Take <code>x = [1, 2, 3, 4]</code>. The weights in <code>make_dummy.py</code> were chosen so it can be followed by hand:</p>
+    <table class="perf-table">
+      <tr><th>Model</th><th>Operator</th><th>What it does</th><th>Result</th></tr>
+      <tr><td>left</td><td>Gemm</td><td>times the weights, plus the bias</td><td>[3, -1, 2.5]</td></tr>
+      <tr><td>left</td><td>Relu</td><td>negatives become 0</td><td>[3, 0, 2.5], the <code>features</code></td></tr>
+      <tr><td>right</td><td>Gemm</td><td>times the weights, plus the bias</td><td>[0.5, 1.5]</td></tr>
+      <tr><td>right</td><td>Softmax</td><td>shares that add up to 1</td><td>[0.2689, 0.7311], the <code>scores</code></td></tr>
+    </table>
+    <h3 id="a-chain">A chain</h3>
+    <p>What <code>left</code> gives is wired into what <code>right</code> takes. <code>features</code> is no longer an output: it is a tensor inside the graph, so the merged model takes <code>x</code> and gives the scores in one call.</p>
+<svg class="graph-drawing" viewBox="0 0 810 100" width="810" role="img" aria-label="In the chain the output of left feeds the input of right inside one graph"><rect x="112" y="4" width="560" height="92" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/><text x="122" y="23" fill="var(--muted)">dummy-chain.onnx</text><text x="55" y="49" text-anchor="middle" fill="var(--font-color)">x</text><text x="55" y="76" text-anchor="middle" fill="var(--muted)">[1, 4]</text><path d="M10 58H123" stroke="var(--muted)" fill="none"/><path d="M122 54L130 58L122 62Z" fill="var(--muted)"/><rect x="130" y="38" width="92" height="40" fill="var(--panel)" stroke="var(--link)"/><text x="176" y="63" text-anchor="middle" fill="var(--font-color)">Gemm</text><path d="M222 58H245" stroke="var(--muted)" fill="none"/><path d="M244 54L252 58L244 62Z" fill="var(--muted)"/><rect x="252" y="38" width="92" height="40" fill="var(--panel)" stroke="var(--link)"/><text x="298" y="63" text-anchor="middle" fill="var(--font-color)">Relu</text><path d="M344 58H433" stroke="var(--muted)" fill="none"/><path d="M432 54L440 58L432 62Z" fill="var(--muted)"/><text x="404" y="49" text-anchor="middle" fill="var(--font-color)">features</text><text x="404" y="76" text-anchor="middle" fill="var(--muted)">[1, 3]</text><rect x="440" y="38" width="92" height="40" fill="var(--panel)" stroke="#d2a8ff"/><text x="486" y="63" text-anchor="middle" fill="var(--font-color)">Gemm</text><path d="M532 58H555" stroke="var(--muted)" fill="none"/><path d="M554 54L562 58L554 62Z" fill="var(--muted)"/><rect x="562" y="38" width="92" height="40" fill="var(--panel)" stroke="#d2a8ff"/><text x="608" y="63" text-anchor="middle" fill="var(--font-color)">Softmax</text><path d="M654 58H783" stroke="var(--muted)" fill="none"/><path d="M782 54L790 58L782 62Z" fill="var(--muted)"/><text x="730" y="49" text-anchor="middle" fill="var(--font-color)">m2_scores</text><text x="730" y="76" text-anchor="middle" fill="var(--muted)">[1, 2]</text></svg>
+    <h3 id="side-by-side">Side by side</h3>
+    <p>With <code>--parallel</code> nothing is wired. The two graphs share a file and a call, and each keeps its input and output:</p>
+<svg class="graph-drawing" viewBox="0 0 500 186" width="500" role="img" aria-label="Side by side both graphs keep their own input and output in one file"><rect x="112" y="4" width="250" height="178" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/><text x="122" y="23" fill="var(--muted)">dummy-parallel.onnx</text><text x="55" y="49" text-anchor="middle" fill="var(--font-color)">x</text><text x="55" y="76" text-anchor="middle" fill="var(--muted)">[1, 4]</text><path d="M10 58H123" stroke="var(--muted)" fill="none"/><path d="M122 54L130 58L122 62Z" fill="var(--muted)"/><rect x="130" y="38" width="92" height="40" fill="var(--panel)" stroke="var(--link)"/><text x="176" y="63" text-anchor="middle" fill="var(--font-color)">Gemm</text><path d="M222 58H245" stroke="var(--muted)" fill="none"/><path d="M244 54L252 58L244 62Z" fill="var(--muted)"/><rect x="252" y="38" width="92" height="40" fill="var(--panel)" stroke="var(--link)"/><text x="298" y="63" text-anchor="middle" fill="var(--font-color)">Relu</text><path d="M344 58H467" stroke="var(--muted)" fill="none"/><path d="M466 54L474 58L466 62Z" fill="var(--muted)"/><text x="404" y="49" text-anchor="middle" fill="var(--font-color)">features</text><text x="404" y="76" text-anchor="middle" fill="var(--muted)">[1, 3]</text><text x="55" y="131" text-anchor="middle" fill="var(--font-color)">m2_features</text><text x="55" y="158" text-anchor="middle" fill="var(--muted)">[1, 3]</text><path d="M10 140H123" stroke="var(--muted)" fill="none"/><path d="M122 136L130 140L122 144Z" fill="var(--muted)"/><rect x="130" y="120" width="92" height="40" fill="var(--panel)" stroke="#d2a8ff"/><text x="176" y="145" text-anchor="middle" fill="var(--font-color)">Gemm</text><path d="M222 140H245" stroke="var(--muted)" fill="none"/><path d="M244 136L252 140L244 144Z" fill="var(--muted)"/><rect x="252" y="120" width="92" height="40" fill="var(--panel)" stroke="#d2a8ff"/><text x="298" y="145" text-anchor="middle" fill="var(--font-color)">Softmax</text><path d="M344 140H467" stroke="var(--muted)" fill="none"/><path d="M466 136L474 140L466 144Z" fill="var(--muted)"/><text x="404" y="131" text-anchor="middle" fill="var(--font-color)">m2_scores</text><text x="404" y="158" text-anchor="middle" fill="var(--muted)">[1, 2]</text></svg>
+    <p>Both models have tensors called <code>features</code>, <code>weights</code> and <code>bias</code>, and a graph can't have two of one name. So everything of the second model gets the prefix <code>m2_</code>. That is why the output is <code>m2_scores</code>.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="make-redirect">
+    <h2 id="make-one">Make one</h2>
+    <p>In the folder with the downloaded files:</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell">mkdir out
+amie onnx merge left.onnx right.onnx -o out/dummy-chain.onnx
+amie onnx merge left.onnx right.onnx -o out/dummy-parallel.onnx --parallel</code></pre>
+</div>
+    <p>amie first runs each model on ExecuTorch, then the merged one, and writes nothing if one fails. The chain ends with:</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Output</span></div>
+<pre><code>  features -&gt; features of right.onnx
+…/out/dummy-chain.onnx: 4 operators, runs on ExecuTorch with initModOptim
+  inputs   x float[1, 4]
+  outputs  m2_scores float[1, 2]
+  record   …/out/dummy-chain.json: left, right
+  model    'dummy-chain' in model list and group list; initMod("dummy-chain") opens it, group check dummy-chain checks it</code></pre>
+</div>
+    <p>The first line is the wire. The last says the graph was put into Models as well, where <code>initMod</code> finds it by name.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="view-redirect">
+    <h2 id="look-inside">Look inside</h2>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell">amie onnx view left.onnx            # a file
+amie group graph dummy-chain        # a merged graph, by its name</code></pre>
+</div>
+    <p>Netron draws the graph in your browser, from your machine only, until <code>ctrl-c</code>. Things to try:</p>
+    <ul>
+      <li>Click a <code>Gemm</code> to see its weights and bias</li>
+      <li>In <code>dummy-chain</code>, find the second <code>Gemm</code>: its input is the <code>Relu</code>'s output, and its weights are called <code>m2_weights</code></li>
+      <li>Open <code>dummy-parallel</code>: two separate columns, with nothing between them</li>
+    </ul>
+    <p>You can also drop a file into <a href="https://netron.app">netron.app</a>.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="record-redirect">
+    <h2 id="the-json-record">The JSON record</h2>
+    <p>The graph doesn't remember what it was made of. The <code>.json</code> beside it does. This is the part about <code>right</code>, from the chain:</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/file.svg" alt="">dummy-chain.json</span></div>
+<pre><code class="lang-json">"right": {
+    "file": "/tmp/dummy-merge/right.onnx",
+    "sha256": "3047b1c5d1311297d12a7937beec220023e1e38b4d85ab2a46781dcb59d2bbda",
+    "bytes": 238,
+    "initModOptim": "executorch",
+    "order": 2,
+    "prefix": "m2_",
+    "nodes": { "first": 2, "count": 2 },
+    "inputs": {
+        "features": { "name": null, "type": "float[1, 3]", "from": { "model": "left", "output": "features" } }
+    },
+    "outputs": {
+        "scores": { "name": "m2_scores", "type": "float[1, 2]" }
+    }
+}</code></pre>
+</div>
+    <table class="perf-table">
+      <tr><th>Key</th><th>Meaning</th></tr>
+      <tr><td><code>sha256</code>, <code>bytes</code></td><td>A fingerprint of the file that was merged. One changed byte gives another</td></tr>
+      <tr><td><code>order</code>, <code>prefix</code></td><td>It came second, so its names start with <code>m2_</code>. The first model's prefix is empty</td></tr>
+      <tr><td><code>nodes</code></td><td>Where its operators are: 2 of them, from number 2 on, counting from 0</td></tr>
+      <tr><td><code>name</code></td><td>What the input or output is called in the merged graph. <code>null</code>: it was wired inside, and can't be fed or read from outside</td></tr>
+      <tr><td><code>from</code>, <code>to</code></td><td>The other end of the wire. <code>left</code>'s <code>features</code> has the <code>to</code> that matches this <code>from</code></td></tr>
+      <tr><td><code>initModOptim</code></td><td>What it ran on when it was merged</td></tr>
+    </table>
+    <p>In <code>dummy-parallel.json</code> the same input has <code>"name": "m2_features"</code> and no <code>from</code>. <code>amie group info dummy-chain</code> prints the record in short:</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Output</span></div>
+<pre><code>dummy-chain: 2 models merged one after another, 2026-12-25
+  file: …/models/onnx/dummy-chain/dummy-chain.onnx, 2 KB, 4 operators, ran on executorch
+  inputs: x float[1, 4]
+  outputs: m2_scores float[1, 2]
+  left: …/left.onnx, SHA-256 8060d0d4453a
+    input x: x
+    output features: into the next
+  right: …/right.onnx, SHA-256 3047b1c5d131
+    input features: from features of left
+    output scores: m2_scores</code></pre>
+</div>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="kotlin-redirect">
+    <h2 id="from-a-program">From a program</h2>
+    <p>Merging and checking are commands of <code>amie</code>; <code>AmieModels</code> has no call for them. The merged graph itself is a model as any other. This program asks it, then runs the two models one after another and compares:</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/kotlin.svg" alt="">Kotlin</span></div>
+<pre><code class="lang-kotlin">import org.amie.api.AmieModels
+
+fun main() {
+    val x = floatArrayOf(1f, 2f, 3f, 4f)
+
+    val whole = AmieModels.run("merged") {
+        val merged = initMod("dummy-chain")
+        println("takes ${merged.inputs}, gives ${merged.outputs}")
+        merged.run(mapOf("x" to x))["m2_scores"]
+    }
+
+    val apart = AmieModels.run("parts") {
+        val features = initMod("./left.onnx").run(mapOf("x" to x)).getValue("features")
+        println(features)                       // what the merge no longer shows
+        initMod("./right.onnx").run(mapOf("features" to features))["scores"]
+    }
+
+    println(whole)
+    println(apart)
+}</code></pre>
+</div>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Output</span></div>
+<pre><code>takes [x float32 [1, 4]], gives [m2_scores float32 [1, 2]]
+features float32 [1, 3]: 3.0, 0.0, 2.5
+m2_scores float32 [1, 2]: 0.26894143, 0.7310586
+scores float32 [1, 2]: 0.26894143, 0.7310586</code></pre>
+</div>
+    <p>The same numbers both ways, and the ones worked out by hand. Running the parts is also how to see a tensor the chain hides, such as <code>features</code>. <a href="library.html#setup-redirect">Set it up</a> has the build for a program like this.</p>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="debug-redirect">
+    <h2 id="debug-a-merge">Debug a merge</h2>
+    <h3 id="is-it-still-right">Is it still right?</h3>
+    <p><code>amie group check</code> does what the program above did, on made-up input, and checks the files by the record:</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
+<pre><code class="lang-shell">amie group check dummy-chain</code></pre>
+</div>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Output</span></div>
+<pre><code>dummy-chain: …/models/onnx/dummy-chain/dummy-chain.onnx
+  ok      the merged file is the one its record names
+  ok      left: the file that was merged
+  unsure  left: it did not come from the Hub: no source.json in AMP/models says where it is from
+  ok      right: the file that was merged
+  unsure  right: it did not come from the Hub: no source.json in AMP/models says where it is from
+  ok      right: scores is the same from the merged graph
+'dummy-chain' holds up</code></pre>
+</div>
+    <table class="perf-table">
+      <tr><th>Line</th><th>Meaning</th></tr>
+      <tr><td><code>ok</code></td><td>Tested, and it holds</td></tr>
+      <tr><td><code>unsure</code></td><td>Nothing to test it by. These two were made by a script, so there is no Hugging Face version to compare with. It doesn't fail the check</td></tr>
+      <tr><td><code>wrong</code></td><td>Tested, and it doesn't hold. The check fails, with exit code 1</td></tr>
+    </table>
+
+    <h3 id="break-it">Break it on purpose</h3>
+    <div class="entry">
+      <h4 class="entry-title">Shapes that don't fit</h4>
+      <p><code>wrong.onnx</code> is <code>right</code>, but it wants five features. <code>amie onnx merge left.onnx wrong.onnx -o out/no.onnx</code> ends with the line below and writes nothing. View both files and compare the output of one with the input of the other.</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Output</span></div>
+<pre><code>Not merged: features float[1, 3] can't feed features float[1, 5] of wrong.onnx: their shapes differ</code></pre>
+</div>
+
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">A wire amie can't guess</h4>
+      <p>Names that match are wired, else what fits by type and shape. When that isn't clear, say it: <code>--map output=input</code>, here <code>--map features=features</code>. A name that isn't there is answered with those that are:</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Output</span></div>
+<pre><code>Not merged: nope=features names no output and input. Outputs: features float[1, 3]. Inputs of right.onnx: features float[1, 3]</code></pre>
+</div>
+
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">A model that changed</h4>
+      <p>Add one byte to <code>left.onnx</code>, with <code>printf x &gt;&gt; left.onnx</code>, and check again. The merged graph still works, but it can no longer be shown to be made of this file:</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Output</span></div>
+<pre><code>  ok      the merged file is the one its record names
+  wrong   left: …/left.onnx has changed since it was merged, and no model of AMP is the one that was
+  ok      right: the file that was merged
+  wrong   not compared with its models: 'left' isn't there to compare with</code></pre>
+</div>
+      <p>Download <code>left.onnx</code> again and it holds up.</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">A model that is gone</h4>
+      <p>The downloaded <code>dummy-chain.json</code> names files in <code>/tmp/dummy-merge</code>, where the dummies were merged. After <code>amie group import dummy-chain.onnx</code> the graph opens, but <code>group check</code> says <code>left.onnx is gone</code>. Put <code>left.onnx</code> and <code>right.onnx</code> in that folder, or merge them yourself.</p>
+    </div>
+    <h3 id="known-failures">Two merges that fail</h3>
+    <div class="entry">
+      <h4 class="entry-title">Models that want images of different sizes</h4>
+      <p><code>mobilevit-xx-small</code> takes 256 pixels and <code>mobilenet_v2_1.0_224</code> takes 224, but both graphs leave the size open. In the merge mobilevit was tried with 224 too (50176 is 224 × 224), and the merge was refused:</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Output</span></div>
+<pre><code>RuntimeError: shape '[1024, 2, 16, 2]' is invalid for input of size 50176</code></pre>
+</div>
+
+    </div>
+    <div class="entry">
+      <h4 class="entry-title">A graph with no weights</h4>
+      <p>A graph that is only a <code>Softmax</code> has nothing to put in a weights file, and its ExecuTorch program is then refused for lacking one. Give the graph an operator with weights, as <code>right</code> has.</p>
+<div class="build-switch">
+  <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Output</span></div>
+<pre><code>softmax.pte keeps its XNNPACK weights in a separate .ptd file; pass that file when loading</code></pre>
+</div>
+
+    </div>
+    <p>Every option of the commands is in <a href="gettingStarted-serve-a-model.html#onnx-graphs">See and merge ONNX graphs</a>.</p>
+    </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="libraryRuns.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Runs and sessions</span></a>
+      <a class="pager-next" href="validModels.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Valid models</span></a>
+    </div>
+
+    </div>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>
+
+</body>
