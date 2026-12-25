@@ -391,6 +391,10 @@ amie onnx merge a.onnx b.onnx -o both.onnx --parallel      # side by side, each 
       <p>Each model is run through <code>initModOptim</code> first, then the merged one, which takes minutes. When one can't run on ExecuTorch, nothing is written; an 8-bit one has to run on ONNX Runtime, where it stays. <code>--share-inputs</code> feeds inputs of the same name once when merging side by side, <code>--force</code> writes over an earlier result, <code>--view</code> shows it</p>
       <p>Beside the model, <code>both.json</code> records the merge: each model under a key of its own, with its file, inputs, outputs and nodes</p>
     </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>group list</code>, <code>group graph</code></h4>
+      <p>A merged model is a group of the models in it: <code>amie group list</code> has it from then on, wherever its file is, and <code>amie group graph both</code> opens its graph. <code>amie model graph resnet-18</code> does the same for one model</p>
+    </div>
         </div>
 
     <div class="center-content docs-pager">
