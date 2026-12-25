@@ -75,32 +75,8 @@
 
     <div class="center-content inner-hero-padding" id="tests-redirect">
     <h2>Tests</h2>
-    <table class="coverage-table">
-      <thead><tr><th>The library's tests</th><th>Result</th></tr></thead>
-      <tbody>
-        <tr><td>Tests</td><td>448: 443 passed, 5 skipped, 0 failed</td></tr>
-        <tr><td>Lines covered</td><td><strong>83.7%</strong> (15,598 of 18,636)</td></tr>
-        <tr><td>Instructions covered</td><td>75.4% (170,948 of 226,617)</td></tr>
-        <tr><td>Branches covered</td><td>59.7% (12,174 of 20,397)</td></tr>
-        <tr><td>Methods covered</td><td>76.8% (4,994 of 6,504)</td></tr>
-        <tr><td>Classes covered</td><td>89.6% (665 of 742)</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Covered:</strong></p>
-    <ul>
-      <li>Training, metrics and validation: over 90% of lines</li>
-      <li>Envs, package jars, sessions, serving, model conversion and merged graphs: 86% to 93%</li>
-      <li>Exported bundles and Hugging Face imports: 80% to 84%</li>
-      <li>Files, recursion and memory leaks: links and link loops, very deep requests, sessions and tokenizers left open</li>
-    </ul>
-    <p><strong>Little covered so far, and what we are covering next:</strong></p>
-    <ul>
-      <li>PyTorch and TensorFlow models run with DJL: 1%, they need the real engines</li>
-      <li>Text generation models exported to ExecuTorch with <code>initModOptim</code>: not covered by these tests, they need large downloads</li>
-      <li>The CoreML and .pte files of an exported bundle: not covered yet</li>
-      <li>AOTInductor models: tested against a stand-in library, not the real one</li>
-    </ul>
-    <p>The test suites of the runtime and the command line with JaCoCo, December 2026. The library is still being tested: these numbers grow as the tests do.</p>
+    <p>What the test suite covers, with its scores, and what is covered next.</p>
+    <a href="../libraryTests.html"><button class="home-button">See the library's tests <img class="platform-icons" src="../../resources/platform-icons/redirect.svg" alt=""></button></a>
     </div>
 
     <div class="center-content inner-hero-padding" id="learn-redirect">
