@@ -71,15 +71,29 @@ bash install.sh</code></pre>
 		<br>
 			<h3>The library's tests</h3>
 			<div class="along-container-start">
-				<p>The library is still being tested. Its test suite, run with JaCoCo coverage in December 2026:</p>
+				<p>The library is still being tested. Its test suite and the command line's, run with JaCoCo coverage in December 2026:</p>
 				<table class="perf-table coverage-table">
-					<tr><th>Tests</th><td>98: 94 passed, 4 skipped, 0 failed</td></tr>
-					<tr><th>Lines covered</th><td><strong>20.2%</strong> (3,042 of 15,082)</td></tr>
-					<tr><th>Instructions covered</th><td>16.9% (30,062 of 177,814)</td></tr>
-					<tr><th>Branches covered</th><td>13.0% (2,000 of 15,340)</td></tr>
-					<tr><th>Methods covered</th><td>22.3% (1,206 of 5,418)</td></tr>
-					<tr><th>Classes covered</th><td>34.0% (205 of 603)</td></tr>
+					<tr><th>Tests</th><td>448: 443 passed, 5 skipped, 0 failed</td></tr>
+					<tr><th>Lines covered</th><td><strong>83.7%</strong> (15,598 of 18,636)</td></tr>
+					<tr><th>Instructions covered</th><td>75.4% (170,948 of 226,617)</td></tr>
+					<tr><th>Branches covered</th><td>59.7% (12,174 of 20,397)</td></tr>
+					<tr><th>Methods covered</th><td>76.8% (4,994 of 6,504)</td></tr>
+					<tr><th>Classes covered</th><td>89.6% (665 of 742)</td></tr>
 				</table>
+				<p><strong>Covered:</strong></p>
+				<ul>
+					<li>Training, metrics and validation: over 90% of lines</li>
+					<li>Envs, package jars, sessions, serving, model conversion and merged graphs: 86% to 93%</li>
+					<li>Exported bundles and Hugging Face imports: 80% to 84%</li>
+					<li>Files, recursion and memory leaks: links and link loops, very deep requests, sessions and tokenizers left open</li>
+				</ul>
+				<p><strong>Little covered so far, and what we are covering next:</strong></p>
+				<ul>
+					<li>PyTorch and TensorFlow models run with DJL: 1%, they need the real engines</li>
+					<li>Text generation models exported to ExecuTorch with <code>initModOptim</code>: not covered by these tests, they need large downloads</li>
+					<li>The CoreML and .pte files of an exported bundle: not covered yet</li>
+					<li>AOTInductor models: tested against a stand-in library, not the real one</li>
+				</ul>
 			</div>
 		<br>
 			<h3>Supported text generation models</h3>
