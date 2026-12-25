@@ -390,10 +390,24 @@ amie onnx merge a.onnx b.onnx -o both.onnx --parallel      # side by side, each 
       <h4 class="entry-name"><code>onnx merge</code></h4>
       <p>Each model is run through <code>initModOptim</code> first, then the merged one, which takes minutes. When one can't run on ExecuTorch, nothing is written; an 8-bit one has to run on ONNX Runtime, where it stays. <code>--share-inputs</code> feeds inputs of the same name once when merging side by side, <code>--force</code> writes over an earlier result, <code>--view</code> shows it</p>
       <p>Beside the model, <code>both.json</code> records the merge: each model under a key of its own, with its file, inputs, outputs and nodes</p>
+      <p>The merged graph is put into Models too, as <code>AMP/models/onnx/both</code>: <code>amie model list</code> shows it and <code>initMod("both")</code> opens it. When the name is taken it becomes <code>both-2</code></p>
     </div>
     <div class="entry">
       <h4 class="entry-name"><code>group list</code>, <code>group graph</code></h4>
-      <p>A merged model is a group of the models in it: <code>amie group list</code> has it from then on, wherever its file is, and <code>amie group graph both</code> opens its graph. <code>amie model graph resnet-18</code> does the same for one model</p>
+      <p>A merged model is a group of the models in it: <code>amie group list</code> has it from then on, and <code>amie group graph both</code> opens its graph. <code>amie model graph resnet-18</code> does the same for one model</p>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>group info</code>, <code>group check</code></h4>
+      <p><code>amie group info both</code> shows what the JSON record says. <code>amie group check both</code> tests it:</p>
+      <ul>
+        <li>The merged file and each model in it still have the SHA-256 of the record</li>
+        <li>Each model's Hugging Face repo and revision, whether the Hub has a newer file, and whether its tags or name say it is a fine-tune, which fails the check unless <code>--allow-finetuned</code> is given; <code>--offline</code> skips the Hub</li>
+        <li>The models and the merged graph, run on the same input, give the same outputs</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <h4 class="entry-name"><code>group import</code>, <code>group rename</code>, <code>group remove</code></h4>
+      <p><code>amie group import both.onnx</code> brings in a merge made elsewhere, with the <code>both.json</code> beside it. <code>amie group rename both pair</code> gives it another name. <code>amie group remove both</code> removes the merged graph, never the models in it</p>
     </div>
         </div>
 

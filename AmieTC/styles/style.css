@@ -361,7 +361,7 @@ button:hover{
     background-color: #f6f7f9;
     color: #23272f;
     border: 0;
-    border-radius: 8px;
+    border-radius: 0;
     outline: none;
 }
 .search-input:focus {
@@ -1175,4 +1175,66 @@ pre.library-code {
 }
 .flex-center-left {
     text-align: left;
+}
+
+/* Valid models: the tags that filter the lists */
+.tag-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45em;
+    margin-top: 0.9em;
+}
+.tag-title {
+    flex-basis: 100%;
+    color: var(--muted);
+    font-size: 13px;
+}
+.tag-chip, .tag-chip:hover {
+    margin: 0;
+    padding: 0.35em 0.75em;
+    background-color: var(--panel);
+    color: var(--font-color);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    font-family: Gotham, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+.tag-chip:hover, .tag-chip:focus-visible {
+    border-color: var(--link);
+}
+.tag-chip[aria-pressed="true"] {
+    background-color: var(--link);
+    border-color: var(--link);
+    color: var(--background-color);
+}
+.tag-chip:disabled {
+    opacity: 0.4;
+    cursor: default;
+    border-color: var(--line);
+}
+.tag-count {
+    opacity: 0.65;
+}
+.tag-chip[aria-pressed="true"] .tag-count {
+    opacity: 1;
+}
+#clearTags {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--link);
+}
+
+/* Merged graphs: the drawings of the dummy models */
+.graph-drawing {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.2em 0;
+    font-family: Gotham, sans-serif;
+    font-size: 13px;
+}
+.square-corners * {
+    border-radius: 0 !important;
 }
