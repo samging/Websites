@@ -56,6 +56,13 @@
     collect();
     const hashed = items.find(it => "#" + it.target.id === location.hash);
     if (hashed) show(hashed.icon); else follow();
+    // the menu is a box that scrolls when it is taller than its room: it opens at the page you are on
+    const menu = document.querySelector(".navbar-docs");
+    const here = menu && menu.querySelector(".nav-current");
+    if (here && menu.scrollHeight > menu.clientHeight) {
+      const top = here.getBoundingClientRect().top - menu.getBoundingClientRect().top;
+      if (top > menu.clientHeight / 2) menu.scrollTop += top - menu.clientHeight / 3;
+    }
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     window.addEventListener("hashchange", () => {

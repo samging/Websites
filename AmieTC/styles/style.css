@@ -347,6 +347,7 @@ button:hover{
 /* Docs pages: the content clears the fixed navigation when the window is too narrow for both, centered otherwise */
 .navbar-docs ~ .center-content {
     margin-left: max(22em, calc((100% - 60em) / 2));
+    max-width: calc(100% - 23em);
 }
 
 .verified-search {
@@ -1237,4 +1238,39 @@ pre.library-code {
 }
 .square-corners * {
     border-radius: 0 !important;
+}
+
+/* Narrow windows and phones: the docs' side menu goes above the text, in a box that scrolls, and the text has the width */
+@media (max-width: 860px) {
+    .navbar-docs {
+        position: static;
+        float: none;
+        box-sizing: border-box;
+        max-width: none;
+        max-height: 16em;
+        margin: 1em !important;
+    }
+    .navbar-docs ~ .center-content, .navbar-docs ~ .cluster-dbg > .center-content {
+        margin-left: 1em;
+        margin-right: 1em;
+        max-width: calc(100% - 2em);
+    }
+    .navbar-docs ~ .cluster-dbg h1, .navbar-docs ~ .center-content h1 {
+        font-size: clamp(28px, 9vw, 48px);
+        overflow-wrap: anywhere;
+    }
+    /* Long names in code break, a wide table scrolls by itself, and a field stays in the page */
+    .center-content p code, .center-content li code, .center-content td code, .center-content h4 code, .center-content h4 {
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+    .center-content table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+    .center-content input {
+        box-sizing: border-box;
+        max-width: 100%;
+    }
 }
