@@ -1,0 +1,141 @@
+<meta charset="utf-8">
+<body>
+	<link rel="stylesheet" type="text/css" href="../styles/style.css">
+
+    <div>
+      <ul class="navigationbar">
+        <li><a href="../index.html#install"><button>Install</button></a></li>
+        <li class="nav-drop">
+          <button type="button" class="nav-drop-toggle site-active" aria-haspopup="true">Documentation <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-drop-menu">
+            <li><a href="../docs-pages/library.html" class="site-active">Library docs</a></li>
+            <li><a href="../docs-pages/gettingStarted.html">Interpreter docs</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#contribution"><button>Contribution</button></a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-docs">
+        <ul class="remove-li-agent space-start1">
+            <li class="nav-group"><details open><summary>Learn</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="library.html"><button class="butt-restyle">Overview</button></a></li>
+            <li class="start-content-zero space1"><a href="firstRun.html"><button class="butt-restyle">First run</button></a></li>
+            <li class="start-content-zero space1 nav-part"><a href="firstRun-the-first-prediction.html"><button class="butt-restyle">The first prediction</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryAmieModels.html"><button class="butt-restyle">AmieModels</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryModels.html"><button class="butt-restyle">Asking a model</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryRuns.html"><button class="butt-restyle">Runs and sessions</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryMergedGraphs.html"><button class="butt-restyle">Merged graphs</button></a></li>
+            <li class="start-content-zero space1"><a href="validModels.html"><button class="butt-restyle">Valid models</button></a></li>
+            <li class="start-content-zero space1"><a href="claudePrompt.html"><button class="butt-restyle">Build with Claude</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryTests.html"><button class="butt-restyle nav-current">Tests</button></a></li>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryTests-0" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
+                      <a href="#scores-redirect">
+                      <button onclick="moveArrow('libraryTests-0')" class="butt-restyle">
+                          Scores
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryTests-1" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
+                      <a href="#covered-redirect">
+                      <button onclick="moveArrow('libraryTests-1')" class="butt-restyle">
+                          What is covered
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                <div class="dbg-block">
+                  <li class="start-content-zero sub-section space-top dbg-center">
+                      <span> <img class="nav-icon" id="libraryTests-2" src="../resources/platform-icons/point-icon.svg" alt=""> </span>
+                      <a href="#next-redirect">
+                      <button onclick="moveArrow('libraryTests-2')" class="butt-restyle">
+                          What comes next
+                      </button>
+                      </a>
+                  </li>
+                </div>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Examples</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="exampleSpring.html"><button class="butt-restyle">Spring Boot service</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleKtor.html"><button class="butt-restyle">Ktor server</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleBatch.html"><button class="butt-restyle">Batch job</button></a></li>
+            <li class="start-content-zero space1"><a href="exampleTraining.html"><button class="butt-restyle">Training a model</button></a></li>
+                </ul>
+            </details></li>
+            <li class="nav-group"><details><summary>Library API</summary>
+                <ul class="remove-li-agent">
+            <li class="start-content-zero space1"><a href="libraryApiConsole.html"><button class="butt-restyle">Console and models</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiSessions.html"><button class="butt-restyle">Sessions and errors</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiGroups.html"><button class="butt-restyle">Groups and envs</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiPackages.html"><button class="butt-restyle">Packages</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiTraining.html"><button class="butt-restyle">Data and training</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiBuilds.html"><button class="butt-restyle">Builds and versions</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMetrics.html"><button class="butt-restyle">Metrics</button></a></li>
+            <li class="start-content-zero space1"><a href="libraryApiMore.html"><button class="butt-restyle">State, serving, templates, system</button></a></li>
+                </ul>
+            </details></li>
+        </ul>
+    </div>
+
+
+    <div class="cluster-dbg code-colors square-corners">
+
+    <div class="center-content inner-hero-padding" id="scores-redirect">
+    <h1>Tests</h1>
+    <p>The test suites of the runtime and the command line with JaCoCo, December 2026. The library is still being tested: these numbers grow as the tests do.</p>
+    <h3>Scores</h3>
+    <table class="coverage-table">
+      <thead><tr><th>Measure</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Tests</td><td>448: 443 passed, 5 skipped, 0 failed</td></tr>
+        <tr><td>Lines covered</td><td><strong>83.7%</strong> (15,598 of 18,636)</td></tr>
+        <tr><td>Instructions covered</td><td>75.4% (170,948 of 226,617)</td></tr>
+        <tr><td>Branches covered</td><td>59.7% (12,174 of 20,397)</td></tr>
+        <tr><td>Methods covered</td><td>76.8% (4,994 of 6,504)</td></tr>
+        <tr><td>Classes covered</td><td>89.6% (665 of 742)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="covered-redirect">
+    <h3>What is covered</h3>
+    <ul>
+      <li>Training, metrics and validation: over 90% of lines</li>
+      <li>Envs, package jars, sessions, serving, model conversion and merged graphs: 86% to 93%</li>
+      <li>Exported bundles and Hugging Face imports: 80% to 84%</li>
+      <li>Files, recursion and memory leaks: links and link loops, very deep requests, sessions and tokenizers left open</li>
+    </ul>
+    </div>
+
+    <div class="center-content inner-hero-padding" id="next-redirect">
+    <h3>What comes next</h3>
+    <p>Little covered so far, and what we are covering next:</p>
+    <ul>
+      <li>PyTorch and TensorFlow models run with DJL: 1%, they need the real engines</li>
+      <li>Text generation models exported to ExecuTorch with <code>initModOptim</code>: not covered by these tests, they need large downloads</li>
+      <li>The CoreML and .pte files of an exported bundle: not covered yet</li>
+      <li>AOTInductor models: tested against a stand-in library, not the real one</li>
+    </ul>
+    </div>
+
+    <div class="center-content docs-pager">
+      <a class="pager-prev" href="claudePrompt.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Build with Claude</span></a>
+      <a class="pager-next" href="exampleSpring.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Example: Spring Boot service</span></a>
+    </div>
+
+    </div>
+
+<script src="../scripts/docs-nav.js"></script>
+<script src="../scripts/highlight.js"></script>
+<script src="../scripts/build-switch.js"></script>
+<script src="../scripts/copy-code.js"></script>
+
+</body>
