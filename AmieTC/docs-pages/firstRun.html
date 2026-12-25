@@ -147,15 +147,16 @@ C:\Users\you\AmieCli\amie\build\install\amie\lib</code></pre>
     <p><code>amie lib</code> is the folder your project compiles against. Running <code>amie/install.sh</code> again (on Windows, the Gradle build) updates amie, and every program gets the new version the next time it starts.</p>
 
     <h3 id="converters">The converters, for initModOptim</h3>
-    <p><code>initModOptim</code> converts a model before it runs it on ExecuTorch, with Python programs that each have an environment of their own. Nothing is installed into the system's Python. They need <a href="https://docs.astral.sh/uv/">uv</a>, and the two that ONNX models go through take about 1.3 GB. From the root of the AmieCli checkout:</p>
+    <p><code>initModOptim</code> converts a model before it runs it on ExecuTorch, with Python programs that each have an environment of their own. Nothing is installed into the system's Python. They need <a href="https://docs.astral.sh/uv/">uv</a>, and take about 1.3 GB, 1.9 GB on a Mac, where CoreML's is installed too. From the root of the AmieCli checkout:</p>
 <div class="build-switch">
   <div class="build-tabs"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span></div>
-<pre><code class="lang-shell"># brings them up to date, makes the two environments and converts a small model
-amie/sharedLibrariesImport.sh --envs
+<pre><code class="lang-shell"># amie and the converters; amie/sharedLibrariesImport.sh --envs is the converters alone
+amie/install.sh --envs
 # only says whether they work
 ~/.local/share/amie/addOn/amieConvertor/setupEnvs.sh --check</code></pre>
 </div>
-    <!-- PENDING: installer -->
+    <p>Each converter's <code>installer.txt</code> names the script that installs it, and the scripts run side by side. The installer says which ones worked, shows the end of the log of any that didn't (all of it is in <code>installLogs</code>, beside the converters), and then converts a small model as a check.</p>
+    <p>Running a converted model also takes the ExecuTorch library <code>libpte_runtime</code>. When the check says it is missing, <code>runtime/build.sh</code> in the converters' folder builds it; until then <code>initModOptim</code> runs models on ONNX Runtime.</p>
     <div class="entry">
       <h4 class="entry-name"><code>AOTI4onnx</code></h4>
       <p>ONNX to a PyTorch program, <code>.pt2</code>. Needed for ONNX models</p>
@@ -166,11 +167,11 @@ amie/sharedLibrariesImport.sh --envs
     </div>
     <div class="entry">
       <h4 class="entry-name"><code>llm2pte</code></h4>
-      <p>A text generation model to ExecuTorch from its Hugging Face weights: <code>setupEnvs.sh llm2pte</code></p>
+      <p>A text generation model to ExecuTorch from its Hugging Face weights: <code>setupEnvs.sh llm2pte</code> installs it, <code>--envs</code> doesn't</p>
     </div>
     <div class="entry">
       <h4 class="entry-name"><code>pt2ToMlmodel</code></h4>
-      <p>A PyTorch program to CoreML, <code>.mlpackage</code>, for <code>convertMod</code>: <code>setupEnvs.sh pt2ToMlmodel</code></p>
+      <p>A PyTorch program to CoreML, <code>.mlpackage</code>, for <code>convertMod</code>. Installed on a Mac</p>
     </div>
     <p>A model that computes in 8-bit integers isn't converted: ONNX Runtime runs it many times faster (<a href="gettingStarted-serve-a-model.html#eight-bit">why</a>).</p>
     </div>

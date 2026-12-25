@@ -191,8 +191,7 @@ BUILD SUCCESSFUL</code></pre>
   </div>
 </div>
         <p><code>--prefix /usr/local</code> installs it for every user (build as yourself first, then <code>sudo</code> it with <code>--no-build</code>); <code>--uninstall</code> takes it out again. A JDK 25 is needed, to run as well as to build, and <code>amie</code> finds one on its own: <code>AMIE_JAVA_HOME</code>, <code>JAVA_HOME</code> when it is one, the Mac's <code>java_home</code>, Homebrew's <code>openjdk@25</code>, sdkman's, <code>/usr/lib/jvm</code>, or one Gradle downloaded.</p>
-        <!-- PENDING: installer -->
-        <p>The script also fetches the converters <code>initModOptim</code> uses. Their Python environments, about 1.3 GB, are made when you ask for them: <a href="firstRun.html#converters">The converters</a>.</p>
+        <p>The script also fetches the converters <code>initModOptim</code> uses. <code>--envs</code> installs them too, about 1.3 GB (1.9 GB on a Mac): <a href="firstRun.html#converters">The converters</a>.</p>
         <p>From the checkout, the launcher at the root of the repository runs it without installing (on a Mac and Linux; on Windows, <code>amie.bat</code> of the build), building it the first time and again whenever the sources changed:</p>
         <div class="build-switch">
   <div class="build-tabs" role="tablist"><span class="box-tab"><img src="../resources/platform-icons/terminal.svg" alt="">Shell</span><span class="tab-gap"></span><button type="button" role="tab" data-os="mac"><img src="../resources/platform-icons/apple.svg" alt="">macOS</button><button type="button" role="tab" data-os="linux"><img src="../resources/platform-icons/linux.svg" alt="">Linux</button><button type="button" role="tab" data-os="windows"><img src="../resources/platform-icons/windows.svg" alt="">Windows</button></div>

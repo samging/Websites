@@ -129,9 +129,12 @@
     </div>
     <div class="entry">
       <h4 class="entry-name"><code>adapter</code></h4>
-      <p><code>serve &lt;name&gt; [model] [--port] [--optim] [--path] [--field review=text] [--host --key]</code>, <code>use &lt;name&gt; &lt;model&gt; [--optim] [--keep]</code>, <code>list</code>, <code>remove &lt;name&gt;</code>: <a href="servingModels.html#adapters">one local URL</a> for whichever model answers now</p>
+      <p><code>serve &lt;name&gt; [model] [--port] [--optim] [--path] [--field review=text] [--host --key]</code>, <code>use &lt;name&gt; [model] [--optim] [--keep]</code>, <code>list</code>, <code>remove &lt;name&gt;</code>: <a href="servingModels.html#adapters">one local URL</a> for whichever model answers now</p>
     </div>
-    <!-- PENDING: served -->
+    <div class="entry">
+      <h4 class="entry-name"><code>served</code></h4>
+      <p><code>list</code> (also plain <code>amie served</code>), <code>graph &lt;name&gt; [--port] [--no-open]</code>, <code>stop &lt;name&gt; | all</code>: <a href="servingModels.html#served">everything that answers now</a>, models, adapters and graphs, in every amie process</p>
+    </div>
     <div class="entry">
       <h4 class="entry-name"><code>onnx</code></h4>
       <p><code>view &lt;model | file.onnx&gt; [--port] [--no-open]</code>, <code>merge &lt;a&gt; &lt;b&gt; [more] -o merged.onnx [--map out=in] [--parallel] [--share-inputs] [--force] [--view]</code>: <a href="gettingStarted-serve-a-model.html#onnx-graphs">graphs shown and merged</a></p>

@@ -42,7 +42,7 @@
 		<h3 id="read-first">Read the script before you run it</h3>
 		<div class="along-container-start">
 			<p>The command above runs a script straight from GitHub. It fetches amie's source, builds it and installs it under <code>~/.local</code>, on macOS and Linux.</p>
-			<!-- PENDING: installer -->
+			<p>To install the converters that <code>initModOptim</code> uses as well (about 1.3 GB, 1.9 GB on a Mac; needs <a href="https://docs.astral.sh/uv/">uv</a>), end the command with <code>| bash -s -- --envs</code>. See <a href="docs-pages/firstRun.html#converters">The converters</a>.</p>
 			<p>To look at it first, download it, read it, then run the copy you read:</p>
 <pre class="library-code"><code class="lang-shell">curl -sSf -o install.sh https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/amie/install.sh
 less install.sh
