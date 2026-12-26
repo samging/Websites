@@ -1,0 +1,13 @@
+/* Valid models: the search, the tags and the lists */
+.search { width: 100%; margin-top: 16px; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); color: var(--text); font: 15px var(--sans); }
+.search::placeholder { color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.tags-title { flex-basis: 100%; color: var(--muted); font-size: 13px; }
+.tag { padding: 4px 11px; background: var(--panel); border: 1px solid var(--line); font-size: 13px; }
+.tag span { color: var(--muted); }
+.tag:hover:enabled { border-color: var(--link); }
+.tag[aria-pressed="true"], .tag[aria-pressed="true"] span { background: var(--link); border-color: var(--link); color: var(--page); }
+.tag:disabled { opacity: 0.4; cursor: default; }
+.models { columns: 2 300px; column-gap: 32px; list-style: none; padding: 0 !important; margin-top: 8px; font-size: 14px; }
+.models li { break-inside: avoid; margin: 0; padding: 4px 0; overflow-wrap: anywhere; line-height: 1.4; }
+.models span { display: block; color: var(--muted); font-size: 12px; }

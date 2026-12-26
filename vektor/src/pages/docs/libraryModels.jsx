@@ -1,0 +1,335 @@
+import { Code, CodeBox, Entry, Field, Label, Section, Signature, When } from "../../components/index.js";
+
+export const title = "Asking a model";
+export const description = "An InteractionModel is asked the way a script asks it.";
+
+/** The sections the side menu lists under the page */
+export const sections = [
+  ["ask-redirect", "Asking a model"],
+  ["chat-redirect", "Text generation"],
+  ["tensors-redirect", "Tensors"],
+  ["background-redirect", "In the background"],
+  ["types-asking-a-model", "Types"],
+];
+
+export default function LibraryModels() {
+  return (
+    <>
+      <Section id="libraryModels-top">
+        <h1 id="page-asking-a-model">Asking a model</h1>
+      </Section>
+
+      <Section id="ask-redirect">
+        <h2 id="asking-a-model">Asking a model</h2>
+        <p>An <code>InteractionModel</code> is asked the way a script asks it. These calls are on every model:</p>
+        <Entry name="predict(text)">
+          <p>The best label</p>
+          <p><Label>From the classifier above:</Label> <code>POSITIVE</code></p>
+        </Entry>
+        <Entry name="scores(text)">
+          <p>Each label with its score, a <code>Map{'<'}String, Float{'>'}</code></p>
+          <p><Label>From the classifier above:</Label> <code>{'{'}NEGATIVE=0.9996912, POSITIVE=3.088138E-4{'}'}</code></p>
+        </Entry>
+        <Entry name="predictions(text)">
+          <p>The labels as <code>Prediction</code>s (<code>getLabel()</code>, <code>getScore()</code>), best first</p>
+          <p><Label>From the classifier above:</Label> <code>[POSITIVE:0.99988216, NEGATIVE:1.17812764E-4]</code></p>
+        </Entry>
+        <Entry name="answer(text)">
+          <p>The first raw answer, or <code>null</code></p>
+          <p><Label>From the classifier above:</Label> <code>POSITIVE:0.99988216</code></p>
+        </Entry>
+        <Entry name="run(text)">
+          <p>Every raw answer, a <code>List{'<'}String{'>'}</code></p>
+        </Entry>
+        <Entry name={<>inference("cat.jpg")</>}>
+          <p>A model with one image input takes the path of a photo (jpg, png, gif or bmp) and answers <code>label:probability</code> lines, the most likely first. A model that is no classifier describes its outputs, and <code>run</code> with tensors gives the numbers. <a href="validModels.html#image-models">100 image models</a> are tested</p>
+        </Entry>
+        <Entry name={<><code>getAbilities()</code>, <code>can(what)</code></>}>
+          <p>What it does: <code>run</code>, plus <code>chat</code> and <code>generate</code> for a text-generation model</p>
+          <p><Label>From the classifier above:</Label> <code>can("generate")</code> is <code>false</code></p>
+        </Entry>
+        <Entry name={<><code>getInputs()</code>, <code>getOutputs()</code></>}>
+          <p>Its tensors as <code>TensorSpec</code>s: name, type, shape, -1 for a size it leaves open</p>
+          <p><Label>From the classifier above:</Label> <code>[input_ids int64 [-1, -1], attention_mask int64 [-1, -1]]</code></p>
+        </Entry>
+        <Entry name="close()">
+          <p>Frees its native session; <code>try</code>-with-resources calls it</p>
+        </Entry>
+        <p>An encoder and decoder pair (Whisper, T5, Marian, NLLB) also has <code>getEncoder()</code>, <code>getDecoder()</code>, <code>encode(text)</code> or <code>encode(file)</code>, <code>startTokens</code> and <code>decoderFeeds</code>, to write a decoding loop of your own. A model with a tokenizer has <code>tokens(text)</code> and <code>text(ids)</code>. The scripting pages describe these: <a href="furtherApi.html">Further API</a>.</p>
+      </Section>
+
+      <Section id="chat-redirect">
+        <h2 id="text-generation">Text generation</h2>
+        <p>A text-generation model has <code>getAbilities()</code> of <code>[run, chat, generate]</code>. That covers an ONNX Runtime GenAI build, a decoder-only ONNX export such as onnx-community's Qwen, Gemma 3, SmolLM2, Llama 3.2 and Phi-3.5, and an LLM on ExecuTorch through <code>openOptim</code>. <code>run</code> takes either a plain text or a chat as JSON:</p>
+        <CodeBox by={["lang"]}>
+          <When lang="kotlin">
+            <Code lang="kotlin">{`val smol = AmieModels.importFromHub("onnx-community/SmolLM2-135M-Instruct-ONNX-MHA", "smol")
+AmieModels.open(smol).use { m ->
+    println(m.run("""{"messages":[{"role":"user","content":"Name three colors."}],"temperature":0,"max_tokens":20}"""))
+}`}</Code>
+          </When>
+          <When lang="java">
+            <Code lang="java">{`String smol = AmieModels.importFromHub("onnx-community/SmolLM2-135M-Instruct-ONNX-MHA", "smol");
+try (InteractionModel m = AmieModels.open(smol)) {
+    System.out.println(m.run("{\\"messages\\":[{\\"role\\":\\"user\\",\\"content\\":\\"Name three colors.\\"}],"
+            + "\\"temperature\\":0,\\"max_tokens\\":20}"));
+}`}</Code>
+          </When>
+        </CodeBox>
+        <CodeBox label="Output">
+          <Code>{`[The three colors are:
+
+- Red (blue)
+- Green (yellow)
+-]`}</Code>
+        </CodeBox>
+        <Entry name="messages">
+          <p>The turns, each a <code>role</code> (<code>system</code>, <code>user</code>, <code>assistant</code>) and its <code>content</code>, put into the model's own chat template</p>
+        </Entry>
+        <Entry name="temperature">
+          <p>0 picks the likeliest token each time, so the same question gets the same answer. Higher values vary more.</p>
+          <p><Label>Default:</Label> 0.7</p>
+        </Entry>
+        <Entry name="max_tokens">
+          <p>The most tokens it writes; it also stops at the model's end-of-turn token</p>
+          <p><Label>Default:</Label> 256</p>
+        </Entry>
+        <p>A plain text is one user message at the defaults, so its answers vary from run to run. Asked "Name three colors.", the same 135M model once said "Five colors.". Use the JSON form with <code>"temperature":0</code> when the answer has to be repeatable. The answer above stops mid-list because it reached <code>max_tokens</code>.</p>
+      </Section>
+
+      <Section id="tensors-redirect">
+        <h2 id="tensors">Tensors</h2>
+        <p><code>run(Map{'<'}String, Object{'>'} feeds)</code> runs a model on tensors you give it, one per input it declares. Each value is a <code>long[]</code>, <code>float[]</code>, <code>int[]</code> or a <code>Tensor</code>. A plain array takes the declared shape, with the last open size filling up and the others 1. It returns the outputs by name:</p>
+        <CodeBox by={["lang"]}>
+          <When lang="kotlin">
+            <Code lang="kotlin">{`val out = m.run(mapOf(
+    "input_ids" to longArrayOf(101, 1045, 2293, 2023, 3075, 102),
+    "attention_mask" to longArrayOf(1, 1, 1, 1, 1, 1)))
+val logits = out.getValue("logits")
+println(logits)                  // logits float32 [1, 2]: -4.3560143, 4.690282
+val values = logits.floats()`}</Code>
+          </When>
+          <When lang="java">
+            <Code lang="java">{`import org.example.project.components.terminal.integrations.amiePilot.Tensor;
+import java.util.Map;
+
+Map<String, Tensor> out = m.run(Map.of(
+        "input_ids", new long[]{101, 1045, 2293, 2023, 3075, 102},
+        "attention_mask", new long[]{1, 1, 1, 1, 1, 1}));
+Tensor logits = out.get("logits");
+System.out.println(logits);                  // logits float32 [1, 2]: -4.3560143, 4.690282
+float[] values = logits.floats();`}</Code>
+          </When>
+        </CodeBox>
+        <p>A missing input or one the model doesn't have is refused, with the inputs it takes in the message. For a shape of your own, build a <code>Tensor</code>. Its factories are on the Kotlin companion, so from Java they are <code>Tensor.Companion.of(...)</code>:</p>
+        <CodeBox by={["lang"]}>
+          <When lang="kotlin">
+            <Code lang="kotlin">{`import org.example.project.components.terminal.integrations.amiePilot.Tensor
+
+val ids = Tensor.of(longArrayOf(101, 102))          // shape [1, 2]
+val image = Tensor.of(pixels, 1, 3, 224, 224)       // a FloatArray in the shape you give`}</Code>
+          </When>
+          <When lang="java">
+            <Code lang="java">{`Tensor ids = Tensor.Companion.of(new long[]{101, 102});          // shape [1, 2]
+Tensor image = Tensor.Companion.of(pixels, 1, 3, 224, 224);      // a float[] in the shape you give`}</Code>
+          </When>
+        </CodeBox>
+        <p><code>Tensor</code> has <code>getName()</code>, <code>getShape()</code>, <code>getType()</code> (<code>float32</code>, <code>int64</code>, <code>int32</code>, <code>float64</code>), <code>floats()</code> and <code>longs()</code>. A float16 or bfloat16 output comes back as float32.</p>
+      </Section>
+
+      <Section id="background-redirect">
+        <h2 id="in-the-background">In the background</h2>
+        <p><code>inBackground(text)</code> queues a question and returns a <code>ModelJob</code> at once:</p>
+        <CodeBox by={["lang"]}>
+          <When lang="kotlin">
+            <Code lang="kotlin">{`val job = m.inBackground("what a waste of time")
+// ... other work ...
+val answers = job.await()          // [NEGATIVE:0.9998086, POSITIVE:1.9138677E-4]`}</Code>
+          </When>
+          <When lang="java">
+            <Code lang="java">{`import org.example.project.components.terminal.window.controller.modules.ModelJob;
+
+ModelJob job = m.inBackground("what a waste of time");
+// ... other work ...
+List<String> answers = job.await();          // [NEGATIVE:0.9998086, POSITIVE:1.9138677E-4]`}</Code>
+          </When>
+        </CodeBox>
+        <Entry name="await()">
+          <p>Waits for the end and returns the raw answers; throws if the job failed or was cancelled</p>
+        </Entry>
+        <Entry name="await(long timeoutMillis)">
+          <p>The same, or <code>null</code> if it hasn't ended in time</p>
+        </Entry>
+        <Entry name="getDone()">
+          <p>Whether it has ended, however it ended</p>
+        </Entry>
+        <Entry name="cancel()">
+          <p>Takes it out of the queue, or stops it where it is; it never waits</p>
+        </Entry>
+        <p>Close the model only after its jobs have ended: closing it ends the jobs still on it.</p>
+      </Section>
+
+      <Section id="types-asking-a-model">
+        <h2 id="types">Types</h2>
+        <p className="group-intro">What the calls above return and take, member by member.</p>
+        <h3 id="type-modelanswers">ModelAnswers <span className="type-kind">interface</span></h3>
+        <p>The asking half of a model: everything you can ask it, nothing that closes or changes it. Every <code>InteractionModel</code> has these calls, and a <code>SessionMod</code> has only these.</p>
+        <Field><code>val abilities: Set{'<'}String{'>'}</code> What it can be asked to do, in the words <code>can</code> takes; anything can at least run</Field>
+        <Entry name="inference">
+          <Signature>fun inference(text: String): List{'<'}String{'>'}</Signature>
+          <p>Asks the model with the text and returns its raw answer lines: label:score lines for a classifier, the generated text for a text model.</p>
+        </Entry>
+        <Entry name="getStatus">
+          <Signature>fun getStatus(): Any</Signature>
+          <p>What the model says about itself: its manifest or its sessions' metadata, for printing.</p>
+        </Entry>
+        <Entry name="can">
+          <Signature>fun can(what: String): Boolean</Signature>
+          <p>Whether it can do <code>what</code>, to look before calling: chat and generate for a text model, classify and fineTune for a built model, tag for the NER model, hear and speak for the speech models, run for all. Any case will do</p>
+        </Entry>
+        <Entry name="run">
+          <Signature>fun run(text: String): List{'<'}String{'>'}</Signature>
+          <p>Calls it with <code>text</code> and returns every raw answer as it came: what a package's run(text) returned, a model's lines</p>
+        </Entry>
+        <Entry name="answer">
+          <Signature>fun answer(text: String): String?</Signature>
+          <p>The first raw answer to <code>text</code> as it came, scores and all; null when there was none</p>
+        </Entry>
+        <Entry name="inference">
+          <Signature>fun inference(text: String, ask: Ask): List{'<'}String{'>'}</Signature>
+          <p><code>inference</code> asked for a reason; a model that logs its answers logs only what was asked for</p>
+        </Entry>
+        <Entry name="predictions">
+          <Signature>fun predictions(text: String): List{'<'}Prediction{'>'}</Signature>
+          <p>The answers of <code>inference</code> parsed: a classifier's <code>label:score</code> lines become label and score, best first</p>
+        </Entry>
+        <Entry name="predict">
+          <Signature>fun predict(text: String): String</Signature>
+          <p>The predicted label: the best answer of <code>inference</code> without its score (the argmax of a classifier)</p>
+        </Entry>
+        <Entry name="scores">
+          <Signature>fun scores(text: String): Map{'<'}String, Float{'>'}</Signature>
+          <p>Every label with its score, best first; answers that carry no score are left out</p>
+        </Entry>
+        <Entry name="inBackground">
+          <Signature>fun inBackground(text: String): ModelJob</Signature>
+          <p>Asks for <code>run</code> of <code>text</code> on a thread of its own and returns at once: <code>job.await()</code> is its answers. See <code>ModelJob</code></p>
+        </Entry>
+        <h3 id="type-interactionmodel">InteractionModel <span className="type-kind">interface</span></h3>
+        <p>An open model. <code>AmieModels.open(name)</code> gives you one, and so does <code>initMod(name)</code> inside a run. Ask it with <code>predict</code> (one label), <code>scores</code> (every label and its score) or <code>run</code> (the raw answer), and close it when you are done; a <code>try</code>-with-resources or a Kotlin <code>use {'{'} {'}'}</code> does that for you. A model opened from a file also takes tensors: <code>inputs</code> and <code>outputs</code> say which, <code>run(values)</code> runs it on numbers.</p>
+        <Field><code>val inputs: List{'<'}TensorSpec{'>'}</code> The tensors it takes: name, shape and type. Empty for a model that takes text only</Field>
+        <Field><code>val outputs: List{'<'}TensorSpec{'>'}</code> The tensors it gives; a TorchScript model knows them after its first run</Field>
+        <Field><code>val encoder: InteractionModel</code> The encoder of an encoder and decoder pair, a model that takes tensors; every other model refuses</Field>
+        <Field><code>val decoder: InteractionModel</code> The decoder of the pair: the encoder's hidden states and the ids so far in, the next token's logits out</Field>
+        <Field><code>val decoderWithPast: InteractionModel?</code> The pair's decoder that takes the past attention state back, when its export has one</Field>
+        <Field><code>val startToken: Long?</code> The id a pair's decoder starts from (decoder_start_token_id of its config); null on every other model, or when the config lacks it</Field>
+        <Field><code>val endToken: Long?</code> The id that ends a pair's decoding (eos_token_id of its config); null on every other model, or when the config lacks it</Field>
+        <Field><code>val preprocessor: JsonObject?</code> A pair's <code>preprocessor_config.json</code>, which says how audio or an image becomes the encoder's input; null for a text pair or any other model</Field>
+        <Entry name="close">
+          <Signature>fun close()</Signature>
+          <p>Closes the model and frees what it holds; a model opened in a try-with-resources or a use block is closed for you.</p>
+        </Entry>
+        <Entry name="run">
+          <Signature>fun run(values: FloatArray): Map{'<'}String, Tensor{'>'}</Signature>
+          <p>Runs it on these floats, as its one input in the shape it declares; every output by name</p>
+        </Entry>
+        <Entry name="run">
+          <Signature>fun run(values: LongArray): Map{'<'}String, Tensor{'>'}</Signature>
+          <p>The same with longs, such as token ids</p>
+        </Entry>
+        <Entry name="run">
+          <Signature>fun run(feeds: Map{'<'}String, Any{'>'}): Map{'<'}String, Tensor{'>'}</Signature>
+          <p>Runs it on one value per input name: a FloatArray, LongArray, IntArray or DoubleArray in the shape the input declares, or a <code>Tensor</code> with a shape of its own. Every output by name</p>
+        </Entry>
+        <Entry name="startTokens">
+          <Signature>fun startTokens(encoded: Encoded? = null, vararg tokens: String): LongArray</Signature>
+          <p>The ids the decoder starts from: <code>startToken</code> and the forced ids after it, as the config files have them. Each of <code>tokens</code> names one to put in their place, by the names the config knows: a language (<code>"de"</code>, Whisper's <code>lang_to_id</code>), a task (<code>"translate"</code>, <code>"transcribe"</code>, its <code>task_to_id</code>), <code>"timestamps"</code> or <code>"notimestamps"</code>. A language left open and not named is detected from <code>encoded</code> with one decoder step, else English. Empty without a config; refused with the names known when one is not.</p>
+        </Entry>
+        <Entry name="encode">
+          <Signature>fun encode(text: String): Encoded</Signature>
+          <p>The encoder run on <code>text</code> through the tokenizer, or, when <code>preprocessor</code> takes audio or an image, on the file <code>text</code> names</p>
+        </Entry>
+        <Entry name="encode">
+          <Signature>fun encode(file: File): Encoded</Signature>
+          <p>The encoder run on an audio file (wav, aiff) as log-mel features, or on an image file as pixels, as <code>preprocessor</code> says</p>
+        </Entry>
+        <Entry name="decoderFeeds">
+          <Signature>fun decoderFeeds(encoded: Encoded, ids: LongArray): Map{'<'}String, Any{'>'}</Signature>
+          <p>The decoder's inputs for one step: <code>ids</code> so far, the hidden states of <code>encoded</code>, and its mask when the decoder names one</p>
+        </Entry>
+        <Entry name="tokens">
+          <Signature>fun tokens(text: String): Tokens</Signature>
+          <p>The ids of <code>text</code> and their attention mask, from the tokenizer beside the model; refused without one</p>
+        </Entry>
+        <Entry name="text">
+          <Signature>fun text(ids: LongArray): String</Signature>
+          <p>The words of <code>ids</code>, from the same tokenizer</p>
+        </Entry>
+        <h3 id="type-prediction">Prediction <span className="type-kind">data class</span></h3>
+        <p>One answer of a model: a label and its score, from <code>model.predictions(text)</code>. An answer without a score, such as a package's text, is kept whole with a null score.</p>
+        <Field><code>val label: String</code> The label, or the whole answer when it has no score.</Field>
+        <Field><code>val score: Float?</code> Its score, 0 to 1; null for an answer without one.</Field>
+        <h3 id="type-ask">Ask <span className="type-kind">enum</span></h3>
+        <p>What a model call asks for, so the model logs its answer in that shape: one label (<code>predict</code>) or every label and score (<code>scores</code>, <code>inference</code>).</p>
+        <p>Its values: <code>INFERENCE</code>, <code>PREDICT</code>, <code>SCORES</code>.</p>
+        <Entry name="INFERENCE">
+          <p>Every answer, as inference(text).</p>
+        </Entry>
+        <Entry name="PREDICT">
+          <p>The one label, as predict(text).</p>
+        </Entry>
+        <Entry name="SCORES">
+          <p>Every label and its score, as scores(text).</p>
+        </Entry>
+        <h3 id="type-tensorspec">TensorSpec <span className="type-kind">data class</span></h3>
+        <p>The description of one input or output of a model: its name, shape and element type. Read <code>model.inputs</code> to know what to feed <code>model.run(...)</code>.</p>
+        <Field><code>val name: String</code> The tensor's name in the model, the key its feeds and outputs go by.</Field>
+        <Field><code>val shape: List{'<'}Long{'>'}?</code> Its shape, -1 for a dimension the model leaves open (the batch, the sequence); null when the model doesn't say.</Field>
+        <Field><code>val type: String?</code> Its element type as the model declares it, such as FLOAT or INT64; null when the model doesn't say.</Field>
+        <h3 id="type-tensor">Tensor <span className="type-kind">class</span></h3>
+        <p>Numbers with a name and a shape: what <code>model.run(values)</code> gives back, one per output. <code>data</code> holds the values flat; <code>shape</code> says how to read them.</p>
+        <Field><code>val name: String</code> The output's name.</Field>
+        <Field><code>val shape: List{'<'}Long{'>'}</code> Its shape, outermost dimension first.</Field>
+        <Field><code>val type: String</code> Its element type: float, long, int or double.</Field>
+        <Field><code>val data: Any</code> The values, flat, in row-major order: a FloatArray, LongArray, IntArray or DoubleArray.</Field>
+        <Field><code>val size: Int</code> How many values it has</Field>
+        <Entry name="floats">
+          <Signature>fun floats(): FloatArray</Signature>
+          <p>Its values as floats, whatever their type; a text tensor has none</p>
+        </Entry>
+        <Entry name="longs">
+          <Signature>fun longs(): LongArray</Signature>
+          <p>Its values as longs, a float cut to its whole part</p>
+        </Entry>
+        <h3 id="type-encoded">Encoded <span className="type-kind">class</span></h3>
+        <p>What the encoder of an encoder and decoder pair (Whisper, T5, a vision model) made of its input, as <code>model.encode(text or file)</code> gives it. You hand it to the decoder step by step with <code>decoderFeeds</code>.</p>
+        <Field><code>val outputs: Map{'<'}String, Tensor{'>'}</code> Every output of the encoder, by name.</Field>
+        <Field><code>val mask: LongArray?</code> The attention mask of what went in; null for audio or an image.</Field>
+        <Field><code>val hidden: Tensor</code> The states a decoder takes: last_hidden_state, else the encoder's first output.</Field>
+        <h3 id="type-tokens">Tokens <span className="type-kind">class</span></h3>
+        <p>A text as token ids, as <code>model.tokens(text)</code> gives it from the tokenizer next to the model, ready to feed a tensor run; <code>model.text(ids)</code> turns ids back into words.</p>
+        <Field><code>val ids: LongArray</code> The token ids.</Field>
+        <Field><code>val mask: LongArray</code> The attention mask, 1 for every id, the same length as ids.</Field>
+        <Field><code>val size: Int</code> How many tokens.</Field>
+        <h3 id="type-modeljob">ModelJob <span className="type-kind">class</span></h3>
+        <p>One question asked in the background, what <code>model.inBackground(text)</code> gives you: your code goes on while the model answers. <code>await()</code> gives the answers when they are there.</p>
+        <Field><code>val id: Int</code> The job's number.</Field>
+        <Field><code>val name: String</code> The model it asks</Field>
+        <Field><code>val askedAt: Instant</code> When it was asked.</Field>
+        <Field><code>val done: Boolean</code> Whether it has ended, however it did</Field>
+        <Entry name="await">
+          <Signature>fun await(): List{'<'}String{'>'}</Signature>
+          <p>Waits for the end; every raw answer as it came. Throws when it failed or was cancelled, saying so</p>
+        </Entry>
+        <Entry name="await">
+          <Signature>fun await(timeoutMillis: Long): List{'<'}String{'>'}?</Signature>
+          <p>The same, waiting <code>timeoutMillis</code> at most; null when it hasn't ended by then</p>
+        </Entry>
+        <Entry name="cancel">
+          <Signature>fun cancel()</Signature>
+          <p>Takes it out of the queue, or stops it where it is. Never waits, and a job that ended stays as it ended</p>
+        </Entry>
+      </Section>
+    </>
+  );
+}
