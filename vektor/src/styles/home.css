@@ -1,0 +1,23 @@
+/* The home page: the hero's curves are drawn by the browser, each layer one curve, the first on top */
+.hero { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: min(70vh, 620px); padding: 64px 16px; text-align: center; background-color: #15405f;
+  background-image:
+    radial-gradient(ellipse 34% 95% at 14% -12%, #0a1f86 0%, #1336c0 72%, #1fa0b0 93%, #1a6f8a 99.5%, transparent 100%),
+    radial-gradient(ellipse 52% 125% at 50% -25%, #07166e 0%, #0f2fb8 60%, #2a63e6 84%, #6fe3e6 97.5%, transparent 100%),
+    radial-gradient(ellipse 48% 150% at 100% 40%, #a9dcf7 0%, #6fb6f0 30%, #2c6fe4 70%, #1a47d0 98%, transparent 100%),
+    linear-gradient(115deg, #15405f 0%, #164a73 45%, #1c58c8 100%); }
+.hero h1 { font-size: clamp(34px, 7vw, 72px); letter-spacing: -0.015em; line-height: 1.08; }
+.hero p { max-width: 36em; margin: 16px 0 0; font-size: 18px; }
+.install { display: flex; align-items: center; gap: 16px; max-width: 100%; margin-top: 32px; padding: 10px 10px 10px 18px; background: rgb(1 4 9 / 0.78); }
+.install code { overflow-x: auto; white-space: nowrap; font-size: 13px; }
+.install .copy { position: static; flex: none; padding: 4px 12px; opacity: 1; color: var(--text); }
+
+.block { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; max-width: 1120px; margin: 0 auto; padding: 56px 32px; border-bottom: 1px solid var(--line); }
+.block:last-child { border-bottom: 0; }
+.block h2 { font-size: 22px; }
+.block h3 { margin-top: 32px; font-size: 16px; }
+.block > div > :first-child { margin-top: 0; }
+.block .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px 24px; padding: 0; list-style: none; }
+.facts li { display: flex; align-items: center; gap: 10px; margin: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 900px) { .block { display: block; padding: 40px 16px; } .block > div { margin-top: 16px; } }

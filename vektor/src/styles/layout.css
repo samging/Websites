@@ -1,0 +1,42 @@
+/* The top bar, the docs' side menu beside the text, and the pages before and after */
+.topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: stretch; gap: 24px; height: var(--bar-height); padding: 0 32px; background: var(--bar); border-bottom: 1px solid var(--line); }
+.topbar-brand { align-self: center; color: var(--text); font-weight: 700; font-size: 18px; text-decoration: none; }
+.topbar nav { display: flex; margin-left: auto; }
+.topbar nav > a, .topbar-drop > button { display: flex; align-items: center; gap: 6px; height: 100%; padding: 0 14px; color: var(--muted); font-size: 14px; font-weight: 700; text-decoration: none; }
+.topbar nav > a:hover, .topbar-drop:hover > button, .topbar-drop:focus-within > button, .topbar-drop > button.current { color: #fff; }
+.topbar-drop { position: relative; }
+.topbar-menu { display: none; position: absolute; top: 100%; right: 0; min-width: 12em; padding: 4px 0; background: var(--panel); border: 1px solid var(--line); }
+.topbar-drop:hover .topbar-menu, .topbar-drop:focus-within .topbar-menu { display: block; }
+.topbar-menu a { display: block; padding: 8px 16px; color: var(--text); font-size: 14px; font-weight: 700; text-decoration: none; }
+.topbar-menu a:hover, .topbar-menu a.current { background: var(--raised); color: #fff; }
+
+.docs { display: grid; grid-template-columns: 264px minmax(0, 820px); gap: 56px; max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+.docs main { padding: 32px 0 64px; }
+
+.sidenav { position: sticky; top: var(--bar-height); align-self: start; max-height: calc(100vh - var(--bar-height)); overflow-y: auto; padding: 32px 0; font-size: 14px; line-height: 1.4; }
+.sidenav details + details { margin-top: 16px; }
+.sidenav summary { padding: 4px 0; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; }
+.sidenav summary:hover { color: var(--text); }
+.sidenav ul { margin: 0; padding: 0; list-style: none; }
+.sidenav a { display: block; padding: 5px 12px; border-left: 2px solid var(--line); color: var(--text); text-decoration: none; }
+.sidenav a:hover { color: #fff; background: var(--panel); }
+.sidenav .part > a { padding-left: 28px; color: var(--muted); }
+.sidenav a[aria-current] { border-left-color: var(--link); background: var(--panel); color: #fff; font-weight: 700; }
+.sidenav-sections a { padding-left: 28px; color: var(--muted); font-size: 13px; }
+.sidenav .part .sidenav-sections a { padding-left: 44px; }
+.sidenav-sections a.reading { border-left-color: var(--accent); color: var(--accent); }
+
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; }
+.pager a { max-width: 48%; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); color: var(--text); font-weight: 700; text-decoration: none; }
+.pager a:hover { background: var(--raised); color: #fff; }
+.pager a[rel="next"] { margin-left: auto; text-align: right; }
+.pager span { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+
+/* A narrow window: the side menu goes above the text, in a box that scrolls */
+@media (max-width: 900px) {
+  .topbar { padding: 0 16px; gap: 8px; }
+  .topbar nav > a, .topbar-drop > button { padding: 0 8px; font-size: 13px; }
+  .docs { display: block; padding: 0 16px; }
+  .docs main { padding-top: 24px; }
+  .sidenav { position: static; max-height: 260px; margin-top: 16px; padding: 12px; background: var(--panel); border: 1px solid var(--line); }
+}
