@@ -81,7 +81,7 @@ export default function ValidModels() {
     <>
       <Section id="valid-top">
         <h1>Valid models</h1>
-        <p>Every model here was imported with <code>amie hf import</code>, opened with its check and asked one thing of its kind.</p>
+        <p>Every model here was imported with <code>vektor hf import</code>, opened with its check and asked one thing of its kind.</p>
         <input className="search" type="search" aria-label="Search the models" autoComplete="off" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by repo, owner or task: whisper, Xenova, feature-extraction" />
         <Tags title="Feature" names={features} picked={feature} pick={(tag) => setFeature(toggled(feature, tag))} count={(tag) => models(rows.filter((r) => r.feature === tag && inWords(r) && inRuntime(r)))} />
         <Tags title="Runs on" names={RUNTIMES} picked={runtime} pick={(tag) => setRuntime(toggled(runtime, tag))} count={(tag) => models(rows.filter((r) => runtimes.get(r.name).has(tag) && inWords(r) && inFeature(r)))}>

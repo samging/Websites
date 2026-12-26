@@ -143,8 +143,8 @@ export default function LibraryMergedGraphs() {
         <p>In the folder with the downloaded files:</p>
         <CodeBox label="Shell">
           <Code lang="shell">{`mkdir out
-amie onnx merge left.onnx right.onnx -o out/dummy-chain.onnx
-amie onnx merge left.onnx right.onnx -o out/dummy-parallel.onnx --parallel`}</Code>
+vektor onnx merge left.onnx right.onnx -o out/dummy-chain.onnx
+vektor onnx merge left.onnx right.onnx -o out/dummy-parallel.onnx --parallel`}</Code>
         </CodeBox>
         <p>Vektor first runs each model on ExecuTorch, then the merged one, and writes nothing if one fails. The chain ends with:</p>
         <CodeBox label="Output">
@@ -161,8 +161,8 @@ amie onnx merge left.onnx right.onnx -o out/dummy-parallel.onnx --parallel`}</Co
       <Section id="view-redirect">
         <h2 id="look-inside">Look inside</h2>
         <CodeBox label="Shell">
-          <Code lang="shell">{`amie onnx view left.onnx            # a file
-amie group graph dummy-chain        # a merged graph, by its name`}</Code>
+          <Code lang="shell">{`vektor onnx view left.onnx            # a file
+vektor group graph dummy-chain        # a merged graph, by its name`}</Code>
         </CodeBox>
         <p>Netron draws the graph in your browser, from your machine only, until <code>ctrl-c</code>. Things to try:</p>
         <ul>
@@ -206,7 +206,7 @@ amie group graph dummy-chain        # a merged graph, by its name`}</Code>
             <tr><td><code>initModOptim</code></td><td>What it ran on when it was merged</td></tr>
           </tbody>
         </Table>
-        <p>In <code>dummy-parallel.json</code> the same input has <code>"name": "m2_features"</code> and no <code>from</code>. <code>amie group info dummy-chain</code> prints the record in short:</p>
+        <p>In <code>dummy-parallel.json</code> the same input has <code>"name": "m2_features"</code> and no <code>from</code>. <code>vektor group info dummy-chain</code> prints the record in short:</p>
         <CodeBox label="Output">
           <Code>{`dummy-chain: 2 models merged one after another, 2026-12-25
   file: …/models/onnx/dummy-chain/dummy-chain.onnx, 2 KB, 4 operators, ran on executorch
@@ -223,7 +223,7 @@ amie group graph dummy-chain        # a merged graph, by its name`}</Code>
 
       <Section id="kotlin-redirect">
         <h2 id="from-a-program">From a program</h2>
-        <p>Merging and checking are commands of <code>amie</code>; <code>AmieModels</code> has no call for them. The merged graph itself is a model as any other. This program asks it, then runs the two models one after another and compares:</p>
+        <p>Merging and checking are commands of <code>vektor</code>; <code>AmieModels</code> has no call for them. The merged graph itself is a model as any other. This program asks it, then runs the two models one after another and compares:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`import org.amie.api.AmieModels
 
@@ -258,9 +258,9 @@ scores float32 [1, 2]: 0.26894143, 0.7310586`}</Code>
       <Section id="debug-redirect">
         <h2 id="debug-a-merge">Debug a merge</h2>
         <h3 id="is-it-still-right">Is it still right?</h3>
-        <p><code>amie group check</code> does what the program above did, on made-up input, and checks the files by the record:</p>
+        <p><code>vektor group check</code> does what the program above did, on made-up input, and checks the files by the record:</p>
         <CodeBox label="Shell">
-          <Code lang="shell">{`amie group check dummy-chain`}</Code>
+          <Code lang="shell">{`vektor group check dummy-chain`}</Code>
         </CodeBox>
         <CodeBox label="Output">
           <Code>{`dummy-chain: …/models/onnx/dummy-chain/dummy-chain.onnx
@@ -284,7 +284,7 @@ scores float32 [1, 2]: 0.26894143, 0.7310586`}</Code>
         </Table>
         <h3 id="break-it">Break it on purpose</h3>
         <Entry title="Shapes that don't fit">
-          <p><code>wrong.onnx</code> is <code>right</code>, but it wants five features. <code>amie onnx merge left.onnx wrong.onnx -o out/no.onnx</code> ends with the line below and writes nothing. View both files and compare the output of one with the input of the other.</p>
+          <p><code>wrong.onnx</code> is <code>right</code>, but it wants five features. <code>vektor onnx merge left.onnx wrong.onnx -o out/no.onnx</code> ends with the line below and writes nothing. View both files and compare the output of one with the input of the other.</p>
           <CodeBox label="Output">
             <Code>{`Not merged: features float[1, 3] can't feed features float[1, 5] of wrong.onnx: their shapes differ`}</Code>
           </CodeBox>
@@ -306,7 +306,7 @@ scores float32 [1, 2]: 0.26894143, 0.7310586`}</Code>
           <p>Download <code>left.onnx</code> again and it holds up.</p>
         </Entry>
         <Entry title="A model that is gone">
-          <p>The downloaded <code>dummy-chain.json</code> names files in <code>/tmp/dummy-merge</code>, where the dummies were merged. After <code>amie group import dummy-chain.onnx</code> the graph opens, but <code>group check</code> says <code>left.onnx is gone</code>. Put <code>left.onnx</code> and <code>right.onnx</code> in that folder, or merge them yourself.</p>
+          <p>The downloaded <code>dummy-chain.json</code> names files in <code>/tmp/dummy-merge</code>, where the dummies were merged. After <code>vektor group import dummy-chain.onnx</code> the graph opens, but <code>group check</code> says <code>left.onnx is gone</code>. Put <code>left.onnx</code> and <code>right.onnx</code> in that folder, or merge them yourself.</p>
         </Entry>
         <h3 id="sizes-and-weights">Image sizes and graphs with no weights</h3>
         <Entry title="Models that want images of different sizes">

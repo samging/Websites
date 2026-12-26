@@ -108,7 +108,7 @@ fun main() {
 
       <Section id="train-run-redirect">
         <h2 id="run-it">Run it</h2>
-        <p>It uses the app's own AMP folder, the one the <code>amie</code> command uses; <code>AMIE_AMP_DIR=/path/to/AMP</code> in the environment names another.</p>
+        <p>It uses the app's own AMP folder, the one the <code>vektor</code> command uses; <code>AMIE_AMP_DIR=/path/to/AMP</code> in the environment names another.</p>
         <CodeBox label="Shell">
           <Code lang="shell" out={[2, 3, 4, 5]}>{`gradle run -q
 accuracy 1.00, macro F1 1.00 on the rows held out

@@ -62,7 +62,7 @@
       "id": "onnx-redirect",
       "title": "Tested and supported ONNX models (initMod): 178 of 200",
       "intro": [
-        "Each imported with amie hf import, opened with initMod (its check) and asked one thing of its kind."
+        "Each imported with vektor hf import, opened with initMod (its check) and asked one thing of its kind."
       ],
       "groups": [
         {

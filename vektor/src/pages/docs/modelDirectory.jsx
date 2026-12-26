@@ -55,8 +55,8 @@ export default function ModelDirectory() {
           <Code lang="json">{`{
   "baseUrl": "http://localhost:8080",
   "realm": "master",
-  "clientId": "amie",
-  "clientSecret": "<the amie client's secret>",
+  "clientId": "vektor",
+  "clientSecret": "<the vektor client's secret>",
   "redirectPort": 48080
 }`}</Code>
         </CodeBox>

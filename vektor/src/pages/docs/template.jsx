@@ -42,7 +42,7 @@ export default function Template() {
           <p><code>list</code> (every process using the AMP folder, live), <code>runs</code>, <code>terminate {'<'}pid{'>'}#{'<'}id{'>'} | {'<'}pid{'>'}:{'<'}name{'>'} | {'<'}pid{'>'}:all</code></p>
         </Entry>
         <Entry name="lib">
-          <p><code>repo</code>: the Maven repository a project takes the library from. <code>path</code> (also plain <code>amie lib</code>) and <code>classpath</code>: its jars, for a program built without Gradle. See <a href="library.html">Vektor as a library</a></p>
+          <p><code>repo</code>: the Maven repository a project takes the library from. <code>path</code> (also plain <code>vektor lib</code>) and <code>classpath</code>: its jars, for a program built without Gradle. See <a href="library.html">Vektor as a library</a></p>
         </Entry>
         <Entry name="hf">
           <p><code>search {'<'}query{'>'} [--format] [--task] [--limit]</code>, <code>info {'<'}repo{'>'}</code>, <code>import {'<'}repo{'>'} [--model-name]</code></p>
@@ -51,7 +51,7 @@ export default function Template() {
           <p><code>serve {'<'}name{'>'} [model] [--port] [--optim] [--path] [--field review=text] [--host --key]</code>, <code>use {'<'}name{'>'} [model] [--optim] [--keep]</code>, <code>list</code>, <code>remove {'<'}name{'>'}</code>: <a href="servingModels.html#adapters">one local URL</a> for whichever model answers now</p>
         </Entry>
         <Entry name="served">
-          <p><code>list</code> (also plain <code>amie served</code>), <code>graph {'<'}name{'>'} [--port] [--no-open]</code>, <code>stop {'<'}name{'>'} | all</code>: <a href="servingModels.html#served">everything that answers now</a>, models, adapters and graphs, in every Vektor process</p>
+          <p><code>list</code> (also plain <code>vektor served</code>), <code>graph {'<'}name{'>'} [--port] [--no-open]</code>, <code>stop {'<'}name{'>'} | all</code>: <a href="servingModels.html#served">everything that answers now</a>, models, adapters and graphs, in every Vektor process</p>
         </Entry>
         <Entry name="onnx">
           <p><code>view {'<'}model | file.onnx{'>'} [--port] [--no-open]</code>, <code>merge {'<'}a{'>'} {'<'}b{'>'} [more] -o merged.onnx [--map out=in] [--parallel] [--share-inputs] [--force] [--view]</code>: <a href="gettingStarted-serve-a-model.html#onnx-graphs">graphs shown and merged</a></p>
@@ -140,7 +140,7 @@ export default function Template() {
       <Section id="internal-jdk-redirect">
         <h2 id="internal-jdk-interpreter">Internal jdk interpreter</h2>
         <p>Vektor is a Gradle module, <code>amie</code>, and reimplements nothing: the script engine, the model groups, the packages, the envs, the templates, the Hub imports and the model server live in the engine module it depends on, <code>runtime</code>, reached through one facade there, <code>HeadlessAmie</code>, the script runtime for a program with no window. No UI toolkit is on its class path.</p>
-        <p>The sources are short. <code>Main.kt</code> is the entry point and the exit codes, <code>CommandLine.kt</code> reads the command line, <code>Repl.kt</code> is the prompt, <code>ScriptRun.kt</code> runs a file as <code>main.kts</code>, and <code>Commands.kt</code>, <code>ModelCommands.kt</code> and <code>Learn.kt</code> are the commands. <code>jdk.sh</code> is the JDK 25 lookup, spliced into the built <code>bin/amie</code> and sourced by the launcher, and <code>install.sh</code> the install onto the PATH. The tests run against a folder of their own, never your AMP.</p>
+        <p>The sources are short. <code>Main.kt</code> is the entry point and the exit codes, <code>CommandLine.kt</code> reads the command line, <code>Repl.kt</code> is the prompt, <code>ScriptRun.kt</code> runs a file as <code>main.kts</code>, and <code>Commands.kt</code>, <code>ModelCommands.kt</code> and <code>Learn.kt</code> are the commands. <code>jdk.sh</code> is the JDK 25 lookup, spliced into the built <code>bin/vektor</code> and sourced by the launcher, and <code>install.sh</code> the install onto the PATH. The tests run against a folder of their own, never your AMP.</p>
         <p>Vektor is free software: you can redistribute it and modify it under the GNU General Public License, version 3 or any later version. Its text is the LICENSE file at the root of the repository.</p>
       </Section>
     </>

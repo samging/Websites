@@ -85,7 +85,7 @@ fun main() {
 
       <Section id="batch-run-redirect">
         <h2 id="run-it">Run it</h2>
-        <p>It uses the app's own AMP folder, the one the <code>amie</code> command uses; <code>AMIE_AMP_DIR=/path/to/AMP</code> in the environment names another.</p>
+        <p>It uses the app's own AMP folder, the one the <code>vektor</code> command uses; <code>AMIE_AMP_DIR=/path/to/AMP</code> in the environment names another.</p>
         <CodeBox label="Shell">
           <Code lang="shell" out={[2]}>{`gradle run -q
 8 reviews labeled into labeled.csv: {POSITIVE=3, NEGATIVE=5}`}</Code>

@@ -53,10 +53,10 @@ weather
         <h2 id="models-from-hub">Models from the Hub</h2>
         <p>Models of the Hugging Face Hub that run here, ONNX among them, are searched, looked at and imported into the folder of their type, <code>AMP/models/{'<'}type{'>'}/{'<'}name{'>'}</code> (<code>onnx</code>, <code>text</code> for a chat model, <code>speech</code> for a voice):</p>
         <CodeBox label="Shell">
-          <Code lang="shell">{`amie hf search sentiment --format onnx
-amie hf search whisper --task asr --limit 5
-amie hf info onnx-community/whisper-tiny.en
-amie hf import onnx-community/whisper-tiny.en --model-name whisper-tiny`}</Code>
+          <Code lang="shell">{`vektor hf search sentiment --format onnx
+vektor hf search whisper --task asr --limit 5
+vektor hf info onnx-community/whisper-tiny.en
+vektor hf import onnx-community/whisper-tiny.en --model-name whisper-tiny`}</Code>
         </CodeBox>
         <CodeBox label="Vektor">
           <Code lang="prompt">{`>>> val whisper = initMod("whisper-tiny")
@@ -64,9 +64,9 @@ amie hf import onnx-community/whisper-tiny.en --model-name whisper-tiny`}</Code>
 >>> val m = huggingFace("owner/repo")`}</Code>
         </CodeBox>
         <p>The tasks narrow a search: text-classification, ner, tts, asr, embeddings and more; <code>info</code> says which files run here, each with its whole size (its external data, <code>.onnx_data</code>, included), and which one an import takes. A repo with several files that run here (a full <code>model.onnx</code> beside quantized and fp16 ones, say) is picked at the terminal with the arrow keys: the same list, the one import takes under the cursor, up and down move it, Enter imports, <code>n</code> leaves. <code>--take 3</code> picks for a pipe or a script. A gated repo needs <a href="hfToken.html"><code>HF_TOKEN</code></a> in the environment. An ONNX, TorchScript or TensorFlow model already on disk is opened by its path with <code>importModel("/path/model.onnx")</code>.</p>
-        <p>The first <code>initMod</code> of a model checks it, as <code>amie model check {'<'}name{'>'}</code> does again: an encoder (BERT, RoBERTa, DeBERTa, XLM-RoBERTa, ModernBERT) answers a text, a pair encodes an input of its kind and takes a decoder step, a model on tensors runs zeros in its shapes. Very roughly 5,000 ONNX models of the Hub answer this way, 7,000 with those that only run on tensors; an ONNX Runtime GenAI build (a <code>genai_config.json</code>) chats in <code>AMP/models/text</code>, and so does a decoder-only export (<code>onnx/model.onnx</code> with <code>position_ids</code> and a KV cache, as onnx-community and Xenova publish them): <code>initMod</code> runs it a token at a time, its keys and values fed back, with the chat template, end tokens and tokenizer of its repo.</p>
+        <p>The first <code>initMod</code> of a model checks it, as <code>vektor model check {'<'}name{'>'}</code> does again: an encoder (BERT, RoBERTa, DeBERTa, XLM-RoBERTa, ModernBERT) answers a text, a pair encodes an input of its kind and takes a decoder step, a model on tensors runs zeros in its shapes. Very roughly 5,000 ONNX models of the Hub answer this way, 7,000 with those that only run on tensors; an ONNX Runtime GenAI build (a <code>genai_config.json</code>) chats in <code>AMP/models/text</code>, and so does a decoder-only export (<code>onnx/model.onnx</code> with <code>position_ids</code> and a KV cache, as onnx-community and Xenova publish them): <code>initMod</code> runs it a token at a time, its keys and values fed back, with the chat template, end tokens and tokenizer of its repo.</p>
         <CodeBox label="Vektor">
-          <Code lang="prompt">{`>>> val q = initMod("qwen2.5-0.5b-instruct")        // amie hf import onnx-community/Qwen2.5-0.5B-Instruct
+          <Code lang="prompt">{`>>> val q = initMod("qwen2.5-0.5b-instruct")        // vektor hf import onnx-community/Qwen2.5-0.5B-Instruct
 >>> q.inference("""{"messages":[{"role":"user","content":"Name three colors."}],"temperature":0,"max_tokens":20}""")
 [Three colors are red, blue, and yellow.]`}</Code>
         </CodeBox>
@@ -87,7 +87,7 @@ amie hf import onnx-community/whisper-tiny.en --model-name whisper-tiny`}</Code>
         <h3 id="encoder-decoder">Encoder and decoder pairs</h3>
         <p>A sequence-to-sequence export (T5, BART, Marian translation, Whisper) is two ONNX files in one folder, <code>encoder_model.onnx</code> with <code>decoder_model.onnx</code> and often <code>decoder_with_past_model.onnx</code>. Neither answers a text alone: the encoder turns the input into hidden states, the decoder takes those with the ids written so far and gives the next token's scores, one step at a time. The import offers every encoder and decoder of the folder as a numbered menu, the companion files beneath, and at a terminal waits for the choice:</p>
         <CodeBox label="Shell">
-          <Code lang="shell" out={[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}>{`amie hf import google-t5/t5-small
+          <Code lang="shell" out={[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}>{`vektor hf import google-t5/t5-small
 google-t5/t5-small is an encoder and decoder pair; the import takes the files marked:
   encoders
   [x]  1  onnx/encoder_model.onnx (134.9 MB)
@@ -186,7 +186,7 @@ Das Haus ist wunderbar.`}</Code>
 >>> val t = initModOptim("tinyllama", from = "TinyLlama/TinyLlama-1.1B-Chat-v1.0")
 >>> convertMod("mmbert-embed-32k-2d-matryoshka", "mlpackage")  // by hand: pt2, pte, mlpackage, aoti`}</Code>
         </CodeBox>
-        <p id="eight-bit"><strong>8-bit models stay on ONNX Runtime.</strong> An ONNX model that computes in 8-bit integers (<code>model_quantized.onnx</code>, <code>model_int8.onnx</code>) isn't converted: on 45 image models ExecuTorch took 4 to 290 times as long, 33 times at the median. For ExecuTorch, import the full model, <code>amie hf import owner/repo --take onnx/model.onnx</code>. <code>convertMod</code> still converts an 8-bit one by hand.</p>
+        <p id="eight-bit"><strong>8-bit models stay on ONNX Runtime.</strong> An ONNX model that computes in 8-bit integers (<code>model_quantized.onnx</code>, <code>model_int8.onnx</code>) isn't converted: on 45 image models ExecuTorch took 4 to 290 times as long, 33 times at the median. For ExecuTorch, import the full model, <code>vektor hf import owner/repo --take onnx/model.onnx</code>. <code>convertMod</code> still converts an 8-bit one by hand.</p>
         <p>The converters are AmieConversion, with Python environments of their own: <a href="firstRun.html#converters">The converters</a> says how to set them up.</p>
         <p>A text model of <code>AMP/models/text</code> (an ONNX Runtime GenAI build) is exported from the Hugging Face weights it was built from, <code>from</code> naming them when the app doesn't know them: the KV cache inside the program, 1024 tokens, int4 linear layers. qwen3-0.6b answers 60 tokens in 1.1 s there, 2.6 s on ONNX Runtime. The first open downloads, exports (two to twelve minutes) and checks the program against the original weights in float32. A broken program is removed and the model opens on ONNX Runtime; one that works but answers less like the original is kept, with a warning each time it opens. A gated repo (Llama, Gemma) needs <a href="hfToken.html"><code>HF_TOKEN</code></a> and its licence accepted on the Hub.</p>
         <Entry title="Qwen2.5, Qwen3">
@@ -228,12 +228,12 @@ Das Haus ist wunderbar.`}</Code>
 
       <Section>
         <h2 id="onnx-graphs">See and merge ONNX graphs</h2>
-        <p><code>amie onnx view</code> shows a model's graph in the browser, drawn by <a href="https://github.com/lutzroeder/netron">Netron</a>. <code>amie onnx merge</code> joins several models into one:</p>
+        <p><code>vektor onnx view</code> shows a model's graph in the browser, drawn by <a href="https://github.com/lutzroeder/netron">Netron</a>. <code>vektor onnx merge</code> joins several models into one:</p>
         <CodeBox label="Shell">
-          <Code lang="shell">{`amie onnx view model.onnx                                  # a file, or a model of the AMP folder by its name
-amie onnx merge a.onnx b.onnx -o both.onnx                 # the outputs of a into the inputs of b they fit
-amie onnx merge a.onnx b.onnx -o both.onnx --map out=in    # or as you say
-amie onnx merge a.onnx b.onnx -o both.onnx --parallel      # side by side, each with its own inputs and outputs`}</Code>
+          <Code lang="shell">{`vektor onnx view model.onnx                                  # a file, or a model of the AMP folder by its name
+vektor onnx merge a.onnx b.onnx -o both.onnx                 # the outputs of a into the inputs of b they fit
+vektor onnx merge a.onnx b.onnx -o both.onnx --map out=in    # or as you say
+vektor onnx merge a.onnx b.onnx -o both.onnx --parallel      # side by side, each with its own inputs and outputs`}</Code>
         </CodeBox>
         <Entry name="onnx view">
           <p>The page is at <code>http://localhost:8080</code> until Ctrl-C, or at a free port when that one is taken; <code>--port</code> picks one and <code>--no-open</code> doesn't open the browser. Only this machine can open it, and nothing of the model leaves it. Netron is downloaded the first time (4 MB, a pinned version checked by its SHA-256)</p>
@@ -241,13 +241,13 @@ amie onnx merge a.onnx b.onnx -o both.onnx --parallel      # side by side, each 
         <Entry name="onnx merge">
           <p>Each model is run through <code>initModOptim</code> first, then the merged one, which takes minutes. When one can't run on ExecuTorch, nothing is written; an 8-bit one has to run on ONNX Runtime, where it stays. <code>--share-inputs</code> feeds inputs of the same name once when merging side by side, <code>--force</code> writes over an earlier result, <code>--view</code> shows it</p>
           <p>Beside the model, <code>both.json</code> records the merge: each model under a key of its own, with its file, inputs, outputs and nodes</p>
-          <p>The merged graph is put into Models too, as <code>AMP/models/onnx/both</code>: <code>amie model list</code> shows it and <code>initMod("both")</code> opens it. When the name is taken it becomes <code>both-2</code></p>
+          <p>The merged graph is put into Models too, as <code>AMP/models/onnx/both</code>: <code>vektor model list</code> shows it and <code>initMod("both")</code> opens it. When the name is taken it becomes <code>both-2</code></p>
         </Entry>
         <Entry name={<><code>group list</code>, <code>group graph</code></>}>
-          <p>A merged model is a group of the models in it: <code>amie group list</code> has it from then on, and <code>amie group graph both</code> opens its graph. <code>amie model graph resnet-18</code> does the same for one model</p>
+          <p>A merged model is a group of the models in it: <code>vektor group list</code> has it from then on, and <code>vektor group graph both</code> opens its graph. <code>vektor model graph resnet-18</code> does the same for one model</p>
         </Entry>
         <Entry name={<><code>group info</code>, <code>group check</code></>}>
-          <p><code>amie group info both</code> shows what the JSON record says. <code>amie group check both</code> tests it:</p>
+          <p><code>vektor group info both</code> shows what the JSON record says. <code>vektor group check both</code> tests it:</p>
           <ul>
             <li>The merged file and each model in it still have the SHA-256 of the record</li>
             <li>Each model's Hugging Face repo and revision, whether the Hub has a newer file, and whether its tags or name say it is a fine-tune, which fails the check unless <code>--allow-finetuned</code> is given; <code>--offline</code> skips the Hub</li>
@@ -255,7 +255,7 @@ amie onnx merge a.onnx b.onnx -o both.onnx --parallel      # side by side, each 
           </ul>
         </Entry>
         <Entry name={<><code>group import</code>, <code>group rename</code>, <code>group remove</code></>}>
-          <p><code>amie group import both.onnx</code> brings in a merge made elsewhere, with the <code>both.json</code> beside it. <code>amie group rename both pair</code> gives it another name. <code>amie group remove both</code> removes the merged graph, never the models in it</p>
+          <p><code>vektor group import both.onnx</code> brings in a merge made elsewhere, with the <code>both.json</code> beside it. <code>vektor group rename both pair</code> gives it another name. <code>vektor group remove both</code> removes the merged graph, never the models in it</p>
         </Entry>
       </Section>
     </>

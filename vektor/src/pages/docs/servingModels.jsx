@@ -127,7 +127,7 @@ curl.exe http://127.0.0.1:8765/models/intents/retrain`}</Code>
         <p>Out of the box a listener answers anyone who can reach its address, which on the default host <code>127.0.0.1</code> is this machine alone. Before serving on another host (<code>0.0.0.0</code>, a LAN address) or to a web page, the <strong>Access</strong> fold of the gear panel sets four limits. Each is off while its field is empty, and then the listener behaves as it did before there were any:</p>
         <Entry title={<><strong>Key</strong> (<code>apiKey</code>)</>}>
           <p>A request must send the key as the header <code>Authorization: Bearer {'<'}key{'>'}</code>. <strong>New key</strong> puts a random one in the field (32 characters), <strong>Copy</strong> copies it; the field shows it as dots</p>
-          <p><Label>Past it:</Label> <code>401</code> <code>{'{'}"error": "send the key as the header Authorization: Bearer {'<'}key{'>'}"{'}'}</code>, with <code>WWW-Authenticate: Bearer realm="amie"</code></p>
+          <p><Label>Past it:</Label> <code>401</code> <code>{'{'}"error": "send the key as the header Authorization: Bearer {'<'}key{'>'}"{'}'}</code>, with <code>WWW-Authenticate: Bearer realm="vektor"</code></p>
         </Entry>
         <Entry title={<><strong>Origins</strong> (<code>cors</code>)</>}>
           <p>The web pages that may call the model from a browser, as the browser names them: <code>https://app.example.com, http://localhost:3000</code>, or <code>*</code> for any. A request from one of them gets the CORS headers (<code>Access-Control-Allow-Origin</code> with its origin, <code>Vary: Origin</code>, <code>Access-Control-Expose-Headers: Retry-After</code>), on errors too, and its preflight (<code>OPTIONS</code>) a <code>204</code> with the methods and <code>OPTIONS</code>, the <code>Content-Type</code> and <code>Authorization</code> headers allowed and <code>Access-Control-Max-Age: 600</code>. Without Origins an <code>OPTIONS</code> gets <code>405</code></p>
@@ -213,11 +213,11 @@ accessLog("intents", last = 5)                    // its last five access log li
         <h2 id="adapters">Adapters: one URL, any model</h2>
         <p>An adapter is one local URL for whichever model answers now. The application keeps calling it while the model behind it changes, from any terminal:</p>
         <CodeBox label="Shell">
-          <Code lang="shell">{`amie adapter serve app resnet-18        # answers until Ctrl-C at http://127.0.0.1:8770/adapters/app/predict
-amie adapter use app greetings          # from another terminal: another model answers from now on
-amie adapter use app resnet-18 --keep   # the same, the model before kept in memory to go back to at once
-amie adapter list                       # the adapters, their models, and which are answering
-amie adapter remove app                 # forgets one that isn't running`}</Code>
+          <Code lang="shell">{`vektor adapter serve app resnet-18        # answers until Ctrl-C at http://127.0.0.1:8770/adapters/app/predict
+vektor adapter use app greetings          # from another terminal: another model answers from now on
+vektor adapter use app resnet-18 --keep   # the same, the model before kept in memory to go back to at once
+vektor adapter list                       # the adapters, their models, and which are answering
+vektor adapter remove app                 # forgets one that isn't running`}</Code>
         </CodeBox>
         <p>The same request reaches a model of any kind, and the answer always has the same form:</p>
         <CodeBox label="Shell" by={["os"]}>
@@ -253,7 +253,7 @@ curl.exe -H 'Content-Type: application/json' -d '{"text": "turn the lights on"}'
         <Entry name={<><code>--host</code>, <code>--key</code></>}>
           <p>An adapter answers this machine only. Another host needs <code>--key '$ENV:NAME'</code>, a key read from the environment, which requests send as <code>Authorization: Bearer {'<'}key{'>'}</code></p>
         </Entry>
-        <p>The settings are kept in <code>AMP/adapters/{'<'}name{'>'}.json</code>, so <code>amie adapter serve app</code> starts again with the model it had. From a script or a program:</p>
+        <p>The settings are kept in <code>AMP/adapters/{'<'}name{'>'}.json</code>, so <code>vektor adapter serve app</code> starts again with the model it had. From a script or a program:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val a = adapter("app", "resnet-18")
 log(a.url)                         // http://127.0.0.1:8770/adapters/app/predict
@@ -265,18 +265,18 @@ a.close()`}</Code>
 
       <Section>
         <h2 id="served">See everything that answers</h2>
-        <p><code>amie served</code> lists the served models, the adapters with the model behind each, and the graphs shown, from every Vektor process that uses the same AMP folder:</p>
+        <p><code>vektor served</code> lists the served models, the adapters with the model behind each, and the graphs shown, from every Vektor process that uses the same AMP folder:</p>
         <CodeBox label="Shell">
-          <Code lang="shell" out={[2, 3, 4, 5]}>{`amie served
+          <Code lang="shell" out={[2, 3, 4, 5]}>{`vektor served
 KIND     NAME  MODEL                    TAKES  REQUESTS  IN                                 URL
-model    maid  maid                     text   1         amie model serve maid, pid 76484   http://127.0.0.1:8765/models/maid/predict
-adapter  app   maid (dummy kept)        text   2         amie adapter serve app, pid 76485  http://127.0.0.1:8770/adapters/app/predict
-graph    maid  intents/maid/model.onnx                   amie onnx view, pid 76486          http://localhost:8080/
-amie served graph app    # draws the ONNX graph of the model behind it, in the browser
-amie served stop app     # stops it, whichever terminal it was started in`}</Code>
+model    maid  maid                     text   1         vektor model serve maid, pid 76484   http://127.0.0.1:8765/models/maid/predict
+adapter  app   maid (dummy kept)        text   2         vektor adapter serve app, pid 76485  http://127.0.0.1:8770/adapters/app/predict
+graph    maid  intents/maid/model.onnx                   vektor onnx view, pid 76486          http://localhost:8080/
+vektor served graph app    # draws the ONNX graph of the model behind it, in the browser
+vektor served stop app     # stops it, whichever terminal it was started in`}</Code>
         </CodeBox>
         <p>Saved adapters that aren't running are listed too. An address that needs a key says so, and the key is never shown. When several have one name, <code>served stop adapter:app</code> or <code>{'<'}pid{'>'}:app</code> says which; <code>served stop all</code> stops everything.</p>
-        <p>At the interpreter's prompt, <code>:served</code> lists them and <code>:graph resnet-18</code> draws a model's graph. There <code>adapter serve</code>, <code>model serve</code> and <code>onnx view</code> give the prompt back at once and go on until Vektor is left. <code>amie adapter use app</code> without a model lets you pick one from a list.</p>
+        <p>At the interpreter's prompt, <code>:served</code> lists them and <code>:graph resnet-18</code> draws a model's graph. There <code>adapter serve</code>, <code>model serve</code> and <code>onnx view</code> give the prompt back at once and go on until Vektor is left. <code>vektor adapter use app</code> without a model lets you pick one from a list.</p>
       </Section>
     </>
   );

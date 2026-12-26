@@ -18,10 +18,10 @@ export default function GettingStartedUseItAs() {
 
       <Section>
         <h2 id="use-as-library">Use it as a library</h2>
-        <p>Everything a script calls, a program calls too: the runtime is a library for Java, Kotlin or any JVM language, with the same AMP folder, the same check on a model's first open and the same answers, and no script, prompt or app around it. The library comes with the interpreter, so install Vektor first; <code>amie lib repo</code> says where it is. <a href="firstRun.html">First run</a> walks through it in Kotlin, with Gradle or Maven and a Hub import. In a <code>build.gradle.kts</code> (Java 25, Gradle 9):</p>
+        <p>Everything a script calls, a program calls too: the runtime is a library for Java, Kotlin or any JVM language, with the same AMP folder, the same check on a model's first open and the same answers, and no script, prompt or app around it. The library comes with the interpreter, so install Vektor first; <code>vektor lib repo</code> says where it is. <a href="firstRun.html">First run</a> walks through it in Kotlin, with Gradle or Maven and a Hub import. In a <code>build.gradle.kts</code> (Java 25, Gradle 9):</p>
         <CodeBox label="build.gradle.kts">
           <Code lang="kotlin">{`repositories {
-    // Vektor's library, from its install. On Windows: the folder \`amie lib repo\` prints
+    // Vektor's library, from its install. On Windows: the folder \`vektor lib repo\` prints
     maven(uri(File(System.getProperty("user.home"), ".local/lib/amie/repo")))
     mavenCentral()
 }
@@ -81,7 +81,7 @@ try (InteractionModel m = AmieModels.open(name)) {           // as initMod: chec
 >>> :terminate house
 >>> :terminate all`}</Code>
         </CodeBox>
-        <p>From the command line, <code>amie session list</code> shows the sessions of that process, and <code>amie session runs</code> the recorded runs of <code>main.kts</code>.</p>
+        <p>From the command line, <code>vektor session list</code> shows the sessions of that process, and <code>vektor session runs</code> the recorded runs of <code>main.kts</code>.</p>
         <h3 id="scope-functions">Scope functions</h3>
         <p>A block decides how long what it opens lives:</p>
         <Entry name={<><code>ortClosable {'{'} {'}'}</code></>}>

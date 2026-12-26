@@ -24,10 +24,10 @@ export default function LibraryAmieModels() {
           <p>Chooses the AMP folder. Call it before anything else: once a folder is in use, another one is refused with an <code>IllegalStateException</code>. There is one per process.</p>
         </Entry>
         <Entry name="amp()">
-          <p>The AMP folder in use: the one <code>useAmp</code> gave, else the <code>AMIE_AMP_DIR</code> environment variable, else the app's own, the folder the <code>amie</code> command uses.</p>
+          <p>The AMP folder in use: the one <code>useAmp</code> gave, else the <code>AMIE_AMP_DIR</code> environment variable, else the app's own, the folder the <code>vektor</code> command uses.</p>
         </Entry>
         <Entry name="importFromHub(String repo, String name)">
-          <p>Imports a Hugging Face repo (<code>owner/name</code> or its address) into <code>AMP/models</code> as <code>name</code>, a blank name meaning the repo's own. It takes the repo's default files, as <code>amie hf import</code> does, and downloads nothing when the model is there already. Returns the name to open it by.</p>
+          <p>Imports a Hugging Face repo (<code>owner/name</code> or its address) into <code>AMP/models</code> as <code>name</code>, a blank name meaning the repo's own. It takes the repo's default files, as <code>vektor hf import</code> does, and downloads nothing when the model is there already. Returns the name to open it by.</p>
         </Entry>
         <Entry name="open(String name)">
           <p>Opens a model as a script's <code>initMod</code> does: by its name in <code>AMP/models</code>, or an ONNX, <code>.pt2</code> or <code>.pte</code> file by its path. It is checked on its first open.</p>
@@ -45,13 +45,13 @@ export default function LibraryAmieModels() {
           <p>Where the lines the API logs go, besides <code>AMP/logs.txt</code>; <code>null</code> stops it.</p>
         </Entry>
         <Entry name="sessions()">
-          <p>The sessions open in this process, one line each, as <code>amie session list</code> prints them.</p>
+          <p>The sessions open in this process, one line each, as <code>vektor session list</code> prints them.</p>
         </Entry>
         <Entry name="terminate(String what)">
           <p>Closes a session by its name or <code>#id</code>, or every one with <code>"all"</code>; returns how many closed.</p>
         </Entry>
         <Entry name="home()">
-          <p>The install the classes came from, the folder with <code>bin/amie</code> and <code>lib/</code>.</p>
+          <p>The install the classes came from, the folder with <code>bin/vektor</code> and <code>lib/</code>.</p>
         </Entry>
         <p>The AMP folder holds the models, their checks, the native libraries' cache and <code>logs.txt</code>. A folder of your own, as above, keeps a program's models apart from the app's. Leave <code>useAmp</code> out to share the app's.</p>
       </Section>
@@ -109,9 +109,9 @@ println(answer)                                 // POSITIVE / HELLO!`}</Code>
         </CodeBox>
         <p>Run, it printed, through <code>onLog</code>, among the check's lines:</p>
         <CodeBox label="Output">
-          <Code>{`[amie] open now: [#1  onnx:model_quantized  ONNX session  closable library:demo]
-[amie] shout: HELLO!
-[amie] closed when ortClosable 'library:demo' ended: 1 session closed
+          <Code>{`[vektor] open now: [#1  onnx:model_quantized  ONNX session  closable library:demo]
+[vektor] shout: HELLO!
+[vektor] closed when ortClosable 'library:demo' ended: 1 session closed
 answer: POSITIVE / HELLO!`}</Code>
         </CodeBox>
         <p>Blocks nest as they do in a script: an <code>ortClosable</code>, <code>ortStatic</code> or <code>ortLimited</code> block inside keeps its own rules, and an inner <code>ortClosable</code> closes what it opened when it ends, before the outer block does. Return answers from the block, not the models it opened: those are closed by the time <code>run</code> returns. To keep a model open across blocks, open it with <code>AmieModels.open</code>, or in an <code>ortStatic</code> block, and close it yourself.</p>

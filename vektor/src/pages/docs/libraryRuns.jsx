@@ -31,7 +31,7 @@ export default function LibraryRuns() {
         </Entry>
         <p>The template above was saved by the installed interpreter, into the same AMP folder the program uses:</p>
         <CodeBox label="Shell">
-          <Code lang="shell">{`amie template save shout shout.kts`}</Code>
+          <Code lang="shell">{`vektor template save shout shout.kts`}</Code>
         </CodeBox>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`while (true) {                   // shout.kts
@@ -44,7 +44,7 @@ export default function LibraryRuns() {
 
       <Section id="sessions-redirect">
         <h2 id="sessions-live">Sessions, live</h2>
-        <p>From its first call to <code>AmieModels</code>, a program answers the interpreter on a socket of its own, as <code>amie run</code> and the prompt do. So <code>amie session list</code>, typed in any terminal, shows what every program using the same AMP folder holds right now, and <code>amie session terminate</code> closes a session inside a program, which keeps running. Nothing needs to stop to be looked at.</p>
+        <p>From its first call to <code>AmieModels</code>, a program answers the interpreter on a socket of its own, as <code>vektor run</code> and the prompt do. So <code>vektor session list</code>, typed in any terminal, shows what every program using the same AMP folder holds right now, and <code>vektor session terminate</code> closes a session inside a program, which keeps running. Nothing needs to stop to be looked at.</p>
         <p>A program opens a model and keeps it (<code>ortStatic</code>), then checks every second whether it is still open:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`AmieModels.script().ortStatic("held") { AmieModels.script().initMod("sst2") }
@@ -55,20 +55,20 @@ for (second in 1..40) {
         </CodeBox>
         <p>While it runs, in another terminal:</p>
         <CodeBox label="Shell">
-          <Code lang="shell" out={[2, 3, 5]}>{`amie session list
+          <Code lang="shell" out={[2, 3, 5]}>{`vektor session list
 pid 59380 · library MainKt · since 00:12:40
   #1  onnx:model_quantized · ONNX session · static held
-amie session terminate 59380#1
+vektor session terminate 59380#1
 1 session closed in process 59380`}</Code>
         </CodeBox>
         <p>And the program printed:</p>
         <CodeBox label="Output">
           <Code>{`closed from outside after 2s, and this program is still running`}</Code>
         </CodeBox>
-        <Entry name="amie session list">
-          <p>Every process using this AMP folder, with its pid, what it is (<code>library {'<'}main class{'>'}</code>, <code>amie run main.kts</code>, <code>amie prompt</code>) and when it started, and the sessions each has open, with their scopes.</p>
+        <Entry name="vektor session list">
+          <p>Every process using this AMP folder, with its pid, what it is (<code>library {'<'}main class{'>'}</code>, <code>vektor run main.kts</code>, <code>vektor prompt</code>) and when it started, and the sessions each has open, with their scopes.</p>
         </Entry>
-        <Entry name={<><code>amie session terminate {'<'}pid{'>'}#{'<'}id{'>'}</code></>}>
+        <Entry name={<><code>vektor session terminate {'<'}pid{'>'}#{'<'}id{'>'}</code></>}>
           <p>Closes that session in that process. <code>{'<'}pid{'>'}:{'<'}name{'>'}</code> closes by name, <code>{'<'}pid{'>'}:all</code> every session of the process.</p>
         </Entry>
         <Entry name={<><code>:session</code>, <code>:terminate {'<'}pid{'>'}#{'<'}id{'>'}</code></>}>
@@ -77,12 +77,12 @@ amie session terminate 59380#1
         <p>From inside the program, the same views:</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
-            <Code lang="kotlin">{`AmieModels.onLog { line -> println("[amie] $line") }   // the console's lines
+            <Code lang="kotlin">{`AmieModels.onLog { line -> println("[vektor] $line") }   // the console's lines
 val open = AmieModels.sessions()                       // this process's sessions
 val closed = AmieModels.terminate("#3")                // or a name, or "all"`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`AmieModels.onLog(line -> System.out.println("[amie] " + line));   // the console's lines
+            <Code lang="java">{`AmieModels.onLog(line -> System.out.println("[vektor] " + line));   // the console's lines
 List<String> open = AmieModels.sessions();                          // this process's sessions
 int closed = AmieModels.terminate("#3");                             // or a name, or "all"`}</Code>
           </When>
@@ -114,10 +114,10 @@ int closed = AmieModels.terminate("#3");                             // or a nam
       <Section id="errors-redirect">
         <h2 id="errors-and-pitfalls">Errors and pitfalls</h2>
         <Entry name="IllegalArgumentException: no model 'x' in …/models">
-          <p>The name isn't in the AMP folder in use. <code>amie model list</code> shows what is there; <code>importFromHub</code> brings it.</p>
+          <p>The name isn't in the AMP folder in use. <code>vektor model list</code> shows what is there; <code>importFromHub</code> brings it.</p>
         </Entry>
         <Entry title="A model refused with its reason">
-          <p>It failed its check on its first open, and stays refused until it passes. The reason says what it lacks, for example a <code>tokenizer.json</code>, and whose to put in its folder. <code>amie model check {'<'}name{'>'}</code> checks it again.</p>
+          <p>It failed its check on its first open, and stays refused until it passes. The reason says what it lacks, for example a <code>tokenizer.json</code>, and whose to put in its folder. <code>vektor model check {'<'}name{'>'}</code> checks it again.</p>
         </Entry>
         <Entry name={<><code>IllegalStateException</code> from <code>useAmp</code></>}>
           <p>Something already used the AMP folder. Call <code>useAmp</code> first in <code>main</code>.</p>
@@ -125,13 +125,13 @@ int closed = AmieModels.terminate("#3");                             // or a nam
         <Entry title="Gradle fails at once with only a Java version as the message">
           <p>Gradle 8 with a <code>build.gradle.kts</code> on Java 25 or newer. Use Gradle 9: see <a href="library.html#setup-redirect">Set it up</a>.</p>
         </Entry>
-        <Entry name="IllegalStateException: amie's library runs from the installed interpreter">
-          <p>The program's Vektor classes don't come from an install: from a build folder, an IDE or a copied jar. Install Vektor and take the library from the repository <code>amie lib repo</code> names.</p>
+        <Entry name="IllegalStateException: Vektor's library runs from the installed interpreter">
+          <p>The program's Vektor classes don't come from an install: from a build folder, an IDE or a copied jar. Install Vektor and take the library from the repository <code>vektor lib repo</code> names.</p>
         </Entry>
         <Entry title={<>The build can't find <code>org.amie:amie-runtime</code></>}>
-          <p>Vektor isn't installed, or the build names another folder than <code>amie lib repo</code> prints. Install it with <code>amie/install.sh</code>.</p>
+          <p>Vektor isn't installed, or the build names another folder than <code>vektor lib repo</code> prints. Install it with <code>amie/install.sh</code>.</p>
         </Entry>
-        <Entry name={<><code>amie session list</code> doesn't show a running program</>}>
+        <Entry name={<><code>vektor session list</code> doesn't show a running program</>}>
           <p>The program uses another AMP folder (give both the same <code>AMIE_AMP_DIR</code>), or it hasn't called <code>AmieModels</code> yet: it answers from its first call on.</p>
         </Entry>
         <Entry title="A model used after its block fails as closed">

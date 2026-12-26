@@ -113,7 +113,7 @@ export default function LibraryApiPackages() {
         <h3 id="type-jarcheck">JarCheck <span className="type-kind">data class</span></h3>
         <p>Whether a jar can be opened as a package, as <code>packages.check("x.jar")</code> finds out without running any of its code, and what is wrong when it can't.</p>
         <Field><code>val entryClass: String?</code> The class found to run.</Field>
-        <Field><code>val amiePackage: Boolean</code> Whether it is an amie package.</Field>
+        <Field><code>val amiePackage: Boolean</code> Whether it is a Vektor package.</Field>
         <Field><code>val problem: String?</code> What is wrong with it; null when nothing.</Field>
         <Field><code>val ok: Boolean</code> Whether it can be opened.</Field>
         <Field><code>val describe: String</code> The check in words.</Field>

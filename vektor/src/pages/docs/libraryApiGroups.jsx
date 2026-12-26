@@ -150,7 +150,7 @@ export default function LibraryApiGroups() {
         <Field><code>val createdAt: String</code> When it was created.</Field>
         <h3 id="type-modelswarm">ModelSwarm <span className="type-kind">class</span></h3>
         <p>A group opened as one model, what <code>group("name")</code> gives you. Ask it like a model: <code>predict</code> gives the best label across its models, <code>vote</code> the label most of them give, <code>each</code> every model's own answer. Close it when you are done.</p>
-        <Field><code>val id: Int</code> The swarm's session id, as amie session list shows it.</Field>
+        <Field><code>val id: Int</code> The swarm's session id, as vektor session list shows it.</Field>
         <Field><code>val group: ModelGroup</code> The group it was opened from: its name, models, icon and env.</Field>
         <Field><code>val name: String</code> The group's name.</Field>
         <Field><code>val models: List{'<'}ModelSession{'>'}</code> The sessions of its models, one each.</Field>
