@@ -1,4 +1,4 @@
-# Builds the Vektor site and puts it on GitHub Pages, with the addresses it had as AmieTC leading to the new ones
+# Builds the Vektor site and puts it on GitHub Pages, with the address over it and those it had as AmieTC leading there
 name: Deploy static content to Pages
 
 on:
@@ -44,7 +44,7 @@ jobs:
           npm run check
           mkdir ../_site
           cp -R dist ../_site/vektor
-          node scripts/redirects.mjs ../_site/AmieTC
+          node scripts/redirects.mjs ../_site
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

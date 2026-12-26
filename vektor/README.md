@@ -16,6 +16,6 @@ npm run check     # every link and anchor of dist/ leads somewhere
 | `src/components` | `CodeBox`, `When` and `Code` (code with tabs), `Section`, `Entry`, `Field`, `Table` (prose), the top bar and the side menu |
 | `src/data` | The tested models and the prompt for Claude |
 | `src/styles` | The CSS, a file for each kind of thing. Every corner is square |
-| `scripts` | The build's last step, the link check, and the redirects from the addresses the site had as `AmieTC` |
+| `scripts` | The build's last step, the link check, and the redirects from the address over the site and those it had as `AmieTC` (its pages are kept in `archive/AmieTC`) |
 
 A new docs page is a file in `src/pages/docs` and a line in `src/site.js`. A push to `main` publishes the site.
