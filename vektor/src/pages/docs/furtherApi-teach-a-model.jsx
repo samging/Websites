@@ -104,7 +104,7 @@ log(initMod("intents").predict("play some jazz"))           // not music any mor
 
       <Section>
         <h2 id="from-java">From Java: AmieModels</h2>
-        <p>The runtime is a library too, for Java or any JVM language, with no script around it. It comes with the install, in the repository <code>amie lib repo</code> names, and a program's sessions show in <code>amie session list</code> while it runs. The full guide is <a href="library.html">Vektor as a library</a>. Its entry is <code>org.amie.api.AmieModels</code>, four calls. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code>, <code>inputs</code>.</p>
+        <p>The runtime is a library too, for Java or any JVM language, with no script around it. It comes with the install, in the repository <code>vektor lib repo</code> names, and a program's sessions show in <code>vektor session list</code> while it runs. The full guide is <a href="library.html">Vektor as a library</a>. Its entry is <code>org.amie.api.AmieModels</code>, four calls. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code>, <code>inputs</code>.</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
             <Code lang="kotlin">{`import org.amie.api.AmieModels
@@ -145,7 +145,7 @@ try (InteractionModel m = AmieModels.open(name)) {           // initMod: checked
         <Entry name="importFromHub(repo, name)">
           <p>A Hub repo into AMP/models (its default files), nothing downloaded when it is there already; answers the name to open it by (a blank name: the repo's own)</p>
         </Entry>
-        <p>The project depends on <code>org.amie:amie-runtime</code> from the repository <code>amie lib repo</code> names, and needs Java 25, and <code>--enable-native-access=ALL-UNNAMED</code> for ExecuTorch. <code>AmieModels.run</code> gives a block the whole script API. All of it, with the live view from the interpreter: <a href="library.html">Vektor as a library</a>.</p>
+        <p>The project depends on <code>org.amie:amie-runtime</code> from the repository <code>vektor lib repo</code> names, and needs Java 25, and <code>--enable-native-access=ALL-UNNAMED</code> for ExecuTorch. <code>AmieModels.run</code> gives a block the whole script API. All of it, with the live view from the interpreter: <a href="library.html">Vektor as a library</a>.</p>
       </Section>
 
       <Section>

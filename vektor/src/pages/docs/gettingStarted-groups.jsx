@@ -22,10 +22,10 @@ export default function GettingStartedGroups() {
         <h3 id="group-models">Groups</h3>
         <p>A group is a named set of models, kept in the env, that is asked as one. <code>vote</code> is the label most of them give, <code>predict</code> the best score across them, <code>each</code> every model's own answer.</p>
         <CodeBox label="Shell">
-          <Code lang="shell" out={[3, 5, 6, 7]}>{`amie group add house intents dummy
-amie group list
+          <Code lang="shell" out={[3, 5, 6, 7]}>{`vektor group add house intents dummy
+vektor group list
 house    intents, dummy    env default
-amie group open house "turn the lights on"
+vektor group open house "turn the lights on"
 intents: lights
 dummy: lights
 vote: lights`}</Code>
@@ -49,43 +49,43 @@ weather
         <p>A package is a jar with a class that answers text, kept in <code>AMP/pluginDir</code>. It is opened like a model, by its file name, and asked with <code>run</code> or <code>answer</code>, since it has no labels of its own:</p>
         <CodeBox label="Shell" by={["os"]}>
           <When os="mac">
-            <Code lang="shell" out={[2, 5, 9, 10]}>{`amie package search google
+            <Code lang="shell" out={[2, 5, 9, 10]}>{`vektor package search google
 6 jars in samging/jar-jar matching 'google'
-amie package add spotify.jar
-amie package add ~/build/greeter.jar
+vektor package add spotify.jar
+vektor package add ~/build/greeter.jar
 greeter.jar: Greeter 1.2, a package class found
-amie package test greeter.jar
-amie package info greeter.jar
-amie package setup spotify.jar
+vektor package test greeter.jar
+vektor package info greeter.jar
+vektor package setup spotify.jar
     clientId: 
     clientSecret: `}</Code>
           </When>
           <When os="linux">
-            <Code lang="shell" out={[2, 5, 9, 10]}>{`amie package search google
+            <Code lang="shell" out={[2, 5, 9, 10]}>{`vektor package search google
 6 jars in samging/jar-jar matching 'google'
-amie package add spotify.jar
-amie package add ~/build/greeter.jar
+vektor package add spotify.jar
+vektor package add ~/build/greeter.jar
 greeter.jar: Greeter 1.2, a package class found
-amie package test greeter.jar
-amie package info greeter.jar
-amie package setup spotify.jar
+vektor package test greeter.jar
+vektor package info greeter.jar
+vektor package setup spotify.jar
     clientId: 
     clientSecret: `}</Code>
           </When>
           <When os="windows">
-            <Code lang="shell" out={[2, 5, 9, 10]}>{`amie package search google
+            <Code lang="shell" out={[2, 5, 9, 10]}>{`vektor package search google
 6 jars in samging/jar-jar matching 'google'
-amie package add spotify.jar
-amie package add $HOME\\build\\greeter.jar
+vektor package add spotify.jar
+vektor package add $HOME\\build\\greeter.jar
 greeter.jar: Greeter 1.2, a package class found
-amie package test greeter.jar
-amie package info greeter.jar
-amie package setup spotify.jar
+vektor package test greeter.jar
+vektor package info greeter.jar
+vektor package setup spotify.jar
     clientId: 
     clientSecret: `}</Code>
           </When>
         </CodeBox>
-        <p>A jar's settings are files in <code>AMP/pluginDir/config/{'<'}jar{'>'}/</code>. <code>amie package setup</code> asks for each key with the hint the file gives, Enter keeping a value, and offers the values another jar already has, so one Google client fills every Google package. <code>amie package config spotify.jar clientId=abc</code> sets a key from a script, <code>--all-jars</code> sets it for every jar with that file, and <code>amie package config</code> alone shows every jar's files and whether each is filled in.</p>
+        <p>A jar's settings are files in <code>AMP/pluginDir/config/{'<'}jar{'>'}/</code>. <code>vektor package setup</code> asks for each key with the hint the file gives, Enter keeping a value, and offers the values another jar already has, so one Google client fills every Google package. <code>vektor package config spotify.jar clientId=abc</code> sets a key from a script, <code>--all-jars</code> sets it for every jar with that file, and <code>vektor package config</code> alone shows every jar's files and whether each is filled in.</p>
         <CodeBox label="Vektor">
           <Code lang="prompt">{`>>> val greeter = initMod("greeter.jar")
 >>> greeter.answer("hello")
@@ -134,8 +134,8 @@ Hello to you`}</Code>
         <h3 id="import-from-maven">Maven packages</h3>
         <p>A library from Maven Central goes into the env, so a script can import it:</p>
         <CodeBox label="Shell">
-          <Code lang="shell">{`amie package maven org.jsoup:jsoup:1.17.2
-amie package list`}</Code>
+          <Code lang="shell">{`vektor package maven org.jsoup:jsoup:1.17.2
+vektor package list`}</Code>
         </CodeBox>
         <CodeBox label="Vektor">
           <Code lang="prompt">{`>>> import org.jsoup.Jsoup
@@ -149,8 +149,8 @@ hi`}</Code>
         <h2 id="virtual-environments">Envs</h2>
         <p>A library from Maven Central goes into the env, so a script can import it:</p>
         <CodeBox label="Shell">
-          <Code lang="shell">{`amie package maven org.jsoup:jsoup:1.17.2
-amie package list`}</Code>
+          <Code lang="shell">{`vektor package maven org.jsoup:jsoup:1.17.2
+vektor package list`}</Code>
         </CodeBox>
         <CodeBox label="Vektor">
           <Code lang="prompt">{`>>> import org.jsoup.Jsoup

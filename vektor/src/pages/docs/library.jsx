@@ -20,12 +20,12 @@ export default function Library() {
 
       <Section id="overview-redirect">
         <h2 id="what-it-is">What it is</h2>
-        <p>The Vektor interpreter is two layers: the <code>amie</code> command (the prompt, <code>amie run</code>, the subcommands) and the engine under it, the <code>runtime</code> module, which holds the API and the managers: the model sessions, the ort scopes, the runs, the envs, the templates and the jobs. A program uses the engine of the installed interpreter, its own jars (<a href="#setup-redirect">Set it up</a>), through <code>org.amie.api.AmieModels</code>, and the interpreter sees what the program is running while it runs (<a href="libraryRuns.html#sessions-redirect">Sessions, live</a>). It uses the engine in two ways:</p>
+        <p>The Vektor interpreter is two layers: the <code>vektor</code> command (the prompt, <code>vektor run</code>, the subcommands) and the engine under it, the <code>runtime</code> module, which holds the API and the managers: the model sessions, the ort scopes, the runs, the envs, the templates and the jobs. A program uses the engine of the installed interpreter, its own jars (<a href="#setup-redirect">Set it up</a>), through <code>org.amie.api.AmieModels</code>, and the interpreter sees what the program is running while it runs (<a href="libraryRuns.html#sessions-redirect">Sessions, live</a>). It uses the engine in two ways:</p>
         <ul>
           <li><strong>The whole API in a block</strong>: <code>AmieModels.run("name", amie -{'>'} …)</code> hands the block the interpreter's API, the object a <code>main.kts</code> calls, and runs it as the interpreter runs a script. See <a href="libraryAmieModels.html#block-redirect">The whole API</a>.</li>
           <li><strong>A model directly</strong>: <code>AmieModels.open(name)</code> and the calls beside it, for a program that only asks models.</li>
         </ul>
-        <p>Either way, a program gets what the <code>amie</code> command gets:</p>
+        <p>Either way, a program gets what the <code>vektor</code> command gets:</p>
         <ul>
           <li>the same AMP folder, so models imported at the prompt open in the program and the other way round;</li>
           <li>the same check on a model's first open, recorded in <code>AMP/models/checks.json</code>, and the same refusal of a model that fails it;</li>
@@ -42,19 +42,19 @@ export default function Library() {
         <p>The library is one dependency, <code>org.amie:amie-runtime</code>. It comes with the install, in a Maven repository inside it, so a program always builds against the Vektor on your machine and nothing is downloaded from elsewhere for it. Install Vektor once, from the root of the AmieCli checkout:</p>
         <CodeBox label="Shell" by={["os"]}>
           <When os="mac">
-            <Code lang="shell" out={[3]}>{`amie/install.sh   # amie in ~/.local/bin, the library in ~/.local/lib/amie/repo
-amie lib repo     # where the library is
+            <Code lang="shell" out={[3]}>{`amie/install.sh   # vektor in ~/.local/bin, the library in ~/.local/lib/amie/repo
+vektor lib repo     # where the library is
 /Users/you/.local/lib/amie/repo`}</Code>
           </When>
           <When os="linux">
-            <Code lang="shell" out={[3]}>{`amie/install.sh   # amie in ~/.local/bin, the library in ~/.local/lib/amie/repo
-amie lib repo     # where the library is
+            <Code lang="shell" out={[3]}>{`amie/install.sh   # vektor in ~/.local/bin, the library in ~/.local/lib/amie/repo
+vektor lib repo     # where the library is
 /home/you/.local/lib/amie/repo`}</Code>
           </When>
           <When os="windows">
             <Code lang="shell" out={[4]}>{`winget install EclipseAdoptium.Temurin.25.JDK   # Vektor runs on a JDK 25
-.\\gradlew.bat :amie:installDist                 # amie.bat in amie\\build\\install\\amie\\bin, the library in ..\\repo
-amie lib repo                                   # where the library is
+.\\gradlew.bat :amie:installDist                 # vektor.bat in vektor\\build\\install\\amie\\bin, the library in ..\\repo
+vektor lib repo                                   # where the library is
 C:\\Users\\you\\AmieCli\\amie\\build\\install\\amie\\repo`}</Code>
           </When>
         </CodeBox>
@@ -62,7 +62,7 @@ C:\\Users\\you\\AmieCli\\amie\\build\\install\\amie\\repo`}</Code>
         <CodeBox label="build.gradle.kts">
           <Code lang="kotlin">{`plugins { kotlin("jvm") version "2.3.21"; application }
 repositories {
-    // Vektor's library, from its install. On Windows: the folder \`amie lib repo\` prints
+    // Vektor's library, from its install. On Windows: the folder \`vektor lib repo\` prints
     maven(uri(File(System.getProperty("user.home"), ".local/lib/amie/repo")))
     mavenCentral()
 }
@@ -70,26 +70,26 @@ dependencies { implementation("org.amie:amie-runtime:1.2.0") }
 kotlin { jvmToolchain(25) }
 application { mainClass.set("demo.MainKt") }`}</Code>
         </CodeBox>
-        <p>Without Gradle, <code>amie lib classpath</code> prints every jar joined for <code>java -cp</code>:</p>
+        <p>Without Gradle, <code>vektor lib classpath</code> prints every jar joined for <code>java -cp</code>:</p>
         <CodeBox label="Shell" by={["os"]}>
           <When os="mac">
-            <Code lang="shell">{`java -cp "build/classes:$(amie lib classpath)" demo.MainKt`}</Code>
+            <Code lang="shell">{`java -cp "build/classes:$(vektor lib classpath)" demo.MainKt`}</Code>
           </When>
           <When os="linux">
-            <Code lang="shell">{`java -cp "build/classes:$(amie lib classpath)" demo.MainKt`}</Code>
+            <Code lang="shell">{`java -cp "build/classes:$(vektor lib classpath)" demo.MainKt`}</Code>
           </When>
           <When os="windows">
-            <Code lang="shell">{`java -cp "build/classes;$(amie lib classpath)" demo.MainKt`}</Code>
+            <Code lang="shell">{`java -cp "build/classes;$(vektor lib classpath)" demo.MainKt`}</Code>
           </When>
         </CodeBox>
         <Entry title="The library, and nothing else">
           <p>The dependency brings the runtime and what it needs to run a model. Your compile classpath gets the API, the Kotlin library, coroutines and <code>kotlinx-serialization-json</code>; the rest is there only when the program runs. No web framework, logging backend or terminal library comes with it, so your own versions of those never meet Vektor's.</p>
         </Entry>
         <Entry title="Windows">
-          <p>The repository is in the build: <code>{'maven(uri("C:/Users/you/AmieCli/amie/build/install/amie/repo"))'}</code>, the folder <code>amie lib repo</code> prints.</p>
+          <p>The repository is in the build: <code>{'maven(uri("C:/Users/you/AmieCli/amie/build/install/amie/repo"))'}</code>, the folder <code>vektor lib repo</code> prints.</p>
         </Entry>
         <Entry title="The installed interpreter">
-          <p><code>AmieModels</code> checks, on its first call, that its classes come from an install: the <code>repo</code> or <code>lib</code> folder beside <code>bin/amie</code>. Anything else, such as a copied jar, is refused with an <code>IllegalStateException</code> that says so. Your program and the <code>amie</code> you type are then always the same version, so each can read what the other is running.</p>
+          <p><code>AmieModels</code> checks, on its first call, that its classes come from an install: the <code>repo</code> or <code>lib</code> folder beside <code>bin/vektor</code>. Anything else, such as a copied jar, is refused with an <code>IllegalStateException</code> that says so. Your program and the <code>vektor</code> you type are then always the same version, so each can read what the other is running.</p>
         </Entry>
         <Entry title="Java 25">
           <p>The library is compiled for Java 25. In IntelliJ, set it as the project's SDK; the toolchain line in the build does the same for Gradle.</p>
@@ -178,7 +178,7 @@ public class Main {
 }`}</Code>
           </When>
         </CodeBox>
-        <p>Run it. It uses the app's own AMP folder, the one the <code>amie</code> command uses; <code>AMIE_AMP_DIR=/path/to/AMP</code> in the environment names another.</p>
+        <p>Run it. It uses the app's own AMP folder, the one the <code>vektor</code> command uses; <code>AMIE_AMP_DIR=/path/to/AMP</code> in the environment names another.</p>
         <CodeBox label="Shell">
           <Code lang="shell" out={[2, 3, 4, 5, 6, 7]}>{`gradle run
 POSITIVE

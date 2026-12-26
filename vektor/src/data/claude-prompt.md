@@ -1,11 +1,11 @@
 You are helping me write a Kotlin or Java program that uses Vektor as a library. Here is everything you need to know about it. Follow it exactly; where it says something was tested, trust it over what you might guess.
 
 # What Vektor is
-Vektor runs machine-learning models (ONNX, ExecuTorch, CoreML, TorchScript, text generation) on the local machine. Its command is still called `amie`, and its packages `org.amie`. The library is one dependency, `org.amie:amie-runtime:1.2.0`, in a Maven repository inside the install on this machine. It is not on Maven Central, and copying its jars elsewhere is refused at runtime with an IllegalStateException.
+Vektor runs machine-learning models (ONNX, ExecuTorch, CoreML, TorchScript, text generation) on the local machine. Its command is `vektor`, and its packages are still called `org.amie`. The library is one dependency, `org.amie:amie-runtime:1.2.0`, in a Maven repository inside the install on this machine. It is not on Maven Central, and copying its jars elsewhere is refused at runtime with an IllegalStateException.
 - Vektor must be installed first. On macOS and Linux: `amie/install.sh` from an AmieCli checkout. On Windows: install a JDK 25 (`winget install EclipseAdoptium.Temurin.25.JDK`), then `.\gradlew.bat :amie:installDist` and put `amie\build\install\amie\bin` on the user's Path.
-- `amie lib repo` prints the folder of the Maven repository (`~/.local/lib/amie/repo` on macOS and Linux). For a build without Gradle, `amie lib` prints the folder of the jars and `amie lib classpath` prints every jar joined for `java -cp`.
+- `vektor lib repo` prints the folder of the Maven repository (`~/.local/lib/amie/repo` on macOS and Linux). For a build without Gradle, `vektor lib` prints the folder of the jars and `vektor lib classpath` prints every jar joined for `java -cp`.
 - Java 25 is required. Gradle 9 is required for a build.gradle.kts (Gradle 8 can't read a Java 25 version string).
-- Models live in an AMP folder. By default it is the app's own, the same one the `amie` command uses. The environment variable `AMIE_AMP_DIR=/path/to/AMP` names another, for the program and the `amie` command alike. `AmieModels.useAmp(File(...))` does the same from code, and must be the first call of the library. Don't read the AMP folder from program arguments.
+- Models live in an AMP folder. By default it is the app's own, the same one the `vektor` command uses. The environment variable `AMIE_AMP_DIR=/path/to/AMP` names another, for the program and the `vektor` command alike. `AmieModels.useAmp(File(...))` does the same from code, and must be the first call of the library. Don't read the AMP folder from program arguments.
 
 # The build (Gradle, Kotlin DSL)
 ```kotlin
@@ -14,7 +14,7 @@ plugins {
     application
 }
 repositories {
-    // Vektor's library, from its install. On Windows: the folder `amie lib repo` prints
+    // Vektor's library, from its install. On Windows: the folder `vektor lib repo` prints
     maven(uri(File(System.getProperty("user.home"), ".local/lib/amie/repo")))
     mavenCentral()
 }
@@ -26,10 +26,10 @@ application {
 }
 ```
 - Java instead of Kotlin: plugin `java`, `java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }`, mainClass `demo.Main`.
-- Take the library from the repository only. Don't run `amie` from the build: an IDE opened from the Dock doesn't have it on its PATH.
-- Windows: `maven(uri("<the folder amie lib repo prints>"))`, with forward slashes.
+- Take the library from the repository only. Don't run `vektor` from the build: an IDE opened from the Dock doesn't have it on its PATH.
+- Windows: `maven(uri("<the folder vektor lib repo prints>"))`, with forward slashes.
 - The library brings no web framework and no logging backend. If the program needs one, add it as you would in any project, at its own current version.
-- Maven (mvn) copies artifacts out of the repository, which is refused at runtime: put every jar of `amie lib` on the classpath, for example through a property set with `-Damie.lib="$(amie lib)"`.
+- Maven (mvn) copies artifacts out of the repository, which is refused at runtime: put every jar of `vektor lib` on the classpath, for example through a property set with `-Damie.lib="$(vektor lib)"`.
 
 # Imports
 - `org.amie.api.AmieModels`: the entry point
@@ -93,9 +93,9 @@ fun main() {
 ```
 
 # How to work
-- Check that Vektor is installed before writing anything (`amie --version`, `amie lib repo`). If it isn't, say so; don't work around it.
+- Check that Vektor is installed before writing anything (`vektor --version`, `vektor lib repo`). If it isn't, say so; don't work around it.
 - Write complete files: settings.gradle.kts, build.gradle.kts and the sources under `src/main/kotlin/demo` or `src/main/java/demo`.
 - Run what you write (`gradle run`) and show the real output. Don't invent answers or scores.
-- While a program runs, `amie session list` in another terminal shows what it holds, and `amie session terminate <pid>#<id>` closes one session.
+- While a program runs, `vektor session list` in another terminal shows what it holds, and `vektor session terminate <pid>#<id>` closes one session.
 - The sentiment model above (65 MB) is the quickest to test with.
 - Keep the AMP folder default unless asked otherwise.

@@ -28,65 +28,65 @@ lines.forEach { log("\${m.predict(it)}\\t$it") }`}</Code>
         </CodeBox>
         <CodeBox label="Shell" by={["os"]}>
           <When os="mac">
-            <Code lang="shell" out={[2, 3]}>{`printf 'lights off\\nis it raining\\n' | amie label.kts
+            <Code lang="shell" out={[2, 3]}>{`printf 'lights off\\nis it raining\\n' | vektor label.kts
 lights	lights off
 weather	is it raining`}</Code>
           </When>
           <When os="linux">
-            <Code lang="shell" out={[2, 3]}>{`printf 'lights off\\nis it raining\\n' | amie label.kts
+            <Code lang="shell" out={[2, 3]}>{`printf 'lights off\\nis it raining\\n' | vektor label.kts
 lights	lights off
 weather	is it raining`}</Code>
           </When>
           <When os="windows">
-            <Code lang="shell" out={[2, 3]}>{`"lights off", "is it raining" | amie label.kts
+            <Code lang="shell" out={[2, 3]}>{`"lights off", "is it raining" | vektor label.kts
 lights	lights off
 weather	is it raining`}</Code>
           </When>
         </CodeBox>
         <p>The forms of a run:</p>
-        <Entry name="amie label.kts">
+        <Entry name="vektor label.kts">
           <p>Runs the file</p>
         </Entry>
-        <Entry name="amie label.kts a b">
+        <Entry name="vektor label.kts a b">
           <p>With arguments, read as <code>System.getProperty("amie.args")</code>, one a line</p>
         </Entry>
-        <Entry name={<>amie -c 'log(initMod("intents").predict("hi"))'</>}>
+        <Entry name={<>vektor -c 'log(initMod("intents").predict("hi"))'</>}>
           <p>Runs the code given</p>
         </Entry>
-        <Entry name="amie -i label.kts">
+        <Entry name="vektor -i label.kts">
           <p>Runs it, then opens the prompt with its models still open and its values defined</p>
         </Entry>
-        <Entry name="amie -e prod label.kts">
+        <Entry name="vektor -e prod label.kts">
           <p>In the env <code>prod</code>, over the one the script names</p>
         </Entry>
-        <Entry name="amie -v label.kts">
+        <Entry name="vektor -v label.kts">
           <p>With the internal lines: the env sourcing, a build's phases, what the run used</p>
         </Entry>
-        <Entry name="amie run label.kts">
+        <Entry name="vektor run label.kts">
           <p>The same as the bare file</p>
         </Entry>
-        <Entry name="amie new reader">
+        <Entry name="vektor new reader">
           <p>A project: <code>AMP/projects/reader</code>, a group of templates run in order in an env named <code>reader</code> (<a href="gettingStarted-templates-and-the.html#projects">Templates grouped into a project</a>)</p>
         </Entry>
-        <Entry name="amie run reader">
+        <Entry name="vektor run reader">
           <p>Runs the project by its name, as a starter or a template by its title</p>
         </Entry>
         <p>Standard output carries the console, standard error the errors, with the script's line in front:</p>
         <CodeBox label="Shell" by={["os"]}>
           <When os="mac">
-            <Code lang="shell" out={[2, 4]}>{`amie bad.kts
+            <Code lang="shell" out={[2, 4]}>{`vektor bad.kts
 main.kts:2:5: Unresolved reference: initMode
 echo $?
 1`}</Code>
           </When>
           <When os="linux">
-            <Code lang="shell" out={[2, 4]}>{`amie bad.kts
+            <Code lang="shell" out={[2, 4]}>{`vektor bad.kts
 main.kts:2:5: Unresolved reference: initMode
 echo $?
 1`}</Code>
           </When>
           <When os="windows">
-            <Code lang="shell" out={[2, 4]}>{`amie bad.kts
+            <Code lang="shell" out={[2, 4]}>{`vektor bad.kts
 main.kts:2:5: Unresolved reference: initMode
 $LASTEXITCODE
 1`}</Code>
@@ -113,7 +113,7 @@ hi how are you,greeting`}</Code>
         </CodeBox>
         <p>The command does the whole thing and prints the validation:</p>
         <CodeBox label="Shell">
-          <Code lang="shell" out={[2, 3, 4, 5, 6, 7]}>{`amie model build intents.csv --name intents
+          <Code lang="shell" out={[2, 3, 4, 5, 6, 7]}>{`vektor model build intents.csv --name intents
 Building intents: embedding 9 rows, training, exporting
 accuracy 1.00  macro F1 1.00
 label     precision  recall  f1  support
@@ -151,12 +151,12 @@ labels (3): greet 2, bye 2, time 1`}</Code>
       <Section>
         <h3 id="list-built-models">Look at what was built</h3>
         <CodeBox label="Shell">
-          <Code lang="shell" out={[2]}>{`amie model list
+          <Code lang="shell" out={[2]}>{`vektor model list
 intent    intents    3 labels    v1
-amie model validate intents
-amie model metric intents --last
-amie model info intents
-amie model remove intents`}</Code>
+vektor model validate intents
+vektor model metric intents --last
+vektor model info intents
+vektor model remove intents`}</Code>
         </CodeBox>
         <p><code>validate</code> prints the stored validation again; <code>info</code> the labels, the encoder, the version, how it was trained, the groups it is in and where it is served, if anywhere. In script, <code>validateMetrics("intents")</code>, <code>confusionMatrix("intents")</code> and <code>mistakes("intents")</code> show the same as tables.</p>
       </Section>

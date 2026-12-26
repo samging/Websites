@@ -25,7 +25,7 @@ export default function Home() {
       </section>
 
       <Block id="read-first" title="Read the script before you run it">
-        <p>The command above runs a script straight from GitHub. It fetches Vektor's source, builds it and installs it under <code>~/.local</code>, on macOS and Linux. The command it installs is <code>amie</code>.</p>
+        <p>The command above runs a script straight from GitHub. It fetches Vektor's source, builds it and installs it under <code>~/.local</code>, on macOS and Linux. The command it installs is <code>vektor</code>.</p>
         <p>To look at it first, download it, read it, then run the copy you read:</p>
         <CodeBox label="Shell">
           <Code lang="shell">{`curl -sSf -o install.sh https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/amie/install.sh
