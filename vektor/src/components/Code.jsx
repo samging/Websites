@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { Glyph } from "./Glyph.jsx";
 import { Highlighted } from "./highlight.jsx";
 import { Icon } from "./Icon.jsx";
 import { pick, usePicks } from "./picks.js";
@@ -10,11 +11,13 @@ const TABS = {
   build: [["gradle", "Gradle", "gradle"], ["maven", "Maven", "maven"]],
 };
 
-const ICONS = [[/\.gradle\.kts$/, "gradle"], [/^Kotlin$|\.kts?$/, "kotlin"], [/\.java$/, "java"], [/^(Shell|Output|Vektor)$/, "terminal"]];
+const ICONS = [[/\.gradle\.kts$/, "gradle"], [/^Kotlin$|\.kts?$/, "kotlin"], [/^Java$|\.java$/, "java"], [/^(Shell|Output|Vektor)$/, "terminal"]];
+// Labels their icon says on its own; a file keeps its name
+const SAID = new Set(["Shell", "Output", "Vektor", "Kotlin", "Java"]);
 const iconOf = (label) => ICONS.find(([names]) => names.test(label))?.[1] ?? "file";
 
 /**
- * A framed code box. [label] names what is in it (Shell, Kotlin, a file), and [by] the picks it differs by, each a row
+ * A framed code box. [label] names what is in it (Shell, Kotlin: shown as their icon; a file: its name too), and [by] the picks it differs by, each a row
  * of tabs: "os", "lang", "build". [names] gives a tab a file's name in place of its own: { kotlin: "Main.kt" }.
  */
 export function CodeBox({ label, by = [], names = {}, children }) {
@@ -22,12 +25,12 @@ export function CodeBox({ label, by = [], names = {}, children }) {
   return (
     <div className="codebox">
       <div className="codebox-tabs">
-        {label && <span className="codebox-label"><Icon name={iconOf(label)} />{label}</span>}
+        {label && <span className="codebox-label">{SAID.has(label) ? <Icon name={iconOf(label)} label={label} /> : <><Icon name={iconOf(label)} />{label}</>}</span>}
         {by.map((kind, i) => (
           <div key={kind} role="group" className={label || i > 0 ? "codebox-picks end" : "codebox-picks"}>
             {TABS[kind].map(([value, name, icon]) => (
-              <button key={value} type="button" aria-pressed={picks[kind] === value} onClick={() => pick(kind, value)}>
-                <Icon name={icon} />{names[value] ?? name}
+              <button key={value} type="button" aria-pressed={picks[kind] === value} aria-label={names[value] ? undefined : name} title={name} onClick={() => pick(kind, value)}>
+                <Icon name={icon} />{names[value]}
               </button>
             ))}
           </div>
@@ -60,18 +63,21 @@ export function Code({ lang, out = [], file, wrap = false, children }) {
   );
 }
 
+const COPY = { ready: ["copy", "Copy"], done: ["check", "Copied"], failed: ["cross", "Can't copy"] };
+
 export function CopyButton({ text, what = "the code" }) {
-  const [state, setState] = useState("Copy");
+  const [state, setState] = useState("ready");
   const timer = useRef(0);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text());
-      setState("Copied");
+      setState("done");
     } catch {
-      setState("Can't copy");
+      setState("failed");
     }
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setState("Copy"), 1200);
+    timer.current = setTimeout(() => setState("ready"), 1200);
   };
-  return <button type="button" className="copy" aria-label={`${state} ${what}`} onClick={copy}>{state}</button>;
+  const [icon, says] = COPY[state];
+  return <button type="button" className={`copy ${state}`} aria-label={`${says} ${what}`} title={says} onClick={copy}><Glyph name={icon} /></button>;
 }
