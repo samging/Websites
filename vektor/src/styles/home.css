@@ -1,37 +1,56 @@
-/* The home page: the hero's curves are drawn by the browser, each layer one curve, the first on top */
-.hero { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: min(70vh, 620px); padding: 64px 16px; text-align: center; background-color: #15405f;
-  background-image:
-    radial-gradient(ellipse 34% 95% at 14% -12%, #0a1f86 0%, #1336c0 72%, #1fa0b0 93%, #1a6f8a 99.5%, transparent 100%),
-    radial-gradient(ellipse 52% 125% at 50% -25%, #07166e 0%, #0f2fb8 60%, #2a63e6 84%, #6fe3e6 97.5%, transparent 100%),
-    radial-gradient(ellipse 48% 150% at 100% 40%, #a9dcf7 0%, #6fb6f0 30%, #2c6fe4 70%, #1a47d0 98%, transparent 100%),
-    linear-gradient(115deg, #15405f 0%, #164a73 45%, #1c58c8 100%); }
-.hero h1 { font-size: clamp(34px, 7vw, 72px); letter-spacing: -0.015em; line-height: 1.08; }
+/* The home page: bars of Kotlin purple rise behind the hero and breathe, one after the other. The look is that of 21st.dev's gradient bars */
+.hero { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(min(70vh, 620px) + var(--bar-height)); margin-top: calc(-1 * var(--bar-height)); padding: calc(64px + var(--bar-height)) 16px 96px; text-align: center; }
+/* The bars go over into the page's own color, with no edge */
+.hero::after { content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 30%; background: linear-gradient(transparent, var(--page)); }
+.bars { position: absolute; inset: 0; z-index: -1; display: flex; align-items: flex-end; }
+.bars span { flex: 1; background: linear-gradient(to top, var(--kotlin), transparent); transform-origin: bottom; animation: bars 3s ease-in-out infinite alternate; }
+@keyframes bars { from { transform: scaleY(1); } to { transform: scaleY(0.82); } }
+@media (prefers-reduced-motion: reduce) { .bars span { animation: none; } }
+.hero h1 { font-size: clamp(34px, 5.6vw, 64px); letter-spacing: -0.015em; line-height: 1.08; }
 .hero p { max-width: 36em; margin: 16px 0 0; font-size: 18px; }
-.install { display: flex; align-items: center; gap: 16px; max-width: 100%; margin-top: 32px; padding: 10px 10px 10px 18px; background: rgb(1 4 9 / 0.78); }
-.install code { overflow-x: auto; white-space: nowrap; font-size: 13px; }
+.hero .hero-name { margin: 0 0 14px; color: var(--muted); font-size: 16px; }
+.install { display: flex; align-items: center; gap: 16px; max-width: 100%; margin-top: 32px; padding: 10px 10px 10px 18px; background: rgb(0 0 0 / 0.78); }
+.install code { overflow-x: auto; scrollbar-width: none; white-space: nowrap; font-size: 13px; }
 .install .copy { position: static; flex: none; opacity: 1; color: var(--text); }
 
-.block { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; max-width: 1120px; margin: 0 auto; padding: 56px 32px; border-bottom: 1px solid var(--line); }
-.block:last-child { border-bottom: 0; }
-.block h2 { font-size: 22px; }
-.block h3 { margin-top: 32px; font-size: 16px; }
-.block > div > :first-child { margin-top: 0; }
-.block .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px 24px; padding: 0; list-style: none; }
+.block { max-width: 1120px; margin: 0 auto; padding: 32px; }
+.hero + .block { padding-top: 24px; }
+.block:last-child { padding-bottom: 72px; }
+.block h2 { margin-bottom: 16px; font-size: 22px; }
+.block p { margin: 0; }
+.block > * + .quiet, .block > * + .links { margin-top: 12px; }
+.block .facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 24px; padding: 0; list-style: none; }
 .facts li { display: flex; align-items: center; gap: 10px; margin: 0; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; }
+.button-claude .icon { width: 1.8em; margin-right: 8px; }
 .hero .links { justify-content: center; margin-top: 24px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
-.card { padding: 16px; background: var(--panel); border: 1px solid var(--line); color: var(--text); text-decoration: none; }
-.card:hover { background: var(--raised); border-color: var(--link); color: #fff; }
+.cards { margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+.block h2 + .cards { margin-top: 0; }
+.card { padding: 16px; background: var(--panel); color: var(--text); text-decoration: none; }
+.card:hover { background: var(--raised); color: #fff; }
 .card span { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; }
 
-/* The console that plays a session: all of its lines keep their place, so nothing under it moves */
-.console { background: var(--bar); border: 1px solid var(--line); }
-.console-bar { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 4px 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-.console pre { margin: 0; padding: 16px; overflow-x: auto; font-size: 13px; line-height: 1.7; }
-.console .prompt { color: var(--accent); }
-.console .answer { color: var(--muted); }
-.console .ahead { visibility: hidden; }
-.console .cursor { display: inline-block; width: 8px; height: 1.1em; background: var(--text); vertical-align: text-bottom; }
+/* The pros, each after a green plus */
+.pros { display: table; width: 100%; margin: 0; border: 0; border-collapse: collapse; font-size: 15px; }
+.pros th, .pros td { padding: 10px 16px 10px 0; border: 0; background: none; text-align: left; vertical-align: top; }
+.pros .sign { width: 32px; color: var(--done); font-family: var(--mono); font-weight: 700; }
+.pros th { width: 240px; color: #fff; font-weight: 600; }
+@media (max-width: 600px) {
+  .pros tr { display: grid; grid-template-columns: 28px 1fr; padding: 10px 0; }
+  .pros th, .pros td { width: auto; padding: 0 12px 0 0; }
+  .pros .sign { width: auto; }
+  .pros td:last-child { grid-column: 2; }
+}
 
-@media (max-width: 900px) { .block { display: block; padding: 40px 16px; } .block > div { margin-top: 16px; } }
+/* The console that plays a session: all of its lines keep their place, so nothing under it moves */
+.console { position: relative; background: var(--bar); }
+.console .icon-button { position: absolute; bottom: 8px; right: 8px; }
+.console pre { margin: 0; color: var(--muted); padding: 16px; overflow-x: auto; font-size: 13px; line-height: 1.7; }
+
+.console .typed { color: #fff; }
+.console mark { padding: 2px 0; background: #33295c; color: inherit; }
+.home .button { border: 0; }
+.console .ahead { visibility: hidden; }
+.console .cursor { display: inline-block; width: 8px; height: 1.1em; background: var(--muted); vertical-align: text-bottom; }
+
+@media (max-width: 900px) { .block { padding: 24px 16px; } }

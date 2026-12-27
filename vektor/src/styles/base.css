@@ -4,19 +4,21 @@
 @font-face { font-family: "JetBrains Mono"; src: url("/fonts/JetBrainsMono-Medium.ttf") format("truetype"); font-display: swap; }
 
 :root {
-  --page: #0d1117;
-  --bar: #010409;
-  --panel: #161b22;
-  --raised: #21262d;
-  --line: #30363d;
-  --text: #e6edf3;
-  --muted: #9aa4af;
+  --page: #0a0a0a;
+  --bar: #000;
+  --panel: #141414;
+  --raised: #1f1f1f;
+  --line: #2e2e2e;
+  --text: #ededed;
+  --muted: #a1a1a1;
+  --typed: #c8c8c8;
   --link: #58a6ff;
   --accent: #6fe3e6;
+  --kotlin: #875fff;
   --done: #3fb950;
   --sans: Metropolis, system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
-  --bar-height: 68px;
+  --bar-height: 72px;
 }
 
 *, *::before, *::after { box-sizing: border-box; border-radius: 0; }
@@ -31,8 +33,8 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 
 .button { display: inline-block; padding: 8px 16px; background: var(--raised); border: 1px solid var(--line); color: var(--text); font-weight: 700; font-size: 14px; text-decoration: none; }
 .button:hover { background: var(--line); color: #fff; }
-.button-first { background: #fff; border-color: #fff; color: #010409; }
-.button-first:hover { background: var(--text); color: #010409; }
+.button-first { background: #fff; border-color: #fff; color: #000; }
+.button-first:hover { background: var(--text); color: #000; }
 .link-button { padding: 4px 8px; color: var(--link); font-size: 13px; }
 .quiet { color: var(--muted); font-size: 14px; }
 

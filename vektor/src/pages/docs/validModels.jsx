@@ -7,8 +7,8 @@ export const title = "Valid models";
 export const description = "The types of models Vektor runs, how many of each passed and about how many the Hub has, GGUF to .pte, and every model tested.";
 
 export const sections = [
-  ["valid-top", "Supported types"],
   ["gguf-support", "GGUF"],
+  ["onnx-support", "ONNX"],
   ["valid-search", "Search"],
   ["textgen-redirect", "Text generation"],
   ...data.sections.map(({ id, short }) => [id, short]),
@@ -84,8 +84,12 @@ export default function ValidModels() {
 
   return (
     <>
-      <Supported />
+      <Section id="valid-top">
+        <h1>Valid models</h1>
+        <p>GGUF files and ONNX models run here, each tested one by one.</p>
+      </Section>
       <GgufSupport />
+      <OnnxSupport />
 
       <Section id="valid-search">
         <h2>Every model tested</h2>
@@ -160,22 +164,25 @@ const Names = ({ open, children }) => <details className="names" key={open} open
 
 const about = (n) => n.toLocaleString("en-US");
 
-/** The types of models, a row each */
-function Supported() {
-  const { total } = support;
+/** ONNX: what runs, by type, for the labels picked and none before */
+function OnnxSupport() {
+  const { total, groups } = support;
+  const [picked, setPicked] = useState(new Set());
+  const shown = groups.filter((group) => picked.has(group.title));
   return (
-    <Section id="valid-top">
-      <h1>Valid models</h1>
-      <p>What runs, by type: how many of the models tested here passed, and about how many the Hugging Face Hub has that should.</p>
-      {support.groups.map((group) => (
+    <Section id="onnx-support">
+      <h2>ONNX</h2>
+      <p>{total.passed} models tested. Pick what you need:</p>
+      <div className="tags" role="group" aria-label="Types of ONNX models">
+        {groups.map(({ title }) => <button key={title} type="button" className="tag" aria-pressed={picked.has(title)} onClick={() => setPicked(toggled(picked, title))}><Glyph name={drawingOf(title)} /> {title}</button>)}
+      </div>
+      {shown.map((group) => (
         <div key={group.title}>
           <h3 className="supported-title"><Glyph name={drawingOf(group.title)} />{group.title}</h3>
           <SupportedRows rows={group.rows.map((row) => ({ icon: "onnx", ...row, hub: row.hub ?? `${about(row.low)} to ${about(row.high)}` }))} />
         </div>
       ))}
-      <h3 className="supported-title"><Glyph name="chat" />GGUF</h3>
-      <SupportedRows rows={[{ icon: "huggingface", type: "Chat and writing", href: "#gguf-support", passed: support.gguf.passed, tried: support.gguf.tried, hub: `about ${about(support.gguf.small)}` }]} />
-      <p className="quiet">ONNX: {total.passed} of {total.tried} passed. The number on the right is a rough estimate: the Hub's repos of the type, counted on 27 December 2026, times the share that passed. Its low end counts repos made for transformers.js, whose layout Vektor imports; its high end every repo tagged ONNX, and some of those hold no file that opens. The models tested are mostly the much downloaded ones up to 700 MB.</p>
+      {shown.length > 0 && <p className="quiet">The number on the right is about how many the Hugging Face Hub has that should run, counted on 27 December 2026.</p>}
     </Section>
   );
 }
@@ -197,7 +204,7 @@ gemma.answer("What is the capital of France?")   // The capital of France is Par
 convertMod("gemma-3-270m-it-GGUF", "pte")        // only the file`}</Code>
       </CodeBox>
       <SupportedRows rows={gguf.families.map((row) => ({ icon: FAMILIES.find(([name]) => name.test(row.type))?.[1] ?? "huggingface", ...row, hub: `about ${about(row.hub)}` }))} />
-      <p className="quiet">Passed: it answers, and its next word is always among llama.cpp's best five on the same file. Of these families about {about(gguf.small)} repos up to 1.5B parameters should work on a computer with 16 GB; with the larger ones there are about {about(gguf.all)}, which need more memory and were not tried.</p>
+      <p className="quiet">Tested: it answers, and its next word is always among llama.cpp's best five on the same file. Of these families about {about(gguf.small)} repos up to 1.5B parameters should work on a computer with 16 GB; with the larger ones there are about {about(gguf.all)}, which need more memory and were not tried.</p>
       <h3>Where a GGUF may fail</h3>
       <ul>
         <li><strong>Memory.</strong> The weights stay on the disk while it converts, in files of up to 1 GB, and end in <code>.ptd</code> files beside the <code>.pte</code>. The converter takes 2.7 GB of memory at most for Qwen3 0.6B. Llama 3.2 1B took 5.3 GB, with Vektor and the check of its answers.</li>

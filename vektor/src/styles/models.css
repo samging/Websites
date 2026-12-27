@@ -16,16 +16,18 @@
 .models .glyph { color: var(--done); }
 
 /* What runs, by type: rows on grounds that take turns, each with its icon, the bar of what passed and its mark */
-.supported { margin: 12px 0 0; padding: 0 !important; list-style: none; border: 1px solid var(--line); }
+.supported { margin: 12px 0 0; padding: 0 !important; list-style: none; }
 .supported li { display: grid; grid-template-columns: 24px minmax(150px, 1.1fr) minmax(80px, 1fr) 112px minmax(110px, 0.8fr); align-items: center; gap: 16px; margin: 0; padding: 12px 16px; font-size: 14px; }
 .supported li:nth-child(odd) { background: var(--panel); }
 .supported li:hover { background: var(--raised); }
 .supported-icon { display: flex; }
 .supported-icon .icon, .supported-icon .glyph { width: 22px; height: 22px; }
 .supported-type { font-weight: 700; }
+.supported-type a { color: #fff; text-decoration: none; }
+.supported-type a:hover { text-decoration: underline; }
 .supported-type small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
 .supported-bar { height: 10px; background: var(--line); }
-.supported-bar span { display: block; height: 100%; background: var(--link); }
+.supported-bar span { display: block; height: 100%; background: #fff; }
 .supported-count { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .supported-count .glyph { color: var(--done); }
 .supported-hub { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }

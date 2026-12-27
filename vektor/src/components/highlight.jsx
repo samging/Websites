@@ -2,6 +2,7 @@ import { Fragment } from "react";
 
 /*
  * The colors of the code boxes, with no library: a list of patterns for each language, tried in order at every place.
+ * What is typed in a terminal and what it prints are gray, without colors.
  */
 const KOTLIN = "package|import|fun|val|var|if|else|when|for|while|do|return|class|object|interface|try|catch|finally|throw|in|is|as|null|true|false|this|private|public|internal|override|data|enum|companion";
 const JAVA = "package|import|public|private|protected|class|interface|enum|static|final|void|throws|throw|new|try|catch|finally|return|if|else|for|while|do|var|null|true|false|this|extends|implements|int|long|boolean";
@@ -32,12 +33,6 @@ const LANGUAGES = {
     ["number", /-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b/],
     ["keyword", /\b(?:true|false|null)\b/],
   ],
-  shell: [
-    ["comment", /(?:^|\s)#[^\n]*/],
-    ["string", /"(?:\\.|[^"\\])*"|'[^']*'/],
-    ["property", /\$\([^)]*\)|\$\{?\w+\}?/],
-    ["flag", /(?:^|\s)--?[\w.-]+(?:=\S*)?/],
-  ],
 };
 
 /** [text] in pieces, [kind, piece], the kind null where nothing matched */
@@ -55,21 +50,20 @@ function pieces(text, rules) {
   return found;
 }
 
-/** A shell line: the command, then its words; a line the program printed is quiet */
+/** A shell line: what is typed, its comment quieter; a line the program printed is quiet too */
 function shellLine(line, printed) {
   if (!line) return [];
   if (printed) return [["output", line]];
-  if (/^\s*#/.test(line)) return [["comment", line]];
-  const command = line.match(/^\S+/)?.[0] ?? "";
-  return [["command", command], ...pieces(line.slice(command.length), LANGUAGES.shell)];
+  const comment = line.search(/(?:^|\s)#\s/);
+  return comment < 0 ? [["typed", line]] : [["typed", line.slice(0, comment)], ["output", line.slice(comment)]];
 }
 
-/** A line of the interpreter's prompt: Kotlin, or a :command, after >>>; the rest was printed */
+/** A line of the interpreter's prompt: what is typed after >>>, shown as $; the rest was printed */
 function promptLine(line) {
   const match = line.match(/^(\s*)(>>> ?|\.\.\.(?: |$))(.*)$/);
   if (!match) return [["output", line]];
   const [, indent, prompt, rest] = match;
-  return [[null, indent], ["prompt", prompt], ...(rest.startsWith(":") ? [["command", rest]] : pieces(rest, LANGUAGES.kotlin))];
+  return [[null, indent], ["prompt", prompt.replace(">>>", "$")], ["typed", rest]];
 }
 
 export function Highlighted({ lang, out, text }) {
