@@ -175,7 +175,7 @@ ner.close()                                                    // not listed on 
 
       <Section>
         <h2 id="any-onnx-model-importmodelonnx">Any ONNX model: importModelOnnx</h2>
-        <p>A model file with the same <code>inference / getStatus / close</code> interface. A transformer (an <code>input_ids</code> input) needs <code>tokenizer.json</code> next to it; labels come from a <code>config.json</code> (<code>id2label</code>) next to it when there is one; a model with one float input takes the text as comma-separated numbers.</p>
+        <p>A model file with the same <code>inference / getStatus / close</code> interface. A transformer (an <code>input_ids</code> input) reads text with the <code>tokenizer.json</code> next to it, or with the ids <a href="modelsFurther-using-a-model.html#vectors"><code>tokens</code></a> gives; labels come from a <code>config.json</code> (<code>id2label</code>) next to it when there is one; a model with one float input takes the text as comma-separated numbers.</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val m = importModelOnnx("/Users/me/models/sentiment/model.onnx")
 if (m == null) {

@@ -192,6 +192,7 @@ weather: 0.1
 how a problem looks`}</Code>
         </CodeBox>
         <p>Errors go to standard error, everything else to standard output, so a script's results can be piped and its complaints still reach the terminal. Every line also goes to <code>AMP/logs.txt</code>.</p>
+        <p>What ONNX Runtime, PyTorch and the other native libraries print themselves stays off the terminal: it goes to <code>AMP/logs.txt</code>, and <code>-v</code> shows it as <code>native: …</code>. A conversion's steps are lines like any other: <code>converting tinycls: 1/2 export onnx -{'>'} pt2</code>.</p>
       </Section>
 
       <Section>

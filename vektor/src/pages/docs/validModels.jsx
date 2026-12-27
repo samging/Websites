@@ -8,7 +8,7 @@ export const description = "Every model tested with Vektor one by one, searchabl
 export const sections = [
   ["valid-top", "Search"],
   ["textgen-redirect", "Text generation"],
-  ...data.sections.map(({ id }) => [id, id === "image-models" ? "Image models" : "ONNX models"]),
+  ...data.sections.map(({ id, short }) => [id, short]),
 ];
 
 const FEATURES = {
@@ -16,6 +16,7 @@ const FEATURES = {
   "feature-extraction": "Text embeddings",
   "sentence-similarity": "Sentence similarity",
   "text-classification": "Text classification",
+  "text-ranking": "Reranking",
   "zero-shot-classification": "Zero-shot classification",
   "token-classification": "Named entities (NER)",
   "question-answering": "Question answering",
