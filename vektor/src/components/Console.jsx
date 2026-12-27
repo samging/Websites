@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Glyph } from "./Glyph.jsx";
 
 const TYPING = 28, ANSWER = 700, NEXT = 1100;
 /** The library's own calls, the ones a program makes too */
@@ -19,7 +18,7 @@ function Typed({ text, count }) {
 /**
  * A terminal, in gray, that plays [steps], [{ type, wait, out }], once it is in view and only once: what is typed, how
  * long its answer took, the lines it printed.
- * Without a script, or for someone who asked for less motion, it stands there whole; the button stops it and plays it again.
+ * Without a script, or for someone who asked for less motion, it stands there whole.
  */
 export function Console({ steps }) {
   const [at, setAt] = useState({ step: steps.length, typed: 0, answered: true });
@@ -39,11 +38,6 @@ export function Console({ steps }) {
     return () => seen.disconnect();
   }, []);
 
-  function play() {
-    setAt(START);
-    setPlaying(true);
-  }
-
   useEffect(() => {
     if (!playing) return undefined;
     const now = steps[at.step];
@@ -55,14 +49,8 @@ export function Console({ steps }) {
     return () => clearTimeout(timer);
   }, [at, playing, steps]);
 
-  function stop() {
-    setPlaying(false);
-    setAt({ step: steps.length, typed: 0, answered: true });
-  }
-
   return (
     <div className="console" ref={box}>
-      <button type="button" className="icon-button" aria-label={playing ? "Stop" : "Play"} title={playing ? "Stop" : "Play"} onClick={playing ? stop : play}><Glyph name={playing ? "stop" : "play"} /></button>
       <pre aria-label="A session in the Vektor prompt">
         {steps.map(({ type, out }, i) => {
           const count = i < at.step ? type.length : i === at.step ? at.typed : 0;

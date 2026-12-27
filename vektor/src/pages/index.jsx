@@ -70,9 +70,9 @@ export default function Home() {
         </p>
       </Block>
 
-      <Block id="console" title="In the terminal">
+      <section className="block" id="console" aria-label="In the terminal">
         <Console steps={session} />
-      </Block>
+      </section>
 
       <Block id="pros" title="Pros">
         <table className="pros">
