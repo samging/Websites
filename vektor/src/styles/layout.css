@@ -29,11 +29,12 @@
 .sidenav li { margin: 0; }
 .sidenav a { display: block; padding: 6px 10px 6px 36px; color: var(--muted); text-decoration: none; }
 .sidenav a:hover { color: var(--text); }
-.sidenav a[aria-current] { background: var(--raised); color: #fff; }
+.sidenav a[aria-current], .sidenav .here:not([open]) summary { background: rgb(88 166 255 / 0.2); color: #fff; font-weight: 700; }
+.sidenav .here:not([open]) summary .glyph { color: #fff; }
 .sidenav .part > a, .sidenav-sections a { padding-left: 52px; }
 .sidenav-sections a { padding-top: 4px; padding-bottom: 4px; font-size: 13px; }
 .sidenav .part .sidenav-sections a { padding-left: 66px; }
-.sidenav-sections a.reading { color: var(--accent); }
+.sidenav-sections a.reading { color: #fff; font-weight: 700; }
 
 .pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; }
 .pager a { max-width: 48%; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); color: var(--text); font-weight: 700; text-decoration: none; }

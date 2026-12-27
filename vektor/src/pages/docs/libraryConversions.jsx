@@ -57,7 +57,7 @@ AmieModels.run("convert") {
         <h2>GGUF to .pte</h2>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`AmieModels.run("chat") {
-    // .gguf -> .pt2 -> .pte, once
+    // convertMod(…, "pt2") -> convertMod(…, "pte"), done for you once
     val gemma = initModOptim(huggingFace("unsloth/gemma-3-270m-it-GGUF"))
     println(gemma.answer("What is the capital of France?"))
     // The capital of France is Paris.

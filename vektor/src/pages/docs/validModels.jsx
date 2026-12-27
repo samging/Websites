@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Code, CodeBox, Glyph, Icon, Section, SupportedRows, Table, drawingOf } from "../../components/index.js";
+import { Glyph, Icon, Section, SupportedRows, Table, drawingOf } from "../../components/index.js";
 import data from "../../data/models.json";
 import support from "../../data/support.json";
 
@@ -187,7 +187,7 @@ function OnnxSupport() {
   );
 }
 
-const FAMILIES = [[/gemma/i, "gemini"], [/llama/i, "meta"], [/qwen/i, "qwen"]];
+const FAMILIES = [[/gemma/i, "deepmind"], [/llama/i, "meta"], [/qwen/i, "qwen"]];
 
 /** GGUF: how it is converted, which families, and where it may fail */
 function GgufSupport() {
@@ -196,13 +196,6 @@ function GgufSupport() {
     <Section id="gguf-support">
       <h2>GGUF</h2>
       <p>A <code>.gguf</code> is supported: <code>initModOptim</code> converts it to <code>.pt2</code>, then to <code>.pte</code>, once, and it runs on ExecuTorch. Nothing else is downloaded.</p>
-      <CodeBox label="Kotlin">
-        <Code lang="kotlin">{`// .gguf -> .pt2 -> .pte
-val gemma = initModOptim(huggingFace("unsloth/gemma-3-270m-it-GGUF"))
-gemma.answer("What is the capital of France?")   // The capital of France is Paris.
-
-convertMod("gemma-3-270m-it-GGUF", "pte")        // only the file`}</Code>
-      </CodeBox>
       <SupportedRows rows={gguf.families.map((row) => ({ icon: FAMILIES.find(([name]) => name.test(row.type))?.[1] ?? "huggingface", ...row, hub: `about ${about(row.hub)}` }))} />
       <p className="quiet">Tested: it answers, and its next word is always among llama.cpp's best five on the same file. Of these families about {about(gguf.small)} repos up to 1.5B parameters should work on a computer with 16 GB; with the larger ones there are about {about(gguf.all)}, which need more memory and were not tried.</p>
       <h3>Where a GGUF may fail</h3>

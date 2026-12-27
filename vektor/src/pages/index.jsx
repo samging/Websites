@@ -19,12 +19,16 @@ const about = (n) => n.toLocaleString("en-US");
 /** An estimate says two figures */
 const rough = (n) => { const k = 10 ** (Math.floor(Math.log10(n)) - 1); return about(Math.round(n / k) * k); };
 const sum = (rows, key) => rows.reduce((all, row) => all + row[key], 0);
+const isGemma = ({ type }) => type.startsWith("Gemma");
+const gemma = support.gguf.families.filter(isGemma), others = support.gguf.families.filter((row) => !isGemma(row));
+const chats = (families, hub) => ({ page: "validModels#gguf-support", passed: sum(families, "passed"), tried: sum(families, "tried"), hub: `about ${rough(hub)}` });
 const ROWS = [
+  { icon: "deepmind", type: "Gemma", about: "chat on your machine, 270M and 1B, from a GGUF", ...chats(gemma, sum(gemma, "hub")) },
+  { icon: "huggingface", type: "GGUF chat", about: "Qwen, Llama, SmolLM, GPT-2", ...chats(others, support.gguf.small - sum(gemma, "hub")) },
   ...support.groups.map(({ title, rows }) => ({
     icon: "onnx", type: `ONNX ${title.toLowerCase()}`, about: rows.map((row) => row.type.toLowerCase()).slice(0, 3).join(", "), page: "validModels",
     passed: sum(rows, "passed"), tried: sum(rows, "tried"), hub: `${rough(sum(rows, "low"))} to ${rough(sum(rows, "high"))}`,
   })),
-  { icon: "huggingface", type: "GGUF chat", about: "Gemma, Qwen, Llama, GPT-2 to .pte", page: "validModels#gguf-support", passed: support.gguf.passed, tried: support.gguf.tried, hub: `about ${about(support.gguf.small)}` },
 ];
 
 export default function Home() {
@@ -50,6 +54,13 @@ export default function Home() {
         </p>
       </section>
 
+      <Block id="platforms" title="Runs on">
+        <ul className="facts">
+          {PLATFORMS.map(([name, icon]) => <li key={name}><Icon name={icon} />{name}</li>)}
+        </ul>
+        <p className="quiet">64-bit only.</p>
+      </Block>
+
       <Block id="docs" title="Docs">
         <p>Vektor is not published on Maven Central. The install puts the library in a Maven repository on your own machine, and the docs show how a build takes it from there.</p>
         <p className="links">
@@ -59,11 +70,8 @@ export default function Home() {
         </p>
       </Block>
 
-      <Block id="platforms" title="Runs on">
-        <ul className="facts">
-          {PLATFORMS.map(([name, icon]) => <li key={name}><Icon name={icon} />{name}</li>)}
-        </ul>
-        <p className="quiet">64-bit only.</p>
+      <Block id="console" title="In the terminal">
+        <Console steps={session} />
       </Block>
 
       <Block id="pros" title="Pros">
@@ -93,10 +101,6 @@ export default function Home() {
           <a className="button" href={`${REPO}/issues`}>Issues</a>
         </p>
       </Block>
-
-      <section className="block" id="console">
-        <Console steps={session} />
-      </section>
     </main>
   );
 }
