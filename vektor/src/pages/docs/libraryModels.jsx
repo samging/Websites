@@ -38,6 +38,12 @@ export default function LibraryModels() {
           <p>The first raw answer, or <code>null</code></p>
           <p><Label>From the classifier above:</Label> <code>POSITIVE:0.99988216</code></p>
         </Entry>
+        <Entry name="answer(question, about = text)">
+          <p>A question answering model gives the words of the text that answer it, <code>Berlin:0.98</code>; a reranker scores the two together. <a href="modelsFurther-using-a-model.html#vectors">Questions, vectors and masks</a></p>
+        </Entry>
+        <Entry name="answer(text, embed = { v -> … })">
+          <p>An embedding model hands the text's vector to <code>embed</code>. <a href="modelsFurther-using-a-model.html#vectors">Questions, vectors and masks</a></p>
+        </Entry>
         <Entry name="run(text)">
           <p>Every raw answer, a <code>List{'<'}String{'>'}</code></p>
         </Entry>
@@ -45,7 +51,7 @@ export default function LibraryModels() {
           <p>A model with one image input takes the path of a photo (jpg, png, gif or bmp) and answers <code>label:probability</code> lines, the most likely first. A model that is no classifier describes its outputs, and <code>run</code> with tensors gives the numbers. <a href="validModels.html#image-models">100 image models</a> are tested</p>
         </Entry>
         <Entry name={<><code>getAbilities()</code>, <code>can(what)</code></>}>
-          <p>What it does: <code>run</code>, plus <code>chat</code> and <code>generate</code> for a text-generation model</p>
+          <p>What it does: <code>run</code>, plus <code>chat</code> and <code>generate</code> for a text-generation model, <code>fill</code> for one that fills a masked word</p>
           <p><Label>From the classifier above:</Label> <code>can("generate")</code> is <code>false</code></p>
         </Entry>
         <Entry name={<><code>getInputs()</code>, <code>getOutputs()</code></>}>
@@ -185,7 +191,7 @@ List<String> answers = job.await();          // [NEGATIVE:0.9998086, POSITIVE:1.
         </Entry>
         <Entry name="can">
           <Signature>fun can(what: String): Boolean</Signature>
-          <p>Whether it can do <code>what</code>, to look before calling: chat and generate for a text model, classify and fineTune for a built model, tag for the NER model, hear and speak for the speech models, run for all. Any case will do</p>
+          <p>Whether it can do <code>what</code>, to look before calling: chat and generate for a text model, fill for one that fills a masked word, classify and fineTune for a built model, tag for the NER model, hear and speak for the speech models, run for all. Any case will do</p>
         </Entry>
         <Entry name="run">
           <Signature>fun run(text: String): List{'<'}String{'>'}</Signature>
@@ -194,6 +200,10 @@ List<String> answers = job.await();          // [NEGATIVE:0.9998086, POSITIVE:1.
         <Entry name="answer">
           <Signature>fun answer(text: String): String?</Signature>
           <p>The first raw answer to <code>text</code> as it came, scores and all; null when there was none</p>
+        </Entry>
+        <Entry name="answer">
+          <Signature>fun answer(text: String, about: String? = null, tokens: ((String) -{'>'} LongArray)? = null, embed: ((FloatArray) -{'>'} Unit)? = null): String?</Signature>
+          <p><code>about</code> is the text a question is about, or the passage a reranker scores; <code>tokens</code> gives the ids of a text to a model without a <code>tokenizer.json</code>; <code>embed</code> is given the text's vector. Each is used only when it is needed</p>
         </Entry>
         <Entry name="inference">
           <Signature>fun inference(text: String, ask: Ask): List{'<'}String{'>'}</Signature>

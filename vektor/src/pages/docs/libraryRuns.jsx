@@ -117,7 +117,7 @@ int closed = AmieModels.terminate("#3");                             // or a nam
           <p>The name isn't in the AMP folder in use. <code>vektor model list</code> shows what is there; <code>importFromHub</code> brings it.</p>
         </Entry>
         <Entry title="A model refused with its reason">
-          <p>It failed its check on its first open, and stays refused until it passes. The reason says what it lacks, for example a <code>tokenizer.json</code>, and whose to put in its folder. <code>vektor model check {'<'}name{'>'}</code> checks it again.</p>
+          <p>It failed its check on its first open, and stays refused until it passes. The reason says what went wrong. <code>vektor model check {'<'}name{'>'}</code> checks it again.</p>
         </Entry>
         <Entry name={<><code>IllegalStateException</code> from <code>useAmp</code></>}>
           <p>Something already used the AMP folder. Call <code>useAmp</code> first in <code>main</code>.</p>

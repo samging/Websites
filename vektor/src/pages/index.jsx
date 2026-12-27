@@ -47,7 +47,7 @@ bash install.sh`}</Code>
       </Block>
 
       <Block id="models" title="Models that run">
-        <p>178 ONNX models, 100 image models and 7 text generation models are tested one by one, each listed with its task.</p>
+        <p>178 ONNX models, 196 text models, 100 image models and 7 text generation models are tested one by one, each listed with its task.</p>
         <p>Estimated compatibility with <code>initMod</code>: about 5,000 ONNX models, or 7,000 with those that only take tensors. Text generation models on ExecuTorch with <code>initModOptim</code>: very roughly 65,000.</p>
         <Links to={[["Explore valid models", docs("validModels")], ["See the library's tests", docs("libraryTests")]]} />
         <h3>Text generation</h3>

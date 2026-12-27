@@ -5,6 +5,7 @@ export const title = "Models and metrics";
 /** The sections the side menu lists under the page */
 export const sections = [
   ["using-a-model-from-a-script", "Using a model from a script"],
+  ["vectors", "Questions, vectors and masks"],
   ["the-model-card", "The model card"],
   ["model-card", "Model card"],
 ];
@@ -26,6 +27,30 @@ m.close()`}</Code>
         </CodeBox>
         <p><code>initMod()</code> with no name opens the bundled NER model; <code>importModelOnnx("path.onnx")</code> opens any ONNX model behind the same <code>inference / getStatus / close</code> interface. Models made elsewhere open the same way: <code>initMod("{'<'}name{'>'}")</code> for a folder of <code>AMP/models/imported</code> (a Hugging Face repo), <code>importModel("path")</code> or <code>initMod("path")</code> for a file or folder: ONNX, TorchScript on PyTorch, or a TensorFlow SavedModel, with text in through its <code>tokenizer.json</code>, labels from its <code>config.json</code> and a tensor API (<code>.inputs</code>, <code>.outputs</code>, <code>.run(floatArrayOf(…))</code>). TFLite and weights alone (safetensors, <code>pytorch_model.bin</code>, gguf, h5) are refused with the way to ONNX. See <a href="libraryApiConsole.html#call-importmodel">Models from outside</a>. Every <code>initMod("name")</code> is a session the Models page lists and can terminate; what it was asked and answered is logged per session (behind <strong>Log</strong> on the page and in <code>AMP/models/intents/{'<'}name{'>'}/sessions.log</code>). ORT sessions are also printed with <code>sessions.print()</code>. A blank text has no answer (a listener answers <code>400</code> for one): <code>inference</code> gives an empty list, <code>scores</code> an empty map and <code>predict</code> fails with "the model answered nothing", and the console says the text was empty.</p>
         <p><code>initModOptim("name")</code> opens the same model on ExecuTorch: an ONNX model is converted once (ONNX, then <code>.pt2</code>, then <code>.pte</code> + <code>.ptd</code>) and kept in <code>AMP/models/ptdPte/{'<'}name{'>'}</code>, and one that can't be converted opens on ONNX Runtime with the reason said. A text model is exported from the Hugging Face weights it was built from, <code>initModOptim("qwen3-0.6b")</code> or <code>initModOptim("name", from = "owner/repo")</code>; Qwen2.5, Qwen3, SmolLM2, TinyLlama, OLMo-2 and Pythia are supported (<a href="tcVersions.html#executorch-text">Text generation models on ExecuTorch</a>). <code>convertMod("name", "pte")</code> converts by hand, also to <code>pt2</code>, <code>mlpackage</code> or <code>aoti</code>.</p>
+      </Section>
+
+      <Section>
+        <h2 id="vectors">Questions, vectors and masks</h2>
+        <CodeBox label="Kotlin">
+          <Code lang="kotlin">{`val qa = initMod(huggingFace("onnx-community/tinyroberta-squad2-ONNX"))
+qa.answer("Where does Anna live?", about = "Anna lives in Berlin with her two dogs.")    // "Berlin:0.99"
+
+val m = initMod(huggingFace("sentence-transformers/all-MiniLM-L6-v2"))
+val vectors = mutableListOf<FloatArray>()
+listOf("a cat", "a kitten").forEach { m.answer(it) { v -> vectors += v } }
+
+val fill = initMod(huggingFace("Xenova/distilroberta-base"))
+fill.answer("Paris is the <mask> of France.")    // "capital:0.87"`}</Code>
+        </CodeBox>
+        <ul>
+          <li>An answer is the text's own words. A long text is read in parts; a low score means the text doesn't seem to say, and the console says so.</li>
+          <li><code>predict</code> and a served model take one text: the question, then the text on the next line or after the question mark.</li>
+          <li>A reranker scores two texts: <code>answer(query, about = passage)</code>.</li>
+          <li>The vector is pooled as the repo's <code>1_Pooling/config.json</code> says, the mean of its words without one.</li>
+          <li>No <code>tokenizer.json</code>: the model still opens, and <code>answer(text, tokens = {'{'} t -{'>'} ids {'}'})</code> gives the ids.</li>
+          <li><code>[MASK]</code>, <code>{'<'}mask{'>'}</code> or <code>___</code> is read as the model's own mask. Without one, the next word is guessed; an unsure model asks for its mask by name.</li>
+          <li>Any other text longer than the model takes is cut, and the console says so.</li>
+        </ul>
       </Section>
 
       <Section>
