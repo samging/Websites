@@ -17,6 +17,7 @@ const DRAWN = {
   folder: "M3 6h6l2 2h10v11H3z",
   gear: "M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4h4V5zM6 15v4h4v-4z",
   graph: "M4 4h5v5H4zM15 15h5v5h-5zM15 4h5v5h-5zM9 6.5h6M17.5 9v6",
+  home: "M3 11.5L12 4l9 7.5M6 9.5V20h4.5v-6h3v6H18V9.5",
   image: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01",
   layers: "M12 4l9 5-9 5-9-5zM3 14l9 5 9-5",
   list: "M4 6h16M4 12h16M4 18h16",

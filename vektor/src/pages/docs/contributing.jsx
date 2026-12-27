@@ -9,7 +9,7 @@ export default function Contributing() {
     <>
       <Section id="contributing-top">
         <h1>Contributing</h1>
-        <p>The Vektor ToolChain is free software. You can use, share and change it under the <a href={`${REPO}/blob/main/LICENSE`}>GNU General Public License, version 3</a> or any later version.</p>
+        <p>The Vektor Toolchain is free software. You can use, share and change it under the <a href={`${REPO}/blob/main/LICENSE`}>GNU General Public License, version 3</a> or any later version.</p>
         <p>New ideas, unit tests for code that has none yet, and fixes for <a href={`${REPO}/issues`}>open issues</a> are welcome.</p>
       </Section>
 

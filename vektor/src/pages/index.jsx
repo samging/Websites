@@ -4,25 +4,15 @@ import support from "../data/support.json";
 import { INSTALL, REPO } from "../site.js";
 
 const PLATFORMS = [["macOS", "apple"], ["Windows", "windows"], ["Linux", "linux"], ["Java virtual machines", "java"]];
-const PAGES = [
-  ["Models", [
-    ["validModels", "Valid models", "What runs, by type, and where it may fail"],
-    ["validModels#gguf-support", "GGUF to .pte", "Gemma, Qwen and Llama files on ExecuTorch"],
-    ["modelsFurther-using-a-model#model-to-model", "Model to model", "A photo and texts, one model into another"],
-  ]],
-  ["Library", [
-    ["firstRun", "First run", "Vektor in your project"],
-    ["libraryModels", "Asking a model", "Texts, photos, numbers and answers"],
-    ["libraryConversions", "Converting a model", "ONNX and GGUF to .pte, .pt2 and CoreML"],
-    ["exampleTraining", "Train a model", "From a file of examples to a prediction"],
-    ["library", "Library docs", "Every page"],
-  ]],
-  ["Interpreter", [
-    ["gettingStarted", "The prompt", "Load, ask and close models as you type"],
-    ["servingModels", "Serve a model", "A page, an API and its limits"],
-    ["gettingStarted-groups", "Groups", "Several models asked as one"],
-    ["tcVersions", "What's new", "The last versions"],
-  ]],
+
+/** The bars behind the hero, in % of its height: high at the sides, low under the words */
+const BARS = Array.from({ length: 15 }, (_, n) => Math.round(26 + 66 * (Math.abs(n - 7) / 7) ** 1.15));
+
+const PROS = [
+  ["Private", "Models answer on your machine, offline after the download"],
+  ["One API", "ONNX, ExecuTorch, GGUF and CoreML open and answer the same way"],
+  ["Kotlin and Java", "One dependency, with no web framework or logging backend"],
+  ["More than answers", "Trains text classifiers, fine-tunes them and serves models over HTTP"],
 ];
 
 const about = (n) => n.toLocaleString("en-US");
@@ -43,34 +33,31 @@ export default function Home() {
   return (
     <main className="home">
       <section className="hero" id="install">
-        <h1>Vektor Kotlin ToolChain</h1>
-        <p>Run, train and serve models on your own machine, from Kotlin and Java.</p>
+        <div className="bars" aria-hidden="true">
+          {BARS.map((height, n) => <span key={n} style={{ height: `${height}%`, animationDelay: `${n * -0.4}s` }} />)}
+        </div>
+        <p className="hero-name">Vektor CLI and Kotlin Toolchain</p>
+        <h1>A JVM library for local AI models</h1>
+        <p>Run, train, and serve models on your own machine.</p>
         <div className="install">
           <code>{INSTALL}</code>
           <CopyButton text={() => INSTALL} what="the install command" />
         </div>
         <p className="links">
-          <a className="button button-first" href={docs("gettingStarted")}>Get started</a>
-          <a className="button" href={docs("install")}>What the command does</a>
+          <a className="button button-first" href={docs("firstRun")}>Getting started</a>
+          <a className="button" href={docs("install#troubleshooting")}>Troubleshooting install</a>
+          <a className="button button-claude" href={docs("claudePrompt")}><Icon name="claude" />Build with Claude</a>
         </p>
       </section>
 
-      <Block id="console" title="Load, ask, close">
-        <Console steps={session} />
+      <Block id="docs" title="Docs">
+        <p>Vektor is not published on Maven Central. The install puts the library in a Maven repository on your own machine, and the docs show how a build takes it from there.</p>
+        <p className="links">
+          <a className="button button-first" href={docs("library")}>Library</a>
+          <a className="button" href={docs("gettingStarted")}>Interpreter</a>
+          <a className="button" href={REPO}>GitHub</a>
+        </p>
       </Block>
-
-      <Block id="supported" title="Models that run">
-        <SupportedRows rows={ROWS.map((row) => ({ ...row, href: docs(row.page) }))} />
-        <p className="quiet">Each tested one by one: opened, checked and asked. The gray number is about how many the Hugging Face Hub has that should run.</p>
-      </Block>
-
-      {PAGES.map(([title, pages]) => (
-        <Block key={title} id={title.toLowerCase()} title={title}>
-          <div className="cards">
-            {pages.map(([page, name, about]) => <a key={page} className="card" href={docs(page)}><strong>{name}</strong><span>{about}</span></a>)}
-          </div>
-        </Block>
-      ))}
 
       <Block id="platforms" title="Runs on">
         <ul className="facts">
@@ -79,14 +66,37 @@ export default function Home() {
         <p className="quiet">64-bit only.</p>
       </Block>
 
+      <Block id="pros" title="Pros">
+        <table className="pros">
+          <tbody>
+            {PROS.map(([name, text]) => (
+              <tr key={name}>
+                <td className="sign" aria-hidden="true">+</td>
+                <th scope="row">{name}</th>
+                <td>{text}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Block>
+
+      <Block id="models" title="Models">
+        <SupportedRows rows={ROWS.map((row) => ({ ...row, href: docs(row.page) }))} />
+        <p className="quiet">Tested one by one: opened, checked and asked. The bar is the share of those tried that run, the gray number about how many the Hugging Face Hub has that should.</p>
+        <p className="links"><a className="button button-first" href={docs("validModels")}>See all valid models</a></p>
+      </Block>
+
       <Block id="contribution" title="Contribution">
         <p>Free software under the GNU GPL, version 3 or later.</p>
         <p className="links">
           <a className="button" href={docs("contributing")}>Send a change</a>
           <a className="button" href={`${REPO}/issues`}>Issues</a>
-          <a className="button" href={docs("claudePrompt")}>Build with Claude</a>
         </p>
       </Block>
+
+      <section className="block" id="console">
+        <Console steps={session} />
+      </section>
     </main>
   );
 }
@@ -95,7 +105,7 @@ function Block({ id, title, children }) {
   return (
     <section className="block" id={id}>
       <h2>{title}</h2>
-      <div>{children}</div>
+      {children}
     </section>
   );
 }

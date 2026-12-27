@@ -23,9 +23,10 @@
 .hl-keyword { color: #ff7b72; }
 .hl-string { color: #a5d6ff; }
 .hl-comment { color: var(--muted); font-style: italic; }
-.hl-number, .hl-attr, .hl-flag { color: #79c0ff; }
+.hl-number, .hl-attr { color: #79c0ff; }
 .hl-type, .hl-annotation, .hl-property { color: #ffa657; }
 .hl-call { color: #d2a8ff; }
-.hl-tag, .hl-command { color: #7ee787; }
+.hl-tag { color: #7ee787; }
+.hl-typed { color: var(--typed); }
 .hl-output { color: var(--muted); }
 .hl-prompt { color: var(--muted); user-select: none; }

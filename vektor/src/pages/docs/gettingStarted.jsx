@@ -96,34 +96,34 @@ License GPL-3.0-or-later: GNU GPL version 3 or later <https://gnu.org/licenses/g
       <Section>
         <h3 id="first-run">The first run</h3>
         <CodeBox label="Vektor">
-          <Code lang="prompt">{`        vektor 1.0.0 (Kotlin 2.1.0) on OpenJDK 64-Bit Server VM 21.0.5, Mac OS X aarch64
-        :help  :ui  :api  :docs  :quit
-        >>> log("hello")
-        hello
-        >>> :quit`}</Code>
+          <Code lang="prompt">{`vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Mac OS X aarch64
+:help  :ui  :api  :docs  :quit
+>>> log("hello")
+hello
+>>> :quit`}</Code>
         </CodeBox>
         <p><code>vektor -h</code> prints the whole command line, and every command prints its own help with <code>--help</code>.</p>
       </Section>
 
       <Section>
         <h3 id="prompt">The prompt</h3>
-        <p>At <code>{'>'}{'>'}{'>'}</code> each line is a piece of script, run in one interpreter kept from line to line. What a line defines (a <code>val</code>, a <code>fun</code>, a <code>class</code>, an <code>import</code>) is there for the lines after it. The value a line ends with is printed.</p>
+        <p>At the prompt each line is a piece of script, run in one interpreter kept from line to line. What a line defines (a <code>val</code>, a <code>fun</code>, a <code>class</code>, an <code>import</code>) is there for the lines after it. The value a line ends with is printed.</p>
         <CodeBox label="Vektor">
-          <Code lang="prompt">{`        >>> val texts = listOf("turn the lights on", "is it raining")
-            >>> texts.size
-            2
-            >>> fun shout(s: String) = s.uppercase() + "!"
-            >>> shout(texts.first())
-            TURN THE LIGHTS ON!`}</Code>
+          <Code lang="prompt">{`>>> val texts = listOf("turn the lights on", "is it raining")
+>>> texts.size
+2
+>>> fun shout(s: String) = s.uppercase() + "!"
+>>> shout(texts.first())
+TURN THE LIGHTS ON!`}</Code>
         </CodeBox>
         <p>A line that isn't whole waits at <code>...</code> for the rest. A block whose brackets are closed is sent by a blank line, so a <code>for</code> or a function over several lines goes in as one piece:</p>
         <CodeBox label="Vektor">
-          <Code lang="prompt">{`        >>> for (t in texts) {
-            ...     log(t.length)
-            ... }
-            ...
-            18
-            13`}</Code>
+          <Code lang="prompt">{`>>> for (t in texts) {
+...     log(t.length)
+... }
+...
+18
+13`}</Code>
         </CodeBox>
         <p>Lines are edited and recalled with the arrow keys, and the history lives in <code>~/.amie_history</code> between runs. Ctrl-C stops the line that is running, or drops the block being typed. Ctrl-D leaves, as <code>:quit</code> does.</p>
       </Section>

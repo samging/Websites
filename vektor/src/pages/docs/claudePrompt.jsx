@@ -15,7 +15,7 @@ export default function ClaudePrompt() {
     <>
       <Section id="build-with-claude-top">
         <h1 id="page-build-with-claude">Build with Claude</h1>
-        <p>A prompt that tells Claude what Vektor is, how a project uses it, the whole API a program calls and the mistakes to avoid, so it can write and run programs like the ones in these docs. For anyone who codes with Claude.</p>
+        <p>A prompt that teaches Claude to write programs with Vektor: the install and the builds, every type of model and how to ask it, training, serving, conversions, 12 whole programs in Kotlin and Java, and what each error means. The programs were compiled and run.</p>
       </Section>
 
       <Section id="claude-use-redirect">
