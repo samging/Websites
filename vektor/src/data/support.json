@@ -140,10 +140,10 @@
   "tried": 54,
   "families": [
    {
-    "type": "Gemma 3",
+    "type": "Gemma",
     "passed": 15,
     "tried": 17,
-    "hub": 2200,
+    "hub": 2000,
     "all": 5900
    },
    {

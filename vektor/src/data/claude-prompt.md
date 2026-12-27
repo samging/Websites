@@ -713,7 +713,7 @@ val chat = initModOptim("tinyllama", from = "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
 ## GGUF
 
 ```kotlin
-// .gguf -> .pt2 -> .pte, once
+// convertMod(…, "pt2") -> convertMod(…, "pte"), done for you once
 val gemma = initModOptim(huggingFace("unsloth/gemma-3-270m-it-GGUF"))
 println(gemma.answer("What is the capital of France?"))     // The capital of France is Paris.
 ```

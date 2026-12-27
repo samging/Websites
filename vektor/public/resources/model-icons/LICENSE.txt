@@ -1,4 +1,4 @@
-The icons in this folder (qwen.svg, meta.svg, huggingface.svg, ai2.svg) are from Lobe Icons
+The icons in this folder (qwen.svg, meta.svg, huggingface.svg, ai2.svg, deepmind.svg) are from Lobe Icons
 (@lobehub/icons-static-svg 1.107.0, https://github.com/lobehub/lobe-icons), under the MIT License:
 
 MIT License
@@ -18,7 +18,7 @@ WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEM
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
 OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-onnx.svg and gemini.svg are from Simple Icons (simple-icons 15, https://simpleicons.org), under CC0 1.0
+onnx.svg is from Simple Icons (simple-icons 15, https://simpleicons.org), under CC0 1.0
 Universal.
 
 The logos are the trademarks of their owners (Alibaba Qwen, Meta, Hugging Face, Ai2, ONNX, Google) and mark which model families

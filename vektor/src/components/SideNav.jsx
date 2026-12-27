@@ -5,7 +5,7 @@ import { useCurrentSection } from "./useCurrentSection.js";
 
 const KEPT = "sidenav-open";
 
-/** The docs' side menu: the pages in their groups, closed until they are opened and then open on the next page too, and under the page shown its own sections, the one being read marked */
+/** The docs' side menu: the pages in their groups, closed until they are opened and then open on the next page too, and under the page shown its own sections, the one being read marked. A closed group is marked when the page is in it */
 export function SideNav({ page, sections }) {
   const [open, setOpen] = useState([]);
   const current = useCurrentSection(sections);
@@ -21,7 +21,7 @@ export function SideNav({ page, sections }) {
   return (
     <nav className="sidenav" aria-label="Documentation pages">
       {siteOf(page).groups.map((group) => (
-        <details key={group.name} open={open.includes(group.name)}>
+        <details key={group.name} className={group.pages.some((p) => p.slug === slug) ? "here" : undefined} open={open.includes(group.name)}>
           <summary onClick={(e) => { e.preventDefault(); toggle(group.name); }}><Glyph name="chevron" />{group.name}</summary>
           <ul>
             {group.pages.map((p) => (
