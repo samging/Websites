@@ -216,6 +216,7 @@ accessLog("intents", last = 5)                    // its last five access log li
           <Code lang="shell">{`vektor adapter serve app resnet-18        # answers until Ctrl-C at http://127.0.0.1:8770/adapters/app/predict
 vektor adapter use app greetings          # from another terminal: another model answers from now on
 vektor adapter use app resnet-18 --keep   # the same, the model before kept in memory to go back to at once
+vektor adapter use app --field review=text   # your request may call the text "review" from now on
 vektor adapter list                       # the adapters, their models, and which are answering
 vektor adapter remove app                 # forgets one that isn't running`}</Code>
         </CodeBox>
@@ -244,7 +245,8 @@ curl.exe -H 'Content-Type: application/json' -d '{"text": "turn the lights on"}'
           <p><code>model</code>, <code>answer</code>, <code>predictions</code> and <code>outputs</code>, always. A classifier fills the first three and a text model <code>answer</code>. A model that is neither (a detector, an embedder) fills <code>outputs</code> with its tensors. A request the model can't take is a <code>422</code> that says what it does take</p>
         </Entry>
         <Entry title="Changing the model">
-          <p>The new model is opened beside the old one, which finishes the requests it has and is then closed. No request waits and none is refused; both are in memory for that moment. A model that doesn't open changes nothing</p>
+          <p>The new model is opened beside the old one, which finishes the requests it has and is then closed. No request waits and none is refused; both are in memory for that moment. A model that doesn't open changes nothing. <a href="exampleAdapter.html">Seen while a program asks</a></p>
+          <p>The names of your fields change the same way, with <code>--field</code>. The port, host, path and key are its address: stop it to change those</p>
           <p>Over HTTP: <code>PUT http://127.0.0.1:8770/adapters/app/model</code> with <code>{'{'}"model": "name", "keep": true{'}'}</code>, by a name of the AMP folder and never a path. <code>GET http://127.0.0.1:8770/adapters/app</code> says which model answers, what it takes and which are in memory</p>
         </Entry>
         <Entry name={<><code>--port</code>, <code>--path</code>, <code>--optim</code></>}>

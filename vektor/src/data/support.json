@@ -1,0 +1,195 @@
+{
+ "groups": [
+  {
+   "title": "Text",
+   "rows": [
+    {
+     "type": "Embeddings",
+     "passed": 249,
+     "tried": 279,
+     "low": 580,
+     "high": 2300
+    },
+    {
+     "type": "Classification, reranking",
+     "passed": 198,
+     "tried": 223,
+     "low": 530,
+     "high": 2800
+    },
+    {
+     "type": "Named entities",
+     "passed": 65,
+     "tried": 79,
+     "low": 250,
+     "high": 1700
+    },
+    {
+     "type": "Masked words",
+     "passed": 55,
+     "tried": 66,
+     "low": 88,
+     "high": 160
+    },
+    {
+     "type": "Question answering",
+     "passed": 38,
+     "tried": 53,
+     "low": 36,
+     "high": 140
+    },
+    {
+     "type": "Translation, summaries",
+     "passed": 19,
+     "tried": 20,
+     "low": 480,
+     "high": 1600
+    },
+    {
+     "type": "Chat and writing",
+     "passed": 18,
+     "tried": 20,
+     "low": 1100,
+     "high": 2800
+    }
+   ]
+  },
+  {
+   "title": "Images",
+   "rows": [
+    {
+     "type": "Classification",
+     "passed": 88,
+     "tried": 92,
+     "low": 230,
+     "high": 1900
+    },
+    {
+     "type": "Object detection",
+     "passed": 30,
+     "tried": 34,
+     "low": 74,
+     "high": 1400
+    },
+    {
+     "type": "Segmentation",
+     "passed": 23,
+     "tried": 25,
+     "low": 170,
+     "high": 750
+    },
+    {
+     "type": "Embeddings",
+     "passed": 14,
+     "tried": 14,
+     "low": 66,
+     "high": 190
+    },
+    {
+     "type": "Depth",
+     "passed": 6,
+     "tried": 7,
+     "low": 39,
+     "high": 170
+    },
+    {
+     "type": "Captions, reading text",
+     "passed": 9,
+     "tried": 10,
+     "low": 38,
+     "high": 500
+    }
+   ]
+  },
+  {
+   "title": "Sound",
+   "rows": [
+    {
+     "type": "Speech to text",
+     "passed": 9,
+     "tried": 12,
+     "low": 430,
+     "high": 2300
+    },
+    {
+     "type": "Text to speech",
+     "passed": 8,
+     "tried": 8,
+     "low": 0,
+     "high": 0,
+     "hub": "dozens: Piper, Kokoro, Supertonic"
+    },
+    {
+     "type": "Sound classification",
+     "passed": 7,
+     "tried": 7,
+     "low": 39,
+     "high": 500
+    }
+   ]
+  }
+ ],
+ "total": {
+  "passed": 836,
+  "tried": 949,
+  "low": 4200,
+  "high": 19000
+ },
+ "gguf": {
+  "passed": 38,
+  "tried": 54,
+  "families": [
+   {
+    "type": "Gemma 3",
+    "passed": 15,
+    "tried": 17,
+    "hub": 2200,
+    "all": 5900
+   },
+   {
+    "type": "Llama 3, SmolLM, TinyLlama",
+    "passed": 7,
+    "tried": 12,
+    "hub": 12000,
+    "all": 99000
+   },
+   {
+    "type": "Qwen 2 and 2.5",
+    "passed": 5,
+    "tried": 5,
+    "hub": 4300,
+    "all": 31000
+   },
+   {
+    "type": "Qwen 3",
+    "passed": 6,
+    "tried": 8,
+    "hub": 3000,
+    "all": 16000
+   },
+   {
+    "type": "GPT-2",
+    "passed": 3,
+    "tried": 4,
+    "hub": 3000,
+    "all": 3200
+   },
+   {
+    "type": "StableLM",
+    "passed": 1,
+    "tried": 2,
+    "hub": 10,
+    "all": 430
+   },
+   {
+    "type": "StarCoder 2",
+    "passed": 1,
+    "tried": 2,
+    "hub": 3,
+    "all": 190
+   }
+  ],
+  "small": 19000,
+  "all": 160000
+ }
+}

@@ -85,7 +85,7 @@ export default function Template() {
           <p>A session of a model, a package or an imported model; one for a block</p>
         </Entry>
         <Entry name={<><code>initModOptim</code>, <code>convertMod</code></>}>
-          <p>A model on ExecuTorch, converted once and kept in <code>AMP/models/ptdPte</code>; a text model with <code>from = "owner/repo"</code> (<a href="tcVersions.html#executorch-text">supported families</a>); a model that computes in 8-bit stays on ONNX Runtime. A conversion by hand to pt2, pte, mlpackage or aoti</p>
+          <p>A model on ExecuTorch, converted once and kept in <code>AMP/models/ptdPte</code>; <a href="modelsFurther-using-a-model.html#gguf">a GGUF</a> too; a text model with <code>from = "owner/repo"</code> (<a href="tcVersions.html#executorch-text">supported families</a>); a model that computes in 8-bit stays on ONNX Runtime. A conversion by hand to pt2, pte, mlpackage or aoti</p>
         </Entry>
         <Entry name="group">
           <p>The models of a group asked together</p>

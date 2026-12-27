@@ -5,7 +5,9 @@ export const title = "Models and metrics";
 /** The sections the side menu lists under the page */
 export const sections = [
   ["using-a-model-from-a-script", "Using a model from a script"],
+  ["gguf", "GGUF: Gemma, Qwen, Llama"],
   ["vectors", "Questions, vectors and masks"],
+  ["model-to-model", "One model into another"],
   ["the-model-card", "The model card"],
   ["model-card", "Model card"],
 ];
@@ -25,8 +27,22 @@ log(m.predict("turn the lights on"))             // "lights"
 log(m.inference("turn the lights on").first())   // "lights:0.97"
 m.close()`}</Code>
         </CodeBox>
-        <p><code>initMod()</code> with no name opens the bundled NER model; <code>importModelOnnx("path.onnx")</code> opens any ONNX model behind the same <code>inference / getStatus / close</code> interface. Models made elsewhere open the same way: <code>initMod("{'<'}name{'>'}")</code> for a folder of <code>AMP/models/imported</code> (a Hugging Face repo), <code>importModel("path")</code> or <code>initMod("path")</code> for a file or folder: ONNX, TorchScript on PyTorch, or a TensorFlow SavedModel, with text in through its <code>tokenizer.json</code>, labels from its <code>config.json</code> and a tensor API (<code>.inputs</code>, <code>.outputs</code>, <code>.run(floatArrayOf(…))</code>). TFLite and weights alone (safetensors, <code>pytorch_model.bin</code>, gguf, h5) are refused with the way to ONNX. See <a href="libraryApiConsole.html#call-importmodel">Models from outside</a>. Every <code>initMod("name")</code> is a session the Models page lists and can terminate; what it was asked and answered is logged per session (behind <strong>Log</strong> on the page and in <code>AMP/models/intents/{'<'}name{'>'}/sessions.log</code>). ORT sessions are also printed with <code>sessions.print()</code>. A blank text has no answer (a listener answers <code>400</code> for one): <code>inference</code> gives an empty list, <code>scores</code> an empty map and <code>predict</code> fails with "the model answered nothing", and the console says the text was empty.</p>
+        <p><code>initMod()</code> with no name opens the bundled NER model; <code>importModelOnnx("path.onnx")</code> opens any ONNX model behind the same <code>inference / getStatus / close</code> interface. Models made elsewhere open the same way: <code>initMod("{'<'}name{'>'}")</code> for a folder of <code>AMP/models/imported</code> (a Hugging Face repo), <code>importModel("path")</code> or <code>initMod("path")</code> for a file or folder: ONNX, TorchScript on PyTorch, or a TensorFlow SavedModel, with text in through its <code>tokenizer.json</code>, labels from its <code>config.json</code> and a tensor API (<code>.inputs</code>, <code>.outputs</code>, <code>.run(floatArrayOf(…))</code>). A GGUF is <a href="#gguf"><code>initModOptim</code>'s</a>. TFLite and weights alone (safetensors, <code>pytorch_model.bin</code>, h5) are refused with the way to ONNX. See <a href="libraryApiConsole.html#call-importmodel">Models from outside</a>. Every <code>initMod("name")</code> is a session the Models page lists and can terminate; what it was asked and answered is logged per session (behind <strong>Log</strong> on the page and in <code>AMP/models/intents/{'<'}name{'>'}/sessions.log</code>). ORT sessions are also printed with <code>sessions.print()</code>. A blank text has no answer (a listener answers <code>400</code> for one): <code>inference</code> gives an empty list, <code>scores</code> an empty map and <code>predict</code> fails with "the model answered nothing", and the console says the text was empty.</p>
         <p><code>initModOptim("name")</code> opens the same model on ExecuTorch: an ONNX model is converted once (ONNX, then <code>.pt2</code>, then <code>.pte</code> + <code>.ptd</code>) and kept in <code>AMP/models/ptdPte/{'<'}name{'>'}</code>, and one that can't be converted opens on ONNX Runtime with the reason said. A text model is exported from the Hugging Face weights it was built from, <code>initModOptim("qwen3-0.6b")</code> or <code>initModOptim("name", from = "owner/repo")</code>; Qwen2.5, Qwen3, SmolLM2, TinyLlama, OLMo-2 and Pythia are supported (<a href="tcVersions.html#executorch-text">Text generation models on ExecuTorch</a>). <code>convertMod("name", "pte")</code> converts by hand, also to <code>pt2</code>, <code>mlpackage</code> or <code>aoti</code>.</p>
+      </Section>
+
+      <Section>
+        <h2 id="gguf">GGUF: Gemma, Qwen, Llama</h2>
+        <CodeBox label="Kotlin">
+          <Code lang="kotlin">{`val gemma = initModOptim(huggingFace("unsloth/gemma-3-270m-it-GGUF"))
+gemma.answer("What is the capital of France?")    // "The capital of France is Paris."`}</Code>
+        </CodeBox>
+        <ul>
+          <li>Converted once: <code>.gguf</code>, then <code>.pt2</code>, then <code>.pte</code>, kept in <code>AMP/models/ptdPte</code> and checked against the GGUF's own weights.</li>
+          <li>The import takes the 8-bit file; a <code>.gguf</code> on disk opens by its path.</li>
+          <li><code>convertMod("name", "pt2")</code> or <code>"pte"</code> writes the file only.</li>
+          <li>It needs the converter once: <code>AmieConversion/setupEnvs.sh llm2pte</code>.</li>
+        </ul>
       </Section>
 
       <Section>
@@ -50,6 +66,49 @@ fill.answer("Paris is the <mask> of France.")    // "capital:0.87"`}</Code>
           <li>No <code>tokenizer.json</code>: the model still opens, and <code>answer(text, tokens = {'{'} t -{'>'} ids {'}'})</code> gives the ids.</li>
           <li><code>[MASK]</code>, <code>{'<'}mask{'>'}</code> or <code>___</code> is read as the model's own mask. Without one, the next word is guessed; an unsure model asks for its mask by name.</li>
           <li>Any other text longer than the model takes is cut, and the console says so.</li>
+        </ul>
+      </Section>
+
+      <Section>
+        <h2 id="model-to-model">One model into another: a photo and texts</h2>
+        <p>A model's numbers are a <code>Tensor</code>, and <code>floats()</code> gives them as a plain vector for the next model. <code>.use {'{'} … {'}'}</code> closes a model when its block ends, so only one is in memory at a time.</p>
+        <CodeBox label="Kotlin">
+          <Code lang="kotlin">{`import java.io.File
+import kotlin.math.sqrt
+
+fun dot(a: FloatArray, b: FloatArray) = a.indices.sumOf { (a[it] * b[it]).toDouble() }
+fun alike(a: FloatArray, b: FloatArray) = dot(a, b) / sqrt(dot(a, a) * dot(b, b))
+
+// model 1: a photo -> 512 numbers
+val photo: FloatArray = initMod(huggingFace("Qdrant/clip-ViT-B-32-vision")).use { eyes ->
+    eyes.see(File("cats.jpg"))!!.outputs.getValue("image_embeds").floats()
+}
+
+// model 2: each text -> 512 numbers of the same kind, compared with the photo's
+val best = initMod(huggingFace("Qdrant/clip-ViT-B-32-text")).use { words ->
+    listOf("a photo of two cats", "a photo of a bear", "a photo of food").maxByOrNull { text ->
+        var score = 0.0
+        words.answer(text) { v -> score = alike(photo, v) }
+        score
+    }
+}
+log(best)    // a photo of two cats`}</Code>
+        </CodeBox>
+        <p>A model that takes numbers gets the vector itself, here a classifier of your own over those 512:</p>
+        <CodeBox label="Kotlin">
+          <Code lang="kotlin">{`initMod("head.onnx").use { head ->
+    log(head.inputs)                                             // vector float32 [1, 512]
+    val out = head.run(photo)                                    // its only input, in the shape it declares
+    head.run(mapOf("vector" to photo))                           // by name, for a model of several inputs
+    head.run(mapOf("vector" to Tensor.of(photo, 1, 512)))        // with a shape of your own
+    log(out.getValue("scores").floats().toList())                // 0.51 and 0.49
+}`}</Code>
+        </CodeBox>
+        <ul>
+          <li>The numbers must fit: as many as the next model's <code>inputs</code> say, and made for it. Vectors of two unrelated models can't be compared.</li>
+          <li>An output can go on as it is, a <code>Tensor</code> with its shape: <code>b.run(mapOf("vector" to a.run(values).getValue("scores")))</code>.</li>
+          <li>Whole numbers, such as token ids, go in as a <code>LongArray</code>. An 8-bit input takes them from 0 to 255.</li>
+          <li>Two ONNX files used together every time can be one: <a href="gettingStarted-serve-a-model.html#onnx-graphs"><code>vektor onnx merge a.onnx b.onnx</code></a>.</li>
         </ul>
       </Section>
 
