@@ -223,20 +223,20 @@ vektor group graph dummy-chain        # a merged graph, by its name`}</Code>
 
       <Section id="kotlin-redirect">
         <h2 id="from-a-program">From a program</h2>
-        <p>Merging and checking are commands of <code>vektor</code>; <code>AmieModels</code> has no call for them. The merged graph itself is a model as any other. This program asks it, then runs the two models one after another and compares:</p>
+        <p>Merging and checking are commands of <code>vektor</code>; <code>VInterp</code> has no call for them. The merged graph itself is a model as any other. This program asks it, then runs the two models one after another and compares:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`import org.amie.api.AmieModels
+          <Code lang="kotlin">{`import org.amie.api.VInterp
 
 fun main() {
     val x = floatArrayOf(1f, 2f, 3f, 4f)
 
-    val whole = AmieModels.run("merged") {
+    val whole = VInterp.run("merged") {
         val merged = initMod("dummy-chain")
         println("takes \${merged.inputs}, gives \${merged.outputs}")
         merged.run(mapOf("x" to x))["m2_scores"]
     }
 
-    val apart = AmieModels.run("parts") {
+    val apart = VInterp.run("parts") {
         val features = initMod("./left.onnx").run(mapOf("x" to x)).getValue("features")
         println(features)                       // what the merge no longer shows
         initMod("./right.onnx").run(mapOf("features" to features))["scores"]

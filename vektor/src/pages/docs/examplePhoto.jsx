@@ -16,7 +16,7 @@ export default function ExamplePhoto() {
         <h1>Photo to text to numbers</h1>
         <p>Two models in a row: the first names what is in a photo, the second turns that name into numbers and finds the shelf it belongs on. No shelf has to be a label the first model knows.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`import org.amie.api.AmieModels
+          <Code lang="kotlin">{`import org.amie.api.VInterp
 import kotlin.math.sqrt
 
 val shelves = listOf("wild animals", "kitchen and food", "cars and roads", "music")
@@ -27,7 +27,7 @@ fun alike(a: FloatArray, b: FloatArray): Double {
     return dot / sqrt(x * y)
 }
 
-AmieModels.run("sort-photos") {
+VInterp.run("sort-photos") {
     // model 1 names what is in the photo, and is closed
     val seen = initMod(huggingFace("Xenova/vit-base-patch16-224", "vit")).use { it.predict("bear.jpg") }
     // model 2 turns that name and the shelves into numbers, which say the nearest

@@ -1,21 +1,22 @@
 import { Code, CodeBox, Entry, Section, Signature, When } from "../../components/index.js";
 
-export const title = "AmieModels";
+export const title = "VInterp";
 export const description = "The entry point of a program: open a model, or run a block with everything Vektor can do";
 
 /** The sections the side menu lists under the page */
 export const sections = [
   ["amp-redirect", "Its calls"],
-  ["block-redirect", "The whole API: AmieModels.run"],
+  ["block-redirect", "The whole API: VInterp.run"],
   ["amieblock-redirect", "AmieBlock and the Kotlin run"],
 ];
 
-export default function LibraryAmieModels() {
+export default function LibraryVInterp() {
   return (
     <>
-      <Section id="libraryAmieModels-top">
-        <h1 id="page-amiemodels">AmieModels</h1>
-        <p>The entry point of a program, <code>org.amie.api.AmieModels</code>. It opens a model, or runs a block that has everything Vektor can do.</p>
+      <Section id="libraryVInterp-top">
+        <h1 id="page-amiemodels">VInterp</h1>
+        <p>The entry point of a program, <code>org.amie.api.VInterp</code>. It opens a model, or runs a block that has everything Vektor can do.</p>
+        <p id="name-before">It was called <code>AmieModels</code> until the end of December 2026. If your build says <code>Unresolved reference 'VInterp'</code>, your Vektor is from before: write <code>AmieModels</code>, whose calls are the same, or <a href="install.html#update">update</a>. Programs that say <code>AmieModels</code> still run on a new one.</p>
       </Section>
 
       <Section id="amp-redirect">
@@ -58,8 +59,8 @@ export default function LibraryAmieModels() {
       </Section>
 
       <Section id="block-redirect">
-        <h2 id="the-whole-api-amiemodels-run">The whole API: AmieModels.run</h2>
-        <p><code>AmieModels.run</code> gives a block of your program the interpreter's API: the <code>ScriptLogger</code> object a <code>main.kts</code> calls when it writes <code>initMod(...)</code> or <code>log(...)</code>. Its calls are listed in the <a href="libraryApiConsole.html#reference-redirect">Reference</a>. The block runs as the interpreter runs a script:</p>
+        <h2 id="the-whole-api-amiemodels-run">The whole API: VInterp.run</h2>
+        <p><code>VInterp.run</code> gives a block of your program the interpreter's API: the <code>ScriptLogger</code> object a <code>main.kts</code> calls when it writes <code>initMod(...)</code> or <code>log(...)</code>. Its calls are listed in the <a href="libraryApiConsole.html#reference-redirect">Reference</a>. The block runs as the interpreter runs a script:</p>
         <Entry title={<>A run of its own, <code>library:{'<'}name{'>'}</code></>}>
           <p>Like a <code>main.kts</code> run: the sessions it opens are its own, and the run's records show where they came from.</p>
         </Entry>
@@ -75,34 +76,34 @@ export default function LibraryAmieModels() {
         <p>In Kotlin the API is the block's receiver; from Java, the block takes it as its argument:</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
-            <Code lang="kotlin">{`import org.amie.api.AmieModels
+            <Code lang="kotlin">{`import org.amie.api.VInterp
 
-val label = AmieModels.run("sentiment") {
+val label = VInterp.run("sentiment") {
     val name = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
     initMod(name).predict("I love this library")
 }
 println(label)                      // POSITIVE
-println(AmieModels.sessions())      // [] : closed when the block ended`}</Code>
+println(VInterp.sessions())      // [] : closed when the block ended`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`import org.amie.api.AmieModels;
+            <Code lang="java">{`import org.amie.api.VInterp;
 
-String label = AmieModels.run("sentiment", amie -> {
+String label = VInterp.run("sentiment", amie -> {
     String name = amie.huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
     return amie.initMod(name).predict("I love this library");
 });
 System.out.println(label);                      // POSITIVE
-System.out.println(AmieModels.sessions());      // [] : closed when the block ended`}</Code>
+System.out.println(VInterp.sessions());      // [] : closed when the block ended`}</Code>
           </When>
         </CodeBox>
         <p>A longer one, which also calls a <a href="libraryRuns.html#delegation-redirect">saved template</a>:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`import org.amie.api.AmieModels
+          <Code lang="kotlin">{`import org.amie.api.VInterp
 
-val answer = AmieModels.run("demo") {
+val answer = VInterp.run("demo") {
     val sst2 = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
     val model = initMod(sst2)
-    log("open now: \${AmieModels.sessions()}")
+    log("open now: \${VInterp.sessions()}")
     val shout by template("shout")
     "\${model.predict("I love this library")} / \${shout("hello")}"
 }
@@ -115,22 +116,22 @@ println(answer)                                 // POSITIVE / HELLO!`}</Code>
 [vektor] closed when ortClosable 'library:demo' ended: 1 session closed
 answer: POSITIVE / HELLO!`}</Code>
         </CodeBox>
-        <p>Blocks nest as they do in a script: an <code>ortClosable</code>, <code>ortStatic</code> or <code>ortLimited</code> block inside keeps its own rules, and an inner <code>ortClosable</code> closes what it opened when it ends, before the outer block does. Return answers from the block, not the models it opened: those are closed by the time <code>run</code> returns. To keep a model open across blocks, open it with <code>AmieModels.open</code>, or in an <code>ortStatic</code> block, and close it yourself.</p>
-        <p><code>AmieModels.script()</code> is the same API with none of this: no run, no env change, no cleanup. It is the prompt's way of working, where what is opened stays open until it is closed or terminated.</p>
+        <p>Blocks nest as they do in a script: an <code>ortClosable</code>, <code>ortStatic</code> or <code>ortLimited</code> block inside keeps its own rules, and an inner <code>ortClosable</code> closes what it opened when it ends, before the outer block does. Return answers from the block, not the models it opened: those are closed by the time <code>run</code> returns. To keep a model open across blocks, open it with <code>VInterp.open</code>, or in an <code>ortStatic</code> block, and close it yourself.</p>
+        <p><code>VInterp.script()</code> is the same API with none of this: no run, no env change, no cleanup. It is the prompt's way of working, where what is opened stays open until it is closed or terminated.</p>
       </Section>
 
       <Section id="amieblock-redirect">
         <h2 id="amieblock-and-the-kotlin-run">AmieBlock and the Kotlin run</h2>
         <h3 id="type-amieblock">AmieBlock <span className="type-kind">interface</span></h3>
-        <p>The block you hand <code>AmieModels.run</code> from Java: a lambda that is given the whole API as its argument, <code>amie -{'>'} amie.initMod("sst2").predict(text)</code>. What it returns, <code>run</code> returns.</p>
+        <p>The block you hand <code>VInterp.run</code> from Java: a lambda that is given the whole API as its argument, <code>amie -{'>'} amie.initMod("sst2").predict(text)</code>. What it returns, <code>run</code> returns.</p>
         <Entry name="run">
           <Signature>fun run(amie: ScriptLogger): T</Signature>
-          <p>Your block: Vektor calls it with the interpreter's whole API and returns what it returns. In Java, the lambda you pass to AmieModels.run.</p>
+          <p>Your block: Vektor calls it with the interpreter's whole API and returns what it returns. In Java, the lambda you pass to VInterp.run.</p>
         </Entry>
         <Entry title="run (Kotlin)">
           <Signature>fun {'<'}T{'>'} run(name: String, block: ScriptLogger.() -{'>'} T): T</Signature>
           <Signature>fun {'<'}T{'>'} run(name: String, env: String, block: ScriptLogger.() -{'>'} T): T</Signature>
-          <p>The same run for Kotlin, with the API as the block's receiver: <code>AmieModels.run("job") {'{'} initMod("sst2").predict(text) {'}'}</code>. In Java these are <code>runBlock</code> and <code>runBlockIn</code>; use the <code>AmieBlock</code> ones there.</p>
+          <p>The same run for Kotlin, with the API as the block's receiver: <code>VInterp.run("job") {'{'} initMod("sst2").predict(text) {'}'}</code>. In Java these are <code>runBlock</code> and <code>runBlockIn</code>; use the <code>AmieBlock</code> ones there.</p>
         </Entry>
       </Section>
     </>

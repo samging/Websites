@@ -136,7 +136,7 @@
   "high": 19000
  },
  "gguf": {
-  "passed": 497,
+  "passed": 503,
   "tried": 586,
   "families": [
    {
@@ -235,7 +235,7 @@
    },
    {
     "type": "Pythia",
-    "passed": 1,
+    "passed": 2,
     "tried": 2
    },
    {
@@ -244,6 +244,16 @@
     "tried": 2,
     "hub": 370,
     "all": 370
+   },
+   {
+    "type": "K2 Horizon",
+    "passed": 2,
+    "tried": 3
+   },
+   {
+    "type": "T5",
+    "passed": 3,
+    "tried": 3
    },
    {
     "type": "GPT-2",

@@ -1,7 +1,7 @@
 import { Entry, Field, Section, Signature } from "../../components/index.js";
 
 export const title = "API: data and training";
-export const description = "Calls of the interpreter's API, as the block of AmieModels.run and AmieModels.script() have them; the signatures are Kotlin's.";
+export const description = "Calls of the interpreter's API, as the block of VInterp.run and VInterp.script() have them; the signatures are Kotlin's.";
 
 /** The sections the side menu lists under the page */
 export const sections = [
@@ -14,7 +14,7 @@ export default function LibraryApiTraining() {
     <>
       <Section id="libraryApiTraining-top">
         <h1 id="page-api-data-and-training">API: data and training</h1>
-        <p>Calls of the interpreter's API, as the block of <code>AmieModels.run</code> and <code>AmieModels.script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
+        <p>Calls of the interpreter's API, as the block of <code>VInterp.run</code> and <code>VInterp.script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
       </Section>
 
       <Section id="ref-data-and-training">

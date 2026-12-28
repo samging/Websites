@@ -22,8 +22,8 @@ export default function Library() {
         <p>One install gives you two things: the <code>vektor</code> command, and the library your programs use. Both work on the same models, so a model imported in the terminal opens in your program, and the other way round.</p>
         <p>There are two ways to use a model in a program:</p>
         <ul>
-          <li><strong>Open it</strong>: <code>AmieModels.open("sst2")</code>. You ask it, and you close it.</li>
-          <li><strong>In a run</strong>: <code>AmieModels.run("job") {'{'} initMod("sst2") {'}'}</code>. Everything Vektor can do is there, and what the block opened is closed when it ends.</li>
+          <li><strong>Open it</strong>: <code>VInterp.open("sst2")</code>. You ask it, and you close it.</li>
+          <li><strong>In a run</strong>: <code>VInterp.run("job") {'{'} initMod("sst2") {'}'}</code>. Everything Vektor can do is there, and what the block opened is closed when it ends.</li>
         </ul>
         <p>What comes back depends on the model: labels and scores, a written answer, vectors, or plain tensors. Each model is checked the first time it opens, and one that fails is refused with the reason.</p>
       </Section>
@@ -36,7 +36,7 @@ export default function Library() {
           <li><a href="validModels.html">Valid models</a>: find one that does what you need.</li>
           <li><a href="libraryModels.html">Asking a model</a>: labels, chat, tensors, and work in the background.</li>
         </ol>
-        <p>The pages after those go deeper, one subject each: <a href="libraryAmieModels.html">AmieModels</a>, the entry point; <a href="libraryRuns.html">how long a model stays open</a>; <a href="libraryConversions.html">converting a model</a>; <a href="libraryMergedGraphs.html">merging two</a>. Whole programs are under Examples, and every call is under Library API.</p>
+        <p>The pages after those go deeper, one subject each: <a href="libraryVInterp.html">VInterp</a>, the entry point; <a href="libraryRuns.html">how long a model stays open</a>; <a href="libraryConversions.html">converting a model</a>; <a href="libraryMergedGraphs.html">merging two</a>. Whole programs are under Examples, and every call is under Library API.</p>
       </Section>
     </>
   );
