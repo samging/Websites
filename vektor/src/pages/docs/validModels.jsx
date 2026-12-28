@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Code, CodeBox, Glyph, Icon, Section, SupportedRows, Table, drawingOf } from "../../components/index.js";
 import data from "../../data/models.json";
+import parameters from "../../data/parameters.json";
 import support from "../../data/support.json";
 
 export const title = "Valid models";
@@ -38,6 +39,14 @@ const FEATURES = {
   "audio-classification": "Audio classification",
 };
 const RUNTIMES = { onnx: "ONNX Runtime", executorch: "ExecuTorch" };
+const ORDERS = { listed: "By task", fewest: "Fewest parameters", most: "Most parameters" };
+
+/** "752M" and "1.24B" as numbers */
+const counted = (text) => parseFloat(text) * (text.endsWith("B") ? 1e9 : 1e6);
+/** How many parameters a model has: as its test counted them, else from parameters.json, whose numbers are of the weights in the ONNX file or Hugging Face's; undefined for one in neither */
+const sizes = new Map([...Object.entries(parameters), ...data.textGeneration.map((m) => [m.name, counted(m.parameters)])]);
+const three = (n) => n.toLocaleString("en-US", { maximumSignificantDigits: 3 });
+const sizeOf = (name) => { const n = sizes.get(name); return !n ? "" : n >= 999.5e6 ? `${three(n / 1e9)}B` : n >= 999.5e3 ? `${three(n / 1e6)}M` : `${three(n / 1e3)}K`; };
 
 /** Every row of the lists: the model, its feature and the runtimes it was tested on */
 const rows = [
@@ -67,6 +76,7 @@ export default function ValidModels() {
   const [query, setQuery] = useState("");
   const [feature, setFeature] = useState(new Set());
   const [runtime, setRuntime] = useState(new Set());
+  const [order, setOrder] = useState("listed");
 
   // Tags of one line widen the choice; the two lines and the search narrow it
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -101,10 +111,16 @@ export default function ValidModels() {
         <Tags title="Runs on" names={RUNTIMES} picked={runtime} pick={(tag) => setRuntime(toggled(runtime, tag))} count={(tag) => models(rows.filter((r) => runtimes.get(r.name).has(tag) && inWords(r) && inFeature(r)))}>
           {tagged && <button type="button" className="link-button" onClick={() => { setFeature(new Set()); setRuntime(new Set()); }}>Clear tags</button>}
         </Tags>
+        <div className="tags" role="group" aria-label="Sort by">
+          <span className="tags-title">Sort by</span>
+          {Object.entries(ORDERS).map(([key, name]) => <button key={key} type="button" className="tag" aria-pressed={order === key} onClick={() => setOrder(key)}>{name}</button>)}
+        </div>
         <p className="quiet" role="status">{count}</p>
       </Section>
 
-      {generation.length > 0 && (
+      {order !== "listed" && found.length > 0 && <BySize found={found} most={order === "most"} />}
+
+      {order === "listed" && generation.length > 0 && (
         <Section id="textgen-redirect">
           <h2>Text generation models (initModOptim): {data.textGeneration.length}</h2>
           <Names open={narrowed}>
@@ -121,8 +137,31 @@ export default function ValidModels() {
         </Section>
       )}
 
-      {data.sections.map((section) => <ModelList key={section.id} section={section} shown={shown} open={narrowed} />)}
+      {order === "listed" && data.sections.map((section) => <ModelList key={section.id} section={section} shown={shown} open={narrowed} />)}
     </>
+  );
+}
+
+/** The models [found], each once, by how many parameters they have; those whose number isn't known are last either way */
+function BySize({ found, most }) {
+  const tasks = new Map();
+  found.forEach(({ name, feature }) => tasks.set(name, new Set([...(tasks.get(name) ?? []), features[feature]])));
+  const names = [...tasks.keys()].sort((a, b) => {
+    const x = sizes.get(a), y = sizes.get(b);
+    return !x || !y ? !x - !y || a.localeCompare(b) : (most ? y - x : x - y) || a.localeCompare(b);
+  });
+  const unknown = names.filter((name) => !sizes.get(name)).length;
+  return (
+    <Section id="by-parameters">
+      <h2>By number of parameters</h2>
+      <p className="quiet">Text generation models were counted when they were tested, the others from the weights in their file or by Hugging Face, so a number can be a few percent off.{unknown > 0 && ` For ${unknown} of these it isn't known: they are at the end.`}</p>
+      <Table>
+        <thead><tr><th>Model</th><th aria-sort={most ? "descending" : "ascending"}>Parameters</th><th>Task</th><th>Runs on</th></tr></thead>
+        <tbody>
+          {names.map((name) => <tr key={name}><td>{name}</td><td>{sizeOf(name) || "not known"}</td><td>{[...tasks.get(name)].join(", ")}</td><td>{Object.keys(RUNTIMES).filter((key) => runtimes.get(name).has(key)).map((key) => RUNTIMES[key]).join(", ")}</td></tr>)}
+        </tbody>
+      </Table>
+    </Section>
   );
 }
 
@@ -152,7 +191,7 @@ function ModelList({ section, shown, open }) {
         <div key={group.title} id={group.id}>
           <h3>{group.title}</h3>
           <ul className="models">
-            {group.models.map(([name, task, more]) => <li key={name}><Icon name="onnx" folder="model-icons" label="ONNX" /><b>{name}<span>{task}{more && ` ${more}`}</span></b><Glyph name="check" /></li>)}
+            {group.models.map(([name, task, more]) => <li key={name}><Icon name="onnx" folder="model-icons" label="ONNX" /><b>{name}<span>{sizeOf(name) && `${sizeOf(name)} · `}{task}{more && ` ${more}`}</span></b><Glyph name="check" /></li>)}
           </ul>
         </div>
       ))}
