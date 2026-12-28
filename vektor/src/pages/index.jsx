@@ -23,8 +23,8 @@ const isGemma = ({ type }) => type.startsWith("Gemma");
 const gemma = support.gguf.families.filter(isGemma), others = support.gguf.families.filter((row) => !isGemma(row));
 const chats = (families, hub) => ({ page: "validModels#gguf-support", passed: sum(families, "passed"), tried: sum(families, "tried"), hub: `about ${rough(hub)}` });
 const ROWS = [
-  { icon: "deepmind", type: "Gemma", about: "chat on your machine, 270M and 1B, from a GGUF", ...chats(gemma, sum(gemma, "hub")) },
-  { icon: "huggingface", type: "GGUF chat", about: "Qwen, Llama, SmolLM, GPT-2", ...chats(others, support.gguf.small - sum(gemma, "hub")) },
+  { icon: "deepmind", type: "Gemma", about: "chat on your machine, 270M to 4B, from a GGUF", ...chats(gemma, sum(gemma, "hub")) },
+  { icon: "huggingface", type: "GGUF chat", about: "Qwen, Llama, SmolLM, Phi, up to 8B", ...chats(others, support.gguf.small - sum(gemma, "hub")) },
   ...support.groups.map(({ title, rows }) => ({
     icon: "onnx", type: `ONNX ${title.toLowerCase()}`, about: rows.map((row) => row.type.toLowerCase()).slice(0, 3).join(", "), page: "validModels",
     passed: sum(rows, "passed"), tried: sum(rows, "tried"), hub: `${rough(sum(rows, "low"))} to ${rough(sum(rows, "high"))}`,

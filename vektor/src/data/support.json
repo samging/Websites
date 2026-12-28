@@ -136,36 +136,99 @@
   "high": 19000
  },
  "gguf": {
-  "passed": 38,
-  "tried": 54,
+  "passed": 470,
+  "tried": 586,
   "families": [
    {
-    "type": "Gemma",
-    "passed": 15,
-    "tried": 17,
+    "type": "Gemma 2 and 3",
+    "passed": 57,
+    "tried": 65,
     "hub": 2000,
     "all": 5900
    },
    {
-    "type": "Llama 3, SmolLM, TinyLlama",
-    "passed": 7,
-    "tried": 12,
+    "type": "Llama, SmolLM, TinyLlama, Falcon 3, MiniCPM5",
+    "passed": 157,
+    "tried": 189,
     "hub": 12000,
     "all": 99000
    },
    {
     "type": "Qwen 2 and 2.5",
-    "passed": 5,
-    "tried": 5,
+    "passed": 131,
+    "tried": 139,
     "hub": 4300,
     "all": 31000
    },
    {
     "type": "Qwen 3",
-    "passed": 6,
-    "tried": 8,
+    "passed": 109,
+    "tried": 130,
     "hub": 3000,
     "all": 16000
+   },
+   {
+    "type": "Qwen 3.5",
+    "passed": 1,
+    "tried": 5
+   },
+   {
+    "type": "LFM2",
+    "passed": 1,
+    "tried": 5
+   },
+   {
+    "type": "Mamba",
+    "passed": 1,
+    "tried": 3
+   },
+   {
+    "type": "Mixtures of experts, Granite",
+    "passed": 1,
+    "tried": 3
+   },
+   {
+    "type": "Phi 4 mini",
+    "passed": 1,
+    "tried": 2,
+    "hub": 800,
+    "all": 800
+   },
+   {
+    "type": "Granite 4",
+    "passed": 1,
+    "tried": 3,
+    "hub": 960,
+    "all": 1700
+   },
+   {
+    "type": "ERNIE 4.5",
+    "passed": 1,
+    "tried": 3,
+    "hub": 100,
+    "all": 100
+   },
+   {
+    "type": "EXAONE 4",
+    "passed": 1,
+    "tried": 2
+   },
+   {
+    "type": "OLMo",
+    "passed": 1,
+    "tried": 2
+   },
+   {
+    "type": "Pythia",
+    "passed": 1,
+    "tried": 2
+   },
+   {
+    "type": "MiniCPM 4",
+    "passed": 1,
+    "tried": 2,
+    "hub": 370,
+    "all": 370
    },
    {
     "type": "GPT-2",
@@ -177,7 +240,7 @@
    {
     "type": "StableLM",
     "passed": 1,
-    "tried": 2,
+    "tried": 3,
     "hub": 10,
     "all": 430
    },
@@ -190,6 +253,20 @@
    }
   ],
   "small": 19000,
-  "all": 160000
+  "all": 160000,
+  "pictures": [
+   {
+    "type": "Granite Docling 258M",
+    "about": "a page to its text, tables too",
+    "passed": 1,
+    "tried": 1
+   },
+   {
+    "type": "SmolVLM 256M and 500M",
+    "about": "answers about a picture",
+    "passed": 2,
+    "tried": 2
+   }
+  ]
  }
 }
