@@ -4,20 +4,15 @@ export const title = "Getting Started";
 
 /** The sections the side menu lists under the page */
 export const sections = [
-  ["use-as-library", "Use as a library"],
-  ["sessions-housekeeping", "Housekeeping Model"],
+  ["sessions-housekeeping", "Sessions and housekeeping"],
   ["troubleshooting", "Troubleshooting"],
 ];
 
 export default function GettingStartedUseItAs() {
   return (
     <>
-      <Section>
-        <h1 id="getting-started-6">Getting Started</h1>
-      </Section>
-
-      <Section>
-        <h2 id="use-as-library">Use it as a library</h2>
+      <Section id="use-as-library">
+        <h1 id="getting-started-6">Use it as a library</h1>
         <p>Everything a script calls, a program calls too: the runtime is a library for Java, Kotlin or any JVM language, with the same AMP folder, the same check on a model's first open and the same answers, and no script, prompt or app around it. The library comes with the interpreter, so install Vektor first; <code>vektor lib repo</code> says where it is. <a href="firstRun.html">First program</a> walks through it in Kotlin, with Gradle or Maven and a Hub import. In a <code>build.gradle.kts</code> (Java 25, Gradle 9):</p>
         <CodeBox label="build.gradle.kts">
           <Code lang="kotlin">{`repositories {

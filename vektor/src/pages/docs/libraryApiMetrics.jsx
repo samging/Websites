@@ -5,7 +5,6 @@ export const description = "Calls of the interpreter's API, as the block of with
 
 /** The sections the side menu lists under the page */
 export const sections = [
-  ["ref-metrics", "Metrics"],
   ["types-api-metrics", "The types these calls hand you"],
 ];
 
@@ -15,11 +14,7 @@ export default function LibraryApiMetrics() {
       <Section id="libraryApiMetrics-top">
         <h1 id="page-api-metrics">API: metrics</h1>
         <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> and <code>withInterpreterScript()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
-      </Section>
-
-      <Section id="ref-metrics">
-        <h2 id="metrics">Metrics</h2>
-        <p className="group-intro">How good a built model is, read from its stored validation. <code>validateMetrics</code> prints it; <code>metricsChart</code>, <code>metricsHistory</code> and <code>confusionMatrix</code> draw it. <code>mistakes</code> and <code>suspects</code> list the rows worth a look, <code>calibrationChart</code> says how far the scores can be trusted, and <code>trainingCurves</code> shows the last training.</p>
+        <p id="metrics" className="group-intro">How good a built model is, read from its stored validation. <code>validateMetrics</code> prints it; <code>metricsChart</code>, <code>metricsHistory</code> and <code>confusionMatrix</code> draw it. <code>mistakes</code> and <code>suspects</code> list the rows worth a look, <code>calibrationChart</code> says how far the scores can be trusted, and <code>trainingCurves</code> shows the last training.</p>
         <Entry id="call-validatemetrics" name="validateMetrics">
           <Signature>validateMetrics(modelPath: Path, train: Path, test: Path)</Signature>
           <p>Validates a model file on a train and a test file</p>

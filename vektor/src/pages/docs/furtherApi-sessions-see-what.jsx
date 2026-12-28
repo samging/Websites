@@ -4,7 +4,6 @@ export const title = "Further API reading";
 
 /** The sections the side menu lists under the page */
 export const sections = [
-  ["sessions-see-what-is-open-close-what-you-dont-need", "Sessions: see what is open, close what you don't need"],
   ["packages-jars-with-runtext-and-close", "Packages: jars with run(text) and close()"],
   ["a-library-from-maven-central", "A library from Maven Central"],
   ["remember-something-between-runs-savestate-and-loadstate", "Remember something between runs: saveState and loadState"],
@@ -14,12 +13,8 @@ export const sections = [
 export default function FurtherApiSessionsSeeWhat() {
   return (
     <>
-      <Section>
-        <h1 id="further-api-reading-2">Further API reading</h1>
-      </Section>
-
-      <Section>
-        <h2 id="sessions-see-what-is-open-close-what-you-dont-need">Sessions: see what is open, close what you don't need</h2>
+      <Section id="sessions-see-what-is-open-close-what-you-dont-need">
+        <h1 id="further-api-reading-2">Sessions: see what is open, close what you don't need</h1>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`sessions.print()
 packages.print()
