@@ -1,11 +1,11 @@
 import { Code, CodeBox, Entry, Section, Signature, When } from "../../components/index.js";
 
 export const title = "AmieModels";
-export const description = "Each call is static.";
+export const description = "The entry point of a program: open a model, or run a block with everything Vektor can do";
 
 /** The sections the side menu lists under the page */
 export const sections = [
-  ["amp-redirect", "AmieModels"],
+  ["amp-redirect", "Its calls"],
   ["block-redirect", "The whole API: AmieModels.run"],
   ["amieblock-redirect", "AmieBlock and the Kotlin run"],
 ];
@@ -15,11 +15,12 @@ export default function LibraryAmieModels() {
     <>
       <Section id="libraryAmieModels-top">
         <h1 id="page-amiemodels">AmieModels</h1>
+        <p>The entry point of a program, <code>org.amie.api.AmieModels</code>. It opens a model, or runs a block that has everything Vektor can do.</p>
       </Section>
 
       <Section id="amp-redirect">
-        <h2 id="amiemodels">AmieModels</h2>
-        <p>Each call is <code>static</code>.</p>
+        <h2 id="amiemodels">Its calls</h2>
+        <p>All are <code>static</code>.</p>
         <Entry name="useAmp(File folder)">
           <p>Chooses the AMP folder. Call it before anything else: once a folder is in use, another one is refused with an <code>IllegalStateException</code>. There is one per process.</p>
         </Entry>
@@ -53,7 +54,7 @@ export default function LibraryAmieModels() {
         <Entry name="home()">
           <p>The install the classes came from, the folder with <code>bin/vektor</code> and <code>lib/</code>.</p>
         </Entry>
-        <p>The AMP folder holds the models, their checks, the native libraries' cache and <code>logs.txt</code>. A folder of your own, as above, keeps a program's models apart from the app's. Leave <code>useAmp</code> out to share the app's.</p>
+        <p>The AMP folder holds the models, their checks, the native libraries' cache and <code>logs.txt</code>. <code>useAmp</code> with a folder of your own keeps a program's models apart; without it, the program shares those of the <code>vektor</code> command.</p>
       </Section>
 
       <Section id="block-redirect">
@@ -94,7 +95,7 @@ System.out.println(label);                      // POSITIVE
 System.out.println(AmieModels.sessions());      // [] : closed when the block ended`}</Code>
           </When>
         </CodeBox>
-        <p>From Kotlin, the API is the block's receiver, so the calls read as they do in a <code>main.kts</code>:</p>
+        <p>A longer one, which also calls a <a href="libraryRuns.html#delegation-redirect">saved template</a>:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`import org.amie.api.AmieModels
 

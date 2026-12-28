@@ -1,11 +1,12 @@
 import { Code, CodeBox, Entry, Field, Label, Section, Signature, When } from "../../components/index.js";
 
 export const title = "Asking a model";
-export const description = "An InteractionModel is asked the way a script asks it.";
+export const description = "Import a model from Hugging Face, then ask it for labels, text, tensors or answers in the background";
 
 /** The sections the side menu lists under the page */
 export const sections = [
-  ["ask-redirect", "Asking a model"],
+  ["import-redirect", "Import one"],
+  ["ask-redirect", "Ask it"],
   ["chat-redirect", "Text generation"],
   ["tensors-redirect", "Tensors"],
   ["background-redirect", "In the background"],
@@ -19,24 +20,60 @@ export default function LibraryModels() {
         <h1 id="page-asking-a-model">Asking a model</h1>
       </Section>
 
+      <Section id="import-redirect">
+        <h2 id="import-from-hugging-face">Import one from Hugging Face</h2>
+        <p>A model is downloaded once, into <code>AMP/models</code>, and opened from there by its name, offline. <a href="validModels.html">Valid models</a> lists those that were tested. All three ways give the same folder:</p>
+        <h3 id="from-the-command-line">From the command line</h3>
+        <CodeBox label="Shell">
+          <Code lang="shell" out={[2, 3, 4, 5, 7, 8, 9, 10, 12]}>{`vektor hf search sentiment --format onnx --limit 3
+lxyuan/distilbert-base-multilingual-cased-sentiments-student  Text classification  829739 downloads  317 likes  ONNX, …
+oliverguhr/german-sentiment-bert                              Text classification  227522 downloads  76 likes   ONNX, …
+Xenova/twitter-roberta-base-sentiment-latest                  Text classification  20446 downloads   0 likes    ONNX
+
+vektor hf info Xenova/distilbert-base-uncased-finetuned-sst-2-english
+  …
+  ONNX: onnx/model_quantized.onnx (64.5 MB)  <- what import takes
+  labels: NEGATIVE, POSITIVE
+
+vektor hf import Xenova/distilbert-base-uncased-finetuned-sst-2-english --model-name sst2
+huggingFace: Xenova/distilbert-base-uncased-finetuned-sst-2-english is in AMP/models/onnx/sst2; initMod("sst2") opens it`}</Code>
+        </CodeBox>
+        <p><code>hf info</code> shows which file <code>import</code> takes; <code>--take {'<'}number or file{'>'}</code> takes another. <code>vektor --amp {'<'}folder{'>'} hf …</code> imports into another AMP folder.</p>
+        <h3 id="from-the-program">From the program</h3>
+        <CodeBox by={["lang"]}>
+          <When lang="kotlin">
+            <Code lang="kotlin">{`val name = AmieModels.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")`}</Code>
+          </When>
+          <When lang="java">
+            <Code lang="java">{`String name = AmieModels.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");`}</Code>
+          </When>
+        </CodeBox>
+        <p>It downloads on the first run and returns at once on the later ones, when the folder is there. It returns the name to open the model by.</p>
+        <h3 id="from-a-script-or-a-run-block">From a script, or a <code>run</code> block</h3>
+        <CodeBox label="Kotlin">
+          <Code lang="kotlin">{`val m = initMod(huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"))`}</Code>
+        </CodeBox>
+        <p>A gated repo, one whose terms you accept on its page as Llama's, or a private one, answers that it needs a token. Then <a href="hfToken.html">set HF_TOKEN</a>.</p>
+      </Section>
+
       <Section id="ask-redirect">
-        <h2 id="asking-a-model">Asking a model</h2>
-        <p>An <code>InteractionModel</code> is asked the way a script asks it. These calls are on every model:</p>
+        <h2 id="asking-a-model">Ask it</h2>
+        <p><code>AmieModels.open("sst2")</code> gives an <code>InteractionModel</code>. The answers below are those of the sentiment classifier of the <a href="firstRun.html">first program</a>. These calls are on every model:</p>
         <Entry name="predict(text)">
           <p>The best label</p>
-          <p><Label>From the classifier above:</Label> <code>POSITIVE</code></p>
+          <p><Label>Here:</Label> <code>POSITIVE</code></p>
         </Entry>
         <Entry name="scores(text)">
           <p>Each label with its score, a <code>Map{'<'}String, Float{'>'}</code></p>
-          <p><Label>From the classifier above:</Label> <code>{'{'}NEGATIVE=0.9996912, POSITIVE=3.088138E-4{'}'}</code></p>
+          <p><Label>Here:</Label> <code>{'{'}NEGATIVE=0.9996912, POSITIVE=3.088138E-4{'}'}</code></p>
         </Entry>
         <Entry name="predictions(text)">
           <p>The labels as <code>Prediction</code>s (<code>getLabel()</code>, <code>getScore()</code>), best first</p>
-          <p><Label>From the classifier above:</Label> <code>[POSITIVE:0.99988216, NEGATIVE:1.17812764E-4]</code></p>
+          <p><Label>Here:</Label> <code>[POSITIVE:0.99988216, NEGATIVE:1.17812764E-4]</code></p>
         </Entry>
         <Entry name="answer(text)">
           <p>The first raw answer, or <code>null</code></p>
-          <p><Label>From the classifier above:</Label> <code>POSITIVE:0.99988216</code></p>
+          <p><Label>Here:</Label> <code>POSITIVE:0.99988216</code></p>
         </Entry>
         <Entry name="answer(question, about = text)">
           <p>A question answering model gives the words of the text that answer it, <code>Berlin:0.98</code>; a reranker scores the two together. <a href="modelsFurther-using-a-model.html#vectors">Questions, vectors and masks</a></p>
@@ -52,11 +89,11 @@ export default function LibraryModels() {
         </Entry>
         <Entry name={<><code>getAbilities()</code>, <code>can(what)</code></>}>
           <p>What it does: <code>run</code>, plus <code>chat</code> and <code>generate</code> for a text-generation model, <code>fill</code> for one that fills a masked word</p>
-          <p><Label>From the classifier above:</Label> <code>can("generate")</code> is <code>false</code></p>
+          <p><Label>Here:</Label> <code>can("generate")</code> is <code>false</code></p>
         </Entry>
         <Entry name={<><code>getInputs()</code>, <code>getOutputs()</code></>}>
           <p>Its tensors as <code>TensorSpec</code>s: name, type, shape, -1 for a size it leaves open</p>
-          <p><Label>From the classifier above:</Label> <code>[input_ids int64 [-1, -1], attention_mask int64 [-1, -1]]</code></p>
+          <p><Label>Here:</Label> <code>[input_ids int64 [-1, -1], attention_mask int64 [-1, -1]]</code></p>
         </Entry>
         <Entry name="close()">
           <p>Frees its native session; <code>try</code>-with-resources calls it</p>

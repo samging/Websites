@@ -1,12 +1,16 @@
-import { Code, CodeBox, Entry, Section } from "../../components/index.js";
+import { Code, CodeBox, Entry, Section, Table, When } from "../../components/index.js";
+import { INSTALL } from "../../site.js";
 
 export const title = "Install";
-export const description = "What the install command does, and how to read it before you run it.";
+export const description = "One command on macOS and Linux, a short build on Windows, and how to check that it works";
 
 /** The sections the side menu lists under the page */
 export const sections = [
+  ["install-top", "Install"],
+  ["check", "Check it"],
+  ["converters", "The converters"],
   ["read-first", "Read the script first"],
-  ["with-converters", "With the converters"],
+  ["update", "Update or remove"],
   ["troubleshooting", "Troubleshooting"],
 ];
 
@@ -15,8 +19,92 @@ export default function Install() {
     <>
       <Section id="install-top">
         <h1>Install</h1>
-        <p>The install command runs a script straight from GitHub. It fetches Vektor's source, builds it and installs it under <code>~/.local</code>, on macOS and Linux. The command it installs is <code>vektor</code>.</p>
-        <p>On Windows there is no install script: see <a href="firstRun.html#install-redirect">First run</a>.</p>
+        <CodeBox label="Shell" by={["os"]}>
+          <When os="mac">
+            <Code lang="shell">{INSTALL}</Code>
+          </When>
+          <When os="linux">
+            <Code lang="shell">{INSTALL}</Code>
+          </When>
+          <When os="windows">
+            <Code lang="shell">{`winget install EclipseAdoptium.Temurin.25.JDK
+winget install Git.Git
+# in a new PowerShell window
+git clone https://github.com/samging/AmieCli.git
+cd AmieCli
+git submodule update --init amie/AmieConversion
+# the library Vektor is built with
+cd amie\\AmieConversion\\kotlin
+.\\gradlew.bat publishToMavenLocal
+cd ..\\..\\..
+# Vektor
+.\\gradlew.bat :amie:installDist`}</Code>
+          </When>
+        </CodeBox>
+        <When os="mac">
+          <p>It fetches Vektor's source, builds it and installs it under <code>~/.local</code>. It needs <code>git</code>, and installs a JDK 25 when it finds none.</p>
+        </When>
+        <When os="linux">
+          <p>It fetches Vektor's source, builds it and installs it under <code>~/.local</code>. It needs <code>git</code>, and installs a JDK 25 when it finds none.</p>
+        </When>
+        <When os="windows">
+          <p>There is no install script for Windows, so you build it. Vektor is then in <code>amie\build\install\amie</code>. Add its <code>bin</code> folder to your <code>Path</code>, from the same window:</p>
+          <CodeBox label="Shell">
+            <Code lang="shell">{`$bin = "$PWD\\amie\\build\\install\\amie\\bin"
+[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$bin", "User")`}</Code>
+          </CodeBox>
+        </When>
+      </Section>
+
+      <Section id="check">
+        <h2>Check it</h2>
+        <p>In a new terminal:</p>
+        <CodeBox label="Shell" by={["os"]}>
+          <When os="mac">
+            <Code lang="shell" out={[2, 4]}>{`vektor --version
+vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Mac OS X aarch64
+vektor lib repo
+/Users/you/.local/lib/amie/repo`}</Code>
+          </When>
+          <When os="linux">
+            <Code lang="shell" out={[2, 4]}>{`vektor --version
+vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Linux amd64
+vektor lib repo
+/home/you/.local/lib/amie/repo`}</Code>
+          </When>
+          <When os="windows">
+            <Code lang="shell" out={[2, 4]}>{`vektor --version
+vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Windows 11 amd64
+vektor lib repo
+C:\\Users\\you\\AmieCli\\amie\\build\\install\\amie\\repo`}</Code>
+          </When>
+        </CodeBox>
+        <p><code>vektor lib repo</code> prints the folder your programs take the library from. Next: <a href="firstRun.html">your first program</a>.</p>
+      </Section>
+
+      <Section id="converters">
+        <h2>The converters</h2>
+        <p>Optional. ONNX models run without them. You need them to run a GGUF, or to run a model on ExecuTorch with <code>initModOptim</code>. They are Python programs in environments of their own, so nothing goes into your system's Python, and they need <a href="https://docs.astral.sh/uv/">uv</a>. On macOS and Linux:</p>
+        <CodeBox label="Shell">
+          <Code lang="shell">{`# ONNX models on ExecuTorch, and CoreML on a Mac: about 1.3 GB, 1.9 GB on a Mac
+curl -sSf https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/amie/install.sh | bash -s -- --envs
+
+cd ~/.local/share/amie/addOn/amieConvertor
+# GGUF and text generation
+./setupEnvs.sh llm2pte
+# converts a small ONNX model, to see that it works
+./setupEnvs.sh --check`}</Code>
+        </CodeBox>
+        <Table>
+          <thead><tr><th>Converter</th><th>What it makes</th><th>Installed by</th></tr></thead>
+          <tbody>
+            <tr><td><code>AOTI4onnx</code></td><td>ONNX to a PyTorch program, <code>.pt2</code></td><td><code>--envs</code></td></tr>
+            <tr><td><code>pt2Topte</code></td><td>That program to ExecuTorch, <code>.pte</code></td><td><code>--envs</code></td></tr>
+            <tr><td><code>pt2ToMlmodel</code></td><td>That program to CoreML, <code>.mlpackage</code></td><td><code>--envs</code>, on a Mac</td></tr>
+            <tr><td><code>llm2pte</code></td><td>A GGUF or a text model's weights to ExecuTorch</td><td><code>setupEnvs.sh llm2pte</code></td></tr>
+          </tbody>
+        </Table>
+        <p>When the check says <code>libpte_runtime</code> is missing, <code>runtime/build.sh</code> in the same folder builds it. Until everything is there, <code>initModOptim</code> runs ONNX models on ONNX Runtime and says why. On Windows the converters aren't set up.</p>
       </Section>
 
       <Section id="read-first">
@@ -31,18 +119,28 @@ bash install.sh`}</Code>
         <p>No checksum is published for it yet. The SHA-256 tells you whether two copies are the same, such as the one you read and one on another machine; it doesn't prove who wrote it.</p>
       </Section>
 
-      <Section id="with-converters">
-        <h2>With the converters</h2>
-        <p>To install the converters that <code>initModOptim</code> uses as well (about 1.3 GB, 1.9 GB on a Mac; needs <a href="https://docs.astral.sh/uv/">uv</a>), end the command with <code>| bash -s -- --envs</code>. A GGUF needs one more, <code>llm2pte</code>. See <a href="firstRun.html#converters">The converters</a>.</p>
+      <Section id="update">
+        <h2>Update or remove</h2>
+        <p>Run the install command again to update. Every program that uses Vektor has the new version the next time it starts. To remove it, end the command with <code>| bash -s -- --uninstall</code>; your models stay. On Windows, run <code>git pull</code>, then the steps above from <code>git submodule</code> on.</p>
       </Section>
 
       <Section id="troubleshooting">
         <h2>Troubleshooting</h2>
         <p>The install says what stopped it on a line that starts with <code>install.sh:</code>. Once that is fixed, run the same command again.</p>
         <Entry title="vektor: command not found">
-          <p><code>~/.local/bin</code> isn't on your PATH. Add it, in <code>~/.bashrc</code> if your shell is bash, and open a new terminal:</p>
-          <CodeBox label="Shell">
-            <Code lang="shell">{`echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc`}</Code>
+          <p><code>~/.local/bin</code> isn't on your <code>PATH</code>. Add it, then open a new terminal:</p>
+          <CodeBox label="Shell" by={["os"]}>
+            <When os="mac">
+              <Code lang="shell">{`echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc`}</Code>
+            </When>
+            <When os="linux">
+              <Code lang="shell">{`echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc`}</Code>
+            </When>
+            <When os="windows">
+              <Code lang="shell">{`# from the AmieCli folder
+$bin = "$PWD\\amie\\build\\install\\amie\\bin"
+[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$bin", "User")`}</Code>
+            </When>
           </CodeBox>
         </Entry>
         <Entry title="git is needed to fetch vektor's source">
@@ -57,8 +155,11 @@ bash install.sh`}</Code>
         <Entry title="The source couldn't be brought to main">
           <p>Files in <code>~/.local/share/amie/source</code> were changed by hand. Move that folder away, and the install fetches a new one.</p>
         </Entry>
+        <Entry title="Could not find modelrt:modelrt">
+          <p>On Windows: the step that builds AmieConversion's library was left out. Run it, then build again.</p>
+        </Entry>
         <Entry title="The converters aren't complete">
-          <p>Vektor is installed and works; <code>initModOptim</code> runs models on ONNX Runtime until the converters are there. See <a href="firstRun.html#converters">The converters</a>.</p>
+          <p>Vektor is installed and works; <code>initModOptim</code> runs models on ONNX Runtime until the converters are there. See <a href="#converters">The converters</a>.</p>
         </Entry>
         <Entry title="A session that was open fails after an update">
           <p>Leave it with <code>:quit</code> and start <code>vektor</code> again.</p>

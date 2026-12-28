@@ -20,7 +20,7 @@ export default function ExampleBatch() {
 
       <Section id="batch-files-redirect">
         <h2 id="the-input">The input</h2>
-        <p>The build is <a href="firstRun.html">First run</a>'s Kotlin one, named <code>label-reviews</code>. The input is <code>reviews.csv</code>, beside the build file: an id and a text on each line, after a header.</p>
+        <p>The build is <a href="firstRun.html">First program</a>'s Kotlin one, named <code>label-reviews</code>. The input is <code>reviews.csv</code>, beside the build file: an id and a text on each line, after a header.</p>
         <CodeBox label="reviews.csv">
           <Code>{`id,text
 1,The battery lasts all day and the screen is gorgeous

@@ -10,7 +10,7 @@ export function DocsLayout({ page, sections, children }) {
       <main>
         {siteOf(page) === INTERPRETER && (
           <Note>
-            <strong>Interpreter docs: not recommended.</strong> The recommended way to use Vektor is the library: <a href="library.html">Vektor as a library</a>, <a href="firstRun.html">First run</a>.
+            <strong>Interpreter docs: not recommended.</strong> The recommended way to use Vektor is the library: <a href="library.html">Vektor as a library</a>, <a href="firstRun.html">First program</a>.
           </Note>
         )}
         {children}

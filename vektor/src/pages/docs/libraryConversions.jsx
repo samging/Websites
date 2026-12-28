@@ -50,7 +50,7 @@ AmieModels.run("convert") {
             <tr><td><code>"aoti"</code></td><td>AOTInductor, compiled for this machine</td><td>ONNX</td><td><code>initMod</code></td></tr>
           </tbody>
         </Table>
-        <p>Without <code>output</code> the file is kept in <code>AMP/models/&lt;type&gt;/&lt;name&gt;</code> and made again only when its source changed. The first conversion needs the converters: <a href="firstRun.html">First run</a> installs them.</p>
+        <p>Without <code>output</code> the file is kept in <code>AMP/models/&lt;type&gt;/&lt;name&gt;</code> and made again only when its source changed. The first conversion needs the converters: <a href="install.html#converters">Install</a> says how to get them.</p>
       </Section>
 
       <Section id="conversions-gguf">
