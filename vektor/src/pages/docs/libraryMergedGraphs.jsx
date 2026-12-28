@@ -225,18 +225,18 @@ vektor group graph dummy-chain        # a merged graph, by its name`}</Code>
         <h2 id="from-a-program">From a program</h2>
         <p>Merging and checking are commands of <code>vektor</code>; <code>VInterp</code> has no call for them. The merged graph itself is a model as any other. This program asks it, then runs the two models one after another and compares:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`import org.amie.api.VInterp
+          <Code lang="kotlin">{`import vektor.withInterpreter
 
 fun main() {
     val x = floatArrayOf(1f, 2f, 3f, 4f)
 
-    val whole = VInterp.run("merged") {
+    val whole = withInterpreter {
         val merged = initMod("dummy-chain")
         println("takes \${merged.inputs}, gives \${merged.outputs}")
         merged.run(mapOf("x" to x))["m2_scores"]
     }
 
-    val apart = VInterp.run("parts") {
+    val apart = withInterpreter {
         val features = initMod("./left.onnx").run(mapOf("x" to x)).getValue("features")
         println(features)                       // what the merge no longer shows
         initMod("./right.onnx").run(mapOf("features" to features))["scores"]

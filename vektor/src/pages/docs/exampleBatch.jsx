@@ -15,7 +15,7 @@ export default function ExampleBatch() {
     <>
       <Section id="example-batch-job-top">
         <h1 id="page-example-batch-job">A batch job</h1>
-        <p>A program that runs, labels a file and ends: it reads reviews from a CSV file, asks a model about each, and writes each review's label and score to another CSV file. Everything is done in one <code>VInterp.run</code> block, which closes the model when the job is done.</p>
+        <p>A program that runs, labels a file and ends: it reads reviews from a CSV file, asks a model about each, and writes each review's label and score to another CSV file. Everything is done in one <code>withInterpreter</code> block, which closes the model when the job is done.</p>
       </Section>
 
       <Section id="batch-files-redirect">
@@ -39,8 +39,8 @@ export default function ExampleBatch() {
         <CodeBox label="Main.kt">
           <Code lang="kotlin">{`package demo
 
-import org.amie.api.VInterp
 import java.io.File
+import vektor.withInterpreter
 
 fun main() {
     val input = File("reviews.csv")
@@ -50,7 +50,7 @@ fun main() {
     val rows = input.readLines().drop(1).filter { it.isNotBlank() }
         .map { it.substringBefore(',') to it.substringAfter(',') }
 
-    val counts = VInterp.run("label-reviews") {
+    val counts = withInterpreter {
         val model = initMod(huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"))
         val counts = mutableMapOf<String, Int>()
         output.printWriter().use { out ->
@@ -66,7 +66,7 @@ fun main() {
     println("\${rows.size} reviews labeled into \${output.name}: $counts")
 }`}</Code>
         </CodeBox>
-        <Entry name={<><code>VInterp.run("label-reviews") {'{'} ... {'}'}</code></>}>
+        <Entry name={<><code>withInterpreter {'{'} ... {'}'}</code></>}>
           <p>A run: inside it the whole script API is there, and whatever the block opens is closed when it ends, however it ends. It returns the block's last value, here the counts.</p>
         </Entry>
         <Entry name={<>huggingFace(repo, "sst2")</>}>

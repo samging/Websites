@@ -145,7 +145,7 @@ try (InteractionModel m = VInterp.open(name)) {           // initMod: checked on
         <Entry name="importFromHub(repo, name)">
           <p>A Hub repo into AMP/models (its default files), nothing downloaded when it is there already; answers the name to open it by (a blank name: the repo's own)</p>
         </Entry>
-        <p>The project depends on <code>org.amie:amie-runtime</code> from the repository <code>vektor lib repo</code> names, and needs Java 25, and <code>--enable-native-access=ALL-UNNAMED</code> for ExecuTorch. <code>VInterp.run</code> gives a block the whole script API. All of it, with the live view from the interpreter: <a href="library.html">Vektor as a library</a>.</p>
+        <p>The project depends on <code>org.amie:amie-runtime</code> from the repository <code>vektor lib repo</code> names, and needs Java 25, and <code>--enable-native-access=ALL-UNNAMED</code> for ExecuTorch. <code>withInterpreter</code> gives a block the whole script API. All of it, with the live view from the interpreter: <a href="library.html">Vektor as a library</a>.</p>
       </Section>
 
       <Section>

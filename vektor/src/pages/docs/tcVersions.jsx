@@ -39,6 +39,8 @@ export default function TcVersions() {
         <ul>
           <li><strong>One dependency.</strong> A program takes <code>org.amie:amie-runtime</code> from the Maven repository in the install; <code>vektor lib repo</code> prints where it is. The build runs no command any more, so it syncs in an IDE too. See <a href="firstRun.html#project-redirect">The build file</a>.</li>
           <li><strong>What the runtime uses for itself stays out of your compile classpath,</strong> and the interpreter's own jars (its terminal, its log lines) are out of <code>vektor lib</code>. Code that used one of those libraries without declaring it has to declare it now.</li>
+          <li><strong><code>withInterpreter</code>, the way to run a block.</strong> <code>import vektor.withInterpreter</code>, then <code>withInterpreter {'{'} ... {'}'}</code>. It takes the interpreter's options, all optional, so a program can pass on its own. <code>VInterp.run</code> still works, and the compiler says it is deprecated. See <a href="libraryVInterp.html#block-redirect">withInterpreter</a>.</li>
+          <li><strong>ONNX models on the GPU.</strong> <code>withInterpreter("--gpu")</code> in a program, <code>vektor --gpu</code> for a script. <a href="libraryVInterp.html#gpu">When it helps</a></li>
           <li><strong><code>VInterp</code>, the new name of <code>AmieModels</code>.</strong> The old name still works in programs already written, and the compiler says it is deprecated. See <a href="libraryVInterp.html">VInterp</a>.</li>
           <li><strong>A new name: Vektor.</strong> The command is <code>vektor</code>; <code>amie</code> still runs it, and the packages are still <code>org.amie</code>.</li>
         </ul>

@@ -1,7 +1,7 @@
 import { Code, CodeBox, Entry, Field, Section, Signature } from "../../components/index.js";
 
 export const title = "API: sessions and errors";
-export const description = "Calls of the interpreter's API, as the block of VInterp.run and VInterp.script() have them; the signatures are Kotlin's.";
+export const description = "Calls of the interpreter's API, as the block of withInterpreter and VInterp.script() have them; the signatures are Kotlin's.";
 
 /** The sections the side menu lists under the page */
 export const sections = [
@@ -15,7 +15,7 @@ export default function LibraryApiSessions() {
     <>
       <Section id="libraryApiSessions-top">
         <h1 id="page-api-sessions-and-errors">API: sessions and errors</h1>
-        <p>Calls of the interpreter's API, as the block of <code>VInterp.run</code> and <code>VInterp.script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
+        <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> and <code>VInterp.script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
       </Section>
 
       <Section id="ref-sessions-scopes-and-resources">
@@ -145,15 +145,15 @@ export default function LibraryApiSessions() {
           <Code lang="kotlin">{`val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
 
 // Opened once, and kept when the run ends
-val model = VInterp.run("load") {
+val model = withInterpreter {
     ortStatic("sentiment") { initMod(huggingFace(hub, "sst2")) }
 }
 
 // Asked by a later run: POSITIVE, with no opening
-VInterp.run("use") { model.predict("I love this") }
+withInterpreter { model.predict("I love this") }
 
 // Closed when you say so: 1, the number of models closed
-VInterp.run("done") { ortScopes.free("sentiment") }`}</Code>
+withInterpreter { ortScopes.free("sentiment") }`}</Code>
         </CodeBox>
         <Entry name="print">
           <Signature>fun print(): List{'<'}String{'>'}</Signature>
@@ -172,7 +172,7 @@ VInterp.run("done") { ortScopes.free("sentiment") }`}</Code>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
 
-val label = VInterp.run("jobs") {
+val label = withInterpreter {
     // starts on a thread of its own; the run goes on at once
     val job = ortAsync("label") { initMod(huggingFace(hub, "sst2")).predict("What a great day") }
     log("labeling in the background")

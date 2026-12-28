@@ -27,12 +27,12 @@ export default function LibraryRuns() {
           <When lang="kotlin">
             <Code lang="kotlin">{`package demo
 
-import org.amie.api.VInterp
+import vektor.withInterpreter
 
 fun main() {
     val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
 
-    VInterp.run("first-program") {
+    withInterpreter {
         // From Hugging Face into AMP/models/onnx/sst2: downloaded once, found there after
         val name = huggingFace(hub, "sst2")
 
@@ -60,14 +60,15 @@ fun main() {
           <When lang="java">
             <Code lang="java">{`package demo;
 
-import org.amie.api.VInterp;
 import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
+
+import static vektor.Vektor.withInterpreter;
 
 public class Main {
     public static void main(String[] args) throws Exception {
         String hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english";
 
-        VInterp.run("first-program", amie -> {
+        withInterpreter(amie -> {
             // From Hugging Face into AMP/models/onnx/sst2: downloaded once, found there after
             String name = amie.huggingFace(hub, "sst2");
 
@@ -104,7 +105,7 @@ sentiment: ONNX model_quantized
 recent: ONNX model_quantized, ONNX model_quantized (limited, 2 of 2)
 closed: 3`}</Code>
         </CodeBox>
-        <Entry name={<><code>VInterp.run("first-program") {'{'} ... {'}'}</code></>}>
+        <Entry name={<><code>withInterpreter {'{'} ... {'}'}</code></>}>
           <p>A run: inside it the whole script API is there. What the block opens outside the keeping blocks below is closed when the run ends. In Java the block is a lambda given the API as <code>amie</code>, and it returns a value, here <code>null</code>.</p>
         </Entry>
         <Entry name={<>huggingFace(hub, "sst2")</>}>
@@ -157,7 +158,7 @@ closed: 3`}</Code>
 
       <Section id="sessions-redirect">
         <h2 id="sessions-live">Sessions, live</h2>
-        <p>From its first call to <code>VInterp</code>, a program answers the interpreter on a socket of its own, as <code>vektor run</code> and the prompt do. So <code>vektor session list</code>, typed in any terminal, shows what every program using the same AMP folder holds right now, and <code>vektor session terminate</code> closes a session inside a program, which keeps running. Nothing needs to stop to be looked at.</p>
+        <p>From its first use of Vektor, a program answers the interpreter on a socket of its own, as <code>vektor run</code> and the prompt do. So <code>vektor session list</code>, typed in any terminal, shows what every program using the same AMP folder holds right now, and <code>vektor session terminate</code> closes a session inside a program, which keeps running. Nothing needs to stop to be looked at.</p>
         <p>A program opens a model and keeps it (<code>ortStatic</code>), then checks every second whether it is still open:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`VInterp.script().ortStatic("held") { VInterp.script().initMod("sst2") }
@@ -208,7 +209,7 @@ int closed = VInterp.terminate("#3");                             // or a name, 
         <h2 id="in-a-program-not-a-script">In a program, not a script</h2>
         <p>The calls are the same objects as in a <code>main.kts</code>. A few things differ because there is no script around them:</p>
         <Entry name={<><code>environment(SettingsEnv("ml"))</code> picks the env</>}>
-          <p><code>VInterp.run(name, "ml", block)</code>. <code>environment</code> and <code>dependency</code> are names only a script has.</p>
+          <p><code>withInterpreter("--env", "ml") {'{'} ... {'}'}</code>. <code>environment</code> and <code>dependency</code> are names only a script has.</p>
         </Entry>
         <Entry name={<><code>implementation("g:m:v")</code> puts a package on the script's classpath</>}>
           <p>It adds the package to the env, for the scripts and templates that run in it. Your program's own classpath comes from your build: add the dependency there.</p>
@@ -237,7 +238,7 @@ int closed = VInterp.terminate("#3");                             // or a name, 
           <p>Something already used the AMP folder. Call <code>useAmp</code> first in <code>main</code>.</p>
         </Entry>
         <Entry name={<><code>vektor session list</code> doesn't show a running program</>}>
-          <p>The program uses another AMP folder (give both the same <code>AMIE_AMP_DIR</code>), or it hasn't called <code>VInterp</code> yet: it answers from its first call on.</p>
+          <p>The program uses another AMP folder (give both the same <code>AMIE_AMP_DIR</code>), or it hasn't used Vektor yet: it answers from its first call on.</p>
         </Entry>
         <Entry title="A model used after its block fails as closed">
           <p>The block closed it when it ended. Return the answer, not the model, or open the model with <code>VInterp.open</code> and close it yourself.</p>
@@ -248,7 +249,7 @@ int closed = VInterp.terminate("#3");                             // or a name, 
         <Entry title="An ExecuTorch model fails to load native code">
           <p>Add <code>--enable-native-access=ALL-UNNAMED</code> to the JVM arguments.</p>
         </Entry>
-        <p>The classes a model hands back live in the runtime's internal packages (<code>org.example.project…</code>) for now. Only <code>org.amie.api.VInterp</code> is meant as the stable entry point; the package names of the others may change.</p>
+        <p>The classes a model hands back live in the runtime's internal packages (<code>org.example.project…</code>) for now. Only <code>vektor.withInterpreter</code> and <code>org.amie.api.VInterp</code> are meant as stable entry points; the package names of the others may change.</p>
       </Section>
     </>
   );

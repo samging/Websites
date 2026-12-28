@@ -158,6 +158,7 @@ application {
             <Code lang="kotlin">{`package demo
 
 import org.amie.api.VInterp
+import vektor.withInterpreter
 
 fun main() {
     // From Hugging Face into AMP/models/onnx/sst2: downloaded once, found there after
@@ -170,7 +171,7 @@ fun main() {
     }
 
     // The same in a run, which closes what it opened
-    val label = VInterp.run("first-program") { initMod("sst2").predict("What a great day") }
+    val label = withInterpreter { initMod("sst2").predict("What a great day") }
     println(label)
 }`}</Code>
           </When>
@@ -179,6 +180,8 @@ fun main() {
 
 import org.amie.api.VInterp;
 import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
+
+import static vektor.Vektor.withInterpreter;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -192,7 +195,7 @@ public class Main {
         }
 
         // The same in a run, which closes what it opened
-        String label = VInterp.run("first-program", amie -> amie.initMod("sst2").predict("What a great day"));
+        String label = withInterpreter(amie -> amie.initMod("sst2").predict("What a great day"));
         System.out.println(label);
     }
 }`}</Code>
@@ -237,7 +240,7 @@ java -cp "target/classes:$(vektor lib classpath)" demo.Main`}</Code>
 java -cp "target/classes;$(vektor lib classpath)" demo.Main`}</Code>
           </When>
         </CodeBox>
-        <p>Does the build say <code>Unresolved reference 'VInterp'</code>? Your Vektor still calls it <code>AmieModels</code>: write that, or <a href="install.html#update">update</a>.</p>
+        <p>Does the build say <code>Unresolved reference</code> for <code>vektor</code> or <code>VInterp</code>? Your Vektor is older than this page: <a href="install.html#update">update</a>, or write <a href="libraryVInterp.html#run-before">what it calls them</a>.</p>
         <p>The first time, it downloads the model (65 MB) and checks it. Then it prints:</p>
         <CodeBox label="Output">
           <Code>{`POSITIVE

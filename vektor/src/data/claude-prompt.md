@@ -48,7 +48,7 @@ Vektor runs machine-learning models on the local machine, from Kotlin and Java. 
 
 There are two ways to use it, and this prompt is about the first:
 
-- **The library**: a Gradle or Maven project of your own that calls `org.amie.api.VInterp`. This is the recommended way.
+- **The library**: a Gradle or Maven project of your own that calls `vektor.withInterpreter` and `org.amie.api.VInterp`. This is the recommended way.
 - **The interpreter**: `vektor` at a prompt, or `vektor run main.kts`. The same API, with no `VInterp` before the calls.
 
 # 2. Rules to work by
@@ -61,9 +61,9 @@ There are two ways to use it, and this prompt is about the first:
 - Keep the default AMP folder unless I ask otherwise, so models imported once are found again.
 - Never put a token, such as `HF_TOKEN`, in the code or in a file of the project. It is read from the environment.
 - Close what you open: `use { }` in Kotlin, `try (...)` in Java, or a run, which closes everything it opened.
-- Return answers from a run, never the models it opened: those are closed by the time `run` returns.
+- Return answers from a run, never the models it opened: those are closed by the time `withInterpreter` returns.
 - Use `println` for what the user should see. `log(...)` writes to Vektor's console, not to stdout.
-- Only `org.amie.api.VInterp` is a stable entry point. The other classes are in internal packages whose names may change, so import only those you need.
+- Only `vektor.withInterpreter` and `org.amie.api.VInterp` are stable entry points. The other classes are in internal packages whose names may change, so import only those you need.
 - Read the label a model answers with before you branch on it. One sentiment model says `POSITIVE`, another `positive`, a third `LABEL_2`.
 - A model can be confidently wrong on text unlike what it learned from. When accuracy matters, measure it on some labeled rows of my own data before you promise anything.
 
@@ -329,6 +329,7 @@ java --enable-native-access=ALL-UNNAMED -cp "target/classes;$(vektor lib classpa
 
 | Class | Import |
 | --- | --- |
+| `withInterpreter` | `vektor.withInterpreter`; in Java `import static vektor.Vektor.withInterpreter` |
 | `VInterp` | `org.amie.api.VInterp` |
 | `InteractionModel` | `org.example.project.components.terminal.integrations.amiePilot.InteractionModel` |
 | `Tensor` | `org.example.project.components.terminal.integrations.amiePilot.Tensor` |
@@ -336,9 +337,9 @@ java --enable-native-access=ALL-UNNAMED -cp "target/classes;$(vektor lib classpa
 | `SessionMod` | `org.example.project.components.terminal.window.controller.modules.SessionMod` |
 | `TemplateDelegate` | `org.example.project.components.terminal.window.controller.script.TemplateDelegate` |
 
-In Kotlin, most programs need the first one only: the types of the rest are inferred.
+In Kotlin, most programs need the first two only: the types of the rest are inferred.
 
-# 7. VInterp, the entry point
+# 7. VInterp and withInterpreter, the entry points
 
 The smallest program that is known to work:
 
@@ -368,22 +369,21 @@ Every call of `VInterp` is static:
 | `importFromHub(repo: String, name: String): String` | Downloads a model the first time, finds it after. A blank name is the repo's own. Returns the name to open it by |
 | `open(name: String): InteractionModel` | Opens a model by its name, or an ONNX file by its path. It stays open until `close()` |
 | `openOptim(name: String): InteractionModel` | The same on ExecuTorch when it can be, else on ONNX Runtime |
-| `run(name: String) { ... }` | A block with the whole script API, cleaned up when it ends. Returns the block's value |
-| `run(name: String, env: String) { ... }` | The same in another env, with its groups and packages |
+| `run(name) { ... }` | Deprecated: use `withInterpreter { ... }` |
 | `script(): ScriptLogger` | The same API with nothing managed: what it opens stays open |
 | `onLog(lines: Consumer<String>?)` | Vektor's console lines, `null` to stop |
 | `sessions(): List<String>` | What is open in this process, a line each |
 | `terminate(what: String): Int` | Closes by `"#3"`, by name, or `"all"`. Returns how many |
 
-## open, or run?
+## open, or withInterpreter?
 
 - `VInterp.open(name)` for a program that keeps a model: a server, a desktop app, a loop. Open it once, share it, close it at the end.
-- `VInterp.run("name") { ... }` for a piece of work with a beginning and an end, and for everything that isn't on `VInterp` itself: training, groups, serving, conversions, templates.
+- `withInterpreter { ... }` for a piece of work with a beginning and an end, and for everything that isn't on `VInterp` itself: training, groups, serving, conversions, templates.
 
-Inside `run`, the API is the block's receiver, so the calls need no prefix:
+Inside the block, the API is its receiver, so the calls need no prefix:
 
 ```kotlin
-val label = VInterp.run("sentiment") {
+val label = withInterpreter {
     val name = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
     initMod(name).predict("I love this library")
 }
@@ -392,9 +392,23 @@ println(VInterp.sessions())      // [] : closed when the block ended
 ```
 
 - What the block opened is closed when it ends, however it ends, also when it throws. So are the templates and jobs it started.
-- The value of the block's last line is what `run` returns.
-- `initMod(name)` inside a run is `VInterp.open(name)` outside, and `huggingFace(repo, name)` is `importFromHub`.
+- The value of the block's last line is what `withInterpreter` returns.
+- `initMod(name)` inside the block is `VInterp.open(name)` outside, and `huggingFace(repo, name)` is `importFromHub`.
 - `error("...")` inside the block is Vektor's: it logs an error line and goes on. To stop, use `throw IllegalStateException("...")` or `check(...) { }`.
+
+## The interpreter's options
+
+All optional; without them the block runs on the CPU in the default env. `withInterpreter("--gpu") { ... }`, or pass on the program's own: `fun main(args: Array<String>) = withInterpreter(*args) { ... }`.
+
+| Option | What it does |
+| --- | --- |
+| `--gpu` | The ONNX models the block opens run on the GPU, or opening them fails. Faster for full-precision files (`--take onnx/model.onnx` at import), slower for 8-bit ones. `initModOptim` stays on the CPU |
+| `--threads N` | CPU threads for each ONNX model |
+| `--env NAME` | The env, with its groups and packages |
+| `--amp DIR` | The AMP folder; only before anything else uses Vektor |
+| `--name NAME` | What `vektor session list` calls the run |
+
+An option it doesn't know, or a word that is no option, is an `IllegalArgumentException`: take your program's own arguments out first. The command takes `vektor --gpu main.kts` and `vektor --threads 4 main.kts` too.
 
 # 8. Asking a model
 
@@ -774,10 +788,10 @@ Keep a model for the whole program, asked by several runs:
 
 ```kotlin
 val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
-val model = VInterp.run("load") { ortStatic("sentiment") { initMod(huggingFace(hub, "sst2")) } }
+val model = withInterpreter { ortStatic("sentiment") { initMod(huggingFace(hub, "sst2")) } }
 
-VInterp.run("use") { println(model.predict("I love this")) }       // POSITIVE, with no opening
-VInterp.run("done") { println(ortScopes.free("sentiment")) }       // 1
+withInterpreter { println(model.predict("I love this")) }       // POSITIVE, with no opening
+withInterpreter { println(ortScopes.free("sentiment")) }       // 1
 ```
 
 Outside a run, `VInterp.open(name)` is the simpler way to do the same.
@@ -1174,8 +1188,8 @@ Each is one `src/main/kotlin/demo/Main.kt` for the build of section 5. They were
 ```kotlin
 package demo
 
-import org.amie.api.VInterp
 import java.io.File
+import vektor.withInterpreter
 
 fun main() {
     val input = File("reviews.csv")          // id,text after a header line
@@ -1183,7 +1197,7 @@ fun main() {
     val rows = input.readLines().drop(1).filter { it.isNotBlank() }
         .map { it.substringBefore(',') to it.substringAfter(',') }
 
-    val counts = VInterp.run("label-reviews") {
+    val counts = withInterpreter {
         val model = initMod(huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"))
         val counts = mutableMapOf<String, Int>()
         output.printWriter().use { out ->
@@ -1269,7 +1283,7 @@ fun main() {
 ```kotlin
 package demo
 
-import org.amie.api.VInterp
+import vektor.withInterpreter
 
 /** "Ada:B-PER", "Love:I-PER", "##lace:I-PER" -> PER to "Ada Lovelace" */
 fun names(lines: List<String>): List<Pair<String, String>> {
@@ -1292,7 +1306,7 @@ fun names(lines: List<String>): List<Pair<String, String>> {
 }
 
 fun main() {
-    val lines = VInterp.run("names") {
+    val lines = withInterpreter {
         initMod(huggingFace("Xenova/bert-base-NER", "ner")).run("Ada Lovelace worked with Charles Babbage in London.")
     }
     names(lines).forEach { (kind, name) -> println("$kind $name") }
@@ -1312,9 +1326,9 @@ The first model names what is in a photo, the second turns that name into number
 ```kotlin
 package demo
 
-import org.amie.api.VInterp
-import org.example.project.components.terminal.integrations.amiePilot.InteractionModel
 import kotlin.math.sqrt
+import org.example.project.components.terminal.integrations.amiePilot.InteractionModel
+import vektor.withInterpreter
 
 val shelves = listOf("wild animals", "kitchen and food", "cars and roads", "music")
 
@@ -1330,7 +1344,7 @@ fun alike(a: FloatArray, b: FloatArray): Double {
     return dot / sqrt(x * y)
 }
 
-fun main() = VInterp.run("sort-photos") {
+fun main() = withInterpreter {
     val seen = initMod(huggingFace("Xenova/vit-base-patch16-224", "vit")).use { it.predict("bear.jpg") }
     initMod(huggingFace("Xenova/all-MiniLM-L6-v2", "minilm")).use { model ->
         val name = vector(model, seen)
@@ -1424,11 +1438,12 @@ The same `write` hears a recording: `write(whisper, File("speech.wav"))` with `X
 ```kotlin
 package demo
 
-import org.amie.api.VInterp
 import java.io.File
+import org.amie.api.VInterp
+import vektor.withInterpreter
 
 fun main() {
-    VInterp.run("train-home") {
+    withInterpreter {
         val data = source(File("intents.csv").absolutePath)
         check(checkData(data)) { "intents.csv can't be trained on: AMP/logs.txt says why" }
         modelBuilder("home", data)
@@ -1442,7 +1457,7 @@ fun main() {
         }
     }
 
-    VInterp.run("correct-home") {
+    withInterpreter {
         val queue = teach("home", "lamp please", "lights") ?: throw IllegalStateException("the queue wasn't written")
         val plan = planFineTune("home")
         println("rows to learn: ${plan.rows}, may start: ${plan.ok}")
@@ -1489,15 +1504,15 @@ fun main() = runBlocking {
 ```kotlin
 package demo
 
-import org.amie.api.VInterp
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 import java.time.Duration
+import vektor.withInterpreter
 
 fun main() {
-    VInterp.run("mood") {
+    withInterpreter {
         val sst2 = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
         adapter("mood", sst2, port = 8791).use { mood ->
             val http = HttpClient.newHttpClient()
@@ -1515,7 +1530,7 @@ fun main() {
 
 The API is the same. What differs:
 
-- `VInterp.run("name", amie -> { ... })`: the API is the argument, so every call is `amie.something(...)`. The lambda must return a value, `null` is fine. `run` throws `Exception`.
+- `withInterpreter(amie -> { ... })`, with options after the block: `withInterpreter(amie -> { ... }, "--gpu")`. The API is the argument, so every call is `amie.something(...)`. The lambda must return a value, `null` is fine. It throws `Exception`.
 - Java has no default values: pass every argument. `amie.huggingFace(repo, name)`, `amie.ortClosable("name", () -> ...)`.
 - Properties are getters: `model.getInputs()`, `tensor.getShape()`, `amie.getOrtScopes()`, `amie.getSessions()`.
 - `Tensor.Companion.of(...)` in place of `Tensor.of(...)`.
@@ -1534,6 +1549,8 @@ import org.example.project.components.terminal.integrations.amiePilot.Tensor;
 
 import java.util.List;
 import java.util.Map;
+
+import static vektor.Vektor.withInterpreter;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -1555,11 +1572,11 @@ public class Main {
         }
 
         // The whole API in a block
-        String label = VInterp.run("sentiment", amie -> amie.initMod(name).predict("What a great day"));
+        String label = withInterpreter(amie -> amie.initMod(name).predict("What a great day"));
         System.out.println(label);
 
         // The vector of a text
-        VInterp.run("vector", amie -> {
+        withInterpreter(amie -> {
             InteractionModel mini = amie.initMod(amie.huggingFace("Xenova/all-MiniLM-L6-v2", "minilm"));
             mini.answer("a cat", null, null, v -> {
                 System.out.println(v.length + " numbers");
@@ -1569,7 +1586,7 @@ public class Main {
         });
 
         // How long a model stays open
-        VInterp.run("scopes", amie -> {
+        withInterpreter(amie -> {
             InteractionModel kept = amie.ortStatic("sentiment", () -> amie.initMod(name));
             System.out.println(kept.predict("Works well"));
             var work = amie.ortAsync("background", () -> amie.initMod(name).predict("I hate this"));
@@ -1591,6 +1608,8 @@ public class Main {
 | `Unsupported class file major version` | Gradle itself runs on a Java newer than it knows. Set `JAVA_HOME`, or the Gradle JVM in IntelliJ |
 | `Unresolved reference 'mainClass'` | The `application` plugin is missing in `plugins { }` |
 | `A problem occurred starting process 'command 'vektor''` | The build runs `vektor`. Take the library from its repository instead |
+| `Unresolved reference 'vektor'` | Vektor is from before `withInterpreter`: update it, or use `VInterp.run("job") { ... }`, which has no options |
+| `... can't be opened on the GPU here` | No usable GPU: leave `--gpu` out |
 | `vektor: command not found` | `~/.local/bin` isn't on the `PATH` of this terminal |
 | Maven: `Could not find artifact ... runtime-1.2.0.jar` | The jar has another version now: `ls "$(vektor lib)"` |
 | `no model 'x' in .../models` | It isn't in this AMP folder: import it, or give both the same `AMIE_AMP_DIR` |

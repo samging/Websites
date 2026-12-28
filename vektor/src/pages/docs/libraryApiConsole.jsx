@@ -1,7 +1,7 @@
 import { Entry, Field, Section, Signature } from "../../components/index.js";
 
 export const title = "API: console and models";
-export const description = "Every call of the interpreter's API, as the block of VInterp.run and VInterp.script() have it.";
+export const description = "Every call of the interpreter's API, as the block of withInterpreter and VInterp.script() have it.";
 
 /** The sections the side menu lists under the page */
 export const sections = [
@@ -17,7 +17,7 @@ export default function LibraryApiConsole() {
       <Section id="libraryApiConsole-top">
         <h1 id="page-api-console-and-models">API: console and models</h1>
         <span id="reference-redirect"></span>
-        <p>Every call of the interpreter's API, as the block of <code>VInterp.run</code> and <code>VInterp.script()</code> have it. The signatures are Kotlin's: <code>= …</code> is a default value, which Java must pass itself. <code>T</code> is what a block returns, and <code>() -{'>'} T</code> a block, a lambda in Java too. The descriptions are the interpreter's own, the ones <code>:api</code> at the prompt shows.</p>
+        <p>Every call of the interpreter's API, as the block of <code>withInterpreter</code> and <code>VInterp.script()</code> have it. The signatures are Kotlin's: <code>= …</code> is a default value, which Java must pass itself. <code>T</code> is what a block returns, and <code>() -{'>'} T</code> a block, a lambda in Java too. The descriptions are the interpreter's own, the ones <code>:api</code> at the prompt shows.</p>
       </Section>
 
       <Section id="ref-the-console">
