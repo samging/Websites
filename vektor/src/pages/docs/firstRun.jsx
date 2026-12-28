@@ -5,9 +5,9 @@ export const description = "A build file, one source file, and a first answer fr
 
 /** The sections the side menu lists under the page */
 export const sections = [
-  ["project-redirect", "1. The build file"],
-  ["predict-redirect", "2. The program"],
-  ["run-it", "3. Run it"],
+  ["project-redirect", "The build file"],
+  ["predict-redirect", "The program"],
+  ["run-it", "Run it"],
   ["build-notes", "About the build"],
 ];
 
@@ -20,7 +20,7 @@ export default function FirstRun() {
       </Section>
 
       <Section id="project-redirect">
-        <h2 id="the-build-file">1. The build file</h2>
+        <h2 id="the-build-file">The build file</h2>
         <p>In a new folder:</p>
         <CodeBox by={["build", "lang"]}>
           <When build="gradle">
@@ -153,7 +153,7 @@ application {
       </Section>
 
       <Section id="predict-redirect">
-        <h2 id="the-first-prediction">2. The program</h2>
+        <h2 id="the-first-prediction">The program</h2>
         <CodeBox by={["lang"]} names={{"kotlin": "src/main/kotlin/demo/Main.kt", "java": "src/main/java/demo/Main.java"}}>
           <When lang="kotlin">
             <Code lang="kotlin">{`package demo
@@ -206,7 +206,7 @@ public class Main {
       </Section>
 
       <Section id="run-it">
-        <h2>3. Run it</h2>
+        <h2>Run it</h2>
         <CodeBox by={["build", "os"]}>
           <When build="gradle" os="mac">
             <Code lang="shell">{`gradle run`}</Code>

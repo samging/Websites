@@ -15,7 +15,7 @@ export default function FurtherApiTeachAModel() {
     <>
       <Section id="teach-a-model-more-fine-tune-versions-rollback">
         <h1 id="further-api-reading-3">Teach a model more: fine-tune, versions, rollback</h1>
-        <p>A trained model learns a new label, or a few corrections, without a new build. <code>fineTune</code> keeps the head it has, gives each new label an output of its own, and replays the rows it was trained on so it keeps what it knew (details in <a href="modelsFurther.html#fine-tuning-teaching-a-model-more">Fine-tuning</a>). This one teaches "intents" from §3 a label it doesn't know:</p>
+        <p>A trained model learns a new label, or a few corrections, without a new build. <code>fineTune</code> keeps the head it has, gives each new label an output of its own, and replays the rows it was trained on so it keeps what it knew (details in <a href="modelsFurther.html#fine-tuning-teaching-a-model-more">Fine-tuning</a>). This one teaches <a href="furtherApi.html#train-your-own-model-from-a-csv">"intents"</a> a label it doesn't know:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val music = listOf(
     "play some jazz" to "music",
