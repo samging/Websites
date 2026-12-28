@@ -27,27 +27,27 @@ export default function GettingStartedUseItAs() {
 }
 dependencies { implementation("org.amie:amie-runtime:1.2.0") }`}</Code>
         </CodeBox>
-        <p>Its entry is <code>org.amie.api.AmieModels</code>. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code> and <code>inputs</code>.</p>
+        <p>Its entry is <code>org.amie.api.VInterp</code>. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code> and <code>inputs</code>.</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
-            <Code lang="kotlin">{`import org.amie.api.AmieModels
+            <Code lang="kotlin">{`import org.amie.api.VInterp
 import java.io.File
 
-AmieModels.useAmp(File("/path/to/AMP"))       // optional, first: the app's AMP folder otherwise
-val name = AmieModels.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-AmieModels.open(name).use { m ->                // as initMod: checked on its first open
+VInterp.useAmp(File("/path/to/AMP"))       // optional, first: the app's AMP folder otherwise
+val name = VInterp.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+VInterp.open(name).use { m ->                // as initMod: checked on its first open
     println(m.predict("I love this library"))   // POSITIVE
     println(m.scores("This is terrible"))       // {NEGATIVE=0.9997, POSITIVE=0.0003}
 }`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`import org.amie.api.AmieModels;
+            <Code lang="java">{`import org.amie.api.VInterp;
 import java.io.File;
 import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
 
-AmieModels.useAmp(new File("/path/to/AMP"));   // optional, first: the app's AMP folder otherwise
-String name = AmieModels.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
-try (InteractionModel m = AmieModels.open(name)) {           // as initMod: checked on its first open
+VInterp.useAmp(new File("/path/to/AMP"));   // optional, first: the app's AMP folder otherwise
+String name = VInterp.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+try (InteractionModel m = VInterp.open(name)) {           // as initMod: checked on its first open
     System.out.println(m.predict("I love this library"));     // POSITIVE
     System.out.println(m.scores("This is terrible"));         // {NEGATIVE=0.9997, POSITIVE=0.0003}
 }`}</Code>

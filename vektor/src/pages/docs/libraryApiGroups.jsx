@@ -1,7 +1,7 @@
 import { Entry, Field, Section, Signature } from "../../components/index.js";
 
 export const title = "API: groups and envs";
-export const description = "Calls of the interpreter's API, as the block of AmieModels.run and AmieModels.script() have them; the signatures are Kotlin's.";
+export const description = "Calls of the interpreter's API, as the block of VInterp.run and VInterp.script() have them; the signatures are Kotlin's.";
 
 /** The sections the side menu lists under the page */
 export const sections = [
@@ -14,12 +14,12 @@ export default function LibraryApiGroups() {
     <>
       <Section id="libraryApiGroups-top">
         <h1 id="page-api-groups-and-envs">API: groups and envs</h1>
-        <p>Calls of the interpreter's API, as the block of <code>AmieModels.run</code> and <code>AmieModels.script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
+        <p>Calls of the interpreter's API, as the block of <code>VInterp.run</code> and <code>VInterp.script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
       </Section>
 
       <Section id="ref-groups-packages-and-envs">
         <h2 id="groups-packages-and-envs">Groups, packages and envs</h2>
-        <p className="group-intro">Asking several models as one, and adding code to a run. <code>group</code> asks the models of a group together (the best label, or a vote). <code>packages</code> are jars with a <code>run(text)</code>. <code>implementation</code>, <code>import</code> and <code>dependency</code> add a library or pick an environment before a script compiles; in a program, give the environment to <code>AmieModels.run</code> instead.</p>
+        <p className="group-intro">Asking several models as one, and adding code to a run. <code>group</code> asks the models of a group together (the best label, or a vote). <code>packages</code> are jars with a <code>run(text)</code>. <code>implementation</code>, <code>import</code> and <code>dependency</code> add a library or pick an environment before a script compiles; in a program, give the environment to <code>VInterp.run</code> instead.</p>
         <Entry id="call-group" name="group">
           <Signature>group(name: String): ModelSwarm</Signature>
           <p>The swarm of a model group of the env, the models asked together: .predict(text) the best label across them, .scores(text) each label's best score, .each(text) every model's label, .vote(text) the label most models give, .ask(text) every raw answer, .combined(text) each model's labels with the merge and the vote from one asking, .close()</p>
@@ -54,11 +54,11 @@ export default function LibraryApiGroups() {
         </Entry>
         <Entry id="call-dependency" name="dependency">
           <Signature>dependency(notation: String)</Signature>
-          <p>Alias of implementation: adds "group:module:version" or a jar file name to the environment <em>(a script only: in a program, <code>AmieModels.run(name, env, block)</code>)</em></p>
+          <p>Alias of implementation: adds "group:module:version" or a jar file name to the environment <em>(a script only: in a program, <code>VInterp.run(name, env, block)</code>)</em></p>
         </Entry>
         <Entry id="call-environment" name="environment">
           <Signature>environment(it: SettingsEnv)</Signature>
-          <p>Alias of amie.import(SettingsEnv(...)): selects the package environment the script is sourced with <em>(a script only: in a program, <code>AmieModels.run(name, env, block)</code>)</em></p>
+          <p>Alias of amie.import(SettingsEnv(...)): selects the package environment the script is sourced with <em>(a script only: in a program, <code>VInterp.run(name, env, block)</code>)</em></p>
         </Entry>
       </Section>
 
@@ -204,7 +204,7 @@ export default function LibraryApiGroups() {
         <p>Settings handed to <code>implementation(BuildSettings(...))</code> in a script.</p>
         <Field><code>val customKeys: Map{'<'}String, String{'>'}</code> The settings, by key.</Field>
         <h3 id="type-settingsenv">SettingsEnv <span className="type-kind">data class</span></h3>
-        <p>Which env to source a script with: <code>import(SettingsEnv("prod", "default"))</code>. In a program, name the env in <code>AmieModels.run(name, env, block)</code> instead.</p>
+        <p>Which env to source a script with: <code>import(SettingsEnv("prod", "default"))</code>. In a program, name the env in <code>VInterp.run(name, env, block)</code> instead.</p>
         <Field><code>val envName: String</code> The env's name (AMP/env/{'<'}name{'>'}).</Field>
         <Field><code>val activeProfile: String</code> The profile of it to use.</Field>
       </Section>

@@ -19,9 +19,9 @@ export default function LibraryConversions() {
         <h1>Converting a model</h1>
         <p><code>initModOptim</code> converts what it opens when it has to. <code>convertMod</code> only makes the file, to keep or to take elsewhere, and checks it before you get it.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`import org.amie.api.AmieModels
+          <Code lang="kotlin">{`import org.amie.api.VInterp
 
-AmieModels.run("convert") {
+VInterp.run("convert") {
     // ExecuTorch: a .pte and its weights in a .ptd
     val pte = convertMod("head.onnx", "pte", output = "out/")
     println(pte.files.map { it.name })
@@ -56,7 +56,7 @@ AmieModels.run("convert") {
       <Section id="conversions-gguf">
         <h2>GGUF to .pte</h2>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`AmieModels.run("chat") {
+          <Code lang="kotlin">{`VInterp.run("chat") {
     // convertMod(…, "pt2") -> convertMod(…, "pte"), done for you once
     val gemma = initModOptim(huggingFace("unsloth/gemma-3-270m-it-GGUF"))
     println(gemma.answer("What is the capital of France?"))

@@ -13,6 +13,7 @@ const amie = {
   "index": "index",
   ...Object.fromEntries(docs.map((page) => [`docs-pages/${page}`, `docs/${page}`])),
   // Pages that are gone, to the nearest that is left
+  "docs-pages/libraryAmieModels": "docs/libraryVInterp",
   "docs-pages/exampleSpring": "docs/library",
   "docs-pages/exampleKtor": "docs/library",
   "docs-pages/furtherModels": "docs/modelsFurther",
@@ -20,7 +21,7 @@ const amie = {
   "docs-pages/docs-select/interpreter-site": "docs/gettingStarted",
   "docs-pages/docs-select/route-page": "docs/library",
 };
-const moved = { "index": "index", ...Object.fromEntries(Object.entries(amie).map(([from, to]) => [`AmieTC/${from}`, to])) };
+const moved = { "index": "index", "vektor/docs/libraryAmieModels": "docs/libraryVInterp", ...Object.fromEntries(Object.entries(amie).map(([from, to]) => [`AmieTC/${from}`, to])) };
 
 for (const [from, to] of Object.entries(moved)) {
   const address = `${"../".repeat(from.split("/").length - 1)}vektor/${to}.html`;

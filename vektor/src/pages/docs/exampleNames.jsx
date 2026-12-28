@@ -16,9 +16,9 @@ export default function ExampleNames() {
         <h1>Names in a text</h1>
         <p>A named entity model marks each piece of a text: a person, a place, an organization or none.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`import org.amie.api.AmieModels
+          <Code lang="kotlin">{`import org.amie.api.VInterp
 
-AmieModels.run("names") {
+VInterp.run("names") {
     initMod(huggingFace("Xenova/bert-base-NER", "ner")).use { it.run("Ada Lovelace worked with Charles Babbage in London.").forEach(::println) }
 }`}</Code>
         </CodeBox>

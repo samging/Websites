@@ -7,7 +7,7 @@ Contents:
 4. The AMP folder
 5. The build: Gradle and Maven, Kotlin and Java
 6. Imports
-7. AmieModels, the entry point
+7. VInterp, the entry point
 8. Asking a model
 9. Every type of model, and how to ask it
 10. Text generation
@@ -48,8 +48,8 @@ Vektor runs machine-learning models on the local machine, from Kotlin and Java. 
 
 There are two ways to use it, and this prompt is about the first:
 
-- **The library**: a Gradle or Maven project of your own that calls `org.amie.api.AmieModels`. This is the recommended way.
-- **The interpreter**: `vektor` at a prompt, or `vektor run main.kts`. The same API, with no `AmieModels` before the calls.
+- **The library**: a Gradle or Maven project of your own that calls `org.amie.api.VInterp`. This is the recommended way.
+- **The interpreter**: `vektor` at a prompt, or `vektor run main.kts`. The same API, with no `VInterp` before the calls.
 
 # 2. Rules to work by
 
@@ -63,7 +63,7 @@ There are two ways to use it, and this prompt is about the first:
 - Close what you open: `use { }` in Kotlin, `try (...)` in Java, or a run, which closes everything it opened.
 - Return answers from a run, never the models it opened: those are closed by the time `run` returns.
 - Use `println` for what the user should see. `log(...)` writes to Vektor's console, not to stdout.
-- Only `org.amie.api.AmieModels` is a stable entry point. The other classes are in internal packages whose names may change, so import only those you need.
+- Only `org.amie.api.VInterp` is a stable entry point. The other classes are in internal packages whose names may change, so import only those you need.
 - Read the label a model answers with before you branch on it. One sentiment model says `POSITIVE`, another `positive`, a third `LABEL_2`.
 - A model can be confidently wrong on text unlike what it learned from. When accuracy matters, measure it on some labeled rows of my own data before you promise anything.
 
@@ -141,7 +141,7 @@ Models, their checks, logs, groups and templates live in one folder, called AMP.
 
 - The `vektor` command and every program share it, so a model imported at the prompt opens in the program and the other way round.
 - `AMIE_AMP_DIR=/path/to/AMP` in the environment names another, for the program and the command alike.
-- `AmieModels.useAmp(File("..."))` does the same from code. It must be the first call of the library: once a folder is in use, another is refused with an `IllegalStateException`. There is one per process.
+- `VInterp.useAmp(File("..."))` does the same from code. It must be the first call of the library: once a folder is in use, another is refused with an `IllegalStateException`. There is one per process.
 - Don't read the AMP folder from the program's arguments, and don't copy files into it by hand: import them.
 
 What is in it:
@@ -329,7 +329,7 @@ java --enable-native-access=ALL-UNNAMED -cp "target/classes;$(vektor lib classpa
 
 | Class | Import |
 | --- | --- |
-| `AmieModels` | `org.amie.api.AmieModels` |
+| `VInterp` | `org.amie.api.VInterp` |
 | `InteractionModel` | `org.example.project.components.terminal.integrations.amiePilot.InteractionModel` |
 | `Tensor` | `org.example.project.components.terminal.integrations.amiePilot.Tensor` |
 | `ModelJob` | `org.example.project.components.terminal.window.controller.modules.ModelJob` |
@@ -338,27 +338,27 @@ java --enable-native-access=ALL-UNNAMED -cp "target/classes;$(vektor lib classpa
 
 In Kotlin, most programs need the first one only: the types of the rest are inferred.
 
-# 7. AmieModels, the entry point
+# 7. VInterp, the entry point
 
 The smallest program that is known to work:
 
 ```kotlin
 package demo
 
-import org.amie.api.AmieModels
+import org.amie.api.VInterp
 
 fun main() {
     // From Hugging Face into AMP/models/onnx/sst2: downloaded once, found there after
-    val name = AmieModels.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    val name = VInterp.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
 
-    AmieModels.open(name).use { m ->
+    VInterp.open(name).use { m ->
         println(m.predict("I love this"))        // POSITIVE
         println(m.scores("This is terrible"))    // {NEGATIVE=0.9996912, POSITIVE=3.088138E-4}
     }
 }
 ```
 
-Every call of `AmieModels` is static:
+Every call of `VInterp` is static:
 
 | Call | What it does |
 | --- | --- |
@@ -377,23 +377,23 @@ Every call of `AmieModels` is static:
 
 ## open, or run?
 
-- `AmieModels.open(name)` for a program that keeps a model: a server, a desktop app, a loop. Open it once, share it, close it at the end.
-- `AmieModels.run("name") { ... }` for a piece of work with a beginning and an end, and for everything that isn't on `AmieModels` itself: training, groups, serving, conversions, templates.
+- `VInterp.open(name)` for a program that keeps a model: a server, a desktop app, a loop. Open it once, share it, close it at the end.
+- `VInterp.run("name") { ... }` for a piece of work with a beginning and an end, and for everything that isn't on `VInterp` itself: training, groups, serving, conversions, templates.
 
 Inside `run`, the API is the block's receiver, so the calls need no prefix:
 
 ```kotlin
-val label = AmieModels.run("sentiment") {
+val label = VInterp.run("sentiment") {
     val name = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
     initMod(name).predict("I love this library")
 }
 println(label)                      // POSITIVE
-println(AmieModels.sessions())      // [] : closed when the block ended
+println(VInterp.sessions())      // [] : closed when the block ended
 ```
 
 - What the block opened is closed when it ends, however it ends, also when it throws. So are the templates and jobs it started.
 - The value of the block's last line is what `run` returns.
-- `initMod(name)` inside a run is `AmieModels.open(name)` outside, and `huggingFace(repo, name)` is `importFromHub`.
+- `initMod(name)` inside a run is `VInterp.open(name)` outside, and `huggingFace(repo, name)` is `importFromHub`.
 - `error("...")` inside the block is Vektor's: it logs an error line and goes on. To stop, use `throw IllegalStateException("...")` or `check(...) { }`.
 
 # 8. Asking a model
@@ -700,7 +700,7 @@ Only a gated repo (Llama, Google's own Gemma) or a private one needs a token. Ve
 
 # 13. ExecuTorch, GGUF and conversions
 
-`initModOptim(name)`, or `AmieModels.openOptim(name)`, opens a model on ExecuTorch. It is converted once, checked against its source and kept in `AMP/models/ptdPte/<name>`. It answers as the same model of `initMod` does. It needs the converters of section 3.
+`initModOptim(name)`, or `VInterp.openOptim(name)`, opens a model on ExecuTorch. It is converted once, checked against its source and kept in `AMP/models/ptdPte/<name>`. It answers as the same model of `initMod` does. It needs the converters of section 3.
 
 ```kotlin
 val fast = initModOptim("my-model")                                                        // an imported ONNX model
@@ -725,7 +725,7 @@ println(gemma.answer("What is the capital of France?"))     // The capital of Fr
 - A `.gguf` already on disk opens by its path. The import takes the 8-bit file.
 - Families that run: Gemma 2 and 3, Llama 3 and its likes (SmolLM, TinyLlama, Falcon 3, MiniCPM5), Qwen 2, 2.5 and 3, Phi 4 mini, GPT-2, StableLM, StarCoder 2. Up to 8B on a computer with 16 GB.
 - It is checked against the file's own weights before you get it.
-- It may fail for: too little memory (Llama 3.2 1B took 5.3 GB, an 8B 10.2 GB) or disk (free: about 5.3 bytes a parameter and 5 GB, so 48 GB for an 8B), an embedding model, a reranker or a LoRA adapter (refused), one part of a split file, and other architectures (K2 Horizon and T5 can't be converted). New and little tested, with files that passed: Qwen 3.5, LFM2, Granite 4 (Granite and Llama mixtures of experts too), Hunyuan, MiniCPM 4, ERNIE 4.5, EXAONE 4, OLMo, Falcon H1, Granite 4 H, Mamba and Pythia; some files of Falcon H1, Granite 4 H, Hunyuan and Mamba answer but missed at least one text of nine. BLOOM opens, but neither of two files passed.
+- It may fail for: too little memory (Llama 3.2 1B took 5.3 GB, an 8B 10.2 GB) or disk (free: about 5.3 bytes a parameter and 5 GB, so 48 GB for an 8B), an embedding model, a reranker or a LoRA adapter (refused), one part of a split file, a drafter (dflash, EAGLE), and a K2 Horizon with a mixture of experts. New and little tested, with files that passed: Qwen 3.5, LFM2, Granite 4 (Granite and Llama mixtures of experts too), Hunyuan, MiniCPM 4, ERNIE 4.5, EXAONE 4, OLMo, Falcon H1, Granite 4 H, Mamba, Pythia, K2 Horizon and T5; some files of Falcon H1, Granite 4 H, Hunyuan and Mamba answer but missed at least one text of nine. BLOOM opens, but neither of two files passed.
 - Text from pictures: `initModOptim(huggingFace("ggml-org/granite-docling-258M-GGUF")).answer("page.png")` gives a page's text, tables too; `ggml-org/SmolVLM-500M-Instruct-GGUF` answers `"photo.jpg What is this?"`. Another model that also sees opens as text only.
 
 ## convertMod
@@ -774,13 +774,13 @@ Keep a model for the whole program, asked by several runs:
 
 ```kotlin
 val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
-val model = AmieModels.run("load") { ortStatic("sentiment") { initMod(huggingFace(hub, "sst2")) } }
+val model = VInterp.run("load") { ortStatic("sentiment") { initMod(huggingFace(hub, "sst2")) } }
 
-AmieModels.run("use") { println(model.predict("I love this")) }       // POSITIVE, with no opening
-AmieModels.run("done") { println(ortScopes.free("sentiment")) }       // 1
+VInterp.run("use") { println(model.predict("I love this")) }       // POSITIVE, with no opening
+VInterp.run("done") { println(ortScopes.free("sentiment")) }       // 1
 ```
 
-Outside a run, `AmieModels.open(name)` is the simpler way to do the same.
+Outside a run, `VInterp.open(name)` is the simpler way to do the same.
 
 # 15. Background work and threads
 
@@ -849,7 +849,7 @@ println("accuracy ${report.accuracy}, macro F1 ${report.macroF1}")
 | `modelBuilder(name, data, options)` | The same with your `buildOptions` |
 | `hasModel(name): Boolean` | Whether there is a model of that name |
 
-After that it opens by its name as any other: `AmieModels.open("home").use { it.predict("turn the lamp off") }`. Building again under the same name makes the next version and keeps the one before.
+After that it opens by its name as any other: `VInterp.open("home").use { it.predict("turn the lamp off") }`. Building again under the same name makes the next version and keeps the one before.
 
 ## Options
 
@@ -1093,11 +1093,11 @@ println(safe)
 # 25. The console and logs
 
 - `log`, `info`, `error` and `data` write a line to Vektor's console, which is `AMP/logs.txt`. Lists print a line for each element.
-- `AmieModels.onLog { line -> ... }` hands you those lines as they come. It is the first thing to switch on when something is unclear.
+- `VInterp.onLog { line -> ... }` hands you those lines as they come. It is the first thing to switch on when something is unclear.
 - The library prints nothing of its own on stdout. ONNX Runtime and the tokenizer may write some lines on stderr.
 
 ```kotlin
-AmieModels.onLog { line -> System.err.println("[vektor] $line") }
+VInterp.onLog { line -> System.err.println("[vektor] $line") }
 ```
 
 # 26. Sessions from outside
@@ -1113,7 +1113,7 @@ vektor session terminate 59380#1
 ```
 
 - `<pid>#<id>` closes one session, `<pid>:<name>` by name, `<pid>:all` all of a process. The program goes on.
-- From inside: `AmieModels.sessions()` and `AmieModels.terminate("#1")`.
+- From inside: `VInterp.sessions()` and `VInterp.terminate("#1")`.
 - Both must use the same AMP folder.
 
 # 27. The vektor command
@@ -1139,7 +1139,7 @@ vektor session terminate 59380#1
 
 # 28. Which models run
 
-Tested one by one: 836 of 949 ONNX models and 497 of 586 GGUF files passed.
+Tested one by one: 836 of 949 ONNX models and 503 of 586 GGUF files passed.
 
 | Type | Passed | A small one that is known to work |
 | --- | --- | --- |
@@ -1150,7 +1150,7 @@ Tested one by one: 836 of 949 ONNX models and 497 of 586 GGUF files passed.
 | Question answering | 38 of 53 | `onnx-community/tinyroberta-squad2-ONNX` |
 | Translation, summaries | 19 of 20 | `google-t5/t5-small`, `Xenova/opus-mt-en-es`, `Xenova/distilbart-cnn-6-6` |
 | Chat, ONNX | 18 of 20 | `onnx-community/SmolLM2-135M-Instruct-ONNX-MHA`, `onnx-community/Qwen2.5-0.5B-Instruct` |
-| Chat, GGUF | 497 of 586 | `unsloth/gemma-3-270m-it-GGUF`, `Qwen/Qwen2.5-0.5B-Instruct-GGUF`, `bartowski/Llama-3.2-1B-Instruct-GGUF` |
+| Chat, GGUF | 503 of 586 | `unsloth/gemma-3-270m-it-GGUF`, `Qwen/Qwen2.5-0.5B-Instruct-GGUF`, `bartowski/Llama-3.2-1B-Instruct-GGUF` |
 | Image classification | 88 of 92 | `Xenova/vit-base-patch16-224`, `Xenova/resnet-18` |
 | Object detection | 30 of 34 | `Xenova/yolos-tiny`, `Xenova/detr-resnet-50` |
 | Segmentation | 23 of 25 | `Xenova/segformer-b0-finetuned-ade-512-512`, `briaai/RMBG-1.4` |
@@ -1174,7 +1174,7 @@ Each is one `src/main/kotlin/demo/Main.kt` for the build of section 5. They were
 ```kotlin
 package demo
 
-import org.amie.api.AmieModels
+import org.amie.api.VInterp
 import java.io.File
 
 fun main() {
@@ -1183,7 +1183,7 @@ fun main() {
     val rows = input.readLines().drop(1).filter { it.isNotBlank() }
         .map { it.substringBefore(',') to it.substringAfter(',') }
 
-    val counts = AmieModels.run("label-reviews") {
+    val counts = VInterp.run("label-reviews") {
         val model = initMod(huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"))
         val counts = mutableMapOf<String, Int>()
         output.printWriter().use { out ->
@@ -1209,11 +1209,11 @@ It needs the `standardInput` line of section 5 in the build.
 ```kotlin
 package demo
 
-import org.amie.api.AmieModels
+import org.amie.api.VInterp
 
 fun main() {
-    val name = AmieModels.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-    AmieModels.open(name).use { model ->
+    val name = VInterp.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    VInterp.open(name).use { model ->
         println("Type a sentence, an empty line ends")
         while (true) {
             val text = readlnOrNull()?.trim().orEmpty()
@@ -1230,7 +1230,7 @@ fun main() {
 ```kotlin
 package demo
 
-import org.amie.api.AmieModels
+import org.amie.api.VInterp
 import org.example.project.components.terminal.integrations.amiePilot.InteractionModel
 import kotlin.math.sqrt
 
@@ -1249,8 +1249,8 @@ fun alike(a: FloatArray, b: FloatArray): Double {
 }
 
 fun main() {
-    val name = AmieModels.importFromHub("Xenova/all-MiniLM-L6-v2", "minilm")
-    AmieModels.open(name).use { model ->
+    val name = VInterp.importFromHub("Xenova/all-MiniLM-L6-v2", "minilm")
+    VInterp.open(name).use { model ->
         val vectors = notes.associateWith { vector(model, it) }          // once: the notes don't change
         val asked = vector(model, "When do I have to pay?")
         vectors.entries.map { (note, v) -> alike(asked, v) to note }.sortedByDescending { it.first }.take(2)
@@ -1269,7 +1269,7 @@ fun main() {
 ```kotlin
 package demo
 
-import org.amie.api.AmieModels
+import org.amie.api.VInterp
 
 /** "Ada:B-PER", "Love:I-PER", "##lace:I-PER" -> PER to "Ada Lovelace" */
 fun names(lines: List<String>): List<Pair<String, String>> {
@@ -1292,7 +1292,7 @@ fun names(lines: List<String>): List<Pair<String, String>> {
 }
 
 fun main() {
-    val lines = AmieModels.run("names") {
+    val lines = VInterp.run("names") {
         initMod(huggingFace("Xenova/bert-base-NER", "ner")).run("Ada Lovelace worked with Charles Babbage in London.")
     }
     names(lines).forEach { (kind, name) -> println("$kind $name") }
@@ -1312,7 +1312,7 @@ The first model names what is in a photo, the second turns that name into number
 ```kotlin
 package demo
 
-import org.amie.api.AmieModels
+import org.amie.api.VInterp
 import org.example.project.components.terminal.integrations.amiePilot.InteractionModel
 import kotlin.math.sqrt
 
@@ -1330,7 +1330,7 @@ fun alike(a: FloatArray, b: FloatArray): Double {
     return dot / sqrt(x * y)
 }
 
-fun main() = AmieModels.run("sort-photos") {
+fun main() = VInterp.run("sort-photos") {
     val seen = initMod(huggingFace("Xenova/vit-base-patch16-224", "vit")).use { it.predict("bear.jpg") }
     initMod(huggingFace("Xenova/all-MiniLM-L6-v2", "minilm")).use { model ->
         val name = vector(model, seen)
@@ -1351,7 +1351,7 @@ It sends all the turns each time, since the model remembers nothing. It needs `s
 package demo
 
 import kotlinx.serialization.json.*
-import org.amie.api.AmieModels
+import org.amie.api.VInterp
 
 fun chat(turns: List<Pair<String, String>>): String = buildJsonObject {
     putJsonArray("messages") {
@@ -1362,8 +1362,8 @@ fun chat(turns: List<Pair<String, String>>): String = buildJsonObject {
 }.toString()
 
 fun main() {
-    val name = AmieModels.importFromHub("onnx-community/Qwen2.5-0.5B-Instruct", "qwen")
-    AmieModels.open(name).use { model ->
+    val name = VInterp.importFromHub("onnx-community/Qwen2.5-0.5B-Instruct", "qwen")
+    VInterp.open(name).use { model ->
         val system = "system" to "You answer in one short sentence."
         val turns = mutableListOf<Pair<String, String>>()
         while (true) {
@@ -1385,7 +1385,7 @@ fun main() {
 ```kotlin
 package demo
 
-import org.amie.api.AmieModels
+import org.amie.api.VInterp
 import org.example.project.components.terminal.integrations.amiePilot.InteractionModel
 import java.io.File
 
@@ -1406,8 +1406,8 @@ fun write(m: InteractionModel, input: Any, vararg names: String, most: Int = 60)
 }
 
 fun main() {
-    val name = AmieModels.importFromHub("google-t5/t5-small", "t5-small")          // 568 MB
-    AmieModels.open(name).use { t5 ->
+    val name = VInterp.importFromHub("google-t5/t5-small", "t5-small")          // 568 MB
+    VInterp.open(name).use { t5 ->
         println(write(t5, "translate English to German: The house is wonderful."))
     }
 }
@@ -1424,11 +1424,11 @@ The same `write` hears a recording: `write(whisper, File("speech.wav"))` with `X
 ```kotlin
 package demo
 
-import org.amie.api.AmieModels
+import org.amie.api.VInterp
 import java.io.File
 
 fun main() {
-    AmieModels.run("train-home") {
+    VInterp.run("train-home") {
         val data = source(File("intents.csv").absolutePath)
         check(checkData(data)) { "intents.csv can't be trained on: AMP/logs.txt says why" }
         modelBuilder("home", data)
@@ -1436,13 +1436,13 @@ fun main() {
         println("accuracy %.2f, macro F1 %.2f on the rows held out".format(report.accuracy, report.macroF1))
     }
 
-    AmieModels.open("home").use { model ->
+    VInterp.open("home").use { model ->
         for (text in listOf("turn the lamp off", "is it going to be cold tonight", "play some rock")) {
             println("$text -> ${model.predict(text)}")
         }
     }
 
-    AmieModels.run("correct-home") {
+    VInterp.run("correct-home") {
         val queue = teach("home", "lamp please", "lights") ?: throw IllegalStateException("the queue wasn't written")
         val plan = planFineTune("home")
         println("rows to learn: ${plan.rows}, may start: ${plan.ok}")
@@ -1472,11 +1472,11 @@ Those scores come from 6 rows, too few to trust much.
 package demo
 
 import kotlinx.coroutines.*
-import org.amie.api.AmieModels
+import org.amie.api.VInterp
 
 fun main() = runBlocking {
-    val name = AmieModels.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-    AmieModels.open(name).use { model ->
+    val name = VInterp.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    VInterp.open(name).use { model ->
         val texts = List(40) { if (it % 2 == 0) "I love it, number $it" else "I hate it, number $it" }
         val labels = texts.map { text -> async(Dispatchers.IO) { model.predict(text) } }.awaitAll()
         println(labels.groupingBy { it }.eachCount())        // {POSITIVE=20, NEGATIVE=20}
@@ -1489,7 +1489,7 @@ fun main() = runBlocking {
 ```kotlin
 package demo
 
-import org.amie.api.AmieModels
+import org.amie.api.VInterp
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
@@ -1497,7 +1497,7 @@ import java.net.http.HttpResponse
 import java.time.Duration
 
 fun main() {
-    AmieModels.run("mood") {
+    VInterp.run("mood") {
         val sst2 = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
         adapter("mood", sst2, port = 8791).use { mood ->
             val http = HttpClient.newHttpClient()
@@ -1515,11 +1515,11 @@ fun main() {
 
 The API is the same. What differs:
 
-- `AmieModels.run("name", amie -> { ... })`: the API is the argument, so every call is `amie.something(...)`. The lambda must return a value, `null` is fine. `run` throws `Exception`.
+- `VInterp.run("name", amie -> { ... })`: the API is the argument, so every call is `amie.something(...)`. The lambda must return a value, `null` is fine. `run` throws `Exception`.
 - Java has no default values: pass every argument. `amie.huggingFace(repo, name)`, `amie.ortClosable("name", () -> ...)`.
 - Properties are getters: `model.getInputs()`, `tensor.getShape()`, `amie.getOrtScopes()`, `amie.getSessions()`.
 - `Tensor.Companion.of(...)` in place of `Tensor.of(...)`.
-- `try (InteractionModel m = AmieModels.open(name)) { }` in place of `use { }`.
+- `try (InteractionModel m = VInterp.open(name)) { }` in place of `use { }`.
 - The full `answer` takes four arguments, `null` for those not used: `m.answer(question, about, null, null)`.
 - A Kotlin lambda that returns nothing must return `kotlin.Unit.INSTANCE`.
 - For training, options with many defaults are awkward from Java: write that file in Kotlin, or train with `vektor model build` and open the model from Java.
@@ -1528,7 +1528,7 @@ The API is the same. What differs:
 package demo;
 
 import kotlin.Unit;
-import org.amie.api.AmieModels;
+import org.amie.api.VInterp;
 import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
 import org.example.project.components.terminal.integrations.amiePilot.Tensor;
 
@@ -1537,10 +1537,10 @@ import java.util.Map;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        String name = AmieModels.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+        String name = VInterp.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
 
         // A model directly
-        try (InteractionModel m = AmieModels.open(name)) {
+        try (InteractionModel m = VInterp.open(name)) {
             System.out.println(m.predict("I love this"));
             System.out.println(m.scores("This is terrible"));
 
@@ -1555,11 +1555,11 @@ public class Main {
         }
 
         // The whole API in a block
-        String label = AmieModels.run("sentiment", amie -> amie.initMod(name).predict("What a great day"));
+        String label = VInterp.run("sentiment", amie -> amie.initMod(name).predict("What a great day"));
         System.out.println(label);
 
         // The vector of a text
-        AmieModels.run("vector", amie -> {
+        VInterp.run("vector", amie -> {
             InteractionModel mini = amie.initMod(amie.huggingFace("Xenova/all-MiniLM-L6-v2", "minilm"));
             mini.answer("a cat", null, null, v -> {
                 System.out.println(v.length + " numbers");
@@ -1569,7 +1569,7 @@ public class Main {
         });
 
         // How long a model stays open
-        AmieModels.run("scopes", amie -> {
+        VInterp.run("scopes", amie -> {
             InteractionModel kept = amie.ortStatic("sentiment", () -> amie.initMod(name));
             System.out.println(kept.predict("Works well"));
             var work = amie.ortAsync("background", () -> amie.initMod(name).predict("I hate this"));
@@ -1603,7 +1603,7 @@ public class Main {
 | `this model is one session, not an encoder and decoder pair` | `encode` and `decoder` are for pairs only |
 | `this model has no tokenizer beside it` | Give the ids yourself: `answer(text, tokens = { t -> ids })`, or import a repo with a `tokenizer.json` |
 | An input is missing, or not the model's | Print `m.inputs`. The message lists them too |
-| A model used after its block fails as closed | Return the answer, not the model, or keep it with `ortStatic` or `AmieModels.open` |
+| A model used after its block fails as closed | Return the answer, not the model, or keep it with `ortStatic` or `VInterp.open` |
 | `error("...")` in a block doesn't stop it | It is Vektor's, and logs. Use `throw` |
 | `port ... taken`, or `serve` gives `null` | Another program listens there: pick another port, or `vektor served list` |
 | A conversion says a converter is missing | Section 3, the converters |
@@ -1613,7 +1613,7 @@ public class Main {
 
 When the message isn't enough:
 
-1. Switch on `AmieModels.onLog { System.err.println(it) }`, or read the end of `AMP/logs.txt`.
+1. Switch on `VInterp.onLog { System.err.println(it) }`, or read the end of `AMP/logs.txt`.
 2. Try the model without the program: `vektor -c 'log(initMod("name").run("some text"))'`.
 3. Check it again: `vektor model check name`, and its files: `vektor hf verify name`.
 4. Show me the message as it is. Don't hide an exception to make a program look as if it worked.

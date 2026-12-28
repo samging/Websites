@@ -157,42 +157,42 @@ application {
           <When lang="kotlin">
             <Code lang="kotlin">{`package demo
 
-import org.amie.api.AmieModels
+import org.amie.api.VInterp
 
 fun main() {
     // From Hugging Face into AMP/models/onnx/sst2: downloaded once, found there after
-    val name = AmieModels.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    val name = VInterp.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
 
     // The first prediction
-    AmieModels.open(name).use { m ->
+    VInterp.open(name).use { m ->
         println(m.predict("I love this"))
         println(m.scores("This is terrible"))
     }
 
     // The same in a run, which closes what it opened
-    val label = AmieModels.run("first-program") { initMod("sst2").predict("What a great day") }
+    val label = VInterp.run("first-program") { initMod("sst2").predict("What a great day") }
     println(label)
 }`}</Code>
           </When>
           <When lang="java">
             <Code lang="java">{`package demo;
 
-import org.amie.api.AmieModels;
+import org.amie.api.VInterp;
 import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
 
 public class Main {
     public static void main(String[] args) throws Exception {
         // From Hugging Face into AMP/models/onnx/sst2: downloaded once, found there after
-        String name = AmieModels.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+        String name = VInterp.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
 
         // The first prediction
-        try (InteractionModel m = AmieModels.open(name)) {
+        try (InteractionModel m = VInterp.open(name)) {
             System.out.println(m.predict("I love this"));
             System.out.println(m.scores("This is terrible"));
         }
 
         // The same in a run, which closes what it opened
-        String label = AmieModels.run("first-program", amie -> amie.initMod("sst2").predict("What a great day"));
+        String label = VInterp.run("first-program", amie -> amie.initMod("sst2").predict("What a great day"));
         System.out.println(label);
     }
 }`}</Code>
@@ -237,6 +237,7 @@ java -cp "target/classes:$(vektor lib classpath)" demo.Main`}</Code>
 java -cp "target/classes;$(vektor lib classpath)" demo.Main`}</Code>
           </When>
         </CodeBox>
+        <p>Does the build say <code>Unresolved reference 'VInterp'</code>? Your Vektor still calls it <code>AmieModels</code>: write that, or <a href="install.html#update">update</a>.</p>
         <p>The first time, it downloads the model (65 MB) and checks it. Then it prints:</p>
         <CodeBox label="Output">
           <Code>{`POSITIVE

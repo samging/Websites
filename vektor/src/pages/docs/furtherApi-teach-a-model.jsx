@@ -7,7 +7,7 @@ export const sections = [
   ["teach-a-model-more-fine-tune-versions-rollback", "Teach a model more: fine-tune, versions, rollback"],
   ["scores-you-can-trust-cross-validation-calibration-mistakes", "Scores you can trust: cross-validation, calibration, mistakes"],
   ["when-something-goes-wrong", "When something goes wrong"],
-  ["from-java", "From Java: AmieModels"],
+  ["from-java", "From Java: VInterp"],
   ["shell-commands-look-something-up-on-the-computer", "Shell commands: look something up on the computer"],
 ];
 
@@ -103,28 +103,28 @@ log(initMod("intents").predict("play some jazz"))           // not music any mor
       </Section>
 
       <Section>
-        <h2 id="from-java">From Java: AmieModels</h2>
-        <p>The runtime is a library too, for Java or any JVM language, with no script around it. It comes with the install, in the repository <code>vektor lib repo</code> names, and a program's sessions show in <code>vektor session list</code> while it runs. The full guide is <a href="library.html">Vektor as a library</a>. Its entry is <code>org.amie.api.AmieModels</code>, four calls. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code>, <code>inputs</code>.</p>
+        <h2 id="from-java">From Java: VInterp</h2>
+        <p>The runtime is a library too, for Java or any JVM language, with no script around it. It comes with the install, in the repository <code>vektor lib repo</code> names, and a program's sessions show in <code>vektor session list</code> while it runs. The full guide is <a href="library.html">Vektor as a library</a>. Its entry is <code>org.amie.api.VInterp</code>, four calls. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code>, <code>inputs</code>.</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
-            <Code lang="kotlin">{`import org.amie.api.AmieModels
+            <Code lang="kotlin">{`import org.amie.api.VInterp
 import java.io.File
 
-AmieModels.useAmp(File("/path/to/AMP"))       // optional, first: the app's AMP folder otherwise
-val name = AmieModels.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-AmieModels.open(name).use { m ->                // initMod: checked on its first open
+VInterp.useAmp(File("/path/to/AMP"))       // optional, first: the app's AMP folder otherwise
+val name = VInterp.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+VInterp.open(name).use { m ->                // initMod: checked on its first open
     println(m.predict("I love this library"))   // POSITIVE
     println(m.scores("This is terrible"))       // {NEGATIVE=0.9997, POSITIVE=0.0003}
 }`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`import org.amie.api.AmieModels;
+            <Code lang="java">{`import org.amie.api.VInterp;
 import java.io.File;
 import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
 
-AmieModels.useAmp(new File("/path/to/AMP"));   // optional, first: the app's AMP folder otherwise
-String name = AmieModels.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
-try (InteractionModel m = AmieModels.open(name)) {           // initMod: checked on its first open
+VInterp.useAmp(new File("/path/to/AMP"));   // optional, first: the app's AMP folder otherwise
+String name = VInterp.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+try (InteractionModel m = VInterp.open(name)) {           // initMod: checked on its first open
     System.out.println(m.predict("I love this library"));     // POSITIVE
     System.out.println(m.scores("This is terrible"));         // {NEGATIVE=0.9997, POSITIVE=0.0003}
 }`}</Code>
@@ -145,7 +145,7 @@ try (InteractionModel m = AmieModels.open(name)) {           // initMod: checked
         <Entry name="importFromHub(repo, name)">
           <p>A Hub repo into AMP/models (its default files), nothing downloaded when it is there already; answers the name to open it by (a blank name: the repo's own)</p>
         </Entry>
-        <p>The project depends on <code>org.amie:amie-runtime</code> from the repository <code>vektor lib repo</code> names, and needs Java 25, and <code>--enable-native-access=ALL-UNNAMED</code> for ExecuTorch. <code>AmieModels.run</code> gives a block the whole script API. All of it, with the live view from the interpreter: <a href="library.html">Vektor as a library</a>.</p>
+        <p>The project depends on <code>org.amie:amie-runtime</code> from the repository <code>vektor lib repo</code> names, and needs Java 25, and <code>--enable-native-access=ALL-UNNAMED</code> for ExecuTorch. <code>VInterp.run</code> gives a block the whole script API. All of it, with the live view from the interpreter: <a href="library.html">Vektor as a library</a>.</p>
       </Section>
 
       <Section>

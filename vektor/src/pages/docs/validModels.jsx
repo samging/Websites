@@ -220,7 +220,9 @@ function GgufSupport() {
         <li><strong>Pictures.</strong> Of the models that also see (an <code>mmproj</code> file beside the GGUF) only <a href="#pictures-support">those below</a> read a picture; another opens as a text model.</li>
         <li><strong>New families.</strong> Qwen 3.5, LFM2, Granite 4 (Granite and Llama mixtures of experts too), Hunyuan, MiniCPM 4, ERNIE 4.5, EXAONE 4, OLMo, Falcon H1, Granite 4 H, Mamba and Pythia have files that passed. Only a few files of each were tried. Of Falcon H1, Granite 4 H, Hunyuan and Mamba some files answer, but on at least one of nine texts their next word was not among llama.cpp's best five.</li>
         <li><strong>Not proven yet.</strong> BLOOM opens and writes text, but neither of two files passed: on one of nine texts the next word was not among llama.cpp's best five.</li>
-        <li><strong>Other architectures.</strong> K2 Horizon and T5 can't be converted yet.</li>
+        <li><strong>K2 Horizon.</strong> The plain models convert, and two of three files passed. Those with a mixture of experts are refused.</li>
+        <li><strong>T5.</strong> It reads a text of up to 1,024 tokens and writes another of up to 512, such as a corrected sentence or a commit message, so it answers each text by itself and keeps no chat. Three of three files passed.</li>
+        <li><strong>Drafters.</strong> A dflash or EAGLE file only guesses the next words of a larger model, so it is refused.</li>
         <li><strong>An incomplete file.</strong> One part of a split GGUF, or a header that leaves out the model's sizes or names a tokenizer Vektor doesn't know.</li>
         <li><strong>Long chats.</strong> The program keeps 1,024 tokens, its answer included.</li>
       </ul>

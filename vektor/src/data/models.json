@@ -361,6 +361,14 @@
       "note": "GGUF, starcoder2"
     },
     {
+      "name": "bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF",
+      "parameters": "1.17B",
+      "export": "1:40",
+      "answer": "340 ms",
+      "cosine": "0.9920",
+      "note": "GGUF, lfm2"
+    },
+    {
       "name": "unsloth/ERNIE-4.5-0.3B-PT-GGUF",
       "parameters": "361M",
       "export": "3:10",
@@ -753,6 +761,14 @@
       "note": "GGUF, gptneox"
     },
     {
+      "name": "PrunaAI/ThisIsATest-dclm-id-410m-GGUF-smashed",
+      "parameters": "405M",
+      "export": "1:30",
+      "answer": "391 ms",
+      "cosine": "0.9999",
+      "note": "GGUF, gptneox"
+    },
+    {
       "name": "ibm-granite/granite-4.0-350m-GGUF",
       "parameters": "352M",
       "export": "2:12",
@@ -817,6 +833,22 @@
       "note": "GGUF, hunyuan-dense"
     },
     {
+      "name": "IFM/Jais-3-0.9B-GGUF",
+      "parameters": "1.10B",
+      "export": "3:16",
+      "answer": "1197 ms",
+      "cosine": "0.9811",
+      "note": "GGUF, k2-horizon"
+    },
+    {
+      "name": "IFM/K2-Horizon-0.9B-GGUF",
+      "parameters": "1.10B",
+      "export": "3:16",
+      "answer": "405 ms",
+      "cosine": "0.9928",
+      "note": "GGUF, k2-horizon"
+    },
+    {
       "name": "LiquidAI/LFM2-700M-GGUF",
       "parameters": "742M",
       "export": "1:22",
@@ -838,14 +870,6 @@
       "export": "1:57",
       "answer": "747 ms",
       "cosine": "0.9927",
-      "note": "GGUF, lfm2"
-    },
-    {
-      "name": "bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF",
-      "parameters": "1.17B",
-      "export": "1:40",
-      "answer": "340 ms",
-      "cosine": "0.9920",
       "note": "GGUF, lfm2"
     },
     {
@@ -4031,6 +4055,30 @@
       "answer": "649 ms",
       "cosine": "0.9674",
       "note": "GGUF, qwen35"
+    },
+    {
+      "name": "yuanhau/commit-messages-gguf",
+      "parameters": "223M",
+      "export": "2:17",
+      "answer": "126 ms",
+      "cosine": "0.9995",
+      "note": "GGUF, t5"
+    },
+    {
+      "name": "mradermacher/grammar-synthesis-large-GGUF",
+      "parameters": "783M",
+      "export": "5:19",
+      "answer": "239 ms",
+      "cosine": "0.9999",
+      "note": "GGUF, t5"
+    },
+    {
+      "name": "mradermacher/flan-t5-large-grammar-synthesis-GGUF",
+      "parameters": "783M",
+      "export": "5:19",
+      "answer": "247 ms",
+      "cosine": "0.9999",
+      "note": "GGUF, t5"
     }
   ],
   "sections": [
