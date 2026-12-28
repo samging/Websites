@@ -34,7 +34,7 @@ export default function Home() {
           {BARS.map((height, n) => <span key={n} style={{ height: `${height}%`, animationDelay: `${n * -0.4}s` }} />)}
         </div>
         <p className="hero-name">Vektor CLI and Kotlin Toolchain</p>
-        <h1>A JVM library for local AI models</h1>
+        <h1>JVM library for local AI models</h1>
         <p>Run, train, and serve models on your own machine.</p>
         <div className="install">
           <code>{INSTALL}</code>
