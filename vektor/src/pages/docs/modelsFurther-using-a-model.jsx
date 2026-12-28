@@ -42,6 +42,8 @@ gemma.answer("What is the capital of France?")    // "The capital of France is P
           <li>The import takes the 8-bit file; a <code>.gguf</code> on disk opens by its path.</li>
           <li><code>convertMod("name", "pt2")</code> or <code>"pte"</code> writes the file only.</li>
           <li>It needs the converter once: <code>AmieConversion/setupEnvs.sh llm2pte</code>.</li>
+          <li>Up to 8B parameters on a computer with 16 GB; an 8B needs 48 GB of free disk while it converts. <a href="validModels.html#gguf-support">Which run</a></li>
+          <li>Granite Docling and SmolVLM read pictures: <code>docling.answer("page.png")</code>. <a href="validModels.html#pictures-support">Text from pictures</a></li>
         </ul>
       </Section>
 

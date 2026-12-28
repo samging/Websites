@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Glyph, Icon, Section, SupportedRows, Table, drawingOf } from "../../components/index.js";
+import { Code, CodeBox, Glyph, Icon, Section, SupportedRows, Table, drawingOf } from "../../components/index.js";
 import data from "../../data/models.json";
 import support from "../../data/support.json";
 
@@ -8,6 +8,7 @@ export const description = "The types of models Vektor runs, how many of each pa
 
 export const sections = [
   ["gguf-support", "GGUF"],
+  ["pictures-support", "Text from pictures"],
   ["onnx-support", "ONNX"],
   ["valid-search", "Search"],
   ["textgen-redirect", "Text generation"],
@@ -89,6 +90,7 @@ export default function ValidModels() {
         <p>GGUF files and ONNX models run here, each tested one by one.</p>
       </Section>
       <GgufSupport />
+      <PictureSupport />
       <OnnxSupport />
 
       <Section id="valid-search">
@@ -188,6 +190,7 @@ function OnnxSupport() {
 }
 
 const FAMILIES = [[/gemma/i, "deepmind"], [/llama/i, "meta"], [/qwen/i, "qwen"]];
+const familyIcon = (type) => FAMILIES.find(([name]) => name.test(type))?.[1] ?? "huggingface";
 
 /** GGUF: how it is converted, which families, and where it may fail */
 function GgufSupport() {
@@ -195,20 +198,52 @@ function GgufSupport() {
   return (
     <Section id="gguf-support">
       <h2>GGUF</h2>
-      <p>A <code>.gguf</code> is supported: <code>initModOptim</code> converts it to <code>.pt2</code>, then to <code>.pte</code>, once, and it runs on ExecuTorch. Nothing else is downloaded.</p>
-      <SupportedRows rows={gguf.families.map((row) => ({ icon: FAMILIES.find(([name]) => name.test(row.type))?.[1] ?? "huggingface", ...row, hub: `about ${about(row.hub)}` }))} />
-      <p className="quiet">Tested: it answers, and its next word is always among llama.cpp's best five on the same file. Of these families about {about(gguf.small)} repos up to 1.5B parameters should work on a computer with 16 GB; with the larger ones there are about {about(gguf.all)}, which need more memory and were not tried.</p>
+      <p>A <code>.gguf</code> is supported: <code>initModOptim</code> converts it to <code>.pt2</code>, then to <code>.pte</code>, once, and it runs on ExecuTorch. Nothing else is downloaded. {about(gguf.tried)} files were tried, of up to 8B parameters, and {about(gguf.passed)} passed.</p>
+      <SupportedRows rows={gguf.families.map((row) => ({ icon: familyIcon(row.type), ...row, hub: row.hub ? `about ${about(row.hub)}` : "" }))} />
+      <p className="quiet">Tested: it answers, and its next word is always among llama.cpp's best five on the same file. Of these families about {about(gguf.small)} repos up to 1.5B parameters should work on a computer with 16 GB; with the larger ones there are about {about(gguf.all)}. Of 33 files of 1.5B to 8B that were tried on such a computer, 27 passed.</p>
+      <h3>How large a model can be</h3>
+      <Table>
+        <thead><tr><th>Model</th><th>GGUF</th><th>Weights, once converted</th><th>Free disk, while it converts</th><th>Most memory, with the check</th><th>First open</th></tr></thead>
+        <tbody>
+          <tr><td>Qwen3 0.6B</td><td>0.8 GB</td><td>8 bits</td><td>9 GB</td><td>4.1 GB</td><td>5 min</td></tr>
+          <tr><td>Phi 4 mini, 3.8B</td><td>2.5 GB</td><td>4 bits</td><td>25 GB</td><td>9.8 GB</td><td>4 min</td></tr>
+          <tr><td>Llama 3.1 8B</td><td>4.9 GB</td><td>4 bits</td><td>48 GB</td><td>10.2 GB</td><td>7 min</td></tr>
+          <tr><td>Qwen3 8B</td><td>5.0 GB</td><td>4 bits</td><td>48 GB</td><td>10.0 GB</td><td>7 min</td></tr>
+        </tbody>
+      </Table>
+      <p className="quiet">On a Mac with 16 GB, without the download. Up to 1.5B the weights keep 8 bits, above it 4, and a program whose check fails is made again in 8. Free disk is about 5.3 bytes a parameter and 5 GB; what stays is the program.</p>
       <h3>Where a GGUF may fail</h3>
       <ul>
         <li><strong>Memory.</strong> The weights stay on the disk while it converts, in files of up to 1 GB, and end in <code>.ptd</code> files beside the <code>.pte</code>. The converter takes 2.7 GB of memory at most for Qwen3 0.6B. Llama 3.2 1B took 5.3 GB, with Vektor and the check of its answers.</li>
-        <li><strong>Disk.</strong> The weights are written out on the way: a 1.9 GB GGUF took more than 7 GB of free space while it converted.</li>
+        <li><strong>Disk.</strong> The weights are written out on the way: about 9 GB free for 0.8B parameters, 48 GB for 8B.</li>
         <li><strong>Not a text generator.</strong> Embedding models, rerankers, speech models and LoRA adapters are refused.</li>
-        <li><strong>Pictures.</strong> A model that also sees (an <code>mmproj</code> file beside it) is read as text only.</li>
-        <li><strong>Other architectures.</strong> LFM2 can't be exported yet. Gemma 2, 3n and 4, Phi and mixtures of experts were not tested.</li>
+        <li><strong>Pictures.</strong> Of the models that also see (an <code>mmproj</code> file beside the GGUF) only <a href="#pictures-support">those below</a> read a picture; another opens as a text model.</li>
+        <li><strong>New families.</strong> Of Qwen 3.5, LFM2, Granite 4 (its mixture of experts too), MiniCPM 4, ERNIE 4.5, EXAONE 4, OLMo, Mamba and Pythia one file each has passed so far. Granite 4 H and Falcon H1 answer, but on one of nine texts their next word was not among llama.cpp's best five.</li>
+        <li><strong>Not proven yet.</strong> The converter reads Hunyuan, BLOOM and other mixtures of experts, but no file of theirs has passed so far.</li>
+        <li><strong>Other architectures.</strong> K2 Horizon and T5 can't be converted yet.</li>
         <li><strong>An incomplete file.</strong> One part of a split GGUF, or a header that leaves out the model's sizes or names a tokenizer Vektor doesn't know.</li>
         <li><strong>Long chats.</strong> The program keeps 1,024 tokens, its answer included.</li>
       </ul>
       <p>Each is refused with the reason in the console; an <a href="modelsFurther-using-a-model.html#gguf">ONNX export</a> of an embedding model opens with <code>initMod</code>.</p>
+    </Section>
+  );
+}
+
+/** GGUF models with a projector beside them, which read pictures */
+function PictureSupport() {
+  return (
+    <Section id="pictures-support">
+      <h2>Text from pictures</h2>
+      <p>A GGUF with its projector beside it (<code>mmproj-….gguf</code>) reads pictures. The import brings both, and <code>initModOptim</code> makes one program of them.</p>
+      <SupportedRows rows={support.gguf.pictures.map((row) => ({ icon: "huggingface", hub: "", ...row }))} />
+      <CodeBox label="Kotlin">
+        <Code lang="kotlin">{`val docling = initModOptim(huggingFace("ggml-org/granite-docling-258M-GGUF"))
+docling.answer("page.png")                       // the page's text, a table's cells between bars
+
+val smolvlm = initModOptim(huggingFace("ggml-org/SmolVLM-500M-Instruct-GGUF"))
+smolvlm.answer("photo.jpg What is this?")        // the file, then the question`}</Code>
+      </CodeBox>
+      <p className="quiet">png, jpeg, gif and bmp, read from your disk only. Tested on pages, an invoice, tables and a drawing made for it; not on handwriting. A small model can get a detail wrong, SmolVLM 256M more often: check what matters.</p>
     </Section>
   );
 }

@@ -720,10 +720,10 @@ println(gemma.answer("What is the capital of France?"))     // The capital of Fr
 
 - Use `initModOptim`: `initMod` doesn't open a GGUF.
 - A `.gguf` already on disk opens by its path. The import takes the 8-bit file.
-- Families that run: Gemma 3, Llama 3 and its likes (SmolLM, TinyLlama), Qwen 2, 2.5 and 3, GPT-2, StableLM, StarCoder 2.
+- Families that run: Gemma 2 and 3, Llama 3 and its likes (SmolLM, TinyLlama, Falcon 3, MiniCPM5), Qwen 2, 2.5 and 3, Phi 4 mini, GPT-2, StableLM, StarCoder 2. Up to 8B on a computer with 16 GB.
 - It is checked against the file's own weights before you get it.
-- It may fail for: too little memory (Llama 3.2 1B took 5.3 GB) or disk (a 1.9 GB file took over 7 GB free), an embedding model, a reranker or a LoRA adapter (refused), one part of a split file, and other architectures (LFM2 can't be exported; Gemma 2, 3n and 4, Phi and mixtures of experts weren't tested).
-- A model that also sees is read as text only.
+- It may fail for: too little memory (Llama 3.2 1B took 5.3 GB, an 8B 10.2 GB) or disk (free: about 5.3 bytes a parameter and 5 GB, so 48 GB for an 8B), an embedding model, a reranker or a LoRA adapter (refused), one part of a split file, and other architectures (K2 Horizon and T5 can't be converted). New and little tested: Qwen 3.5, LFM2, Granite 4 (its mixture of experts too), MiniCPM 4, ERNIE 4.5, EXAONE 4, OLMo, Mamba and Pythia, one file passed of each; Granite 4 H and Falcon H1 answer but missed one text of nine; Hunyuan, BLOOM and other mixtures of experts are read, with no file passed yet.
+- Text from pictures: `initModOptim(huggingFace("ggml-org/granite-docling-258M-GGUF")).answer("page.png")` gives a page's text, tables too; `ggml-org/SmolVLM-500M-Instruct-GGUF` answers `"photo.jpg What is this?"`. Another model that also sees opens as text only.
 
 ## convertMod
 
@@ -1136,7 +1136,7 @@ vektor session terminate 59380#1
 
 # 28. Which models run
 
-Tested one by one: 836 of 949 ONNX models and 38 of 54 GGUF files passed.
+Tested one by one: 836 of 949 ONNX models and 470 of 586 GGUF files passed.
 
 | Type | Passed | A small one that is known to work |
 | --- | --- | --- |
@@ -1147,7 +1147,7 @@ Tested one by one: 836 of 949 ONNX models and 38 of 54 GGUF files passed.
 | Question answering | 38 of 53 | `onnx-community/tinyroberta-squad2-ONNX` |
 | Translation, summaries | 19 of 20 | `google-t5/t5-small`, `Xenova/opus-mt-en-es`, `Xenova/distilbart-cnn-6-6` |
 | Chat, ONNX | 18 of 20 | `onnx-community/SmolLM2-135M-Instruct-ONNX-MHA`, `onnx-community/Qwen2.5-0.5B-Instruct` |
-| Chat, GGUF | 38 of 54 | `unsloth/gemma-3-270m-it-GGUF`, `Qwen/Qwen2.5-0.5B-Instruct-GGUF`, `bartowski/Llama-3.2-1B-Instruct-GGUF` |
+| Chat, GGUF | 470 of 586 | `unsloth/gemma-3-270m-it-GGUF`, `Qwen/Qwen2.5-0.5B-Instruct-GGUF`, `bartowski/Llama-3.2-1B-Instruct-GGUF` |
 | Image classification | 88 of 92 | `Xenova/vit-base-patch16-224`, `Xenova/resnet-18` |
 | Object detection | 30 of 34 | `Xenova/yolos-tiny`, `Xenova/detr-resnet-50` |
 | Segmentation | 23 of 25 | `Xenova/segformer-b0-finetuned-ade-512-512`, `briaai/RMBG-1.4` |

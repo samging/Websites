@@ -1,10 +1,12 @@
 import { Code, CodeBox, Section } from "../../components/index.js";
+import support from "../../data/support.json";
 
 export const title = "What's new in 1.2.0V?";
 
 /** The sections the side menu lists under the page */
 export const sections = [
   ["library-only", "The library"],
+  ["larger-ggufs", "Larger GGUFs, pictures"],
   ["less-memory", "Less memory, live adapters"],
   ["image-models-adapters", "Image models, adapters"],
   ["exporting", "Exporting"],
@@ -38,6 +40,12 @@ export default function TcVersions() {
           <li><strong>One dependency.</strong> A program takes <code>org.amie:amie-runtime</code> from the Maven repository in the install; <code>vektor lib repo</code> prints where it is. The build runs no command any more, so it syncs in an IDE too. See <a href="library.html#setup-redirect">Set it up</a>.</li>
           <li><strong>What the runtime uses for itself stays out of your compile classpath,</strong> and the interpreter's own jars (its terminal, its log lines) are out of <code>vektor lib</code>. Code that used one of those libraries without declaring it has to declare it now.</li>
           <li><strong>A new name: Vektor.</strong> The command is <code>vektor</code>; <code>amie</code> still runs it, and the packages are still <code>org.amie</code>.</li>
+        </ul>
+        <h3 id="larger-ggufs">Larger GGUFs, and pictures</h3>
+        <ul>
+          <li><strong>Up to 8B on a computer with 16 GB.</strong> Llama 3.1 8B and Qwen3 8B convert in about seven minutes and answer as llama.cpp does. Above 1.5B parameters the weights keep 4 bits, and 8 if the check asks for it. <a href="validModels.html#gguf-support">Which run, and what they need</a></li>
+          <li><strong>{support.gguf.tried} GGUF files tried, {support.gguf.passed} passed.</strong> New among them: Qwen 3.5, LFM2, Granite 4, MiniCPM 4, ERNIE 4.5, EXAONE 4, OLMo, Mamba, Pythia, Gemma 2, Phi 4 mini, MiniCPM5, Falcon 3 and SmolLM2 1.7B.</li>
+          <li><strong>Text from pictures.</strong> Granite Docling reads a page with its tables, SmolVLM answers about a photo: <code>docling.answer("page.png")</code>. <a href="validModels.html#pictures-support">Text from pictures</a></li>
         </ul>
         <h3 id="less-memory">Less memory, and an adapter that never stops</h3>
         <ul>
