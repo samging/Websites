@@ -12,6 +12,9 @@ export default function FirstProgramFails() {
         <Entry title={<>"Could not find org.amie:amie-runtime:1.2.0"</>}>
           <p>Vektor isn't installed, or the build names another folder. <a href="install.html">Install it</a>, then compare the folder in <code>build.gradle.kts</code> with what <code>vektor lib repo</code> prints.</p>
         </Entry>
+        <Entry title={<>"Unresolved reference 'vektor'", or "package vektor does not exist"</>}>
+          <p>Your Vektor is from before <code>withInterpreter</code>: <a href="install.html#update">update</a>, or write <code>VInterp.run("job") {'{'} ... {'}'}</code>. <a href="libraryVInterp.html#run-before">withInterpreter</a></p>
+        </Entry>
         <Entry title={<>"Unresolved reference 'VInterp'"</>}>
           <p>Your Vektor is from before that name: write <code>AmieModels</code> in its place, or <a href="install.html#update">update</a>. <a href="libraryVInterp.html#name-before">The name before</a></p>
         </Entry>

@@ -1,13 +1,14 @@
-import { Code, CodeBox, Entry, Section, Signature, When } from "../../components/index.js";
+import { Code, CodeBox, Entry, Section, Signature, Table, When } from "../../components/index.js";
 
 export const title = "VInterp";
-export const description = "The entry point of a program: open a model, or run a block with everything Vektor can do";
+export const description = "The entry points of a program: open a model, or run a block with everything Vektor can do";
 
 /** The sections the side menu lists under the page */
 export const sections = [
   ["amp-redirect", "Its calls"],
-  ["block-redirect", "The whole API: VInterp.run"],
-  ["amieblock-redirect", "AmieBlock and the Kotlin run"],
+  ["block-redirect", "The whole API: withInterpreter"],
+  ["options-redirect", "The interpreter's options"],
+  ["amieblock-redirect", "Signatures"],
 ];
 
 export default function LibraryVInterp() {
@@ -15,7 +16,7 @@ export default function LibraryVInterp() {
     <>
       <Section id="libraryVInterp-top">
         <h1 id="page-amiemodels">VInterp</h1>
-        <p>The entry point of a program, <code>org.amie.api.VInterp</code>. It opens a model, or runs a block that has everything Vektor can do.</p>
+        <p>A program has two ways in. <code>org.amie.api.VInterp</code> opens a model that you ask and close yourself. <code>vektor.withInterpreter</code> runs a block that has everything Vektor can do, and closes what the block opened.</p>
         <p id="name-before">It was called <code>AmieModels</code> until the end of December 2026. If your build says <code>Unresolved reference 'VInterp'</code>, your Vektor is from before: write <code>AmieModels</code>, whose calls are the same, or <a href="install.html#update">update</a>. Programs that say <code>AmieModels</code> still run on a new one.</p>
       </Section>
 
@@ -37,8 +38,8 @@ export default function LibraryVInterp() {
         <Entry name="openOptim(String name)">
           <p>Opens it as <code>initModOptim</code> does: on ExecuTorch when it converts, converted once and kept in <code>AMP/models/ptdPte</code>, and otherwise on ONNX Runtime.</p>
         </Entry>
-        <Entry name={<><code>run(String name, AmieBlock{'<'}T{'>'} block)</code><br /><code>run(String name, String env, AmieBlock{'<'}T{'>'} block)</code></>}>
-          <p>Runs the block with the interpreter's whole API, managed as a script run is, and returns what the block returns: <a href="#block-redirect">The whole API</a>.</p>
+        <Entry name="run(name, block)">
+          <p>Deprecated: <a href="#block-redirect"><code>withInterpreter</code></a> took its place. Programs that call it still run.</p>
         </Entry>
         <Entry name="script()">
           <p>The same API with nothing managed: what it opens stays open until it is closed or terminated, as at the prompt.</p>
@@ -59,13 +60,37 @@ export default function LibraryVInterp() {
       </Section>
 
       <Section id="block-redirect">
-        <h2 id="the-whole-api-amiemodels-run">The whole API: VInterp.run</h2>
-        <p><code>VInterp.run</code> gives a block of your program the interpreter's API: the <code>ScriptLogger</code> object a <code>main.kts</code> calls when it writes <code>initMod(...)</code> or <code>log(...)</code>. Its calls are listed in the <a href="libraryApiConsole.html#reference-redirect">Reference</a>. The block runs as the interpreter runs a script:</p>
+        <h2 id="the-whole-api-amiemodels-run">The whole API: withInterpreter</h2>
+        <CodeBox by={["lang"]}>
+          <When lang="kotlin">
+            <Code lang="kotlin">{`import vektor.withInterpreter
+
+fun main() = withInterpreter {
+    val name = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    println(initMod(name).predict("I love this library"))    // POSITIVE
+}`}</Code>
+          </When>
+          <When lang="java">
+            <Code lang="java">{`import static vektor.Vektor.withInterpreter;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        withInterpreter(amie -> {
+            String name = amie.huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+            System.out.println(amie.initMod(name).predict("I love this library"));    // POSITIVE
+            return null;
+        });
+    }
+}`}</Code>
+          </When>
+        </CodeBox>
+        <p id="run-before">If your build says <code>Unresolved reference 'vektor'</code>, your Vektor is from before <code>withInterpreter</code>: <a href="install.html#update">update</a>, or write <code>VInterp.run("job") {'{'} ... {'}'}</code>, which has no options.</p>
+        <p>The block has the interpreter's API: the calls a <code>main.kts</code> makes, such as <code>initMod(...)</code> or <code>log(...)</code>. They are listed in the <a href="libraryApiConsole.html#reference-redirect">Reference</a>. The block runs as the interpreter runs a script:</p>
         <Entry title={<>A run of its own, <code>library:{'<'}name{'>'}</code></>}>
           <p>Like a <code>main.kts</code> run: the sessions it opens are its own, and the run's records show where they came from.</p>
         </Entry>
         <Entry title="Its env">
-          <p>The default env, or the one <code>run(name, env, block)</code> names (<code>AMP/env/{'<'}env{'>'}</code>, its groups and packages). The env in force before is put back afterwards.</p>
+          <p>The default env, or the one <code>--env</code> names (<code>AMP/env/{'<'}env{'>'}</code>, its groups and packages). The env in force before is put back afterwards.</p>
         </Entry>
         <Entry title="Cleanup, however it ends">
           <p>It is an <code>ortClosable</code> block named <code>library:{'<'}name{'>'}</code>. The models, groups and packages it opened are closed when it ends, and so are the templates and jobs it started in the background, even when it throws.</p>
@@ -73,34 +98,32 @@ export default function LibraryVInterp() {
         <Entry title="Its lines">
           <p><code>log</code>, <code>info</code>, <code>error</code>, <code>output</code> and the models' answers go to <code>AMP/logs.txt</code>, and to <code>onLog</code> when it is set.</p>
         </Entry>
-        <p>In Kotlin the API is the block's receiver; from Java, the block takes it as its argument:</p>
+        <p>It returns what the block returns:</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
             <Code lang="kotlin">{`import org.amie.api.VInterp
+import vektor.withInterpreter
 
-val label = VInterp.run("sentiment") {
-    val name = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-    initMod(name).predict("I love this library")
-}
+val label = withInterpreter { initMod("sst2").predict("I love this library") }
 println(label)                      // POSITIVE
-println(VInterp.sessions())      // [] : closed when the block ended`}</Code>
+println(VInterp.sessions())         // [] : closed when the block ended`}</Code>
           </When>
           <When lang="java">
             <Code lang="java">{`import org.amie.api.VInterp;
 
-String label = VInterp.run("sentiment", amie -> {
-    String name = amie.huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
-    return amie.initMod(name).predict("I love this library");
-});
+import static vektor.Vektor.withInterpreter;
+
+String label = withInterpreter(amie -> amie.initMod("sst2").predict("I love this library"));
 System.out.println(label);                      // POSITIVE
-System.out.println(VInterp.sessions());      // [] : closed when the block ended`}</Code>
+System.out.println(VInterp.sessions());         // [] : closed when the block ended`}</Code>
           </When>
         </CodeBox>
         <p>A longer one, which also calls a <a href="libraryRuns.html#delegation-redirect">saved template</a>:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`import org.amie.api.VInterp
+import vektor.withInterpreter
 
-val answer = VInterp.run("demo") {
+val answer = withInterpreter("--name", "demo") {
     val sst2 = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
     val model = initMod(sst2)
     log("open now: \${VInterp.sessions()}")
@@ -116,22 +139,86 @@ println(answer)                                 // POSITIVE / HELLO!`}</Code>
 [vektor] closed when ortClosable 'library:demo' ended: 1 session closed
 answer: POSITIVE / HELLO!`}</Code>
         </CodeBox>
-        <p>Blocks nest as they do in a script: an <code>ortClosable</code>, <code>ortStatic</code> or <code>ortLimited</code> block inside keeps its own rules, and an inner <code>ortClosable</code> closes what it opened when it ends, before the outer block does. Return answers from the block, not the models it opened: those are closed by the time <code>run</code> returns. To keep a model open across blocks, open it with <code>VInterp.open</code>, or in an <code>ortStatic</code> block, and close it yourself.</p>
+        <p>Blocks nest as they do in a script: an <code>ortClosable</code>, <code>ortStatic</code> or <code>ortLimited</code> block inside keeps its own rules, and an inner <code>ortClosable</code> closes what it opened when it ends, before the outer block does. Return answers from the block, not the models it opened: those are closed by the time <code>withInterpreter</code> returns. To keep a model open across blocks, open it with <code>VInterp.open</code>, or in an <code>ortStatic</code> block, and close it yourself.</p>
         <p><code>VInterp.script()</code> is the same API with none of this: no run, no env change, no cleanup. It is the prompt's way of working, where what is opened stays open until it is closed or terminated.</p>
       </Section>
 
+      <Section id="options-redirect">
+        <h2 id="options">The interpreter's options</h2>
+        <p>All are optional. Without any, the block runs on the CPU, in the default env. They are written as for the <code>vektor</code> command, a value after its option or after <code>=</code>:</p>
+        <Table>
+          <thead><tr><th>Option</th><th>What it does</th><th>Without it</th></tr></thead>
+          <tbody>
+            <tr><td><code>--gpu</code></td><td>The ONNX models the block opens run on the GPU</td><td>On the CPU</td></tr>
+            <tr><td><code>--threads N</code></td><td>How many CPU threads each ONNX model gets</td><td>One per core</td></tr>
+            <tr><td><code>--env NAME</code></td><td>The env the block runs in, with its packages and groups</td><td>The default env</td></tr>
+            <tr><td><code>--amp DIR</code></td><td>The AMP folder. A process has one, so give it before anything else uses Vektor</td><td>As <code>VInterp.amp()</code> says</td></tr>
+            <tr><td><code>--name NAME</code></td><td>What <code>vektor session list</code> calls the run</td><td>The program's main class</td></tr>
+          </tbody>
+        </Table>
+        <p>Write them in the code, or pass on what the user of your program typed:</p>
+        <CodeBox by={["lang"]}>
+          <When lang="kotlin">
+            <Code lang="kotlin">{`import vektor.withInterpreter
+
+fun main(args: Array<String>) = withInterpreter(*args) {
+    println(initMod("sst2").predict("I love this library"))
+}`}</Code>
+          </When>
+          <When lang="java">
+            <Code lang="java">{`import static vektor.Vektor.withInterpreter;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        withInterpreter(amie -> {            // in Java the options come after the block
+            System.out.println(amie.initMod("sst2").predict("I love this library"));
+            return null;
+        }, args);
+    }
+}`}</Code>
+          </When>
+        </CodeBox>
+        <CodeBox label="Shell">
+          <Code lang="shell">{`gradle run                               # on the CPU
+gradle run --args="--gpu"                # on the GPU
+gradle run --args="--threads 4 --env ml"`}</Code>
+        </CodeBox>
+        <p>An option it doesn't know, or a word that is no option, is an <code>IllegalArgumentException</code> before the block runs. Take your program's own arguments out first.</p>
+        <h3 id="gpu">On the GPU</h3>
+        <p>It uses ONNX Runtime's WebGPU, which comes with Vektor: nothing else to install. It is tested on a Mac with Apple silicon, not yet on Linux or Windows. Where there is no usable GPU, opening a model fails and says so; it doesn't go to the CPU unnoticed.</p>
+        <p>It isn't faster for every model. Measured on an M5, the best of 12 runs:</p>
+        <Table>
+          <thead><tr><th>Model</th><th>CPU</th><th>GPU</th></tr></thead>
+          <tbody>
+            <tr><td>bge-base-en-v1.5, full precision, 128 tokens</td><td>17.2 ms</td><td>14.1 ms</td></tr>
+            <tr><td>distilbert sst-2, full precision, 128 tokens</td><td>9.3 ms</td><td>7.5 ms</td></tr>
+            <tr><td>resnet-50, full precision, one photo</td><td>10.8 ms</td><td>7.9 ms</td></tr>
+            <tr><td>distilbert sst-2, 8-bit, 128 tokens</td><td>7.6 ms</td><td>28.1 ms</td></tr>
+          </tbody>
+        </Table>
+        <ul>
+          <li><strong>Leave 8-bit models on the CPU.</strong> An import often takes the 8-bit file. For the GPU, take the full one: <code>vektor hf import {'<'}repo{'>'} --take onnx/model.onnx</code>.</li>
+          <li>The first answers are slow, while the GPU prepares. It pays off for a program that asks many times.</li>
+          <li><code>initModOptim</code> runs on the CPU either way, and so do the models Vektor trains.</li>
+        </ul>
+        <p>The command takes the same two: <code>vektor --gpu main.kts</code>, <code>vektor --threads 4 main.kts</code>.</p>
+      </Section>
+
       <Section id="amieblock-redirect">
-        <h2 id="amieblock-and-the-kotlin-run">AmieBlock and the Kotlin run</h2>
+        <h2 id="amieblock-and-the-kotlin-run">Signatures</h2>
+        <Entry title="withInterpreter (Kotlin)">
+          <Signature>fun {'<'}T{'>'} withInterpreter(vararg arguments: String, block: ScriptLogger.() -{'>'} T): T</Signature>
+          <p>In the package <code>vektor</code>. The API is the block's receiver, so its calls need no prefix.</p>
+        </Entry>
+        <Entry title="withInterpreter (Java)">
+          <Signature>static {'<'}T{'>'} T withInterpreter(AmieBlock{'<'}T{'>'} block, String... arguments) throws Exception</Signature>
+          <p>A static method of <code>vektor.Vektor</code>.</p>
+        </Entry>
         <h3 id="type-amieblock">AmieBlock <span className="type-kind">interface</span></h3>
-        <p>The block you hand <code>VInterp.run</code> from Java: a lambda that is given the whole API as its argument, <code>amie -{'>'} amie.initMod("sst2").predict(text)</code>. What it returns, <code>run</code> returns.</p>
+        <p>The block of a Java program: a lambda that gets the whole API as its argument, <code>amie -{'>'} amie.initMod("sst2").predict(text)</code>. It must return a value; <code>null</code> is fine.</p>
         <Entry name="run">
           <Signature>fun run(amie: ScriptLogger): T</Signature>
-          <p>Your block: Vektor calls it with the interpreter's whole API and returns what it returns. In Java, the lambda you pass to VInterp.run.</p>
-        </Entry>
-        <Entry title="run (Kotlin)">
-          <Signature>fun {'<'}T{'>'} run(name: String, block: ScriptLogger.() -{'>'} T): T</Signature>
-          <Signature>fun {'<'}T{'>'} run(name: String, env: String, block: ScriptLogger.() -{'>'} T): T</Signature>
-          <p>The same run for Kotlin, with the API as the block's receiver: <code>VInterp.run("job") {'{'} initMod("sst2").predict(text) {'}'}</code>. In Java these are <code>runBlock</code> and <code>runBlockIn</code>; use the <code>AmieBlock</code> ones there.</p>
+          <p>Vektor calls it with the API, and <code>withInterpreter</code> returns what it returns.</p>
         </Entry>
       </Section>
     </>

@@ -16,8 +16,8 @@ export default function ExampleSearch() {
         <h1>Search by meaning</h1>
         <p>An embedding model turns a text into numbers, and texts that mean the same get numbers that point the same way. This finds the note that answers a question, though they share no word.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`import org.amie.api.VInterp
-import kotlin.math.sqrt
+          <Code lang="kotlin">{`import kotlin.math.sqrt
+import vektor.withInterpreter
 
 val notes = listOf("The invoice is due on Friday", "Our cat sleeps all day", "The server ran out of memory", "Paris is lovely in spring")
 
@@ -27,7 +27,7 @@ fun alike(a: FloatArray, b: FloatArray): Double {
     return dot / sqrt(x * y)
 }
 
-VInterp.run("search") {
+withInterpreter {
     initMod(huggingFace("Xenova/all-MiniLM-L6-v2", "minilm")).use { model ->
         fun vector(text: String): FloatArray { lateinit var out: FloatArray; model.answer(text) { v -> out = v }; return out }
         val vectors = notes.map(::vector)

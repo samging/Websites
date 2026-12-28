@@ -68,12 +68,13 @@ shuffle my favorites,music`}</Code>
         <CodeBox label="Main.kt">
           <Code lang="kotlin">{`package demo
 
-import org.amie.api.VInterp
 import java.io.File
+import org.amie.api.VInterp
+import vektor.withInterpreter
 
 fun main() {
     // Train: read the labeled file, check it, build the model into AMP/models/intents/home
-    val report = VInterp.run("train-home") {
+    val report = withInterpreter {
         val data = source(File("intents.csv").absolutePath)
         check(checkData(data)) { "intents.csv can't be trained on: AMP/logs.txt says why" }
         modelBuilder("home", data)
