@@ -48,7 +48,13 @@ Building vektor...
 Installed vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Linux amd64 at /home/me/.local/bin/vektor`}</Code>
           </When>
           <When os="windows">
-            <Code lang="shell">{`# the steps for Windows are on the Install page: docs/install.html`}</Code>
+            <Code lang="shell">{`git clone https://github.com/samging/AmieCli.git
+cd AmieCli
+git submodule update --init amie/AmieConversion
+cd amie\\AmieConversion\\kotlin
+.\\gradlew.bat publishToMavenLocal
+cd ..\\..\\..
+.\\gradlew.bat :amie:installDist`}</Code>
           </When>
         </CodeBox>
         <p><code>--prefix /usr/local</code> installs it for every user (build as yourself first, then <code>sudo</code> it with <code>--no-build</code>); <code>--uninstall</code> takes it out again. A JDK 25 is needed, to run as well as to build, and <code>vektor</code> finds one on its own: <code>AMIE_JAVA_HOME</code>, <code>JAVA_HOME</code> when it is one, the Mac's <code>java_home</code>, Homebrew's <code>openjdk@25</code>, sdkman's, <code>/usr/lib/jvm</code>, or one Gradle downloaded.</p>

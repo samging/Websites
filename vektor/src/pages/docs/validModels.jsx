@@ -279,11 +279,12 @@ function PictureSupport() {
       <SupportedRows rows={support.gguf.pictures.map((row) => ({ icon: "huggingface", hub: "", ...row }))} />
       <CodeBox label="Kotlin">
         <Code lang="kotlin">{`val docling = initModOptim(huggingFace("ggml-org/granite-docling-258M-GGUF"))
-docling.answer("page.png")                       // the page's text, a table's cells between bars
+docling.answer("page.png")
 
 val smolvlm = initModOptim(huggingFace("ggml-org/SmolVLM-500M-Instruct-GGUF"))
-smolvlm.answer("photo.jpg What is this?")        // the file, then the question`}</Code>
+smolvlm.answer("photo.jpg What is this?")`}</Code>
       </CodeBox>
+      <p>The first gives the page's text, with a table's cells between bars. The second takes the file, then the question.</p>
       <p className="quiet">png, jpeg, gif and bmp, read from your disk only. Tested on pages, an invoice, tables and a drawing made for it; not on handwriting. A small model can get a detail wrong, SmolVLM 256M more often: check what matters.</p>
     </Section>
   );

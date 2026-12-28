@@ -33,25 +33,19 @@ fun main() {
     val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
 
     withInterpreter {
-        // From Hugging Face into AMP/models/onnx/sst2: downloaded once, found there after
         val name = huggingFace(hub, "sst2")
 
-        // ortClosable: what the block opens is closed when the block ends
         val label = ortClosable("once") { initMod(name).predict("I love this library") }
         println(label)
 
-        // ortStatic: kept open after the block, and after the run, until it is freed
         val model = ortStatic("sentiment") { initMod(name) }
         println(model.scores("This is terrible"))
 
-        // ortLimited: at most 2 kept; opening a third closes the oldest
         repeat(3) { ortLimited("recent", 2) { initMod(name) } }
 
-        // ortAsync: the block runs on a thread of its own while the run goes on
         val job = ortAsync("background") { initMod(name).predict("What a great day") }
         println(job.await())
 
-        // What is kept, by name; then closed
         ortScopes.print().forEach(::println)
         println("closed: \${ortScopes.freeAll()}")
     }
@@ -69,25 +63,19 @@ public class Main {
         String hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english";
 
         withInterpreter(amie -> {
-            // From Hugging Face into AMP/models/onnx/sst2: downloaded once, found there after
             String name = amie.huggingFace(hub, "sst2");
 
-            // ortClosable: what the block opens is closed when the block ends
             String label = amie.ortClosable("once", () -> amie.initMod(name).predict("I love this library"));
             System.out.println(label);
 
-            // ortStatic: kept open after the block, and after the run, until it is freed
             InteractionModel model = amie.ortStatic("sentiment", () -> amie.initMod(name));
             System.out.println(model.scores("This is terrible"));
 
-            // ortLimited: at most 2 kept; opening a third closes the oldest
             for (int i = 0; i < 3; i++) amie.ortLimited("recent", 2, () -> amie.initMod(name));
 
-            // ortAsync: the block runs on a thread of its own while the run goes on
             var job = amie.ortAsync("background", () -> amie.initMod(name).predict("What a great day"));
             System.out.println(job.await());
 
-            // What is kept, by name; then closed
             amie.getOrtScopes().print().forEach(System.out::println);
             System.out.println("closed: " + amie.getOrtScopes().freeAll());
             return null;
@@ -96,6 +84,14 @@ public class Main {
 }`}</Code>
           </When>
         </CodeBox>
+        <ul>
+          <li><code>huggingFace</code> downloads the model into <code>AMP/models/onnx/sst2</code> once, and finds it there after</li>
+          <li><code>ortClosable</code>: what the block opens is closed when the block ends</li>
+          <li><code>ortStatic</code>: kept open after the block, and after the run, until it is freed</li>
+          <li><code>ortLimited</code>: at most 2 are kept, and opening a third closes the oldest</li>
+          <li><code>ortAsync</code>: the block runs on a thread of its own while the run goes on</li>
+          <li><code>ortScopes.print()</code> lists what is kept, by name, and <code>freeAll()</code> closes it</li>
+        </ul>
         <CodeBox label="Shell">
           <Code lang="shell" out={[2, 3, 4, 5, 6, 7]}>{`gradle run
 POSITIVE
@@ -148,7 +144,7 @@ closed: 3`}</Code>
           <Code lang="shell">{`vektor template save shout shout.kts`}</Code>
         </CodeBox>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`while (true) {                   // shout.kts
+          <Code lang="kotlin" file="shout.kts">{`while (true) {
     val line = input() ?: break
     output(line.uppercase() + "!")
 }`}</Code>
@@ -191,16 +187,17 @@ vektor session terminate 59380#1
         <p>From inside the program, the same views:</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
-            <Code lang="kotlin">{`withInterpreterOnLog { line -> println("[vektor] $line") }   // the console's lines
-val open = withInterpreterSessions()                         // this process's sessions
-val closed = withInterpreterTerminate("#3")                  // or a name, or "all"`}</Code>
+            <Code lang="kotlin">{`withInterpreterOnLog { line -> println("[vektor] $line") }
+val open = withInterpreterSessions()
+val closed = withInterpreterTerminate("#3")`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`withInterpreterOnLog(line -> System.out.println("[vektor] " + line));   // the console's lines
-List<String> open = withInterpreterSessions();                          // this process's sessions
-int closed = withInterpreterTerminate("#3");                            // or a name, or "all"`}</Code>
+            <Code lang="java">{`withInterpreterOnLog(line -> System.out.println("[vektor] " + line));
+List<String> open = withInterpreterSessions();
+int closed = withInterpreterTerminate("#3");`}</Code>
           </When>
         </CodeBox>
+        <p><code>withInterpreterOnLog</code> hands you the console's lines, <code>withInterpreterSessions</code> lists this process's sessions, and <code>withInterpreterTerminate</code> closes one by its number, by its name, or <code>"all"</code>.</p>
         <p>Inside a block, <code>amie.getSessions()</code>, <code>amie.ortSessions()</code> and <code>amie.getOrtScopes()</code> give them as objects, with their scopes.</p>
         <p>How it works: each process opens a Unix domain socket, <code>AMP/live/{'<'}pid{'>'}.sock</code>. When the AMP folder's path is too long for a socket, it goes in a short folder under <code>/tmp</code> named after the AMP folder instead. The folder is yours alone (mode 700). A socket answers two requests and nothing else: <code>list</code> and <code>terminate</code>. No code runs through it. It costs one idle thread per process, and nothing is loaded or kept in memory for it. A process that ends removes its socket, and one left by a process that died is removed the next time anyone lists.</p>
       </Section>

@@ -24,12 +24,18 @@ export default function FurtherApi() {
       <Section>
         <h2 id="logging-four-levels-four-toggles">Logging: four levels, four toggles</h2>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`log("plain line")                       // info: the script's own output
-            info("same as log")
-            data("rows: 3, columns: text,label")    // data: what the script produced, kept apart from chatter
-            error("something is off")               // error: red, and the error toggle turns on by itself when a run fails
-            log("explicit", LogLevel.INTERNAL)      // internal: what the app itself says (sessions, builds, env); LogLevel is in scope`}</Code>
+          <Code lang="kotlin">{`log("plain line")
+info("same as log")
+data("rows: 3, columns: text,label")
+error("something is off")
+log("explicit", LogLevel.INTERNAL)`}</Code>
         </CodeBox>
+        <ul>
+          <li><code>log</code> and <code>info</code>: the script's own output</li>
+          <li><code>data</code>: what the script produced, kept apart from chatter</li>
+          <li><code>error</code>: shown in red. The error toggle turns on by itself when a run fails</li>
+          <li><code>LogLevel.INTERNAL</code>: what the app itself says about sessions, builds and envs</li>
+        </ul>
         <ul>
           <li>The console shows <strong>info</strong> only when the app starts; the other three toggles on the console strip have counts, so <code>error 1</code> means one line is waiting behind a toggle. <strong>all</strong> turns everything on.</li>
           <li>Everything, whatever the toggles, goes to <code>AMP/logs.txt</code>.</li>
@@ -41,17 +47,15 @@ export default function FurtherApi() {
         <h2 id="ask-a-model-initmod-and-its-interface">Ask a model: initMod and its interface</h2>
         <p>Every fresh <code>AMP/</code> has a model called <strong>dummy</strong> (labels <code>greeting</code>, <code>lights</code>, <code>weather</code>), so this runs before anything is trained:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val m = initMod("dummy")                      // the model's session: opened now, or the one already open
+          <Code lang="kotlin">{`val m = initMod("dummy")
 
-log(m.predict("turn the lights on"))          // lights            the label (the argmax)
-log(m.scores("turn the lights on").toString()) // {lights=0.67, weather=0.50, greeting=0.33}
+log(m.predict("turn the lights on"))
+log(m.scores("turn the lights on").toString())
 m.predictions("hello there").forEach { p -> log("\${p.label} \${p.score}") }
-m.inference("hello there").forEach { log(it) } // the raw lines: label:score, best first
-log(m.getStatus().toString())                 // the manifest: encoder, dims, labels, description
-
-// Leave it open while you iterate, or:
-// m.close()`}</Code>
+m.inference("hello there").forEach { log(it) }
+log(m.getStatus().toString())`}</Code>
         </CodeBox>
+        <p><code>initMod</code> opens the model's session, or gives the one already open. Here <code>predict</code> answers <code>lights</code>, the label with the best score, and <code>scores</code> gives <code>{'{'}lights=0.67, weather=0.50, greeting=0.33{'}'}</code>. Leave the model open while you iterate, or end with <code>m.close()</code>.</p>
         <p>What <code>initMod</code> gives you is an <code>InteractionModel</code>:</p>
         <Entry name="predict(text)">
           <p><code>String</code></p>
@@ -105,39 +109,54 @@ listOf("turn the lights on", "what's the weather", "asdf qwerty").forEach { text
         <h2 id="train-your-own-model-from-a-csv">Train your own model from a csv</h2>
         <p><code>AMP/sample-intents.csv</code> (45 rows, <code>text,label</code>) is written on first start; any csv with a text column and a label column works (the columns are found by their headers: <code>text</code>, <code>label</code>, <code>intent</code>, …).</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val train = source("sample-intents.csv")           // looked up as given, then in AMP/, then AMP/pluginDir/
-relate(train, "intents-test.csv")                  // optional: validate on this file instead of a 20% split
+          <Code lang="kotlin">{`val train = source("sample-intents.csv")
+relate(train, "intents-test.csv")
 
-val built = modelBuilder("intents", train)         // cleans the rows, embeds them, tries four heads, keeps the best, exports ONNX
-built.modelStatus()                                // the validation table: precision, recall, F1 per label
-built.modelChart()                                 // the same as ASCII bars, the build history, the confusion matrix
+val built = modelBuilder("intents", train)
+built.modelStatus()
+built.modelChart()
 
 val m = initMod("intents")
-log(m.predict("switch off the kitchen light"))     // lights`}</Code>
+log(m.predict("switch off the kitchen light"))`}</Code>
         </CodeBox>
+        <ul>
+          <li><code>source</code> looks the file up as given, then in <code>AMP/</code>, then in <code>AMP/pluginDir/</code></li>
+          <li><code>relate</code> is optional: it validates on that file instead of a 20% split</li>
+          <li><code>modelBuilder</code> cleans the rows, embeds them, tries four heads, keeps the best and exports it as ONNX</li>
+          <li><code>modelStatus()</code> prints the validation table: precision, recall and F1 per label</li>
+          <li><code>modelChart()</code> draws the same as bars, with the build history and the confusion matrix</li>
+          <li>The last line answers <code>lights</code></li>
+        </ul>
         <p>Before building, <code>checkData(train)</code> prints what the preprocessor would clean, drop and refuse, and whether a build could start. The console tells you what the preprocessor did to the rows (what it dropped and why), how every candidate head scored, which one was kept, and what the validation says about it (a head that memorises, one that barely beats the majority label, labels it confuses). When the data cannot give a classifier the build stops with the reason in red (<code>label 'weather' has 3 rows after cleaning, at least 5 are needed…</code>); the reasons and what to do about each are in <a href="modelsFurther.html#before-training-the-preprocessor">Models and metrics</a>. Your own heads instead of the four defaults:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val train = source("sample-intents.csv")
 val options = buildOptions(
     candidates = listOf(
         architecture(hidden = listOf(32, 16), epochs = 200, learningRate = 0.005),
-        architecture(hidden = emptyList(), epochs = 100),             // a linear head
+        architecture(hidden = emptyList(), epochs = 100),
         architecture(hidden = listOf(64), activation = "Tanh"),
     ),
     pickBy = "accuracy",
-    balanceClasses = true,          // a rare label weighs as much as a frequent one
-    seed = 7,                       // the same data and seed always give the same model
+    balanceClasses = true,
+    seed = 7,
 )
 val built = modelBuilder("intents-custom", train, options)
 built.modelStatus()`}</Code>
         </CodeBox>
+        <p>An empty <code>hidden</code> list is a linear head. With <code>balanceClasses</code>, a rare label weighs as much as a frequent one. The same data and <code>seed</code> always give the same model.</p>
         <p>Later, without rebuilding:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`validateMetrics("intents")                         // the stored validation
-metricsChart("intents", labels = listOf("lights")) // one label's bars
-metricsHistory("intents")                          // accuracy and macro F1 across builds
+          <Code lang="kotlin">{`validateMetrics("intents")
+metricsChart("intents", labels = listOf("lights"))
+metricsHistory("intents")
 confusionMatrix("intents")`}</Code>
         </CodeBox>
+        <ul>
+          <li><code>validateMetrics</code>: the validation the build stored</li>
+          <li><code>metricsChart</code>: the bars, here those of one label</li>
+          <li><code>metricsHistory</code>: accuracy and macro F1 across the builds</li>
+          <li><code>confusionMatrix</code>: which label is taken for which</li>
+        </ul>
         <p>The build's phases and progress show on the console strip; the Models page lists the model with its metrics as plots once it is exported. What happens inside: <a href="modelsFurther.html#building-one">Building a model</a>.</p>
       </Section>
 
@@ -145,15 +164,16 @@ confusionMatrix("intents")`}</Code>
         <h2 id="named-entities-initamie-and-initmod">Named entities: initAmie and initMod()</h2>
         <p>Both use the bundled BERT NER model (people, organisations, places, misc). <code>initAmie</code> opens and closes the model for one text, so it is the right call for a one-off; <code>initMod()</code> keeps it open for many texts.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val tags = initAmie("Angela Merkel met Tim Cook in Berlin")   // printed, and returned: one tag per token
-log(tags.joinToString(" "))                                    // O B-PER I-PER O B-PER I-PER O B-LOC O
+          <Code lang="kotlin">{`val tags = initAmie("Angela Merkel met Tim Cook in Berlin")
+log(tags.joinToString(" "))
 
-val ner = initMod()                                            // the same model, kept open
+val ner = initMod()
 listOf("Apple opened a store in Paris", "Marie Curie worked in Warsaw").forEach { text ->
     log("$text -> \${ner.inference(text).joinToString(" ")}")
 }
-ner.close()                                                    // not listed on the Models page, so close it here`}</Code>
+ner.close()`}</Code>
         </CodeBox>
+        <p><code>initAmie</code> prints the tags and returns them, one per token: <code>O B-PER I-PER O B-PER I-PER O B-LOC O</code>. The model <code>initMod()</code> opens isn't listed on the Models page, so close it in the script.</p>
         <p>The tags line up with the tokenizer's tokens: <code>[CLS]</code> and <code>[SEP]</code> at the ends (always <code>O</code>) and one tag per word piece, so a name split into <code>Mer</code> and <code>##kel</code> gets <code>B-PER</code> and <code>I-PER</code>. The token ids of a text come from <code>forwardContext(text) {'{'} ids -{'>'} … {'}'}</code> when you need to line them up yourself.</p>
       </Section>
 
@@ -161,15 +181,16 @@ ner.close()                                                    // not listed on 
         <h2 id="embeddings-forwardcontext">Embeddings: forwardContext</h2>
         <p>Both use the bundled BERT NER model (people, organisations, places, misc). <code>initAmie</code> opens and closes the model for one text, so it is the right call for a one-off; <code>initMod()</code> keeps it open for many texts.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val tags = initAmie("Angela Merkel met Tim Cook in Berlin")   // printed, and returned: one tag per token
-log(tags.joinToString(" "))                                    // O B-PER I-PER O B-PER I-PER O B-LOC O
+          <Code lang="kotlin">{`val tags = initAmie("Angela Merkel met Tim Cook in Berlin")
+log(tags.joinToString(" "))
 
-val ner = initMod()                                            // the same model, kept open
+val ner = initMod()
 listOf("Apple opened a store in Paris", "Marie Curie worked in Warsaw").forEach { text ->
     log("$text -> \${ner.inference(text).joinToString(" ")}")
 }
-ner.close()                                                    // not listed on the Models page, so close it here`}</Code>
+ner.close()`}</Code>
         </CodeBox>
+        <p><code>initAmie</code> prints the tags and returns them, one per token: <code>O B-PER I-PER O B-PER I-PER O B-LOC O</code>. The model <code>initMod()</code> opens isn't listed on the Models page, so close it in the script.</p>
         <p>The tags line up with the tokenizer's tokens: <code>[CLS]</code> and <code>[SEP]</code> at the ends (always <code>O</code>) and one tag per word piece, so a name split into <code>Mer</code> and <code>##kel</code> gets <code>B-PER</code> and <code>I-PER</code>. The token ids of a text come from <code>forwardContext(text) {'{'} ids -{'>'} … {'}'}</code> when you need to line them up yourself.</p>
       </Section>
 
@@ -181,12 +202,13 @@ ner.close()                                                    // not listed on 
 if (m == null) {
     error("the model could not be opened; the console says why")
 } else {
-    log(m.getStatus().toString())                          // inputs, outputs, labels, producer
-    log(m.predict("what a great day"))                     // POSITIVE
+    log(m.getStatus().toString())
+    log(m.predict("what a great day"))
     m.scores("what a great day").forEach { (label, p) -> log("$label \${"%.3f".format(p)}") }
     m.close()
 }`}</Code>
         </CodeBox>
+        <p><code>getStatus()</code> names the inputs, outputs, labels and producer. The prediction here is <code>POSITIVE</code>.</p>
         <p>Its session appears under ORT sessions (<code>sessions.print()</code>), not on the Models page.</p>
       </Section>
     </>

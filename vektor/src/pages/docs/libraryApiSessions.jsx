@@ -144,17 +144,19 @@ export default function LibraryApiSessions() {
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
 
-// Opened once, and kept when the run ends
 val model = withInterpreter {
     ortStatic("sentiment") { initMod(huggingFace(hub, "sst2")) }
 }
 
-// Asked by a later run: POSITIVE, with no opening
 withInterpreter { model.predict("I love this") }
 
-// Closed when you say so: 1, the number of models closed
 withInterpreter { ortScopes.free("sentiment") }`}</Code>
         </CodeBox>
+        <ul>
+          <li>The first block opens the model, which stays open when the run ends</li>
+          <li>The second asks it again without opening it: <code>POSITIVE</code></li>
+          <li>The third closes it, and gives 1, the number of models closed</li>
+        </ul>
         <Entry name="print">
           <Signature>fun print(): List{'<'}String{'>'}</Signature>
           <p>One line per kept scope that holds something, also printed to the console</p>
@@ -173,12 +175,12 @@ withInterpreter { ortScopes.free("sentiment") }`}</Code>
           <Code lang="kotlin">{`val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
 
 val label = withInterpreter {
-    // starts on a thread of its own; the run goes on at once
     val job = ortAsync("label") { initMod(huggingFace(hub, "sst2")).predict("What a great day") }
     log("labeling in the background")
-    job.await()      // waits, then POSITIVE; the model it opened is closed by now
+    job.await()
 }`}</Code>
         </CodeBox>
+        <p>The run goes on at once. <code>await()</code> waits, then gives <code>POSITIVE</code>; the model the block opened is closed by then.</p>
         <Field><code>val id: Int</code> The job's number.</Field>
         <Field><code>val name: String</code> The name you gave <code>ortAsync</code>; its console lines go by it.</Field>
         <Field><code>val startedAt: Instant</code> When it started.</Field>

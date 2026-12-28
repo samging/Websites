@@ -200,12 +200,13 @@ curl.exe http://127.0.0.1:8765/models/intents/retrain`}</Code>
       <Section>
         <h2 id="from-a-script">From a script</h2>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val url = serve("intents", port = 8765)          // null when it could not start; the console says why
+          <Code lang="kotlin">{`val url = serve("intents", port = 8765)
 log(url ?: "not started")
 stopServing("intents")
-serve("intents", minScore = 0.75, fallbackLabel = "unknown")   // abstains under 0.75
-accessLog("intents", last = 5)                    // its last five access log lines, printed and returned`}</Code>
+serve("intents", minScore = 0.75, fallbackLabel = "unknown")
+accessLog("intents", last = 5)`}</Code>
         </CodeBox>
+        <p><code>serve</code> gives null when it couldn't start, and the console says why. With <code>minScore = 0.75</code> the model abstains under that score. <code>accessLog</code> prints and returns the last lines of the access log, here five.</p>
         <p><code>serve("name")</code> with no other argument reuses what the page saved in <code>serving.json</code>; a port, host, path, methods, min score or fallback given here are saved there too, and the access settings saved on the page stay as they are. <code>minScore = 0.0</code> turns a saved gate off, as emptying Min score on the page does, and <code>fallbackLabel = ""</code> takes a saved fallback away. The full example with the request code and every error handled is in the <a href="furtherApi-sessions-see-what.html#serve-a-model-and-call-it-over-http">Cookbook</a>. Four reasons a start fails, each one Error line in the console: a min score outside 0 to 1, the model cannot be loaded, the port is already taken by another program, or the path is already served by another model on that port.</p>
       </Section>
 
@@ -213,13 +214,21 @@ accessLog("intents", last = 5)                    // its last five access log li
         <h2 id="adapters">Adapters: one URL, any model</h2>
         <p>An adapter is one local URL for whichever model answers now. The application keeps calling it while the model behind it changes, from any terminal:</p>
         <CodeBox label="Shell">
-          <Code lang="shell">{`vektor adapter serve app resnet-18        # answers until Ctrl-C at http://127.0.0.1:8770/adapters/app/predict
-vektor adapter use app greetings          # from another terminal: another model answers from now on
-vektor adapter use app resnet-18 --keep   # the same, the model before kept in memory to go back to at once
-vektor adapter use app --field review=text   # your request may call the text "review" from now on
-vektor adapter list                       # the adapters, their models, and which are answering
-vektor adapter remove app                 # forgets one that isn't running`}</Code>
+          <Code lang="shell">{`vektor adapter serve app resnet-18
+vektor adapter use app greetings
+vektor adapter use app resnet-18 --keep
+vektor adapter use app --field review=text
+vektor adapter list
+vektor adapter remove app`}</Code>
         </CodeBox>
+        <ul>
+          <li><code>serve</code> answers at <code>http://127.0.0.1:8770/adapters/app/predict</code> until Ctrl-C</li>
+          <li><code>use</code>, from another terminal, makes another model answer from now on</li>
+          <li><code>--keep</code> keeps the model before in memory, to go back to at once</li>
+          <li><code>--field review=text</code> lets your request call the text <code>review</code></li>
+          <li><code>list</code> shows the adapters, their models, and which are answering</li>
+          <li><code>remove</code> forgets one that isn't running</li>
+        </ul>
         <p>The same request reaches a model of any kind, and the answer always has the same form:</p>
         <CodeBox label="Shell" by={["os"]}>
           <When os="mac">
@@ -258,11 +267,12 @@ curl.exe -H 'Content-Type: application/json' -d '{"text": "turn the lights on"}'
         <p>The settings are kept in <code>AMP/adapters/{'<'}name{'>'}.json</code>, so <code>vektor adapter serve app</code> starts again with the model it had. From a script or a program:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val a = adapter("app", "resnet-18")
-log(a.url)                         // http://127.0.0.1:8770/adapters/app/predict
-a.use("greetings")                 // by name
-a.use(model, keep = true)          // a model the script has open; the one before stays in memory
+log(a.url)
+a.use("greetings")
+a.use(model, keep = true)
 a.close()`}</Code>
         </CodeBox>
+        <p><code>a.url</code> is <code>http://127.0.0.1:8770/adapters/app/predict</code>. <code>use</code> takes a model's name, or a model the script has open; with <code>keep = true</code> the one before stays in memory.</p>
       </Section>
 
       <Section>
@@ -274,9 +284,10 @@ KIND     NAME  MODEL                    TAKES  REQUESTS  IN                     
 model    maid  maid                     text   1         vektor model serve maid, pid 76484   http://127.0.0.1:8765/models/maid/predict
 adapter  app   maid (dummy kept)        text   2         vektor adapter serve app, pid 76485  http://127.0.0.1:8770/adapters/app/predict
 graph    maid  intents/maid/model.onnx                   vektor onnx view, pid 76486          http://localhost:8080/
-vektor served graph app    # draws the ONNX graph of the model behind it, in the browser
-vektor served stop app     # stops it, whichever terminal it was started in`}</Code>
+vektor served graph app
+vektor served stop app`}</Code>
         </CodeBox>
+        <p><code>served graph</code> draws the ONNX graph of the model behind it, in the browser. <code>served stop</code> stops it, whichever terminal it was started in.</p>
         <p>Saved adapters that aren't running are listed too. An address that needs a key says so, and the key is never shown. When several have one name, <code>served stop adapter:app</code> or <code>{'<'}pid{'>'}:app</code> says which; <code>served stop all</code> stops everything.</p>
         <p>At the interpreter's prompt, <code>:served</code> lists them and <code>:graph resnet-18</code> draws a model's graph. There <code>adapter serve</code>, <code>model serve</code> and <code>onnx view</code> give the prompt back at once and go on until Vektor is left. <code>vektor adapter use app</code> without a model lets you pick one from a list.</p>
       </Section>

@@ -73,7 +73,6 @@ import vektor.withInterpreter
 import vektor.withInterpreterOpen
 
 fun main() {
-    // Train: read the labeled file, check it, build the model into AMP/models/intents/home
     val report = withInterpreter {
         val data = source(File("intents.csv").absolutePath)
         check(checkData(data)) { "intents.csv can't be trained on: AMP/logs.txt says why" }
@@ -82,7 +81,6 @@ fun main() {
     }
     println("accuracy %.2f, macro F1 %.2f on the rows held out".format(report.accuracy, report.macroF1))
 
-    // Use: the model is in the AMP folder now, opened by its name like any other
     withInterpreterOpen("home").use { model ->
         for (text in listOf("turn the lamp off", "is it going to be cold tonight", "play some rock")) {
             println("$text -> \${model.predict(text)}")

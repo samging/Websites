@@ -60,23 +60,25 @@ export default function SessionResources() {
         <h2 id="open-one-and-ask-it-something">Open one and ask it something</h2>
         <p>Every fresh <code>AMP/</code> folder has the <strong>dummy</strong> model (labels <code>greeting</code>, <code>lights</code>, <code>weather</code>), so this script works before anything was trained:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val m = initMod("dummy")                              // opens the session, or returns the open one
-log(m.predict("turn the lights on"))                  // lights: the predicted label
-log(m.inference("turn the lights on").first())        // lights:0.61
-m.inference("hello there").forEach { log(it) }        // every label with its probability
-val scores = m.scores("hello there")                  // {greeting=0.65, weather=0.48, lights=0.36}
-log(m.getStatus().toString())                         // the module manifest: encoder, dims, labels`}</Code>
+          <Code lang="kotlin">{`val m = initMod("dummy")
+log(m.predict("turn the lights on"))
+log(m.inference("turn the lights on").first())
+m.inference("hello there").forEach { log(it) }
+val scores = m.scores("hello there")
+log(m.getStatus().toString())`}</Code>
         </CodeBox>
+        <p><code>initMod</code> opens the session, or returns the open one. The answers are <code>lights</code>, then <code>lights:0.61</code>, and <code>scores</code> is <code>{'{'}greeting=0.65, weather=0.48, lights=0.36{'}'}</code>. <code>getStatus()</code> is the module's manifest: encoder, dims, labels.</p>
         <p><code>predict</code> is the label alone, <code>scores</code> every label with its score, <code>inference</code> the raw lines; all three are described in <a href="libraryModels.html#asking-a-model">Reading a prediction</a>.</p>
         <p>Press <strong>Run</strong>. The console shows <code>initMod: 'dummy' session ready (…)</code>, then your lines; the strip over it says <code>Finished in 2s</code>. Open <strong>Models</strong> (second sidebar icon) and the <strong>Sessions</strong> tab: <code>dummy #1</code>, <em>intent model</em>, <code>2 runs</code>, open for a few seconds. The session is still there: the script ended, the session did not.</p>
         <p>Run the script again. This time the console says <code>initMod: 'dummy' is already open as session #1, that one is used</code>, the run count goes up and no new session appears. A model has one session at most, on purpose: a script run ten times does not pile up ten copies of the model in memory.</p>
         <p>A package behaves differently, because packages are bottles with their own state:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val echo = initMod("amie-demo-1.0.0.jar")             // the demo package: a new instance every call
+          <Code lang="kotlin">{`val echo = initMod("amie-demo-1.0.0.jar")
 echo.run("hello").forEach { log(it) }
-log(echo.getStatus().toString())                      // id, jar, class, source, url, page, runs
-echo.close()                                          // releases the instance and its class loader`}</Code>
+log(echo.getStatus().toString())
+echo.close()`}</Code>
         </CodeBox>
+        <p>Every <code>initMod</code> of the demo package is a new instance. <code>getStatus()</code> gives its id, jar, class, source, url, page and runs, and <code>close()</code> releases the instance and its class loader.</p>
         <p>Without the <code>close()</code>, every run of the script leaves one more <code>amie-demo-1.0.0.jar #n</code> open under Sessions. That is fine while you experiment (terminate them on the page, or <code>packages.closeAll()</code> at the top of the script), but a script you run often should close the packages it opens.</p>
         <p>Where the jar comes from: the active environment, then <code>AMP/pluginDir</code>, then a path, then the GitHub repositories of <code>AMP/github.json</code>; a download is stored in <code>AMP/pluginDir</code> so the next open is local. <code>packages.available()</code> lists what those repositories offer. The Vektor server is off, like accounts and Keycloak, until <code>AMIE_ACCOUNTS=1</code> turns them on.</p>
       </Section>
@@ -85,11 +87,12 @@ echo.close()                                          // releases the instance a
         <h2 id="keep-a-session-warm-between-runs">Keep a session warm between runs</h2>
         <p>Loading a model takes a moment (the encoder is a BERT model); asking it takes milliseconds. Because an intent model's session outlives the script, the pattern for iterating on a script is simply to open the model at the top and <strong>not</strong> close it:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val m = initMod("intents")                            // first run: loads; every later run: instant
+          <Code lang="kotlin">{`val m = initMod("intents")
 listOf("turn the lights on", "what's the weather", "hi").forEach { text ->
-    log("$text -> \${m.predict(text)}")               // the label; m.inference(text) for every label:score line
+    log("$text -> \${m.predict(text)}")
 }`}</Code>
         </CodeBox>
+        <p>The first run loads the model; every later run has it at once. <code>predict</code> gives the label, and <code>m.inference(text)</code> a <code>label:score</code> line for each.</p>
         <p>Edit the texts, press Run, read the console, repeat. The session keeps counting runs across your edits. Close it when you are done (<code>m.close()</code>, or Terminate on the page) and the next <code>initMod("intents")</code> loads it again.</p>
         <p>For a package, keep the session across runs by not closing it and reusing the <strong>same</strong> session on the next run:</p>
         <CodeBox label="Kotlin">
@@ -133,42 +136,45 @@ listOf("turn the lights on", "what's the weather", "hi").forEach { text ->
         <p>A template called in an <code>ortClosable</code> block belongs to that block, however deep the call is. It runs inside the block, so what it opens is the block's too, and when the block ends the template ends with it: first its input closes so it can finish, then, if it still goes on after its grace time, it is cancelled. Only then does the block close what was opened. A <code>template(...)</code> called inside that template belongs to the same block, and so does a <code>coroutineTemplate</code>. An <code>ortStatic</code> block inside keeps what it opens, as the innermost block decides. A delegate used again in a later block starts a new run.</p>
         <p>The names are optional for the first two: <code>ortClosable {'{'} {'}'}</code> and <code>ortStatic {'{'} {'}'}</code> go by <code>closable</code> and <code>static</code>. Write a scope around a function's body, so each call lives as its scope says; a model a script only asks needs no block, <code>val m by sessionMod("name")</code> opens it. The starter <strong>Scope functions: ortClosable and ortStatic</strong> in the sandbox's Templates pane runs the same scopes:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`// A model to ask: a delegate, no block
-val m by sessionMod("dummy")
+          <Code lang="kotlin">{`val m by sessionMod("dummy")
 log(m.predict("turn the lights on"))
 
-// ortClosable: what a call opens is closed when the call ends, however it ends
 fun labelOnce(text: String) = ortClosable("one time") { initMod("dummy").predict(text) }
 log(labelOnce("turn the lights on"))
 
-// ortStatic: kept across runs under its name, until ortScopes frees it or it is terminated
 fun search(text: String) = ortStatic("search") { initMod("dummy").predict(text) }
 log(search("what's the weather"))
 ortScopes.print().forEach { log(it) }
 log("freed \${ortScopes.free("search")} session(s)")
 
-// ortRequired: kept while an open model needs it (a group over it, say), freed by itself once none does
 fun recent(text: String) = ortRequired("recent") { initMod("dummy").predict(text) }
 
-// ortLimited: at most two under the name, the oldest closed when a third is opened
 fun echo(text: String) = ortLimited("pool", 2) { initMod("echo-1.0.jar").run(text) }
 
-// Closes what every scope keeps, so this script leaves nothing open
 log("freed \${ortScopes.freeAll()} more")`}</Code>
         </CodeBox>
+        <ul>
+          <li><code>sessionMod</code>: a model to ask, a delegate with no block</li>
+          <li><code>ortClosable</code>: what a call opens is closed when the call ends, however it ends</li>
+          <li><code>ortStatic</code>: kept across runs under its name, until <code>ortScopes</code> frees it or it is terminated</li>
+          <li><code>ortRequired</code>: kept while an open model needs it, such as a group over it, and freed by itself once none does</li>
+          <li><code>ortLimited</code>: at most two under the name; the oldest is closed when a third is opened</li>
+          <li><code>ortScopes.freeAll()</code> closes what every scope keeps, so this script leaves nothing open</li>
+        </ul>
       </Section>
 
       <Section>
         <h2 id="ask-without-touching-the-model-sessionmod">Ask without touching the model: sessionMod</h2>
         <p><code>initMod("name")</code> gives you the model's session, which is the model as it is: it moves to every new head and logs what it is asked. <code>sessionMod("name")</code> gives you a <strong>snapshot</strong>: the head and the labels the model has now, read together and kept in memory. It is a model to ask and nothing more, and works on its own, with nothing else open:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val m by sessionMod("dummy")                 // a delegate: goes when the run ends, or with m.close()
+          <Code lang="kotlin">{`val m by sessionMod("dummy")
 log(m.predict("turn the lights on"))
 log(m.scores("turn the lights on").toString())
 log("v\${m.version}, \${m.labels}")
 
-val same = sessionMod("dummy")               // the same snapshot, as an object`}</Code>
+val same = sessionMod("dummy")`}</Code>
         </CodeBox>
+        <p><code>val m by sessionMod("dummy")</code> is a delegate: it goes when the run ends, or with <code>m.close()</code>. <code>val same = sessionMod("dummy")</code> holds the same snapshot as an object.</p>
         <ul>
           <li><strong>It can't change the model.</strong> It has <code>predict</code>, <code>scores</code>, <code>predictions</code>, <code>run</code>, <code>answer</code>, <code>inference</code> and <code>getStatus</code>, then <code>name</code>, <code>version</code>, <code>labels</code> and <code>close</code>. It isn't an <code>InteractionModel</code>, so <code>m.fineTune(...)</code> doesn't compile and nothing that takes a model takes it.</li>
           <li><strong>It stays on its head.</strong> A fine-tune, a build under the same name, a rollback, a rename or a destroy of the model doesn't reach it: it answers as it did, where a session moves to the new head. Take it again for the new head.</li>

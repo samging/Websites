@@ -46,7 +46,6 @@ fun main() {
     val input = File("reviews.csv")
     val output = File("labeled.csv")
 
-    // id,text after the header line
     val rows = input.readLines().drop(1).filter { it.isNotBlank() }
         .map { it.substringBefore(',') to it.substringAfter(',') }
 

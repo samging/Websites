@@ -21,12 +21,12 @@ export default function GettingStartedUseItAs() {
         <p>Everything a script calls, a program calls too: the runtime is a library for Java, Kotlin or any JVM language, with the same AMP folder, the same check on a model's first open and the same answers, and no script, prompt or app around it. The library comes with the interpreter, so install Vektor first; <code>vektor lib repo</code> says where it is. <a href="firstRun.html">First program</a> walks through it in Kotlin, with Gradle or Maven and a Hub import. In a <code>build.gradle.kts</code> (Java 25, Gradle 9):</p>
         <CodeBox label="build.gradle.kts">
           <Code lang="kotlin">{`repositories {
-    // Vektor's library, from its install. On Windows: the folder \`vektor lib repo\` prints
     maven(uri(File(System.getProperty("user.home"), ".local/lib/amie/repo")))
     mavenCentral()
 }
 dependencies { implementation("org.amie:amie-runtime:1.2.0") }`}</Code>
         </CodeBox>
+        <p>The first repository is Vektor's library, from its install. On Windows, name the folder that <code>vektor lib repo</code> prints.</p>
         <p>Its functions are in the package <code>vektor</code>, and all start with <code>withInterpreter</code>. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code> and <code>inputs</code>.</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
@@ -35,11 +35,11 @@ import vektor.withInterpreterImportFromHub
 import vektor.withInterpreterOpen
 import vektor.withInterpreterUseAmp
 
-withInterpreterUseAmp(File("/path/to/AMP"))     // optional, first: the app's AMP folder otherwise
+withInterpreterUseAmp(File("/path/to/AMP"))
 val name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-withInterpreterOpen(name).use { m ->            // as initMod: checked on its first open
-    println(m.predict("I love this library"))   // POSITIVE
-    println(m.scores("This is terrible"))       // {NEGATIVE=0.9997, POSITIVE=0.0003}
+withInterpreterOpen(name).use { m ->
+    println(m.predict("I love this library"))
+    println(m.scores("This is terrible"))
 }`}</Code>
           </When>
           <When lang="java">
@@ -51,14 +51,15 @@ import static vektor.Vektor.withInterpreterImportFromHub;
 import static vektor.Vektor.withInterpreterOpen;
 import static vektor.Vektor.withInterpreterUseAmp;
 
-withInterpreterUseAmp(new File("/path/to/AMP"));            // optional, first: the app's AMP folder otherwise
+withInterpreterUseAmp(new File("/path/to/AMP"));
 String name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
-try (InteractionModel m = withInterpreterOpen(name)) {      // as initMod: checked on its first open
-    System.out.println(m.predict("I love this library"));   // POSITIVE
-    System.out.println(m.scores("This is terrible"));       // {NEGATIVE=0.9997, POSITIVE=0.0003}
+try (InteractionModel m = withInterpreterOpen(name)) {
+    System.out.println(m.predict("I love this library"));
+    System.out.println(m.scores("This is terrible"));
 }`}</Code>
           </When>
         </CodeBox>
+        <p><code>withInterpreterUseAmp</code> is optional and comes first; without it, the app's AMP folder is used. <code>withInterpreterOpen</code> checks the model on its first open, as <code>initMod</code> does. The program prints <code>POSITIVE</code>, then <code>{'{'}NEGATIVE=0.9997, POSITIVE=0.0003{'}'}</code>.</p>
         <Entry name="withInterpreterUseAmp(File)">
           <p>The AMP folder, before anything else; one per process</p>
         </Entry>
