@@ -200,7 +200,7 @@ function GgufSupport() {
       <h2>GGUF</h2>
       <p>A <code>.gguf</code> is supported: <code>initModOptim</code> converts it to <code>.pt2</code>, then to <code>.pte</code>, once, and it runs on ExecuTorch. Nothing else is downloaded. {about(gguf.tried)} files were tried, of up to 8B parameters, and {about(gguf.passed)} passed.</p>
       <SupportedRows rows={gguf.families.map((row) => ({ icon: familyIcon(row.type), ...row, hub: row.hub ? `about ${about(row.hub)}` : "" }))} />
-      <p className="quiet">Tested: it answers, and its next word is always among llama.cpp's best five on the same file. Of these families about {about(gguf.small)} repos up to 1.5B parameters should work on a computer with 16 GB; with the larger ones there are about {about(gguf.all)}. Of 33 files of 1.5B to 8B that were tried on such a computer, 27 passed.</p>
+      <p className="quiet">Tested: it answers, and its next word is always among llama.cpp's best five on the same file. Of these families about {about(gguf.small)} repos up to 1.5B parameters should work on a computer with 16 GB; with the larger ones there are about {about(gguf.all)}. Of 33 files of 1.5B to 8B that were tried on such a computer, 29 passed.</p>
       <h3>How large a model can be</h3>
       <Table>
         <thead><tr><th>Model</th><th>GGUF</th><th>Weights, once converted</th><th>Free disk, while it converts</th><th>Most memory, with the check</th><th>First open</th></tr></thead>
@@ -218,8 +218,8 @@ function GgufSupport() {
         <li><strong>Disk.</strong> The weights are written out on the way: about 9 GB free for 0.8B parameters, 48 GB for 8B.</li>
         <li><strong>Not a text generator.</strong> Embedding models, rerankers, speech models and LoRA adapters are refused.</li>
         <li><strong>Pictures.</strong> Of the models that also see (an <code>mmproj</code> file beside the GGUF) only <a href="#pictures-support">those below</a> read a picture; another opens as a text model.</li>
-        <li><strong>New families.</strong> Of Qwen 3.5, LFM2, Granite 4 (its mixture of experts too), MiniCPM 4, ERNIE 4.5, EXAONE 4, OLMo, Mamba and Pythia one file each has passed so far. Granite 4 H and Falcon H1 answer, but on one of nine texts their next word was not among llama.cpp's best five.</li>
-        <li><strong>Not proven yet.</strong> The converter reads Hunyuan, BLOOM and other mixtures of experts, but no file of theirs has passed so far.</li>
+        <li><strong>New families.</strong> Qwen 3.5, LFM2, Granite 4 (Granite and Llama mixtures of experts too), Hunyuan, MiniCPM 4, ERNIE 4.5, EXAONE 4, OLMo, Falcon H1, Granite 4 H, Mamba and Pythia have files that passed. Only a few files of each were tried. Of Falcon H1, Granite 4 H, Hunyuan and Mamba some files answer, but on at least one of nine texts their next word was not among llama.cpp's best five.</li>
+        <li><strong>Not proven yet.</strong> BLOOM opens and writes text, but neither of two files passed: on one of nine texts the next word was not among llama.cpp's best five.</li>
         <li><strong>Other architectures.</strong> K2 Horizon and T5 can't be converted yet.</li>
         <li><strong>An incomplete file.</strong> One part of a split GGUF, or a header that leaves out the model's sizes or names a tokenizer Vektor doesn't know.</li>
         <li><strong>Long chats.</strong> The program keeps 1,024 tokens, its answer included.</li>
