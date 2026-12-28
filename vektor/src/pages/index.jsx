@@ -8,13 +8,6 @@ const PLATFORMS = [["macOS", "apple"], ["Windows", "windows"], ["Linux", "linux"
 /** The bars behind the hero, in % of its height: high at the sides, low under the words */
 const BARS = Array.from({ length: 15 }, (_, n) => Math.round(26 + 66 * (Math.abs(n - 7) / 7) ** 1.15));
 
-const PROS = [
-  ["Private", "Models answer on your machine, offline after the download"],
-  ["One API", "ONNX, ExecuTorch, GGUF and CoreML open and answer the same way"],
-  ["Kotlin and Java", "One dependency, with no web framework or logging backend"],
-  ["More than answers", "Trains text classifiers, fine-tunes them and serves models over HTTP"],
-];
-
 const about = (n) => n.toLocaleString("en-US");
 /** An estimate says two figures */
 const rough = (n) => { const k = 10 ** (Math.floor(Math.log10(n)) - 1); return about(Math.round(n / k) * k); };
@@ -73,20 +66,6 @@ export default function Home() {
       <section className="block" id="console" aria-label="In the terminal">
         <Console steps={session} />
       </section>
-
-      <Block id="pros" title="Pros">
-        <table className="pros">
-          <tbody>
-            {PROS.map(([name, text]) => (
-              <tr key={name}>
-                <td className="sign" aria-hidden="true">+</td>
-                <th scope="row">{name}</th>
-                <td>{text}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Block>
 
       <Block id="models" title="Models">
         <SupportedRows rows={ROWS.map((row) => ({ ...row, href: docs(row.page) }))} />

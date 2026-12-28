@@ -30,18 +30,6 @@
 .card:hover { background: var(--raised); color: #fff; }
 .card span { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; }
 
-/* The pros, each after a green plus */
-.pros { display: table; width: 100%; margin: 0; border: 0; border-collapse: collapse; font-size: 15px; }
-.pros th, .pros td { padding: 10px 16px 10px 0; border: 0; background: none; text-align: left; vertical-align: top; }
-.pros .sign { width: 32px; color: var(--done); font-family: var(--mono); font-weight: 700; }
-.pros th { width: 240px; color: #fff; font-weight: 600; }
-@media (max-width: 600px) {
-  .pros tr { display: grid; grid-template-columns: 28px 1fr; padding: 10px 0; }
-  .pros th, .pros td { width: auto; padding: 0 12px 0 0; }
-  .pros .sign { width: auto; }
-  .pros td:last-child { grid-column: 2; }
-}
-
 /* The console that plays a session: all of its lines keep their place, so nothing under it moves */
 .console { background: var(--bar); }
 .console pre { margin: 0; color: var(--muted); padding: 16px; overflow-x: auto; font-size: 13px; line-height: 1.7; }
