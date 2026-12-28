@@ -239,9 +239,9 @@ export default function TcVersions() {
     val label by template("Function: label a text")
     label(text)
 }
-log(ask("turn the lights on"))
-// The template has ended when ask returns, and its model session is closed`}</Code>
+log(ask("turn the lights on"))`}</Code>
         </CodeBox>
+        <p>When <code>ask</code> returns, the template has ended and its model session is closed.</p>
       </Section>
 
       <Section>
@@ -254,28 +254,31 @@ log(ask("turn the lights on"))
         <h2 id="function-closures">Scope functions</h2>
         <p><code>ortClosable</code>, <code>ortStatic</code>, <code>ortTimed</code> and <code>ortLimited</code> take a block and decide how long what it opens stays open. Write them around a function's body, so every call of the function lives as long as its scope says; a model a script only asks is opened by delegate, <code>val m by sessionMod("name")</code>, with no block around it.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`// A model to ask: a delegate, no block. It goes when the run ends
-val m by sessionMod("dummy")
+          <Code lang="kotlin">{`val m by sessionMod("dummy")
 log(m.predict("turn the lights on"))
 
-// A one-time function: what its call opens is closed when the call ends, however it ends
 fun labelOnce(text: String) = ortClosable("one time") {
     initMod("dummy").predict(text)
 }
 
-// A function whose model stays open across runs, under a name you can free
 fun search(text: String) = ortStatic("search") { initMod("dummy").predict(text) }
 log(search("what's the weather"))
 
-// A function whose model stays while it is used: freed by itself once nothing has asked it for 40 seconds
 fun recent(text: String) = ortTimed("recent", 40) { initMod("dummy").predict(text) }
 
-// A function on at most three package instances, the oldest closed when a fourth is opened
 fun echo(text: String) = ortLimited("pool", 3) { initMod("echo-1.0.jar").run(text) }
 
-ortScopes.print().forEach { log(it) }     // what each scope holds
-ortScopes.free("search")                  // closes what search holds`}</Code>
+ortScopes.print().forEach { log(it) }
+ortScopes.free("search")`}</Code>
         </CodeBox>
+        <ul>
+          <li><code>sessionMod</code>: a model to ask, a delegate with no block. It goes when the run ends</li>
+          <li><code>labelOnce</code>: what its call opens is closed when the call ends, however it ends</li>
+          <li><code>search</code>: its model stays open across runs, under a name you can free</li>
+          <li><code>recent</code>: its model is freed by itself once nothing has asked it for 40 seconds</li>
+          <li><code>echo</code>: at most three package instances; the oldest is closed when a fourth is opened</li>
+          <li><code>ortScopes.print()</code> lists what each scope holds, and <code>ortScopes.free("search")</code> closes what <code>search</code> holds</li>
+        </ul>
         <ul>
           <li><code>ortTimed(name, idleSeconds) {'{'} {'}'}</code> keeps what its block opens like <code>ortStatic</code>, and frees it once nothing has used it for that long: the block not run again, no session it holds asked. One daemon timer serves every timed scope, and the <strong>Sessions</strong> tab counts down on its rows, as in <em>timed recent, 40s left</em>.</li>
           <li><code>ortLimited(name, max) {'{'} {'}'}</code> keeps at most <code>max</code> sessions under the name, freeing the oldest first when one more is opened; the tab says <em>limited pool, 2 of 3</em>.</li>
@@ -288,12 +291,13 @@ ortScopes.free("search")                  // closes what search holds`}</Code>
         <h3 id="session-mod">sessionMod</h3>
         <p><code>sessionMod("name")</code> is a model to ask and nothing more: a snapshot of the head it has now. It can't train or change the model, leaves no trace in its log, and stays on its head when the model is trained again. It was called <code>sharedModel</code> until now; a saved script that says so still runs, and the console says the new name.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val m by sessionMod("dummy")                 // a delegate: goes when the run ends, or with m.close()
+          <Code lang="kotlin">{`val m by sessionMod("dummy")
 log(m.predict("turn the lights on"))
 log("v\${m.version}: \${m.labels}")
 
-val same = sessionMod("dummy")               // the same snapshot, as an object`}</Code>
+val same = sessionMod("dummy")`}</Code>
         </CodeBox>
+        <p><code>val m by sessionMod("dummy")</code> is a delegate: it goes when the run ends, or with <code>m.close()</code>. <code>val same = sessionMod("dummy")</code> holds the same snapshot as an object.</p>
         <p>See <a href="sessionResources.html#ask-without-touching-the-model-sessionmod">Ask without touching the model</a>.</p>
       </Section>
 
@@ -301,12 +305,19 @@ val same = sessionMod("dummy")               // the same snapshot, as an object`
         <h3 id="coroutine-scope">Background templates</h3>
         <p><code>coroutineTemplate</code> starts a saved template in the background while the script goes on. <code>main.kts</code> feeds it lines, the template reads them with <code>input()</code> and answers with <code>output(text)</code>.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val job = coroutineTemplate("Background template: a reader")   // starts the saved template and goes on
-job.send("turn the lights on")           // a line for its input()
-log(job.receive())                       // its next output()
-job.closeInput()                         // no more input is coming
-log(job.await())                         // waits for the end`}</Code>
+          <Code lang="kotlin">{`val job = coroutineTemplate("Background template: a reader")
+job.send("turn the lights on")
+log(job.receive())
+job.closeInput()
+log(job.await())`}</Code>
         </CodeBox>
+        <ul>
+          <li><code>coroutineTemplate</code> starts the saved template and goes on</li>
+          <li><code>send</code> gives it a line for its <code>input()</code></li>
+          <li><code>receive</code> gives its next <code>output()</code></li>
+          <li><code>closeInput</code> says that no more input is coming</li>
+          <li><code>await</code> waits for the end</li>
+        </ul>
         <p>Each background run shows on the <strong>Sessions</strong> tab, keeps running after the run that started it, and says what it used when it ends. The two halves are starters in the Templates pane: <strong>Background templates: coroutineTemplate</strong>, which you load and Run, and <strong>Background template: a reader</strong>, the template it starts; an existing <code>AMP</code> folder gets them once. See <a href="gettingStarted-templates-and-the.html">Scripting API</a>.</p>
       </Section>
 
@@ -320,10 +331,11 @@ log(job.await())                         // waits for the end`}</Code>
         <p><code>template("name")</code> calls a saved template like a function, on one run:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val reader by template("reader")
-log(reader("turn the lights on"))         // starts it, sends the line, returns its next output()
-log(reader("what is the weather"))        // the same run
-reader.close()                            // closes its input and waits`}</Code>
+log(reader("turn the lights on"))
+log(reader("what is the weather"))
+reader.close()`}</Code>
         </CodeBox>
+        <p>The first call starts the template, sends the line and returns its next <code>output()</code>. The second goes to the same run. <code>close()</code> closes its input and waits.</p>
         <p>A failed template makes the call throw. When the script ends its <code>template</code> values are closed for it. <strong>Stop</strong> on a script, and <code>cancel()</code> or <strong>Terminate</strong> on a run, now end what it started, nested runs included; a template can't start itself. See <a href="gettingStarted-serve-a-model.html#serve-model">Scripting API</a>.</p>
       </Section>
 

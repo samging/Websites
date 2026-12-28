@@ -161,9 +161,10 @@ vektor onnx merge left.onnx right.onnx -o out/dummy-parallel.onnx --parallel`}</
       <Section id="view-redirect">
         <h2 id="look-inside">Look inside</h2>
         <CodeBox label="Shell">
-          <Code lang="shell">{`vektor onnx view left.onnx            # a file
-vektor group graph dummy-chain        # a merged graph, by its name`}</Code>
+          <Code lang="shell">{`vektor onnx view left.onnx
+vektor group graph dummy-chain`}</Code>
         </CodeBox>
+        <p>The first command takes a file, the second a merged graph by its name.</p>
         <p>Netron draws the graph in your browser, from your machine only, until <code>ctrl-c</code>. Things to try:</p>
         <ul>
           <li>Click a <code>Gemm</code> to see its weights and bias</li>
@@ -224,6 +225,7 @@ vektor group graph dummy-chain        # a merged graph, by its name`}</Code>
       <Section id="kotlin-redirect">
         <h2 id="from-a-program">From a program</h2>
         <p>Merging and checking are commands of <code>vektor</code>. The library has no function for them. The merged graph itself is a model as any other. This program asks it, then runs the two models one after another and compares:</p>
+        <p><code>features</code> is what the merged graph no longer shows.</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`import vektor.withInterpreter
 
@@ -238,7 +240,7 @@ fun main() {
 
     val apart = withInterpreter {
         val features = initMod("./left.onnx").run(mapOf("x" to x)).getValue("features")
-        println(features)                       // what the merge no longer shows
+        println(features)
         initMod("./right.onnx").run(mapOf("features" to features))["scores"]
     }
 

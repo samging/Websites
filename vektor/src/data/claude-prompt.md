@@ -69,27 +69,39 @@ There are two ways to use it, and this prompt is about the first:
 
 # 3. Install and check
 
-Vektor is installed once. On macOS and Linux:
+Vektor is installed once. It needs `git` (`xcode-select --install` on a Mac, `sudo apt install git` on Debian and Ubuntu). On macOS and Linux:
 
 ```shell
 curl -sSf https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/amie/install.sh | bash
 ```
 
-It builds Vektor, puts the command in `~/.local/bin` and the library in `~/.local/lib/amie/repo`, and installs a JDK 25 when none is found. If it says `~/.local/bin` isn't on the `PATH`:
+It builds Vektor, puts the command in `~/.local/bin` and the library in `~/.local/lib/amie/repo`, and installs a JDK 25 when none is found. If it says `~/.local/bin` isn't on the `PATH`, add it, then open a new terminal. On macOS:
 
 ```shell
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc    # macOS
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc   # Linux
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
 ```
 
-On Windows there is no installer. In PowerShell 7, with git and a JDK 25 (`winget install EclipseAdoptium.Temurin.25.JDK`):
+On Linux:
+
+```shell
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+```
+
+On Windows there is no installer: Vektor is built from its source. In PowerShell 7, get a JDK 25 and git first:
+
+```shell
+winget install EclipseAdoptium.Temurin.25.JDK
+winget install Git.Git
+```
+
+Then, in a new PowerShell window, `publishToMavenLocal` builds `modelrt`, the library Vektor is built with, which no public repository has, and the last command builds Vektor:
 
 ```shell
 git clone https://github.com/samging/AmieCli.git
 cd AmieCli
 git submodule update --init amie/AmieConversion
 cd amie\AmieConversion\kotlin
-.\gradlew.bat publishToMavenLocal    # modelrt, the library Vektor is built with: no public repository has it
+.\gradlew.bat publishToMavenLocal
 cd ..\..\..
 .\gradlew.bat :amie:installDist
 ```
@@ -100,24 +112,37 @@ Check it in a new terminal:
 
 ```shell
 vektor --version
-# vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Mac OS X aarch64
 vektor lib repo
-# /Users/you/.local/lib/amie/repo
 ```
+
+The first prints a line such as `vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Mac OS X aarch64`, the second a folder such as `/Users/you/.local/lib/amie/repo`.
 
 - `vektor lib repo` prints the Maven repository a build takes the library from.
 - `vektor lib` prints the folder of its jars, and `vektor lib classpath` every jar joined for `java -cp`.
-- Running the installer again updates Vektor. Every program gets the new version the next time it starts.
+- Running the installer again updates Vektor. Every program gets the new version the next time it starts. On Windows, run `git pull`, then the steps from `git submodule update` on.
+- A program is built with Gradle or Maven, which the installer doesn't bring: section 5.
 - 64-bit only.
 
 ## The converters, for ExecuTorch and GGUF
 
-`openOptim`, `initModOptim` and `convertMod` need converters: Python programs with environments of their own. Nothing goes into the system's Python. They need `uv`, and about 1.3 GB, 1.9 GB on a Mac.
+`withInterpreterOpenOptim`, `initModOptim` and `convertMod` need converters: Python programs with environments of their own. Nothing goes into the system's Python. They need [uv](https://docs.astral.sh/uv/) and about 1.3 GB of disk, 1.9 GB on a Mac.
+
+Vektor and the converters for ONNX models:
 
 ```shell
-curl -sSf https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/amie/install.sh | bash -s -- --envs   # Vektor and the converters
-~/.local/share/amie/addOn/amieConvertor/setupEnvs.sh --check        # only says whether they work
-~/.local/share/amie/addOn/amieConvertor/setupEnvs.sh llm2pte        # for GGUF and text generation; --envs leaves it out
+curl -sSf https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/amie/install.sh | bash -s -- --envs
+```
+
+The one for GGUF and text generation, which `--envs` leaves out, about 0.9 GB more:
+
+```shell
+~/.local/share/amie/addOn/amieConvertor/setupEnvs.sh llm2pte
+```
+
+Whether those for ONNX models work, tried on a small model:
+
+```shell
+~/.local/share/amie/addOn/amieConvertor/setupEnvs.sh --check
 ```
 
 | Converter | From, to | Needed for |
@@ -167,6 +192,15 @@ AMP/
 
 Requirements: Vektor installed, Java 25, and Gradle 9 (9.2 or newer) or Maven 3.9. Gradle 8 can't read a Java 25 version string and stops with only `25.0.2` as its message.
 
+- Check with `gradle --version` or `mvn -v`. If neither is there, install one: `brew install gradle` or `brew install maven` on a Mac, `sdk install gradle` with SDKMAN on Linux, or from https://gradle.org/install. The Gradle of Linux package managers is often too old.
+- When Gradle or Maven doesn't find a Java 25, give it the one Vektor runs on. In the same terminal:
+
+```shell
+export JAVA_HOME="$(vektor -c 'println(System.getProperty("java.home"))')"
+```
+
+- `java` itself must be a 25 too where this prompt runs it: `"$JAVA_HOME/bin/java"`.
+
 A project looks like this:
 
 ```text
@@ -193,7 +227,6 @@ plugins {
 }
 
 repositories {
-    // Vektor's library, from its install. On Windows: the folder `vektor lib repo` prints
     maven(uri(File(System.getProperty("user.home"), ".local/lib/amie/repo")))
     mavenCentral()
 }
@@ -204,9 +237,11 @@ kotlin { jvmToolchain(25) }
 
 application {
     mainClass.set("demo.MainKt")
-    applicationDefaultJvmArgs = listOf("--enable-native-access=ALL-UNNAMED")   // the runtimes load native code
+    applicationDefaultJvmArgs = listOf("--enable-native-access=ALL-UNNAMED")
 }
 ```
+
+The first repository is Vektor's library, from its install. `--enable-native-access` is there because the runtimes load native code.
 
 ## Gradle, Java
 
@@ -315,8 +350,10 @@ Compile and run, on macOS and Linux:
 
 ```shell
 mvn -q -Damie.lib="$(vektor lib)" compile
-java --enable-native-access=ALL-UNNAMED -cp "target/classes:$(vektor lib classpath)" demo.Main     # demo.MainKt for Kotlin
+java --enable-native-access=ALL-UNNAMED -cp "target/classes:$(vektor lib classpath)" demo.Main
 ```
+
+For Kotlin the class is `demo.MainKt`.
 
 On Windows the separator is `;`, and the options are quoted whole:
 
@@ -350,15 +387,16 @@ import vektor.withInterpreterImportFromHub
 import vektor.withInterpreterOpen
 
 fun main() {
-    // From Hugging Face into AMP/models/onnx/sst2: downloaded once, found there after
     val name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
 
     withInterpreterOpen(name).use { m ->
-        println(m.predict("I love this"))        // POSITIVE
-        println(m.scores("This is terrible"))    // {NEGATIVE=0.9996912, POSITIVE=3.088138E-4}
+        println(m.predict("I love this"))
+        println(m.scores("This is terrible"))
     }
 }
 ```
+
+`withInterpreterImportFromHub` downloads the model into `AMP/models/onnx/sst2` once, and finds it there after. It prints `POSITIVE`, then `{NEGATIVE=0.9996912, POSITIVE=3.088138E-4}`.
 
 The functions, each imported from `vektor`:
 
@@ -376,7 +414,7 @@ The functions, each imported from `vektor`:
 | `withInterpreterSessions(): List<String>` | What is open in this process, a line each |
 | `withInterpreterTerminate(what: String): Int` | Closes by `"#3"`, by name, or `"all"`. Returns how many |
 
-## open, or withInterpreter?
+## withInterpreterOpen, or withInterpreter?
 
 - `withInterpreterOpen(name)` for a program that keeps a model: a server, a desktop app, a loop. Open it once, share it, close it at the end.
 - `withInterpreter { ... }` for a piece of work with a beginning and an end, and for everything else: training, groups, serving, conversions, templates.
@@ -388,9 +426,11 @@ val label = withInterpreter {
     val name = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
     initMod(name).predict("I love this library")
 }
-println(label)                      // POSITIVE
-println(withInterpreterSessions()) // [] : closed when the block ended
+println(label)
+println(withInterpreterSessions())
 ```
+
+It prints `POSITIVE`, then `[]`, since the model was closed when the block ended.
 
 - What the block opened is closed when it ends, however it ends, also when it throws. So are the templates and jobs it started.
 - The value of the block's last line is what `withInterpreter` returns.
@@ -434,13 +474,15 @@ val m = initMod("sst2")
 
 val label: String = m.predict("I love this")
 val all: Map<String, Float> = m.scores("I love this")
-val (best, score) = all.entries.first()                  // best first
+val (best, score) = all.entries.first()
 val sure = score >= 0.8f
 
 m.predictions("I love this").forEach { println("${it.label} ${it.score}") }
-println(m.inputs)                                        // [input_ids int64 [-1, -1], attention_mask int64 [-1, -1]]
+println(m.inputs)
 println(if (sure) best else "not sure")
 ```
+
+`m.inputs` prints `[input_ids int64 [-1, -1], attention_mask int64 [-1, -1]]`.
 
 - An empty text has no answer: `predict` throws "the model answered nothing", `scores` gives an empty map. Check for a blank text first.
 - A text longer than the model takes is cut, and the console says so. Split a long document and ask each part.
@@ -473,8 +515,10 @@ val mini = initMod(huggingFace("Xenova/all-MiniLM-L6-v2", "minilm"))
 
 val vectors = mutableListOf<FloatArray>()
 listOf("a cat", "a kitten").forEach { text -> mini.answer(text) { v -> vectors += v } }
-println(vectors.first().size)        // 384
+println(vectors.first().size)
 ```
+
+It prints `384`.
 
 A function that returns the vector is handy, and so is the cosine:
 
@@ -501,8 +545,10 @@ fun alike(a: FloatArray, b: FloatArray): Double {
 
 ```kotlin
 val qa = initMod(huggingFace("onnx-community/tinyroberta-squad2-ONNX", "qa"))
-println(qa.answer("Where does Anna live?", about = "Anna lives in Berlin with her two dogs."))    // Berlin:0.99
+println(qa.answer("Where does Anna live?", about = "Anna lives in Berlin with her two dogs."))
 ```
+
+It prints `Berlin:0.99`.
 
 - The answer is the text's own words, with a score after the last colon.
 - A long text is read in parts. A low score means the text doesn't seem to say.
@@ -522,8 +568,10 @@ println(ranked.first())
 
 ```kotlin
 val fill = initMod(huggingFace("Xenova/distilroberta-base", "fill"))
-println(fill.answer("Paris is the <mask> of France."))    // capital:0.87
+println(fill.answer("Paris is the <mask> of France."))
 ```
+
+It prints `capital:0.87`.
 
 `[MASK]`, `<mask>` and `___` are all read as the model's own mask.
 
@@ -546,9 +594,11 @@ A model with one image input takes the path of a jpg, png, gif or bmp:
 
 ```kotlin
 val vit = initMod(huggingFace("Xenova/vit-base-patch16-224", "vit"))
-println(vit.predict("bear.jpg"))                 // brown bear, bruin, Ursus arctos
-println(vit.inference("bear.jpg").take(3))       // the three likeliest, "label:probability"
+println(vit.predict("bear.jpg"))
+println(vit.inference("bear.jpg").take(3))
 ```
+
+It prints `brown bear, bruin, Ursus arctos`, then the three likeliest, each `label:probability`.
 
 The photo is resized, cropped and normalized as the model's `preprocessor_config.json` says. Don't do it yourself.
 
@@ -559,8 +609,10 @@ val eyes = initMod(huggingFace("Qdrant/clip-ViT-B-32-vision", "clip-vision"))
 val seen = eyes.see(File("bear.jpg")) ?: throw IllegalStateException("this model takes no photo")
 seen.outputs.forEach { (name, tensor) -> println("$name ${tensor.type} ${tensor.shape}") }
 val vector: FloatArray = seen.outputs.getValue("image_embeds").floats()
-println(vector.size)                             // 512
+println(vector.size)
 ```
+
+The vector has 512 numbers.
 
 ## Encoder and decoder pairs: translation, summaries, speech, captions
 
@@ -586,7 +638,7 @@ fun write(m: InteractionModel, input: Any, vararg names: String, most: Int = 60)
         val logits = m.decoder.run(m.decoderFeeds(encoded, ids.toLongArray())).getValue("logits")
         val vocabulary = logits.shape.last().toInt()
         val all = logits.floats()
-        val from = all.size - vocabulary                       // the scores at the last place
+        val from = all.size - vocabulary
         val best = (0 until vocabulary).maxBy { all[from + it] }.toLong()
         if (best == m.endToken) return m.text(ids.drop(start.size).toLongArray())
         ids += best
@@ -594,6 +646,8 @@ fun write(m: InteractionModel, input: Any, vararg names: String, most: Int = 60)
     return m.text(ids.drop(start.size).toLongArray())
 }
 ```
+
+From `from` on are the scores at the last place, the ones that say the next token.
 
 - T5 wants its task in the text: `write(t5, "translate English to German: The house is wonderful.")` gives `Das Haus ist wunderbar.`
 - Whisper takes a file: `write(whisper, File("speech.wav"))`. It finds the language itself; `write(whisper, File("speech.wav"), "de", "transcribe")` names it.
@@ -650,19 +704,23 @@ val out = m.run(mapOf(
     "attention_mask" to longArrayOf(1, 1, 1, 1, 1, 1),
 ))
 val logits = out.getValue("logits")
-println(logits)                      // logits float32 [1, 2]: -4.3560143, 4.690282
+println(logits)
 val values: FloatArray = logits.floats()
 ```
+
+It prints `logits float32 [1, 2]: -4.3560143, 4.690282`.
 
 - A value is a `FloatArray`, `LongArray`, `IntArray`, `DoubleArray` or a `Tensor`. A plain array takes the shape the input declares: the last open size fills up, the others are 1.
 - A model with one input takes the array alone: `m.run(floatArrayOf(1f, 2f))`.
 - For a shape of your own, make a `Tensor`:
 
 ```kotlin
-val ids = Tensor.of(longArrayOf(101, 102))                    // shape [1, 2]
+val ids = Tensor.of(longArrayOf(101, 102))
 val image = Tensor.of(FloatArray(3 * 224 * 224), 1, 3, 224, 224)
 println("${ids.shape} ${image.size}")
 ```
+
+The first has the shape `[1, 2]`.
 
 | Member of `Tensor` | What it is |
 | --- | --- |
@@ -691,7 +749,7 @@ println(scores.floats().toList())
 # 12. Hugging Face
 
 ```kotlin
-val name = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")     // download once, then found
+val name = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
 val ids: List<String> = huggingFace.search("sentiment", format = "onnx", limit = 5, task = "text-classification")
 println("$name $ids")
 ```
@@ -718,9 +776,11 @@ Only a gated repo (Llama, Google's own Gemma) or a private one needs a token. Ve
 `initModOptim(name)`, or `withInterpreterOpenOptim(name)`, opens a model on ExecuTorch. It is converted once, checked against its source and kept in `AMP/models/ptdPte/<name>`. It answers as the same model of `initMod` does. It needs the converters of section 3.
 
 ```kotlin
-val fast = initModOptim("my-model")                                                        // an imported ONNX model
-val chat = initModOptim("tinyllama", from = "TinyLlama/TinyLlama-1.1B-Chat-v1.0")          // from its weights on the Hub
+val fast = initModOptim("my-model")
+val chat = initModOptim("tinyllama", from = "TinyLlama/TinyLlama-1.1B-Chat-v1.0")
 ```
+
+The first is an imported ONNX model, the second is made from its weights on the Hub.
 
 - An ONNX model that can't be converted opens on ONNX Runtime, and the console says why.
 - A model that computes in 8-bit integers (`model_quantized.onnx`, `model_int8.onnx`) stays on ONNX Runtime on purpose: ExecuTorch runs it many times slower.
@@ -731,10 +791,11 @@ val chat = initModOptim("tinyllama", from = "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
 ## GGUF
 
 ```kotlin
-// convertMod(…, "pt2") -> convertMod(…, "pte"), done for you once
 val gemma = initModOptim(huggingFace("unsloth/gemma-3-270m-it-GGUF"))
-println(gemma.answer("What is the capital of France?"))     // The capital of France is Paris.
+println(gemma.answer("What is the capital of France?"))
 ```
+
+It prints `The capital of France is Paris.` The conversions, to `.pt2` and from there to `.pte`, are done for you, once.
 
 - Use `initModOptim`: `initMod` doesn't open a GGUF.
 - A `.gguf` already on disk opens by its path. The import takes the 8-bit file.
@@ -749,10 +810,12 @@ println(gemma.answer("What is the capital of France?"))     // The capital of Fr
 
 ```kotlin
 val made = convertMod("head.onnx", "pte", output = "out/")
-println(made.path)                       // the model's file
-println(made.files.map { it.name })      // [head.pte, head.ptd, head.meta.json]
-println(made.checks)                     // how it was checked against the original
+println(made.path)
+println(made.files.map { it.name })
+println(made.checks)
 ```
+
+It prints the path of the model's file, then `[head.pte, head.ptd, head.meta.json]`, then how it was checked against the original.
 
 `convertMod(what, to, output, inputShape, backend = "xnnpack", dtype = "float32", sequenceLength = 128)`
 
@@ -791,9 +854,11 @@ Keep a model for the whole program, asked by several runs:
 val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
 val model = withInterpreter { ortStatic("sentiment") { initMod(huggingFace(hub, "sst2")) } }
 
-withInterpreter { println(model.predict("I love this")) }       // POSITIVE, with no opening
-withInterpreter { println(ortScopes.free("sentiment")) }       // 1
+withInterpreter { println(model.predict("I love this")) }
+withInterpreter { println(ortScopes.free("sentiment")) }
 ```
+
+The first prints `POSITIVE` without opening the model again, the second `1`.
 
 Outside a run, `withInterpreterOpen(name)` is the simpler way to do the same.
 
@@ -803,16 +868,19 @@ One question in the background:
 
 ```kotlin
 val job = m.inBackground("what a waste of time")
-// ... other work ...
-println(job.await())                     // [NEGATIVE:0.9998086, POSITIVE:1.9138677E-4]
+println(job.await())
 ```
+
+Other work goes between the two lines. It prints `[NEGATIVE:0.9998086, POSITIVE:1.9138677E-4]`.
 
 A whole block in the background:
 
 ```kotlin
 val work = ortAsync("label") { initMod("sst2").predict("What a great day") }
-println(work.await())                    // POSITIVE; the model it opened is closed by now
+println(work.await())
 ```
+
+It prints `POSITIVE`. The model the block opened is closed by then.
 
 - `await()` rethrows what failed. `await(5_000)` waits that many milliseconds and gives `null` if it hasn't ended. `done` says whether it has, `cancel()` stops it.
 - Close the model after its jobs have ended: closing it ends the jobs still on it.
@@ -825,8 +893,10 @@ import kotlinx.coroutines.*
 val labels = runBlocking {
     listOf("I love this", "I hate this", "Works well").map { async(Dispatchers.IO) { m.predict(it) } }.awaitAll()
 }
-println(labels)                          // [POSITIVE, NEGATIVE, POSITIVE]
+println(labels)
 ```
+
+It prints `[POSITIVE, NEGATIVE, POSITIVE]`.
 
 # 16. Training a model of your own
 
@@ -871,18 +941,20 @@ After that it opens by its name as any other: `withInterpreterOpen("home").use {
 ```kotlin
 val options = buildOptions(
     candidates = listOf(
-        architecture(hidden = emptyList(), epochs = 150),                          // a linear head
+        architecture(hidden = emptyList(), epochs = 150),
         architecture(hidden = listOf(32), dropout = 0.2, patience = 20),
         architecture(hidden = listOf(64, 16), learningRate = 0.005, schedule = "cosine"),
     ),
-    pickBy = "macroF1",          // or "accuracy"
-    folds = 5,                   // cross-validation, steadier on little data
-    balanceClasses = true,       // when some labels have few rows
-    calibrate = true,            // a score of 0.8 is then right about 80% of the time
+    pickBy = "macroF1",
+    folds = 5,
+    balanceClasses = true,
+    calibrate = true,
     seed = 42,
 )
 modelBuilder("home", source(File("intents.csv").absolutePath), options)
 ```
+
+An empty `hidden` is a linear head. `folds` cross-validates, which is steadier on little data. With `calibrate`, a score of 0.8 is right about 80% of the time.
 
 | `buildOptions` | Default | What it is |
 | --- | --- | --- |
@@ -913,12 +985,14 @@ modelBuilder("home", source(File("intents.csv").absolutePath), options)
 `fineTune` teaches a trained model more without starting over. It replays the earlier rows, so the model keeps what it knew. A label it doesn't know is added when it has three rows or more.
 
 ```kotlin
-val plan = planFineTune("home", source(File("more.csv").absolutePath))       // trains nothing
+val plan = planFineTune("home", source(File("more.csv").absolutePath))
 println("${plan.ok} ${plan.newLabels} ${plan.problems}")
 if (plan.ok) fineTune("home", source(File("more.csv").absolutePath))
 versions("home").forEach { println("v${it.number} ${it.kind} ${it.accuracy}${if (it.current) " (now)" else ""}") }
-rollback("home", 1)                                                           // version 1 again, as a new version
+rollback("home", 1)
 ```
+
+`planFineTune` trains nothing. `rollback` makes version 1 current again, as a new version.
 
 - `fineTuneOptions(epochs = 40, learningRate = 0.002, stayNear = 0.01, replay = true, ...)` is the third argument.
 - `calibrate("home", rows)` fits the scores on labeled rows the model hasn't seen. The answers stay the same.
@@ -927,10 +1001,12 @@ rollback("home", 1)                                                           //
 Each model has a queue of texts to label, `AMP/<name>-to-label.csv`:
 
 ```kotlin
-teach("home", "lamp please", "lights")                    // a text with the label it should have had
-textsToLabel("home", "log.txt", limit = 50)               // the texts of a file it is least sure about
+teach("home", "lamp please", "lights")
+textsToLabel("home", "log.txt", limit = 50)
 queue("home").forEach { println("${it.text} -> ${it.label.ifEmpty { "?" }} (it says ${it.guess} ${it.score})") }
 ```
+
+`teach` takes a text with the label it should have had. `textsToLabel` picks the texts of a file the model is least sure about.
 
 `planFineTune("home")` without data plans on the labeled rows of the queue; `fineTune("home", source(queueFile))` learns them, where `queueFile` is the path that `teach` returned.
 
@@ -956,10 +1032,12 @@ They read the validation a build stored. Each prints a table or a chart to the c
 
 ```kotlin
 val report = validateMetrics("home")
-println("${report.accuracy} ${report.macroF1} ${report.f1("lights")}")       // Double?, null when never validated
+println("${report.accuracy} ${report.macroF1} ${report.f1("lights")}")
 report.run?.analysis?.mistakes?.forEach { println("${it.text}: ${it.label}, answered ${it.answered} ${it.score}") }
 report.run?.warnings?.forEach(::println)
 ```
+
+The three scores are `Double?`, null when the model was never validated.
 
 - The scores of 6 held-out rows say little. `report.accuracyRange` is the range the accuracy would likely fall in: `.low`, `.high`.
 - `report.run?.leakage?.warning` says when validation rows repeat training rows.
@@ -972,11 +1050,13 @@ A group asks several models of your own as one.
 ```kotlin
 groups.create("house", listOf("home", "garden"))
 group("house").use { house ->
-    println(house.predict("water the roses"))       // the best label across the models
-    println(house.vote("water the roses"))          // the label most of them give
-    println(house.each("water the roses"))          // {home=..., garden=...}
+    println(house.predict("water the roses"))
+    println(house.vote("water the roses"))
+    println(house.each("water the roses"))
 }
 ```
+
+`predict` gives the best label across the models, `vote` the one most of them give, and `each` every model's own: `{home=..., garden=...}`.
 
 - `ask(text)` gives every raw answer by model, `scores(text)` each label's best score, `combined(text)` all of it from one asking: `.each`, `.merged`, `.vote`.
 - `groups.add`, `groups.remove`, `groups.delete`, `groups.names()`, `groups.print()`. Deleting a group leaves its models.
@@ -989,18 +1069,21 @@ group("house").use { house ->
 
 ```kotlin
 val url = serve("home", port = 8765) ?: throw IllegalStateException("not started: the console says why")
-println(url)                                    // http://127.0.0.1:8765/models/home/predict
+println(url)
 accessLog("home", last = 5)
 stopServing("home")
 ```
+
+It prints `http://127.0.0.1:8765/models/home/predict`.
 
 `serve(name, port, host, path, methods, minScore, fallbackLabel)` saves what it is given in the model's `serving.json`, and `serve(name)` reuses it. It keeps answering after the run ended, while the program runs, until `stopServing`.
 
 ```shell
 curl -X POST http://127.0.0.1:8765/models/home/predict -d '{"text":"turn the lights on"}'
-# {"model":"home","predictions":[{"label":"lights","score":0.97}, ...]}
 curl 'http://127.0.0.1:8765/models/home/predict?text=turn+the+lights+on'
 ```
+
+Both answer `{"model":"home","predictions":[{"label":"lights","score":0.97}, ...]}`.
 
 | Status | When |
 | --- | --- |
@@ -1023,12 +1106,14 @@ An adapter is one address in front of any model, of any type. The program that a
 
 ```kotlin
 val a = adapter("mood", "sst2", port = 8791)
-println(a.url)                                  // http://127.0.0.1:8791/adapters/mood/predict
-println(a.takes)                                // [text, inputs]
-a.use("roberta-mood", keep = true)              // another model answers now, the one before stays in memory
+println(a.url)
+println(a.takes)
+a.use("roberta-mood", keep = true)
 println("${a.model} ${a.loaded}")
 a.close()
 ```
+
+`a.url` is `http://127.0.0.1:8791/adapters/mood/predict` and `a.takes` is `[text, inputs]`. With `keep = true`, the model before stays in memory while another answers.
 
 - It takes `{"text"}`, `{"image": base64}`, `{"audio": base64}`, `{"inputs": {"name": [[...]]}}`, plain text, or a file's bytes, and gives the model what it takes.
 - It always answers in one form: `{"adapter", "model", "answer", "predictions": [{"label", "score"}], "outputs", "ms"}`.
@@ -1043,12 +1128,14 @@ a.close()
 Two ONNX models that always run together can be one file. Merging is a command, not a call:
 
 ```shell
-vektor onnx merge left.onnx right.onnx -o out/chain.onnx              # what left gives goes into right
+vektor onnx merge left.onnx right.onnx -o out/chain.onnx
 vektor onnx merge left.onnx right.onnx -o out/chain.onnx --map features=features
-vektor onnx merge left.onnx right.onnx -o out/both.onnx --parallel    # side by side
-vektor onnx view out/chain.onnx                                       # the graph in the browser
-vektor group check chain                                              # is it still right?
+vektor onnx merge left.onnx right.onnx -o out/both.onnx --parallel
+vektor onnx view out/chain.onnx
+vektor group check chain
 ```
+
+The first joins what `left` gives to what `right` takes, the second names the wire, and `--parallel` puts them side by side. `onnx view` shows the graph in the browser, and `group check` says whether the merged file is still right.
 
 - The merged graph is a model as any other: `initMod("chain")`.
 - Names of the second model get the prefix `m2_`, of the third `m3_`: its output `scores` is `m2_scores`.
@@ -1064,16 +1151,20 @@ vektor template save shout shout.kts
 ```
 
 ```text
-while (true) {                   // shout.kts
+while (true) {
     val line = input() ?: break
     output(line.uppercase() + "!")
 }
 ```
 
+This is `shout.kts`, saved with the command above.
+
 ```kotlin
-val shout by template("shout")           // starts on the first call, ends with the run
-println(shout("hello"))                  // HELLO!
+val shout by template("shout")
+println(shout("hello"))
 ```
+
+The template starts on the first call and ends with the run. It prints `HELLO!`.
 
 - `coroutineTemplate("shout")` starts one in the background: `send(text)`, `receive()`, `closeInput()`, `await()`, `cancel()`.
 - `saveState("name", json)`, `loadState("name")`, `listStates()` keep a small JSON text in `AMP/states`.
@@ -1121,10 +1212,14 @@ While a program runs, `vektor session list` in another terminal shows what it ho
 
 ```shell
 vektor session list
-# pid 59380 · library MainKt · since 00:12:40
-#   #1  onnx:model_quantized · ONNX session · static held
 vektor session terminate 59380#1
-# 1 session closed in process 59380
+```
+
+The first prints the programs and what they hold, the second closes one session and says `1 session closed in process 59380`:
+
+```text
+pid 59380 · library MainKt · since 00:12:40
+  #1  onnx:model_quantized · ONNX session · static held
 ```
 
 - `<pid>#<id>` closes one session, `<pid>:<name>` by name, `<pid>:all` all of a process. The program goes on.
@@ -1193,7 +1288,7 @@ import java.io.File
 import vektor.withInterpreter
 
 fun main() {
-    val input = File("reviews.csv")          // id,text after a header line
+    val input = File("reviews.csv")
     val output = File("labeled.csv")
     val rows = input.readLines().drop(1).filter { it.isNotBlank() }
         .map { it.substringBefore(',') to it.substringAfter(',') }
@@ -1268,7 +1363,7 @@ fun alike(a: FloatArray, b: FloatArray): Double {
 fun main() {
     val name = withInterpreterImportFromHub("Xenova/all-MiniLM-L6-v2", "minilm")
     withInterpreterOpen(name).use { model ->
-        val vectors = notes.associateWith { vector(model, it) }          // once: the notes don't change
+        val vectors = notes.associateWith { vector(model, it) }
         val asked = vector(model, "When do I have to pay?")
         vectors.entries.map { (note, v) -> alike(asked, v) to note }.sortedByDescending { it.first }.take(2)
             .forEach { (score, note) -> println("${"%.2f".format(score)}  $note") }
@@ -1392,7 +1487,7 @@ fun main() {
             val answer = model.run(chat(listOf(system) + turns)).firstOrNull()?.trim() ?: "(no answer)"
             turns += "assistant" to answer
             println(answer)
-            while (turns.size > 12) repeat(2) { turns.removeFirst() }        // the oldest question and its answer
+            while (turns.size > 12) repeat(2) { turns.removeFirst() }
         }
     }
 }
@@ -1425,12 +1520,14 @@ fun write(m: InteractionModel, input: Any, vararg names: String, most: Int = 60)
 }
 
 fun main() {
-    val name = withInterpreterImportFromHub("google-t5/t5-small", "t5-small")   // 568 MB
+    val name = withInterpreterImportFromHub("google-t5/t5-small", "t5-small")
     withInterpreterOpen(name).use { t5 ->
         println(write(t5, "translate English to German: The house is wonderful."))
     }
 }
 ```
+
+From `from` on are the scores at the last place, the ones that say the next token.
 
 ```text
 Das Haus ist wunderbar.
@@ -1472,6 +1569,10 @@ fun main() {
 }
 ```
 
+`planFineTune` trains nothing. `rollback` makes version 1 current again, as a new version.
+
+`teach` takes a text with the label it should have had. `textsToLabel` picks the texts of a file the model is least sure about.
+
 With 12 rows for each of `lights`, `weather` and `music`:
 
 ```text
@@ -1500,7 +1601,7 @@ fun main() = runBlocking {
     withInterpreterOpen(name).use { model ->
         val texts = List(40) { if (it % 2 == 0) "I love it, number $it" else "I hate it, number $it" }
         val labels = texts.map { text -> async(Dispatchers.IO) { model.predict(text) } }.awaitAll()
-        println(labels.groupingBy { it }.eachCount())        // {POSITIVE=20, NEGATIVE=20}
+        println(labels.groupingBy { it }.eachCount())
     }
 }
 ```
@@ -1563,7 +1664,6 @@ public class Main {
     public static void main(String[] args) throws Exception {
         String name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
 
-        // A model directly
         try (InteractionModel m = withInterpreterOpen(name)) {
             System.out.println(m.predict("I love this"));
             System.out.println(m.scores("This is terrible"));
@@ -1578,11 +1678,9 @@ public class Main {
             System.out.println(answers.getFirst());
         }
 
-        // The whole API in a block
         String label = withInterpreter(amie -> amie.initMod(name).predict("What a great day"));
         System.out.println(label);
 
-        // The vector of a text
         withInterpreter(amie -> {
             InteractionModel mini = amie.initMod(amie.huggingFace("Xenova/all-MiniLM-L6-v2", "minilm"));
             mini.answer("a cat", null, null, v -> {
@@ -1592,7 +1690,6 @@ public class Main {
             return null;
         });
 
-        // How long a model stays open
         withInterpreter(amie -> {
             InteractionModel kept = amie.ortStatic("sentiment", () -> amie.initMod(name));
             System.out.println(kept.predict("Works well"));
@@ -1605,6 +1702,8 @@ public class Main {
 }
 ```
 
+It prints `POSITIVE`. The model the block opened is closed by then.
+
 # 31. When something fails
 
 | The message | What it means, and the fix |
@@ -1615,7 +1714,7 @@ public class Main {
 | `Unsupported class file major version` | Gradle itself runs on a Java newer than it knows. Set `JAVA_HOME`, or the Gradle JVM in IntelliJ |
 | `Unresolved reference 'mainClass'` | The `application` plugin is missing in `plugins { }` |
 | `A problem occurred starting process 'command 'vektor''` | The build runs `vektor`. Take the library from its repository instead |
-| `Unresolved reference 'vektor'` | Vektor is from before `withInterpreter`: update it. Older code calls the same things on `org.amie.api.VInterp`: `VInterp.open(name)`, `VInterp.run("job") { ... }` |
+| `Unresolved reference 'vektor'`, or `'withInterpreter...'` | The installed Vektor is an older one: run the installer again, which updates it |
 | `... can't be opened on the GPU here` | No usable GPU: leave `--gpu` out |
 | `vektor: command not found` | `~/.local/bin` isn't on the `PATH` of this terminal |
 | Maven: `Could not find artifact ... runtime-1.2.0.jar` | The jar has another version now: `ls "$(vektor lib)"` |

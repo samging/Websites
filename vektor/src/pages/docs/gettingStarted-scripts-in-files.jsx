@@ -21,11 +21,11 @@ export default function GettingStartedScriptsInFiles() {
         <h2 id="script-files">Scripts in files</h2>
         <p>A file of script runs as <code>main.kts</code>, with the same API in scope and nothing to import:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`// label.kts
-val m = initMod("intents")
-val lines = generateSequence { input() }        // standard input, a line at a time, until it ends
+          <Code lang="kotlin" file="label.kts">{`val m = initMod("intents")
+val lines = generateSequence { input() }
 lines.forEach { log("\${m.predict(it)}\\t$it") }`}</Code>
         </CodeBox>
+        <p><code>input()</code> reads standard input a line at a time, until it ends.</p>
         <CodeBox label="Shell" by={["os"]}>
           <When os="mac">
             <Code lang="shell" out={[2, 3]}>{`printf 'lights off\\nis it raining\\n' | vektor label.kts
@@ -124,11 +124,17 @@ weather   1.00       1.00    1.00  3`}</Code>
         <p>The model is in <code>AMP/models/intents/intents</code>, ready for <code>initMod("intents")</code>. Validated on a split of its own rows by default, it validates on a test file instead with <code>--test test.csv</code>.</p>
         <p>The same build as script, which is what the command runs for you. <code>intents.csv</code> stands for your own file: <code>source()</code> finds it as given, relative to the folder Vektor was started in, then in <code>AMP/</code>, then in <code>AMP/pluginDir/</code>. A new AMP folder has <code>sample-intents.csv</code> to try.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val train = source("intents.csv")          // the text and label columns are inferred
-relate(train, "intents-test.csv")          // optional: a test file to validate on
-val built = modelBuilder("intents", train)  // embeds with BERT, trains a small head, exports ONNX
-built.modelStatus()                         // precision, recall, F1 for each label`}</Code>
+          <Code lang="kotlin">{`val train = source("intents.csv")
+relate(train, "intents-test.csv")
+val built = modelBuilder("intents", train)
+built.modelStatus()`}</Code>
         </CodeBox>
+        <ul>
+          <li><code>source</code> finds the text and label columns</li>
+          <li><code>relate</code> is optional: a test file to validate on</li>
+          <li><code>modelBuilder</code> embeds the texts with BERT, trains a small head and exports it as ONNX</li>
+          <li><code>modelStatus()</code> prints precision, recall and F1 for each label</li>
+        </ul>
         <p>A file named in a script is looked up as given, then in the AMP folder, then in <code>AMP/pluginDir</code>.</p>
         <p><code>log(source("x.csv"))</code>, <code>logInfo(source("x.csv"))</code> or <code>source("x.csv").info()</code> shows what a file holds before a model trains on it, laid out as pandas' <code>df.info()</code>: each column with how many rows fill it, its type and whether Vektor reads it as the text or the label, then the labels with their rows. No <code>!!</code> is needed: a file that wasn't found prints a line saying so.</p>
         <CodeBox label="Vektor">

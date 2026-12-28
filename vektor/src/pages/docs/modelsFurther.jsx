@@ -37,12 +37,18 @@ export default function ModelsFurther() {
         <h2 id="building-one">Building one</h2>
         <p>From the Models page: <strong>New model</strong>, pick the csv (or <strong>Sample data</strong>, <code>AMP/sample-intents.csv</code>), Build. From a script:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val train = source("intents.csv")        // columns: text,label (header names like text/label/intent are detected)
-relate(train, "intents-test.csv")        // optional: validate on this file instead of a 20% split
+          <Code lang="kotlin">{`val train = source("intents.csv")
+relate(train, "intents-test.csv")
 val model = modelBuilder("intents", train)
-model.modelStatus()                      // the validation table
-model.modelChart()                       // bars, history and confusion matrix`}</Code>
+model.modelStatus()
+model.modelChart()`}</Code>
         </CodeBox>
+        <ul>
+          <li><code>source</code> reads the file; the header names the columns, such as text, label or intent</li>
+          <li><code>relate</code> is optional: it validates on that file instead of a 20% split</li>
+          <li><code>modelStatus()</code> prints the validation table</li>
+          <li><code>modelChart()</code> draws the bars, the history and the confusion matrix</li>
+        </ul>
         <p><code>intents.csv</code> stands for your own file. <code>source()</code> finds it as given, relative to the folder Vektor was started in, then in <code>AMP/</code>, then in <code>AMP/pluginDir/</code>; an absolute path is taken as it is. A new AMP folder has <code>sample-intents.csv</code> (45 rows) to try, and a name that is not found is reported with the folders looked in and the csv files of AMP whose names come closest.</p>
         <p><code>modelBuilder</code> runs the <strong>preprocessor</strong> over the rows, embeds every text once, trains <strong>every candidate head</strong> on the same rows, keeps the best one by macro F1 on the validation rows, and exports it:</p>
         <Entry name="model.onnx">
@@ -70,12 +76,18 @@ model.modelChart()                       // bars, history and confusion matrix`}
         <h3 id="before-training-the-preprocessor">Before training: the preprocessor</h3>
         <p>From the Models page: <strong>New model</strong>, pick the csv (or <strong>Sample data</strong>, <code>AMP/sample-intents.csv</code>), Build. From a script:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val train = source("intents.csv")        // columns: text,label (header names like text/label/intent are detected)
-relate(train, "intents-test.csv")        // optional: validate on this file instead of a 20% split
+          <Code lang="kotlin">{`val train = source("intents.csv")
+relate(train, "intents-test.csv")
 val model = modelBuilder("intents", train)
-model.modelStatus()                      // the validation table
-model.modelChart()                       // bars, history and confusion matrix`}</Code>
+model.modelStatus()
+model.modelChart()`}</Code>
         </CodeBox>
+        <ul>
+          <li><code>source</code> reads the file; the header names the columns, such as text, label or intent</li>
+          <li><code>relate</code> is optional: it validates on that file instead of a 20% split</li>
+          <li><code>modelStatus()</code> prints the validation table</li>
+          <li><code>modelChart()</code> draws the bars, the history and the confusion matrix</li>
+        </ul>
         <p><code>intents.csv</code> stands for your own file. <code>source()</code> finds it as given, relative to the folder Vektor was started in, then in <code>AMP/</code>, then in <code>AMP/pluginDir/</code>; an absolute path is taken as it is. A new AMP folder has <code>sample-intents.csv</code> (45 rows) to try, and a name that is not found is reported with the folders looked in and the csv files of AMP whose names come closest.</p>
         <p><code>modelBuilder</code> runs the <strong>preprocessor</strong> over the rows, embeds every text once, trains <strong>every candidate head</strong> on the same rows, keeps the best one by macro F1 on the validation rows, and exports it:</p>
         <Entry name="model.onnx">
@@ -151,14 +163,15 @@ model.modelChart()                       // bars, history and confusion matrix`}
           <Code lang="kotlin">{`val options = buildOptions(
     candidates = listOf(
         architecture(hidden = listOf(32, 16), epochs = 200, learningRate = 0.005),
-        architecture(hidden = emptyList(), epochs = 100),              // a linear head
+        architecture(hidden = emptyList(), epochs = 100),
         architecture(hidden = listOf(64), activation = "Tanh"),
     ),
-    pickBy = "accuracy",            // or "macroF1" (the default)
-    validationFraction = 0.25,       // how much is held out when there is no related test file
+    pickBy = "accuracy",
+    validationFraction = 0.25,
 )
 val built = modelBuilder("intents", train, options)`}</Code>
         </CodeBox>
+        <p><code>pickBy</code> is <code>"macroF1"</code> when you leave it out. <code>validationFraction</code> is how much is held out when there is no related test file.</p>
         <p><code>architecture(...)</code> takes the hidden layer widths (an empty list is a linear head), <code>epochs</code>, <code>batchSize</code>, <code>learningRate</code> and the hidden activation (<code>Relu</code> or <code>Tanh</code>); a wrong value is refused when the line runs, not after the embedding. One candidate means no comparison, just that head. The Models page's <strong>New model</strong> uses the defaults.</p>
       </Section>
 
@@ -220,8 +233,9 @@ val built = modelBuilder("intents", train, options)`}</Code>
         <p>A softmax head trained to fit is usually surer than it is right: a score of 0.95 may be right 80% of the time. Every run measures this. The <strong>expected calibration error</strong> (ECE) is the gap between how sure the answers are and how often they are right, averaged over ten bins of the top score. Every score gate from 0 to 0.95 is measured too: how many rows it keeps and how many of those are right. <code>calibrationChart("intents")</code> prints both, and the console names a gate worth using (<code>a gate at 0.95 keeps 20% of the rows and 100% of what it keeps is right</code>).</p>
         <p><code>buildOptions(calibrate = true)</code> fits one <strong>temperature</strong> on the validation rows (the scores become the softmax of the logits divided by it) and folds it into the last layer. The exported model, <code>initMod</code> and the HTTP server then give the calibrated scores without knowing about it. The answers stay the same: dividing every logit by the same positive number keeps their order. A model that is built already is calibrated on rows it has not seen:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`calibrate("intents", source("intents-holdout.csv"))   // at least 10 rows; a new version, the same answers`}</Code>
+          <Code lang="kotlin">{`calibrate("intents", source("intents-holdout.csv"))`}</Code>
         </CodeBox>
+        <p>It needs at least 10 rows, and makes a new version that gives the same answers.</p>
         <p>This fits the temperature on those rows, reports the error before and after on two halves of them, and writes the calibrated head as the next version. Nothing is written when the scores were right already.</p>
       </Section>
 
@@ -239,11 +253,17 @@ val built = modelBuilder("intents", train, options)`}</Code>
         <h2 id="fine-tuning-teaching-a-model-more">Fine-tuning: teaching a model more</h2>
         <p>A new label, or a few rows the model gets wrong, don't need a new build. <code>fineTune</code> starts from the head the model has, adds an output for every label it doesn't know, and trains on the new rows together with the rows it learned from before:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val tuned = fineTune("intents", source("music.csv"))   // or listOf("play some jazz" to "music", …)
-tuned.modelStatus()                                    // after, and the head before on the same rows
-versions("intents")                                    // v2 fine-tune of v1, v1 build
-rollback("intents", 1)                                 // v1's head again, as v3`}</Code>
+          <Code lang="kotlin">{`val tuned = fineTune("intents", source("music.csv"))
+tuned.modelStatus()
+versions("intents")
+rollback("intents", 1)`}</Code>
         </CodeBox>
+        <ul>
+          <li><code>fineTune</code> also takes the rows themselves: <code>listOf("play some jazz" to "music", …)</code></li>
+          <li><code>modelStatus()</code> shows the metrics after, and those of the head before on the same rows</li>
+          <li><code>versions</code> lists v2, a fine-tune of v1, and v1, the build</li>
+          <li><code>rollback</code> makes v1's head the current one again, as v3</li>
+        </ul>
         <p>A client of a served model can do the same over HTTP without the page or a script: <code>POST {'<'}path{'>'}/teach</code> puts a sentence and its label in the model's queue, <code>POST {'<'}path{'>'}/retrain</code> fine-tunes on the queue in the background while the model keeps answering, and the new head is swapped in when it is written (<a href="servingModels.html#teaching-a-model-while-it-listens">Teaching a model while it listens</a>).</p>
         <p>What it does, in order (<code>jetbrainDLBuilder/FineTune.kt</code>):</p>
         <ol>
@@ -313,9 +333,10 @@ v1 · build · 2026-10-21 09:58 · 3 labels · accuracy 0.933 · macro F1 0.930`
         <h2 id="what-to-label-next">What to label next</h2>
         <p>Labeling is the expensive part, so label what the model is least sure about:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`textsToLabel("intents", "asked.txt", limit = 50)   // or a csv's text column; without a file, what it was asked over HTTP
-textsToLabel("intents", "asked.txt", limit = 50, diverse = true)   // texts unlike each other among its closest calls`}</Code>
+          <Code lang="kotlin">{`textsToLabel("intents", "asked.txt", limit = 50)
+textsToLabel("intents", "asked.txt", limit = 50, diverse = true)`}</Code>
         </CodeBox>
+        <p>The texts come from a file, or a csv's text column; without a file, they are what the model was asked over HTTP. <code>diverse = true</code> picks texts unlike each other among its closest calls.</p>
         <p>This ranks the texts by the gap between the model's two best scores, the closest calls first. It leaves out repeats, near-repeats (cosine above 0.98 to one already picked) and the texts it was trained on (a training file that can't be read is passed over). The closest calls are often many wordings of one confusion; with <code>diverse = true</code> (<strong>Varied close calls</strong> on the Improve tab) it takes the closest calls, five times as many as it is asked for, and picks among them one text at a time: first the closest call, then each time the text least like those picked so far (by the cosine of the encoder's vectors). They are listed closest call first, as always, and a few labels cover more kinds of text. Without it the output is exactly as before. The result goes to <code>AMP/intents-to-label.csv</code>: an empty <code>label</code> column beside the model's <code>guess</code>, its <code>score</code> and the <code>runner-up</code>. Fill in the labels and run <code>fineTune("intents", source("intents-to-label.csv"))</code>; rows left blank are dropped. Asking again keeps the rows you labeled already at the top of the file and doesn't pick their texts a second time, so no labeling work is lost. A model that doesn't keep texts writes no such file.</p>
         <p>On the Models page this file is the model's queue, on its <strong>Improve</strong> tab: each text is labeled with a click, a wrong answer on the <strong>Try</strong> line goes into it with the right label (<code>teach(model, text, label)</code>; the text the queue has already is relabeled, and a label the model knows is written in its spelling), the answers of a batch of pasted sentences it was unsure of go into it as rows to label with their guesses (the page's <code>queueGuesses</code> in <code>LabelQueue.kt</code>, not part of the script API; after the rows there, leaving a text it has already as it is), and <strong>Fine-tune on <em>n</em> rows</strong> fine-tunes on its labeled rows. Before any fine-tune starts, the page shows what it would do: rows per label, new labels, what it would replay, and what blocks it (<code>planFineTune(model, rows)</code>, which reads the head and the earlier files without training; a test checks that its counts are the ones the fine-tune then uses). After a change to the head made on the page, <code>regradeQueue(model)</code> rewrites the queue's <code>guess</code>, <code>score</code> and <code>runner-up</code> with the head it has now, keeping the labels, so the page can mark the labeled texts it answers right.</p>
         <p>A script runs the same loop with <code>teach</code>, <code>queue</code>, <code>planFineTune</code> (on the labeled rows of the queue when given no data, printed in the strip's words) and <code>regradeQueue</code>; the recipe is in the <a href="furtherApi-teach-a-model.html#scores-you-can-trust-cross-validation-calibration-mistakes">cookbook</a>.</p>
@@ -333,9 +354,10 @@ textsToLabel("intents", "asked.txt", limit = 50, diverse = true)   // texts unli
 
       <Section>
         <h3 id="in-the-console-as-tables">In the console, as tables</h3>
+        <p>All labels, or only those you name:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`validateMetrics("intents")                          // all labels
-validateMetrics("intents", listOf("lights", "music")) // some labels`}</Code>
+          <Code lang="kotlin">{`validateMetrics("intents")
+validateMetrics("intents", listOf("lights", "music"))`}</Code>
         </CodeBox>
         <CodeBox label="Output">
           <Code>{`metrics 'intents' @ 2026-10-14 16:02:11: 240 samples (192 train / 48 validation on split 20%)

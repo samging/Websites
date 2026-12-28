@@ -29,15 +29,12 @@ export default function Install() {
           <When os="windows">
             <Code lang="shell">{`winget install EclipseAdoptium.Temurin.25.JDK
 winget install Git.Git
-# in a new PowerShell window
 git clone https://github.com/samging/AmieCli.git
 cd AmieCli
 git submodule update --init amie/AmieConversion
-# the library Vektor is built with
 cd amie\\AmieConversion\\kotlin
 .\\gradlew.bat publishToMavenLocal
 cd ..\\..\\..
-# Vektor
 .\\gradlew.bat :amie:installDist`}</Code>
           </When>
         </CodeBox>
@@ -48,7 +45,7 @@ cd ..\\..\\..
           <p>It fetches Vektor's source, builds it and installs it under <code>~/.local</code>. It needs <code>git</code>, and installs a JDK 25 when it finds none.</p>
         </When>
         <When os="windows">
-          <p>There is no install script for Windows, so you build it. Vektor is then in <code>amie\build\install\amie</code>. Add its <code>bin</code> folder to your <code>Path</code>, from the same window:</p>
+          <p>There is no install script for Windows, so you build it. After the two <code>winget</code> commands, go on in a new PowerShell window. <code>publishToMavenLocal</code> makes the library Vektor is built with, and the last command builds Vektor. Vektor is then in <code>amie\build\install\amie</code>. Add its <code>bin</code> folder to your <code>Path</code>, from the same window:</p>
           <CodeBox label="Shell">
             <Code lang="shell">{`$bin = "$PWD\\amie\\build\\install\\amie\\bin"
 [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$bin", "User")`}</Code>
@@ -86,15 +83,17 @@ C:\\Users\\you\\AmieCli\\amie\\build\\install\\amie\\repo`}</Code>
         <h2>The converters</h2>
         <p>Optional. ONNX models run without them. You need them to run a GGUF, or to run a model on ExecuTorch with <code>initModOptim</code>. They are Python programs in environments of their own, so nothing goes into your system's Python, and they need <a href="https://docs.astral.sh/uv/">uv</a>. On macOS and Linux:</p>
         <CodeBox label="Shell">
-          <Code lang="shell">{`# ONNX models on ExecuTorch, and CoreML on a Mac: about 1.3 GB, 1.9 GB on a Mac
-curl -sSf https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/amie/install.sh | bash -s -- --envs
+          <Code lang="shell">{`curl -sSf https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/amie/install.sh | bash -s -- --envs
 
 cd ~/.local/share/amie/addOn/amieConvertor
-# GGUF and text generation
 ./setupEnvs.sh llm2pte
-# converts a small ONNX model, to see that it works
 ./setupEnvs.sh --check`}</Code>
         </CodeBox>
+        <ul>
+          <li><code>--envs</code> installs what ONNX models need on ExecuTorch, and CoreML on a Mac: about 1.3 GB, 1.9 GB on a Mac</li>
+          <li><code>setupEnvs.sh llm2pte</code> adds GGUF and text generation, about 0.9 GB</li>
+          <li><code>setupEnvs.sh --check</code> converts a small ONNX model, to see that it works</li>
+        </ul>
         <Table>
           <thead><tr><th>Converter</th><th>What it makes</th><th>Installed by</th></tr></thead>
           <tbody>
@@ -113,9 +112,10 @@ cd ~/.local/share/amie/addOn/amieConvertor
         <CodeBox label="Shell">
           <Code lang="shell">{`curl -sSf -o install.sh https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/amie/install.sh
 less install.sh
-shasum -a 256 install.sh   # on Linux: sha256sum install.sh
+shasum -a 256 install.sh
 bash install.sh`}</Code>
         </CodeBox>
+        <p>On Linux the third command is <code>sha256sum install.sh</code>.</p>
         <p>No checksum is published for it yet. The SHA-256 tells you whether two copies are the same, such as the one you read and one on another machine; it doesn't prove who wrote it.</p>
       </Section>
 
@@ -128,7 +128,7 @@ bash install.sh`}</Code>
         <h2>Troubleshooting</h2>
         <p>The install says what stopped it on a line that starts with <code>install.sh:</code>. Once that is fixed, run the same command again.</p>
         <Entry title="vektor: command not found">
-          <p><code>~/.local/bin</code> isn't on your <code>PATH</code>. Add it, then open a new terminal:</p>
+          <p><code>~/.local/bin</code> isn't on your <code>PATH</code>. Add it, on Windows from the <code>AmieCli</code> folder, then open a new terminal:</p>
           <CodeBox label="Shell" by={["os"]}>
             <When os="mac">
               <Code lang="shell">{`echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc`}</Code>
@@ -137,8 +137,7 @@ bash install.sh`}</Code>
               <Code lang="shell">{`echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc`}</Code>
             </When>
             <When os="windows">
-              <Code lang="shell">{`# from the AmieCli folder
-$bin = "$PWD\\amie\\build\\install\\amie\\bin"
+              <Code lang="shell">{`$bin = "$PWD\\amie\\build\\install\\amie\\bin"
 [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$bin", "User")`}</Code>
             </When>
           </CodeBox>

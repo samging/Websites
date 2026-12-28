@@ -149,7 +149,7 @@ try (InteractionModel m = withInterpreterOpen(smol)) {
     "input_ids" to longArrayOf(101, 1045, 2293, 2023, 3075, 102),
     "attention_mask" to longArrayOf(1, 1, 1, 1, 1, 1)))
 val logits = out.getValue("logits")
-println(logits)                  // logits float32 [1, 2]: -4.3560143, 4.690282
+println(logits)
 val values = logits.floats()`}</Code>
           </When>
           <When lang="java">
@@ -160,23 +160,25 @@ Map<String, Tensor> out = m.run(Map.of(
         "input_ids", new long[]{101, 1045, 2293, 2023, 3075, 102},
         "attention_mask", new long[]{1, 1, 1, 1, 1, 1}));
 Tensor logits = out.get("logits");
-System.out.println(logits);                  // logits float32 [1, 2]: -4.3560143, 4.690282
+System.out.println(logits);
 float[] values = logits.floats();`}</Code>
           </When>
         </CodeBox>
+        <p>It prints <code>logits float32 [1, 2]: -4.3560143, 4.690282</code>.</p>
         <p>A missing input or one the model doesn't have is refused, with the inputs it takes in the message. For a shape of your own, build a <code>Tensor</code>. Its factories are on the Kotlin companion, so from Java they are <code>Tensor.Companion.of(...)</code>:</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
             <Code lang="kotlin">{`import org.example.project.components.terminal.integrations.amiePilot.Tensor
 
-val ids = Tensor.of(longArrayOf(101, 102))          // shape [1, 2]
-val image = Tensor.of(pixels, 1, 3, 224, 224)       // a FloatArray in the shape you give`}</Code>
+val ids = Tensor.of(longArrayOf(101, 102))
+val image = Tensor.of(pixels, 1, 3, 224, 224)`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`Tensor ids = Tensor.Companion.of(new long[]{101, 102});          // shape [1, 2]
-Tensor image = Tensor.Companion.of(pixels, 1, 3, 224, 224);      // a float[] in the shape you give`}</Code>
+            <Code lang="java">{`Tensor ids = Tensor.Companion.of(new long[]{101, 102});
+Tensor image = Tensor.Companion.of(pixels, 1, 3, 224, 224);`}</Code>
           </When>
         </CodeBox>
+        <p>The first has the shape <code>[1, 2]</code>. The second takes an array of floats in the shape you give.</p>
         <p><code>Tensor</code> has <code>getName()</code>, <code>getShape()</code>, <code>getType()</code> (<code>float32</code>, <code>int64</code>, <code>int32</code>, <code>float64</code>), <code>floats()</code> and <code>longs()</code>. A float16 or bfloat16 output comes back as float32.</p>
       </Section>
 
@@ -186,17 +188,16 @@ Tensor image = Tensor.Companion.of(pixels, 1, 3, 224, 224);      // a float[] in
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
             <Code lang="kotlin">{`val job = m.inBackground("what a waste of time")
-// ... other work ...
-val answers = job.await()          // [NEGATIVE:0.9998086, POSITIVE:1.9138677E-4]`}</Code>
+val answers = job.await()`}</Code>
           </When>
           <When lang="java">
             <Code lang="java">{`import org.example.project.components.terminal.window.controller.modules.ModelJob;
 
 ModelJob job = m.inBackground("what a waste of time");
-// ... other work ...
-List<String> answers = job.await();          // [NEGATIVE:0.9998086, POSITIVE:1.9138677E-4]`}</Code>
+List<String> answers = job.await();`}</Code>
           </When>
         </CodeBox>
+        <p>Your code goes on between the two lines. <code>answers</code> is <code>[NEGATIVE:0.9998086, POSITIVE:1.9138677E-4]</code>.</p>
         <Entry name="await()">
           <p>Waits for the end and returns the raw answers; throws if the job failed or was cancelled</p>
         </Entry>

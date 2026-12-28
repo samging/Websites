@@ -33,7 +33,6 @@ export default function FirstRun() {
 }
 
 repositories {
-    // Vektor's library, from its install. On Windows: the folder \`vektor lib repo\` prints
     maven(uri(File(System.getProperty("user.home"), ".local/lib/amie/repo")))
     mavenCentral()
 }
@@ -49,7 +48,6 @@ application {
             <Code lang="kotlin" file="build.gradle.kts">{`plugins { application }
 
 repositories {
-    // Vektor's library, from its install. On Windows: the folder \`vektor lib repo\` prints
     maven(uri(File(System.getProperty("user.home"), ".local/lib/amie/repo")))
     mavenCentral()
 }
@@ -146,6 +144,9 @@ application {
 </project>`}</Code>
           </When>
         </CodeBox>
+        <When build="gradle">
+          <p>The first repository is Vektor's library, from its install.</p>
+        </When>
         <When build="gradle" os="windows">
           <p>On Windows, put the folder <code>vektor lib repo</code> prints in place of the one under your home, with <code>/</code> in it: <code>{'maven(uri("C:/Users/you/AmieCli/amie/build/install/amie/repo"))'}</code>.</p>
         </When>
@@ -162,16 +163,13 @@ import vektor.withInterpreterImportFromHub
 import vektor.withInterpreterOpen
 
 fun main() {
-    // From Hugging Face into AMP/models/onnx/sst2: downloaded once, found there after
     val name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
 
-    // The first prediction
     withInterpreterOpen(name).use { m ->
         println(m.predict("I love this"))
         println(m.scores("This is terrible"))
     }
 
-    // The same in a run, which closes what it opened
     val label = withInterpreter { initMod("sst2").predict("What a great day") }
     println(label)
 }`}</Code>
@@ -187,22 +185,24 @@ import static vektor.Vektor.withInterpreterOpen;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        // From Hugging Face into AMP/models/onnx/sst2: downloaded once, found there after
         String name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
 
-        // The first prediction
         try (InteractionModel m = withInterpreterOpen(name)) {
             System.out.println(m.predict("I love this"));
             System.out.println(m.scores("This is terrible"));
         }
 
-        // The same in a run, which closes what it opened
         String label = withInterpreter(amie -> amie.initMod("sst2").predict("What a great day"));
         System.out.println(label);
     }
 }`}</Code>
           </When>
         </CodeBox>
+        <ul>
+          <li><code>withInterpreterImportFromHub</code> downloads the model into <code>AMP/models/onnx/sst2</code> once, and finds it there after</li>
+          <li><code>withInterpreterOpen</code> opens it for the first prediction, and it is closed at the end of its block</li>
+          <li><code>withInterpreter</code> does the same in a run, which closes what it opened</li>
+        </ul>
       </Section>
 
       <Section id="run-it">

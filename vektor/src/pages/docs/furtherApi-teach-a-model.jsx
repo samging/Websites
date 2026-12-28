@@ -32,22 +32,29 @@ export default function FurtherApiTeachAModel() {
     "what is this song" to "music",
     "shuffle my favourites" to "music",
 )
-val tuned = fineTune("intents", music)              // replays sample-intents.csv, so the old labels stay
-tuned.modelStatus()                                 // after, and the head before on the same rows
+val tuned = fineTune("intents", music)
+tuned.modelStatus()
 
-val m = initMod("intents")                          // opens on the new head
-log(m.predict("play something relaxing"))           // music
-log(m.predict("switch off the kitchen light"))      // still lights
+val m = initMod("intents")
+log(m.predict("play something relaxing"))
+log(m.predict("switch off the kitchen light"))
 
-versions("intents").forEach { log(it.describe()) }  // v2 · fine-tune of v1 …, v1 · build …`}</Code>
+versions("intents").forEach { log(it.describe()) }`}</Code>
         </CodeBox>
+        <ul>
+          <li><code>fineTune</code> replays <code>sample-intents.csv</code>, so the old labels stay</li>
+          <li><code>modelStatus()</code> shows the metrics after, and those of the head before on the same rows</li>
+          <li><code>initMod("intents")</code> opens on the new head: “play something relaxing” is <code>music</code>, and “switch off the kitchen light” is still <code>lights</code></li>
+          <li><code>versions</code> prints <code>v2 · fine-tune of v1 …</code> and <code>v1 · build …</code></li>
+        </ul>
         <p>A correction is a row it gets wrong with the right label; the new row wins over the one it learned. The model it replaced is one call away:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`fineTune("intents", listOf("is it bright outside" to "weather"), fineTuneOptions(epochs = 60))
 
-if (!rollback("intents", 1)) error("no v1 to go back to")   // v1's head again, as the next version
-log(initMod("intents").predict("play some jazz"))           // not music any more: v1 never learned it`}</Code>
+if (!rollback("intents", 1)) error("no v1 to go back to")
+log(initMod("intents").predict("play some jazz"))`}</Code>
         </CodeBox>
+        <p><code>rollback</code> makes v1's head the next version, so “play some jazz” is not <code>music</code> any more: v1 never learned it.</p>
       </Section>
 
       <Section>
@@ -64,22 +71,29 @@ log(initMod("intents").predict("play some jazz"))           // not music any mor
     "what is this song" to "music",
     "shuffle my favourites" to "music",
 )
-val tuned = fineTune("intents", music)              // replays sample-intents.csv, so the old labels stay
-tuned.modelStatus()                                 // after, and the head before on the same rows
+val tuned = fineTune("intents", music)
+tuned.modelStatus()
 
-val m = initMod("intents")                          // opens on the new head
-log(m.predict("play something relaxing"))           // music
-log(m.predict("switch off the kitchen light"))      // still lights
+val m = initMod("intents")
+log(m.predict("play something relaxing"))
+log(m.predict("switch off the kitchen light"))
 
-versions("intents").forEach { log(it.describe()) }  // v2 · fine-tune of v1 …, v1 · build …`}</Code>
+versions("intents").forEach { log(it.describe()) }`}</Code>
         </CodeBox>
+        <ul>
+          <li><code>fineTune</code> replays <code>sample-intents.csv</code>, so the old labels stay</li>
+          <li><code>modelStatus()</code> shows the metrics after, and those of the head before on the same rows</li>
+          <li><code>initMod("intents")</code> opens on the new head: “play something relaxing” is <code>music</code>, and “switch off the kitchen light” is still <code>lights</code></li>
+          <li><code>versions</code> prints <code>v2 · fine-tune of v1 …</code> and <code>v1 · build …</code></li>
+        </ul>
         <p>A correction is a row it gets wrong with the right label; the new row wins over the one it learned. The model it replaced is one call away:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`fineTune("intents", listOf("is it bright outside" to "weather"), fineTuneOptions(epochs = 60))
 
-if (!rollback("intents", 1)) error("no v1 to go back to")   // v1's head again, as the next version
-log(initMod("intents").predict("play some jazz"))           // not music any more: v1 never learned it`}</Code>
+if (!rollback("intents", 1)) error("no v1 to go back to")
+log(initMod("intents").predict("play some jazz"))`}</Code>
         </CodeBox>
+        <p><code>rollback</code> makes v1's head the next version, so “play some jazz” is not <code>music</code> any more: v1 never learned it.</p>
       </Section>
 
       <Section>
@@ -112,11 +126,11 @@ import vektor.withInterpreterImportFromHub
 import vektor.withInterpreterOpen
 import vektor.withInterpreterUseAmp
 
-withInterpreterUseAmp(File("/path/to/AMP"))     // optional, first: the app's AMP folder otherwise
+withInterpreterUseAmp(File("/path/to/AMP"))
 val name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-withInterpreterOpen(name).use { m ->            // initMod: checked on its first open
-    println(m.predict("I love this library"))   // POSITIVE
-    println(m.scores("This is terrible"))       // {NEGATIVE=0.9997, POSITIVE=0.0003}
+withInterpreterOpen(name).use { m ->
+    println(m.predict("I love this library"))
+    println(m.scores("This is terrible"))
 }`}</Code>
           </When>
           <When lang="java">
@@ -128,14 +142,15 @@ import static vektor.Vektor.withInterpreterImportFromHub;
 import static vektor.Vektor.withInterpreterOpen;
 import static vektor.Vektor.withInterpreterUseAmp;
 
-withInterpreterUseAmp(new File("/path/to/AMP"));            // optional, first: the app's AMP folder otherwise
+withInterpreterUseAmp(new File("/path/to/AMP"));
 String name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
-try (InteractionModel m = withInterpreterOpen(name)) {      // initMod: checked on its first open
-    System.out.println(m.predict("I love this library"));   // POSITIVE
-    System.out.println(m.scores("This is terrible"));       // {NEGATIVE=0.9997, POSITIVE=0.0003}
+try (InteractionModel m = withInterpreterOpen(name)) {
+    System.out.println(m.predict("I love this library"));
+    System.out.println(m.scores("This is terrible"));
 }`}</Code>
           </When>
         </CodeBox>
+        <p><code>withInterpreterUseAmp</code> is optional and comes first; without it, the app's AMP folder is used. <code>withInterpreterOpen</code> checks the model on its first open, as <code>initMod</code> does. The program prints <code>POSITIVE</code>, then <code>{'{'}NEGATIVE=0.9997, POSITIVE=0.0003{'}'}</code>.</p>
         <Entry name="withInterpreterUseAmp(File)">
           <p>The AMP folder, before anything else; one per process</p>
         </Entry>
@@ -164,11 +179,12 @@ log("Documents: \${du.out}")
 val found = shell("grep -rl TODO ~/notes")
 when {
     found.timedOut -> error("grep took too long")
-    found.exit == 1 -> log("nothing found")             // how grep says so
+    found.exit == 1 -> log("nothing found")
     !found.ok -> error("grep failed: \${found.err}")
     else -> found.lines.forEach { log(it) }
 }`}</Code>
         </CodeBox>
+        <p><code>grep</code> exits with 1 when it finds nothing, which is no failure here.</p>
         <p>A script file gets its arguments one by one, whatever is in them. Use it for text the script did not write itself, which in the command line of <code>shell</code> would be read as a command:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val text = queue("intents").firstOrNull()?.text ?: "nothing yet"

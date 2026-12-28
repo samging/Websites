@@ -23,13 +23,13 @@ export default function GettingStartedServeAModel() {
         <h2 id="serve-model">Serve a model</h2>
         <p>A script can start a template beside itself and talk to it. The template reads its caller's lines with <code>input()</code> and answers with <code>output(...)</code>; the caller sends and receives.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`// the template, saved as "reader"
-val model = initMod("intents")
+          <Code lang="kotlin">{`val model = initMod("intents")
 while (true) {
-    val text = input() ?: break        // null once the caller closes its input
+    val text = input() ?: break
     output(model.predict(text))
 }`}</Code>
         </CodeBox>
+        <p>This is the template, saved as <code>reader</code>. <code>input()</code> gives null once the caller closes its input.</p>
         <CodeBox label="Vektor">
           <Code lang="prompt">{`>>> val job = coroutineTemplate("reader")
 >>> job.send("turn the lights on")
@@ -66,10 +66,11 @@ vektor hf import onnx-community/whisper-tiny.en --model-name whisper-tiny`}</Cod
         <p>The tasks narrow a search: text-classification, ner, tts, asr, embeddings and more; <code>info</code> says which files run here, each with its whole size (its external data, <code>.onnx_data</code>, included), and which one an import takes. A repo with several files that run here (a full <code>model.onnx</code> beside quantized and fp16 ones, say) is picked at the terminal with the arrow keys: the same list, the one import takes under the cursor, up and down move it, Enter imports, <code>n</code> leaves. <code>--take 3</code> picks for a pipe or a script. A gated repo needs <a href="hfToken.html"><code>HF_TOKEN</code></a> in the environment. An ONNX, TorchScript or TensorFlow model already on disk is opened by its path with <code>importModel("/path/model.onnx")</code>.</p>
         <p>The first <code>initMod</code> of a model checks it, as <code>vektor model check {'<'}name{'>'}</code> does again: an encoder (BERT, RoBERTa, DeBERTa, XLM-RoBERTa, ModernBERT) answers a text, a pair encodes an input of its kind and takes a decoder step, a model on tensors runs zeros in its shapes. Very roughly 5,000 ONNX models of the Hub answer this way, 7,000 with those that only run on tensors; an ONNX Runtime GenAI build (a <code>genai_config.json</code>) chats in <code>AMP/models/text</code>, and so does a decoder-only export (<code>onnx/model.onnx</code> with <code>position_ids</code> and a KV cache, as onnx-community and Xenova publish them): <code>initMod</code> runs it a token at a time, its keys and values fed back, with the chat template, end tokens and tokenizer of its repo.</p>
         <CodeBox label="Vektor">
-          <Code lang="prompt">{`>>> val q = initMod("qwen2.5-0.5b-instruct")        // vektor hf import onnx-community/Qwen2.5-0.5B-Instruct
+          <Code lang="prompt">{`>>> val q = initMod("qwen2.5-0.5b-instruct")
 >>> q.inference("""{"messages":[{"role":"user","content":"Name three colors."}],"temperature":0,"max_tokens":20}""")
 [Three colors are red, blue, and yellow.]`}</Code>
         </CodeBox>
+        <p>This model was imported with <code>vektor hf import onnx-community/Qwen2.5-0.5B-Instruct</code>.</p>
         <p>Feeds take the type the graph declares, float16 and bfloat16 among them (a q4f16 export, Phi-3's GenAI builds). A base model with no chat template (distilgpt2, llama2.c) continues the text it is given. A model whose single file is an encoder and a decoder at once (long-t5) answers a text too, one greedy token a run. A <code>tokenizer.json</code> written by a newer <code>tokenizers</code> than the app's (Kokoro, MMS-TTS, Supertonic, M2M100) is read in the older forms it knows. A model that takes token ids but came without a <code>tokenizer.json</code> says so, and names the model its <code>config.json</code> says it was trained from, whose <code>tokenizer.json</code> to put beside it. The estimate by architecture and the list to check are <code>amie/ONNX_MODELS.txt</code> in the repository; the 178 of 200 tested models that pass are listed, with a search, on <a href="validModels.html">Valid models</a>. From Java, without a script, <code>withInterpreterOpen(name)</code> opens a model the same way (<a href="furtherApi-teach-a-model.html#from-java">From Java</a>).</p>
       </Section>
 
@@ -78,8 +79,9 @@ vektor hf import onnx-community/whisper-tiny.en --model-name whisper-tiny`}</Cod
         <p>A model with one image input takes the path of a photo (jpg, png, gif or bmp):</p>
         <CodeBox label="Vektor">
           <Code lang="prompt">{`>>> val m = initMod("resnet-18")
->>> m.inference("cat.jpg").first()      // "label:probability", the most likely first`}</Code>
+>>> m.inference("cat.jpg").first()`}</Code>
         </CodeBox>
+        <p>Each line of <code>inference</code> is <code>label:probability</code>, the most likely first.</p>
         <p>The labels are those of its <code>config.json</code>. The photo is resized, cropped and normalized as its <code>preprocessor_config.json</code> says; without that file its values go from 0 to 1. A size or a number of channels the model leaves open is read from its first convolution (1 for grayscale, 3 or 4) and its configs. For a model that is no classifier (a detector, a mask, an embedding) the answer describes the outputs, and <code>run(…)</code> gives the numbers. <code>initModOptim</code>'s models take photos too. The 100 image models tested are on <a href="validModels.html#image-models">Valid models</a>.</p>
       </Section>
 
@@ -159,14 +161,14 @@ up and down move, space takes or leaves a file, Enter imports, n leaves`}</Code>
         </Entry>
         <p>What the encoder takes is read off the folder: a text pair has no <code>preprocessor_config.json</code> and takes text through its tokenizer; one whose file names a feature extractor (Whisper) takes an audio file, wav or aiff at any rate, turned into the log-mel spectrogram that file describes; one naming an image processor (TrOCR, Donut, Nougat) takes an image file, resized and normalized as it says. <code>encode</code> does whichever applies, and <code>decoderFeeds</code> fills the decoder's inputs by their names, Marian's <code>encoder_attention_mask</code> among them. The same greedy loop then translates or transcribes:</p>
         <CodeBox label="Vektor">
-          <Code lang="prompt">{`>>> val m = initMod("t5-small")                 // or "whisper-tiny", with a wav in place of the text
+          <Code lang="prompt">{`>>> val m = initMod("t5-small")
 >>> val e = m.encode("translate English to German: The house is wonderful.")
->>> val starts = m.startTokens(e)               // Whisper: start, language (detected, or startTokens(e, "de")), transcribe, no timestamps
+>>> val starts = m.startTokens(e)
 >>> val ids = starts.toMutableList()
 >>> for (i in 1..40) { 
-...     val logits = m.decoder.run(m.decoderFeeds(e, ids.toLongArray())).getValue("logits")   // [1, ids so far, vocabulary]
+...     val logits = m.decoder.run(m.decoderFeeds(e, ids.toLongArray())).getValue("logits")
 ...     val vocab = logits.shape.last().toInt()
-...     val last = logits.floats().takeLast(vocab)                 // the scores at the last place
+...     val last = logits.floats().takeLast(vocab)
 ...     val best = last.indices.maxBy { last[it] }
 ...     if (best.toLong() == m.endToken) break
 ...     ids.add(best.toLong())
@@ -174,6 +176,11 @@ up and down move, space takes or leaves a file, Enter imports, n leaves`}</Code>
 >>> log(m.text(ids.drop(starts.size).toLongArray()))
 Das Haus ist wunderbar.`}</Code>
         </CodeBox>
+        <ul>
+          <li><code>whisper-tiny</code> works the same way, with a wav file in place of the text</li>
+          <li>For Whisper, <code>startTokens</code> gives the start, the language, <code>transcribe</code> and no timestamps. It detects the language; <code>startTokens(e, "de")</code> names it</li>
+          <li><code>logits</code> has the shape <code>[1, ids so far, vocabulary]</code>, so its last <code>vocab</code> values are the scores at the last place</li>
+        </ul>
         <p>The sessions are still there raw: <code>m.tokens(text)</code> and <code>m.encoder.run(mapOf("input_ids" to t.ids, "attention_mask" to t.mask))</code> are what <code>encode(text)</code> does, and <code>m.encoder.inputs</code> names what a file becomes (<code>input_ids</code>, <code>input_features</code>, <code>pixel_values</code>). Running the whole id list each step is simple, not fast. A faster loop runs <code>m.decoder</code> once, then <code>m.decoderWithPast</code> with each step's <code>present.*</code> outputs fed back as its <code>past_key_values.*</code> inputs, which its <code>.inputs</code> name.</p>
       </Section>
 
@@ -181,11 +188,16 @@ Das Haus ist wunderbar.`}</Code>
         <h2 id="optimize-models">Optimize models: ExecuTorch</h2>
         <p><code>initMod</code> runs a model as it is, ONNX on ONNX Runtime. <code>initModOptim</code> runs it on ExecuTorch: converted once (ONNX, then <code>.pt2</code>, then <code>.pte</code> + <code>.ptd</code>), kept in <code>AMP/models/ptdPte/{'<'}name{'>'}</code> and never converted again while its source is unchanged, checked against its source on the first open. What can't be converted opens on ONNX Runtime, the reason in the console. It answers as <code>initMod</code>'s models do.</p>
         <CodeBox label="Vektor">
-          <Code lang="prompt">{`>>> val e = initModOptim("mmbert-embed-32k-2d-matryoshka")      // an ONNX model, converted once
->>> val q = initModOptim("qwen3-0.6b")                          // a text model the app knows
+          <Code lang="prompt">{`>>> val e = initModOptim("mmbert-embed-32k-2d-matryoshka")
+>>> val q = initModOptim("qwen3-0.6b")
 >>> val t = initModOptim("tinyllama", from = "TinyLlama/TinyLlama-1.1B-Chat-v1.0")
->>> convertMod("mmbert-embed-32k-2d-matryoshka", "mlpackage")  // by hand: pt2, pte, mlpackage, aoti`}</Code>
+>>> convertMod("mmbert-embed-32k-2d-matryoshka", "mlpackage")`}</Code>
         </CodeBox>
+        <ul>
+          <li>The first line opens an ONNX model, converted once</li>
+          <li>The second opens a text model the app knows; the third names the weights with <code>from</code></li>
+          <li><code>convertMod</code> converts by hand, to <code>pt2</code>, <code>pte</code>, <code>mlpackage</code> or <code>aoti</code></li>
+        </ul>
         <p id="eight-bit"><strong>8-bit models stay on ONNX Runtime.</strong> An ONNX model that computes in 8-bit integers (<code>model_quantized.onnx</code>, <code>model_int8.onnx</code>) isn't converted: on 45 image models ExecuTorch took 4 to 290 times as long, 33 times at the median. For ExecuTorch, import the full model, <code>vektor hf import owner/repo --take onnx/model.onnx</code>. <code>convertMod</code> still converts an 8-bit one by hand.</p>
         <p>The converters are AmieConversion, with Python environments of their own: <a href="install.html#converters">The converters</a> says how to set them up.</p>
         <p>A text model of <code>AMP/models/text</code> (an ONNX Runtime GenAI build) is exported from the Hugging Face weights it was built from, <code>from</code> naming them when the app doesn't know them: the KV cache inside the program, 1024 tokens, int4 linear layers. qwen3-0.6b answers 60 tokens in 1.1 s there, 2.6 s on ONNX Runtime. The first open downloads, exports (two to twelve minutes) and checks the program against the original weights in float32. A broken program is removed and the model opens on ONNX Runtime; one that works but answers less like the original is kept, with a warning each time it opens. A gated repo (Llama, Gemma) needs <a href="hfToken.html"><code>HF_TOKEN</code></a> and its licence accepted on the Hub.</p>
@@ -230,11 +242,12 @@ Das Haus ist wunderbar.`}</Code>
         <h2 id="onnx-graphs">See and merge ONNX graphs</h2>
         <p><code>vektor onnx view</code> shows a model's graph in the browser, drawn by <a href="https://github.com/lutzroeder/netron">Netron</a>. <code>vektor onnx merge</code> joins several models into one:</p>
         <CodeBox label="Shell">
-          <Code lang="shell">{`vektor onnx view model.onnx                                  # a file, or a model of the AMP folder by its name
-vektor onnx merge a.onnx b.onnx -o both.onnx                 # the outputs of a into the inputs of b they fit
-vektor onnx merge a.onnx b.onnx -o both.onnx --map out=in    # or as you say
-vektor onnx merge a.onnx b.onnx -o both.onnx --parallel      # side by side, each with its own inputs and outputs`}</Code>
+          <Code lang="shell">{`vektor onnx view model.onnx
+vektor onnx merge a.onnx b.onnx -o both.onnx
+vektor onnx merge a.onnx b.onnx -o both.onnx --map out=in
+vektor onnx merge a.onnx b.onnx -o both.onnx --parallel`}</Code>
         </CodeBox>
+        <p><code>view</code> takes a file, or a model of the AMP folder by its name. <code>merge</code> joins the outputs of the first model to the inputs of the second that they fit, or as <code>--map</code> says. With <code>--parallel</code> the models stay side by side, each with its own inputs and outputs.</p>
         <Entry name="onnx view">
           <p>The page is at <code>http://localhost:8080</code> until Ctrl-C, or at a free port when that one is taken; <code>--port</code> picks one and <code>--no-open</code> doesn't open the browser. Only this machine can open it, and nothing of the model leaves it. Netron is downloaded the first time (4 MB, a pinned version checked by its SHA-256)</p>
         </Entry>

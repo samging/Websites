@@ -28,9 +28,7 @@ fun alike(a: FloatArray, b: FloatArray): Double {
 }
 
 withInterpreter {
-    // model 1 names what is in the photo, and is closed
     val seen = initMod(huggingFace("Xenova/vit-base-patch16-224", "vit")).use { it.predict("bear.jpg") }
-    // model 2 turns that name and the shelves into numbers, which say the nearest
     initMod(huggingFace("Xenova/all-MiniLM-L6-v2", "minilm")).use { model ->
         fun vector(text: String): FloatArray { lateinit var out: FloatArray; model.answer(text) { v -> out = v }; return out }
         val name = vector(seen)

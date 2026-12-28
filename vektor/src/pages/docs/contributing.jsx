@@ -20,11 +20,11 @@ export default function Contributing() {
           <Code lang="shell">{`git clone https://github.com/YOUR-NAME/AmieCli.git
 cd AmieCli
 git switch -c my-change
-# edit, then name the files you changed
 git add path/to/file
 git commit -m "What the change does"
 git push -u origin my-change`}</Code>
         </CodeBox>
+        <p>Make your edits after <code>git switch</code>, and name the files you changed in <code>git add</code>.</p>
         <p>Then open a pull request from that branch to <code>main</code> of samging/AmieCli.</p>
       </Section>
 

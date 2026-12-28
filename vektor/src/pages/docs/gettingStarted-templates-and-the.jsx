@@ -26,24 +26,30 @@ Serve a model and call it          serving, starter
 vektor template show "Train a model from a csv"
 vektor template run "Train a model from a csv"`}</Code>
         </CodeBox>
-        <p><code>export</code> turns a template into a bundle that runs on its own, a folder with a <code>run.jar</code>:</p>
+        <p>Your own script becomes a template with <code>save</code>:</p>
         <CodeBox label="Shell" by={["os"]}>
           <When os="mac">
-            <Code lang="shell">{`vektor template save reader ~/reader.kts   # keeps the file as the template "reader"; a name taken is saved again
-vektor template edit reader                # opens it in $VISUAL or $EDITOR, or prints the path when neither is set
-vektor template delete reader              # removes it`}</Code>
+            <Code lang="shell">{`vektor template save reader ~/reader.kts
+vektor template edit reader
+vektor template delete reader`}</Code>
           </When>
           <When os="linux">
-            <Code lang="shell">{`vektor template save reader ~/reader.kts   # keeps the file as the template "reader"; a name taken is saved again
-vektor template edit reader                # opens it in $VISUAL or $EDITOR, or prints the path when neither is set
-vektor template delete reader              # removes it`}</Code>
+            <Code lang="shell">{`vektor template save reader ~/reader.kts
+vektor template edit reader
+vektor template delete reader`}</Code>
           </When>
           <When os="windows">
-            <Code lang="shell">{`vektor template save reader $HOME\\reader.kts   # keeps the file as the template "reader"; a name taken is saved again
-vektor template edit reader                    # opens it in $VISUAL or $EDITOR, or prints the path when neither is set
-vektor template delete reader                  # removes it`}</Code>
+            <Code lang="shell">{`vektor template save reader $HOME\\reader.kts
+vektor template edit reader
+vektor template delete reader`}</Code>
           </When>
         </CodeBox>
+        <ul>
+          <li><code>save</code> keeps the file as the template <code>reader</code>. A name that is taken is saved again</li>
+          <li><code>edit</code> opens it in <code>$VISUAL</code> or <code>$EDITOR</code>, or prints its path when neither is set</li>
+          <li><code>delete</code> removes it</li>
+        </ul>
+        <p><code>export</code> turns a template into a bundle that runs on its own, a folder with a <code>run.jar</code>:</p>
         <CodeBox label="Shell" by={["os"]}>
           <When os="mac">
             <Code lang="shell">{`vektor template export talk --out ~/bundles/talk
@@ -82,10 +88,10 @@ java -jar $HOME\\bundles\\talk\\run.jar --check`}</Code>
         <h3 id="projects">Templates grouped into a project</h3>
         <p>The templates are what you write; a project groups them. <code>vektor template new</code> makes a template and opens it in <code>$VISUAL</code> or <code>$EDITOR</code> (with neither set, it prints the file's path to open yourself), and <code>--project</code> puts it at the end of a project, running in the project's env:</p>
         <CodeBox label="Shell">
-          <Code lang="shell" out={[6, 7, 8, 10, 11]}>{`vektor new house                               # a project: AMP/projects/house, in an env named house
-vektor template new reader --project house     # writes the template "reader", the first of house
-vektor template new notifier --project house   # and "notifier", the second
-vektor template edit reader                    # opens it again
+          <Code lang="shell" out={[6, 7, 8, 10, 11]}>{`vektor new house
+vektor template new reader --project house
+vektor template new notifier --project house
+vektor template edit reader
 vektor project show house
 project: house  env: house
 1. reader  3 lines
@@ -94,16 +100,23 @@ vektor run house
 house: 1/2 reader
 house: 2/2 notifier`}</Code>
         </CodeBox>
+        <p><code>vektor new house</code> makes the project, <code>AMP/projects/house</code>, in an env named <code>house</code>. <code>reader</code> is its first template and <code>notifier</code> its second.</p>
         <p><code>vektor run house</code> runs the templates one after another in the env <code>house</code>, then the project's own <code>main.kts</code> when you wrote more in it than the line <code>vektor new</code> puts there, and stops at the first that fails. Background templates they start are waited for, and a model one of them left serving keeps the run up, as with a single script.</p>
         <p>A template can be in several projects, and taking one out of a project leaves the template itself in <code>AMP/templates</code>:</p>
         <CodeBox label="Shell">
-          <Code lang="shell">{`vektor new garden reader notifier         # a project made with two templates already in it
-vektor project add house speaker          # puts "speaker" at the end of house
-vektor project add house speaker --at 1   # moves it to the front
-vektor project remove house notifier      # takes it out of house
-vektor project edit house                 # the order itself, templates.txt, in your editor
+          <Code lang="shell">{`vektor new garden reader notifier
+vektor project add house speaker
+vektor project add house speaker --at 1
+vektor project remove house notifier
+vektor project edit house
 vektor project list`}</Code>
         </CodeBox>
+        <ul>
+          <li><code>vektor new garden reader notifier</code> makes a project with two templates already in it</li>
+          <li><code>project add</code> puts a template at the end, or where <code>--at</code> says: <code>--at 1</code> is the front</li>
+          <li><code>project remove</code> takes it out of the project</li>
+          <li><code>project edit</code> opens the order, <code>templates.txt</code>, in your editor</li>
+        </ul>
         <p>The order is <code>AMP/projects/{'<'}name{'>'}/templates.txt</code>, one template id a line, so it can be edited by hand too.</p>
       </Section>
 
@@ -111,13 +124,13 @@ vektor project list`}</Code>
         <h3 id="template-in-background">A template in the background</h3>
         <p>A script can start a template beside itself and talk to it. The template reads its caller's lines with <code>input()</code> and answers with <code>output(...)</code>; the caller sends and receives.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`// the template, saved as "reader"
-val model = initMod("intents")
+          <Code lang="kotlin">{`val model = initMod("intents")
 while (true) {
-    val text = input() ?: break        // null once the caller closes its input
+    val text = input() ?: break
     output(model.predict(text))
 }`}</Code>
         </CodeBox>
+        <p>This is the template, saved as <code>reader</code>. <code>input()</code> gives null once the caller closes its input.</p>
         <CodeBox label="Vektor">
           <Code lang="prompt">{`>>> val job = coroutineTemplate("reader")
 >>> job.send("turn the lights on")
