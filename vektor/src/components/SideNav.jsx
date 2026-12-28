@@ -25,7 +25,7 @@ export function SideNav({ page, sections }) {
           <summary onClick={(e) => { e.preventDefault(); toggle(group.name); }}><Glyph name="chevron" />{group.name}</summary>
           <ul>
             {group.pages.map((p) => (
-              <li key={p.slug} className={p.part ? "part" : undefined}>
+              <li key={p.slug}>
                 <a href={`${p.slug}.html`} aria-current={p.slug === slug ? "page" : undefined}>{p.name}</a>
                 {p.slug === slug && sections.length > 0 && (
                   <ul className="sidenav-sections">

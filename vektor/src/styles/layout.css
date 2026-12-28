@@ -31,9 +31,8 @@
 .sidenav a:hover { color: var(--text); }
 .sidenav a[aria-current], .sidenav .here:not([open]) summary { background: rgb(88 166 255 / 0.2); color: #fff; font-weight: 700; }
 .sidenav .here:not([open]) summary .glyph { color: #fff; }
-.sidenav .part > a, .sidenav-sections a { padding-left: 52px; }
+.sidenav-sections a { padding-left: 52px; }
 .sidenav-sections a { padding-top: 4px; padding-bottom: 4px; font-size: 13px; }
-.sidenav .part .sidenav-sections a { padding-left: 66px; }
 .sidenav-sections a.reading { color: #fff; font-weight: 700; }
 
 .pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; }
