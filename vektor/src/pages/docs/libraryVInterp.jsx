@@ -32,7 +32,7 @@ export default function LibraryVInterp() {
 
 fun main() = withInterpreter {
     val name = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-    println(initMod(name).predict("I love this library"))    // POSITIVE
+    println(initMod(name).predict("I love this library"))
 }`}</Code>
           </When>
           <When lang="java">
@@ -42,7 +42,7 @@ public class Main {
     public static void main(String[] args) throws Exception {
         withInterpreter(amie -> {
             String name = amie.huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
-            System.out.println(amie.initMod(name).predict("I love this library"));    // POSITIVE
+            System.out.println(amie.initMod(name).predict("I love this library"));
             return null;
         });
     }
@@ -62,23 +62,23 @@ public class Main {
         <Entry title="Its lines">
           <p><code>log</code>, <code>info</code>, <code>error</code>, <code>output</code> and the models' answers go to <code>AMP/logs.txt</code>, and to <code>onLog</code> when it is set.</p>
         </Entry>
-        <p>It returns what the block returns:</p>
+        <p>It returns what the block returns. This prints <code>POSITIVE</code>, then <code>[]</code>, since the model was closed when the block ended:</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
             <Code lang="kotlin">{`import vektor.withInterpreter
 import vektor.withInterpreterSessions
 
 val label = withInterpreter { initMod("sst2").predict("I love this library") }
-println(label)                      // POSITIVE
-println(withInterpreterSessions())  // [] : closed when the block ended`}</Code>
+println(label)
+println(withInterpreterSessions())`}</Code>
           </When>
           <When lang="java">
             <Code lang="java">{`import static vektor.Vektor.withInterpreter;
 import static vektor.Vektor.withInterpreterSessions;
 
 String label = withInterpreter(amie -> amie.initMod("sst2").predict("I love this library"));
-System.out.println(label);                      // POSITIVE
-System.out.println(withInterpreterSessions());  // [] : closed when the block ended`}</Code>
+System.out.println(label);
+System.out.println(withInterpreterSessions());`}</Code>
           </When>
         </CodeBox>
         <p>A longer one, which also calls a <a href="libraryRuns.html#delegation-redirect">saved template</a>:</p>
@@ -93,7 +93,7 @@ val answer = withInterpreter("--name", "demo") {
     val shout by template("shout")
     "\${model.predict("I love this library")} / \${shout("hello")}"
 }
-println(answer)                                 // POSITIVE / HELLO!`}</Code>
+println(answer)`}</Code>
         </CodeBox>
         <p>Run, it printed, through <code>onLog</code>, among the check's lines:</p>
         <CodeBox label="Output">
@@ -119,7 +119,7 @@ answer: POSITIVE / HELLO!`}</Code>
             <tr><td><code>--name NAME</code></td><td>What <code>vektor session list</code> calls the run</td><td>The program's main class</td></tr>
           </tbody>
         </Table>
-        <p>Write them in the code, or pass on what the user of your program typed:</p>
+        <p>Write them in the code, as in <code>withInterpreter("--gpu") {'{'} ... {'}'}</code>, or pass on what the user of your program typed. In Java the options come after the block:</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
             <Code lang="kotlin">{`import vektor.withInterpreter
@@ -133,7 +133,7 @@ fun main(args: Array<String>) = withInterpreter(*args) {
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        withInterpreter(amie -> {            // in Java the options come after the block
+        withInterpreter(amie -> {
             System.out.println(amie.initMod("sst2").predict("I love this library"));
             return null;
         }, args);
@@ -142,11 +142,11 @@ public class Main {
           </When>
         </CodeBox>
         <CodeBox label="Shell">
-          <Code lang="shell">{`gradle run                               # on the CPU
-gradle run --args="--gpu"                # on the GPU
+          <Code lang="shell">{`gradle run
+gradle run --args="--gpu"
 gradle run --args="--threads 4 --env ml"`}</Code>
         </CodeBox>
-        <p>An option it doesn't know, or a word that is no option, is an <code>IllegalArgumentException</code> before the block runs. Take your program's own arguments out first.</p>
+        <p>The first runs on the CPU, the second on the GPU. An option it doesn't know, or a word that is no option, is an <code>IllegalArgumentException</code> before the block runs. Take your program's own arguments out first.</p>
         <h3 id="gpu">On the GPU</h3>
         <p>It uses ONNX Runtime's WebGPU, which comes with Vektor: nothing else to install. It is tested on a Mac with Apple silicon, not yet on Linux or Windows. Where there is no usable GPU, opening a model fails and says so; it doesn't go to the CPU unnoticed.</p>
         <p>It isn't faster for every model. Measured on an M5, the best of 12 runs:</p>
@@ -169,7 +169,7 @@ gradle run --args="--threads 4 --env ml"`}</Code>
 
       <Section id="amp-redirect">
         <h2 id="amiemodels">withInterpreterOpen and the rest</h2>
-        <p>For a program that keeps a model, such as a server or a desktop app: open it once, ask it as often as you like, close it at the end.</p>
+        <p>For a program that keeps a model, such as a server or a desktop app: open it once, ask it as often as you like, close it at the end. This prints <code>POSITIVE</code>:</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
             <Code lang="kotlin">{`import vektor.withInterpreterImportFromHub
@@ -177,7 +177,7 @@ import vektor.withInterpreterOpen
 
 fun main() {
     val name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-    withInterpreterOpen(name).use { println(it.predict("I love this library")) }    // POSITIVE
+    withInterpreterOpen(name).use { println(it.predict("I love this library")) }
 }`}</Code>
           </When>
           <When lang="java">
@@ -188,7 +188,7 @@ public class Main {
     public static void main(String[] args) {
         String name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
         try (var model = withInterpreterOpen(name)) {
-            System.out.println(model.predict("I love this library"));    // POSITIVE
+            System.out.println(model.predict("I love this library"));
         }
     }
 }`}</Code>
