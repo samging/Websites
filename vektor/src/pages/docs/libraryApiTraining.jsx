@@ -5,7 +5,6 @@ export const description = "Calls of the interpreter's API, as the block of with
 
 /** The sections the side menu lists under the page */
 export const sections = [
-  ["ref-data-and-training", "Data and training"],
   ["types-api-data-and-training", "The types these calls hand you"],
 ];
 
@@ -15,11 +14,7 @@ export default function LibraryApiTraining() {
       <Section id="libraryApiTraining-top">
         <h1 id="page-api-data-and-training">API: data and training</h1>
         <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> and <code>withInterpreterScript()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
-      </Section>
-
-      <Section id="ref-data-and-training">
-        <h2 id="data-and-training">Data and training</h2>
-        <p className="group-intro">Building your own intent model from labeled text, and improving it. <code>source</code> reads a labeled file and <code>checkData</code> says what the preprocessor would do with it. <code>modelBuilder</code> trains the model and exports it; <code>buildOptions</code>, <code>architecture</code> and <code>searchSpace</code> choose the heads it compares. <code>fineTune</code> teaches a trained model more, <code>calibrate</code> makes its scores honest, and <code>versions</code> and <code>rollback</code> undo. <code>textsToLabel</code>, <code>teach</code>, <code>queue</code>, <code>planFineTune</code> and <code>regradeQueue</code> keep the queue of texts for the next fine-tune.</p>
+        <p id="data-and-training" className="group-intro">Building your own intent model from labeled text, and improving it. <code>source</code> reads a labeled file and <code>checkData</code> says what the preprocessor would do with it. <code>modelBuilder</code> trains the model and exports it; <code>buildOptions</code>, <code>architecture</code> and <code>searchSpace</code> choose the heads it compares. <code>fineTune</code> teaches a trained model more, <code>calibrate</code> makes its scores honest, and <code>versions</code> and <code>rollback</code> undo. <code>textsToLabel</code>, <code>teach</code>, <code>queue</code>, <code>planFineTune</code> and <code>regradeQueue</code> keep the queue of texts for the next fine-tune.</p>
         <Entry id="call-source" name="source">
           <Signature>source(path: String): DataSource?</Signature>
           <p>Labeled data file with its text/label columns inferred; log(it) or it.info() lays it out as pandas' df.info() does, no !! needed</p>

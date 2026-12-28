@@ -4,7 +4,6 @@ export const title = "Getting Started";
 
 /** The sections the side menu lists under the page */
 export const sections = [
-  ["serve-model", "Serve over REST"],
   ["models-from-hub", "Models from Hub"],
   ["photos", "Photos"],
   ["encoder-decoder", "Encoder/Decoder"],
@@ -15,38 +14,21 @@ export const sections = [
 export default function GettingStartedServeAModel() {
   return (
     <>
-      <Section>
-        <h1 id="getting-started-5">Getting Started</h1>
-      </Section>
-
-      <Section>
-        <h2 id="serve-model">Serve a model</h2>
-        <p>A script can start a template beside itself and talk to it. The template reads its caller's lines with <code>input()</code> and answers with <code>output(...)</code>; the caller sends and receives.</p>
-        <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val model = initMod("intents")
-while (true) {
-    val text = input() ?: break
-    output(model.predict(text))
-}`}</Code>
+      <Section id="serve-model">
+        <h1 id="getting-started-5">Serve a model</h1>
+        <p>A served model answers over HTTP. The command keeps running until Ctrl-C:</p>
+        <CodeBox label="Shell">
+          <Code lang="shell" out={[2, 3]}>{`vektor model serve intents --port 8765
+'intents' answers POST/GET at http://127.0.0.1:8765/models/intents/predict
+Serving. Stop with Ctrl-C or SIGTERM.`}</Code>
         </CodeBox>
-        <p>This is the template, saved as <code>reader</code>. <code>input()</code> gives null once the caller closes its input.</p>
-        <CodeBox label="Vektor">
-          <Code lang="prompt">{`>>> val job = coroutineTemplate("reader")
->>> job.send("turn the lights on")
->>> job.receive()
-lights
->>> job.closeInput()
->>> job.await()
-finished`}</Code>
+        <p>From another terminal, with a <code>POST</code> or a <code>GET</code>:</p>
+        <CodeBox label="Shell">
+          <Code lang="shell" out={[2]}>{`curl -X POST http://127.0.0.1:8765/models/intents/predict -d '{"text": "turn the lights on"}'
+{"model":"intents","predictions":[{"label":"lights","score":0.97},...],"version":1}
+curl 'http://127.0.0.1:8765/models/intents/predict?text=is+it+raining'`}</Code>
         </CodeBox>
-        <p>By delegation the same template is called like a function, started on the first call and reused after:</p>
-        <CodeBox label="Vektor">
-          <Code lang="prompt">{`>>> val reader by template("reader")
->>> reader("is it raining")
-weather
->>> reader.close()`}</Code>
-        </CodeBox>
-        <p>A template that fails makes the call throw, with its name and its error, so a failure never passes for an answer. <code>:session</code> lists the runs in the background, and a script that ends waits for the ones it started.</p>
+        <p>Every request is added to the model's <code>incoming.jsonl</code>. In a script, <code>serve("intents", port = 8765)</code> returns the address, or null when it couldn't start, and <code>stopServing("intents")</code> ends it. A script that leaves a model serving keeps Vektor running after its last line. Keys, limits and the whole HTTP contract: <a href="servingModels.html">Serving a model</a>.</p>
       </Section>
 
       <Section>

@@ -4,23 +4,17 @@ export const title = "Models and metrics";
 
 /** The sections the side menu lists under the page */
 export const sections = [
-  ["using-a-model-from-a-script", "Using a model from a script"],
   ["gguf", "GGUF: Gemma, Qwen, Llama"],
   ["vectors", "Questions, vectors and masks"],
   ["model-to-model", "One model into another"],
   ["the-model-card", "The model card"],
-  ["model-card", "Model card"],
 ];
 
 export default function ModelsFurtherUsingAModel() {
   return (
     <>
-      <Section>
-        <h1 id="models-and-metrics-2">Models and metrics</h1>
-      </Section>
-
-      <Section>
-        <h2 id="using-a-model-from-a-script">Using a model from a script</h2>
+      <Section id="using-a-model-from-a-script">
+        <h1 id="models-and-metrics-2">Using a model from a script</h1>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val m = initMod("intents")
 log(m.predict("turn the lights on"))
@@ -132,7 +126,7 @@ log(best)`}</Code>
       </Section>
 
       <Section>
-        <h2 id="model-card">Model card</h2>
+        <p id="model-card">What is between them:</p>
         <CodeBox label="Output">
           <Code>{`- version: v2, fine-tune of v1, 2026-10-21
 - data: intents.csv, 45 rows (greeting 15, lights 15, weather 15)

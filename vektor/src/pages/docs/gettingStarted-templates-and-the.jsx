@@ -4,19 +4,15 @@ export const title = "Getting Started";
 
 /** The sections the side menu lists under the page */
 export const sections = [
-  ["coroutines-for-templates", "Coroutines for Templates"],
-  ["template-in-background", "Coroutines for Template"],
+  ["projects", "Templates in a project"],
+  ["template-in-background", "A template in the background"],
 ];
 
 export default function GettingStartedTemplatesAndThe() {
   return (
     <>
-      <Section>
-        <h1 id="getting-started-4">Getting Started</h1>
-      </Section>
-
-      <Section>
-        <h2 id="coroutines-for-templates">Templates and the background</h2>
+      <Section id="coroutines-for-templates">
+        <h1 id="getting-started-4">Templates and the background</h1>
         <p>A template is a script saved under a name in <code>AMP/templates</code>: the starters that come with Vektor, and the scripts you save.</p>
         <CodeBox label="Shell">
           <Code lang="shell" out={[2, 3, 4]}>{`vektor template list

@@ -4,22 +4,17 @@ export const title = "Getting Started";
 
 /** The sections the side menu lists under the page */
 export const sections = [
-  ["group-models", "Grouping models"],
-  ["jar-extensions", "Using extensions"],
-  ["writing-own-extension", "Writing extension expander"],
-  ["import-from-maven", "Maven Repository"],
-  ["virtual-environments", "Virtual Environments"],
+  ["jar-extensions", "Packages"],
+  ["writing-own-extension", "Writing a package"],
+  ["import-from-maven", "Maven packages"],
+  ["virtual-environments", "Envs"],
 ];
 
 export default function GettingStartedGroups() {
   return (
     <>
-      <Section>
-        <h1 id="getting-started-3">Getting Started</h1>
-      </Section>
-
-      <Section>
-        <h3 id="group-models">Groups</h3>
+      <Section id="group-models">
+        <h1 id="getting-started-3">Groups</h1>
         <p>A group is a named set of models, kept in the env, that is asked as one. <code>vote</code> is the label most of them give, <code>predict</code> the best score across them, <code>each</code> every model's own answer.</p>
         <CodeBox label="Shell">
           <Code lang="shell" out={[3, 5, 6, 7]}>{`vektor group add house intents dummy
@@ -147,17 +142,21 @@ hi`}</Code>
 
       <Section>
         <h2 id="virtual-environments">Envs</h2>
-        <p>A library from Maven Central goes into the env, so a script can import it:</p>
+        <p>An env is a folder under <code>AMP/env</code> that holds its Maven packages and its groups. Scripts run in <code>default</code> unless told otherwise. A second env keeps one project's packages away from another's:</p>
         <CodeBox label="Shell">
-          <Code lang="shell">{`vektor package maven org.jsoup:jsoup:1.17.2
-vektor package list`}</Code>
+          <Code lang="shell" out={[3, 4]}>{`vektor env new prod
+vektor env list
+default  0 packages  0 groups  AMP/env/default
+prod     0 packages  0 groups  AMP/env/prod
+vektor env show prod`}</Code>
         </CodeBox>
-        <CodeBox label="Vektor">
-          <Code lang="prompt">{`>>> import org.jsoup.Jsoup
->>> Jsoup.parse("<p>hi</p>").text()
-hi`}</Code>
-        </CodeBox>
-        <p>In a script file the same is one line, read before the script compiles: <code>implementation("org.jsoup:jsoup:1.17.2")</code>. What was ever imported into an env is kept in its lock file, like a virtualenv.</p>
+        <p>Three ways to run in an env:</p>
+        <ul>
+          <li><code>vektor -e prod script.kts</code>, or <code>-e prod</code> before any command, for this run</li>
+          <li><code>:env prod</code> at the prompt, for the lines after it</li>
+          <li><code>vektor env use prod</code>, for the saved <code>main.kts</code> in <code>AMP/pluginDir</code>: it names the env there, and makes the file when there is none</li>
+        </ul>
+        <p>A script names its own env with <code>environment(SettingsEnv("prod"))</code>, read before it compiles; <code>-e</code> wins over it.</p>
       </Section>
     </>
   );

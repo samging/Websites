@@ -1,10 +1,9 @@
-import { Code, CodeBox, Entry, Section, When } from "../../components/index.js";
+import { Code, CodeBox, Section } from "../../components/index.js";
 
 export const title = "Further API reading";
 
 /** The sections the side menu lists under the page */
 export const sections = [
-  ["teach-a-model-more-fine-tune-versions-rollback", "Teach a model more: fine-tune, versions, rollback"],
   ["scores-you-can-trust-cross-validation-calibration-mistakes", "Scores you can trust: cross-validation, calibration, mistakes"],
   ["when-something-goes-wrong", "When something goes wrong"],
   ["from-java", "From Java: withInterpreterOpen"],
@@ -14,12 +13,8 @@ export const sections = [
 export default function FurtherApiTeachAModel() {
   return (
     <>
-      <Section>
-        <h1 id="further-api-reading-3">Further API reading</h1>
-      </Section>
-
-      <Section>
-        <h2 id="teach-a-model-more-fine-tune-versions-rollback">Teach a model more: fine-tune, versions, rollback</h2>
+      <Section id="teach-a-model-more-fine-tune-versions-rollback">
+        <h1 id="further-api-reading-3">Teach a model more: fine-tune, versions, rollback</h1>
         <p>A trained model learns a new label, or a few corrections, without a new build. <code>fineTune</code> keeps the head it has, gives each new label an output of its own, and replays the rows it was trained on so it keeps what it knew (details in <a href="modelsFurther.html#fine-tuning-teaching-a-model-more">Fine-tuning</a>). This one teaches "intents" from §3 a label it doesn't know:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val music = listOf(
@@ -140,55 +135,7 @@ if (plan.ok && queued != null) {
 
       <Section>
         <h2 id="from-java">From Java: withInterpreterOpen</h2>
-        <p>The runtime is a library too, for Java or any JVM language, with no script around it. It comes with the install, in the repository <code>vektor lib repo</code> names, and a program's sessions show in <code>vektor session list</code> while it runs. The full guide is <a href="library.html">Vektor as a library</a>. Its functions are in the package <code>vektor</code>; four are enough here. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code>, <code>inputs</code>.</p>
-        <CodeBox by={["lang"]}>
-          <When lang="kotlin">
-            <Code lang="kotlin">{`import java.io.File
-import vektor.withInterpreterImportFromHub
-import vektor.withInterpreterOpen
-import vektor.withInterpreterUseAmp
-
-withInterpreterUseAmp(File("/path/to/AMP"))
-val name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-withInterpreterOpen(name).use { m ->
-    println(m.predict("I love this library"))
-    println(m.scores("This is terrible"))
-}`}</Code>
-          </When>
-          <When lang="java">
-            <Code lang="java">{`import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
-
-import java.io.File;
-
-import static vektor.Vektor.withInterpreterImportFromHub;
-import static vektor.Vektor.withInterpreterOpen;
-import static vektor.Vektor.withInterpreterUseAmp;
-
-withInterpreterUseAmp(new File("/path/to/AMP"));
-String name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
-try (InteractionModel m = withInterpreterOpen(name)) {
-    System.out.println(m.predict("I love this library"));
-    System.out.println(m.scores("This is terrible"));
-}`}</Code>
-          </When>
-        </CodeBox>
-        <p><code>withInterpreterUseAmp</code> is optional and comes first; without it, the app's AMP folder is used. <code>withInterpreterOpen</code> checks the model on its first open, as <code>initMod</code> does. The program prints <code>POSITIVE</code>, then <code>{'{'}NEGATIVE=0.9997, POSITIVE=0.0003{'}'}</code>.</p>
-        <Entry name="withInterpreterUseAmp(File)">
-          <p>The AMP folder, before anything else; one per process</p>
-        </Entry>
-        <Entry name="withInterpreterAmp()">
-          <p>The AMP folder in use: the one <code>withInterpreterUseAmp</code> gave, else <code>AMIE_AMP_DIR</code>, else the app's</p>
-        </Entry>
-        <Entry name="withInterpreterOpen(name)">
-          <p>A model of AMP/models, or an ONNX, .pt2 or .pte file by its path, as <code>initMod</code> opens it</p>
-        </Entry>
-        <Entry name="withInterpreterOpenOptim(name)">
-          <p>The same on ExecuTorch when it converts (kept converted), else on ONNX Runtime, as <code>initModOptim</code></p>
-        </Entry>
-        <Entry name="withInterpreterImportFromHub(repo, name)">
-          <p>A Hub repo into AMP/models (its default files), nothing downloaded when it is there already; answers the name to open it by (a blank name: the repo's own)</p>
-        </Entry>
-        <p>The project depends on <code>org.amie:amie-runtime</code> from the repository <code>vektor lib repo</code> names, and needs Java 25, and <code>--enable-native-access=ALL-UNNAMED</code> for ExecuTorch. <code>withInterpreter</code> gives a block the whole script API. All of it, with the live view from the interpreter: <a href="library.html">Vektor as a library</a>.</p>
+        <p>A Java or Kotlin program asks the same models with no script around it, through <code>withInterpreterOpen(name)</code>. The build file, the imports and a whole example in both languages: <a href="gettingStarted-use-it-as.html">Use it as a library</a>. The full guide: <a href="library.html">Vektor as a library</a>.</p>
       </Section>
 
       <Section>

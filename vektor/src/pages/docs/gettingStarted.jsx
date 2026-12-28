@@ -14,7 +14,7 @@ export const sections = [
   ["first-script", "First Script"],
   ["ask-model", "Ask model"],
   ["confidence-gate", "Confidence gate"],
-  ["model-for-block", "Model for Block"],
+  ["model-for-block", "A model for one block"],
 ];
 
 export default function GettingStarted() {
@@ -246,16 +246,14 @@ asdf qwerty: not sure (greeting 0.41)`}</Code>
 
       <Section>
         <h3 id="model-for-block">A model for one block</h3>
-        <p>The scores let a script say "not sure" instead of guessing:</p>
+        <p><code>sessionMod</code> gives a snapshot of a model's head, kept in memory and gone when the block ends. Inside the block its functions need no name in front, and the block's last value is what the call returns:</p>
         <CodeBox label="Vektor">
-          <Code lang="prompt">{`>>> val threshold = 0.5f 
->>> for (text in listOf("turn the lights on", "asdf qwerty")) {
-...     val (label, score) = m.scores(text).entries.first()
-...     if (score < threshold) log("$text: not sure ($label \${"%.2f".format(score)})")
-...     else log("$text: $label \${"%.2f".format(score)}")
+          <Code lang="prompt">{`>>> val answers = sessionMod("intents") {
+...     listOf("hello there", "lights off").map { predict(it) }
 ... }
-turn the lights on: lights 0.97
-asdf qwerty: not sure (greeting 0.41)`}</Code>
+>>> answers
+greeting
+lights`}</Code>
         </CodeBox>
       </Section>
     </>

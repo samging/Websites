@@ -6,7 +6,6 @@ export const description = "One command on macOS and Linux, a short build on Win
 
 /** The sections the side menu lists under the page */
 export const sections = [
-  ["install-top", "Install"],
   ["check", "Check it"],
   ["converters", "The converters"],
   ["read-first", "Read the script first"],

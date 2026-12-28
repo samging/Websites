@@ -4,7 +4,6 @@ export const title = "Getting Started";
 
 /** The sections the side menu lists under the page */
 export const sections = [
-  ["script-files", "Script Files"],
   ["train-model", "Train model"],
   ["list-built-models", "List built models"],
   ["teach-more", "Teach it more"],
@@ -13,12 +12,8 @@ export const sections = [
 export default function GettingStartedScriptsInFiles() {
   return (
     <>
-      <Section>
-        <h1 id="getting-started-2">Getting Started</h1>
-      </Section>
-
-      <Section>
-        <h2 id="script-files">Scripts in files</h2>
+      <Section id="script-files">
+        <h1 id="getting-started-2">Scripts in files</h1>
         <p>A file of script runs as <code>main.kts</code>, with the same API in scope and nothing to import:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin" file="label.kts">{`val m = initMod("intents")
