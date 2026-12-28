@@ -10,5 +10,5 @@ const ABOUT = "Vektor runs, trains and serves machine learning models on your ow
 export function describe(page, module) {
   // A part of a page carries the page's heading, so its own name is what tells the two apart
   const title = isPart(page) ? `${module.title}: ${titleOf(page)}` : module.title ?? titleOf(page);
-  return { title: title ? `${title} · Vektor` : "Vektor: a JVM library for local AI models", description: module.description ?? ABOUT };
+  return { title: title ? `${title} · Vektor` : "Vektor: JVM library for local AI models", description: module.description ?? ABOUT };
 }
