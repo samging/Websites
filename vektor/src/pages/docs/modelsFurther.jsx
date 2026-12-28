@@ -74,41 +74,48 @@ model.modelChart()`}</Code>
 
       <Section>
         <h3 id="before-training-the-preprocessor">Before training: the preprocessor</h3>
-        <p>From the Models page: <strong>New model</strong>, pick the csv (or <strong>Sample data</strong>, <code>AMP/sample-intents.csv</code>), Build. From a script:</p>
+        <p>Nothing is embedded before the rows are cleaned and checked. The preprocessor writes what it did to the console, in the lines that begin with <code>modelBuilder:</code>, and keeps them in the model's <code>metrics.json</code>. In order, it:</p>
+        <ol>
+          <li><strong>Cleans every row.</strong> Control characters go, runs of whitespace become one space, and the text and label are trimmed.</li>
+          <li><strong>Unifies the labels' spelling.</strong> <code>Lights</code> and <code>lights</code> are one label. The more frequent spelling wins, and the console says <code>label 'Lights' read as 'lights'</code>.</li>
+          <li><strong>Drops rows it can't learn from</strong>, each with its reason: an empty text, an empty label, a text with no letters or digits (<code>???</code>), a single character.</li>
+          <li><strong>Drops repeats and conflicts.</strong> Of the same text twice under one label, one is kept. The same text under two labels keeps the label most of its rows have; with no majority all of them go, because no label can be trusted.</li>
+          <li><strong>Measures what is left</strong>: rows and distinct texts per label, words per text, and how much the lengths vary.</li>
+        </ol>
+        <p>A build stops, with the reason in red and no model written, when the rows can't give a usable classifier:</p>
+        <Table>
+          <thead><tr><th>The console says</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td><code>no labeled rows at all</code></td><td>Check the names in the csv's header, or give rows of <code>[text, label]</code>, pairs or a map</td></tr>
+            <tr><td><code>almost every row has its own label (…): the text and label columns are probably swapped</code></td><td>Swap the columns, or name them <code>text</code> and <code>label</code></td></tr>
+            <tr><td><code>label '…' is 87 characters long, which looks like a text</code></td><td>The same</td></tr>
+            <tr><td><code>a classifier needs at least 2 labels</code></td><td>Add rows of another label</td></tr>
+            <tr><td><code>label 'x' has 3 rows after cleaning, at least 5 are needed to train and validate it</code></td><td>Add rows of that label, or leave the label out</td></tr>
+            <tr><td><code>label 'x' has only 1 distinct text; the rest differ only in case or punctuation</code></td><td>Write different sentences for it, at least 3</td></tr>
+            <tr><td><code>nothing is left after cleaning</code></td><td>Look at the dropped lines above it</td></tr>
+            <tr><td><code>embeddings are nearly identical</code></td><td>Use texts that differ in more than a word: the encoder can't tell these apart</td></tr>
+          </tbody>
+        </Table>
+        <p>Softer problems are <strong>warnings</strong>: they are printed, kept with the metrics, and training goes on. They are labels imbalanced more than 10 times, texts of under two words on average, texts longer than 1,000 characters (the encoder reads the first 512 tokens), many texts that differ only in case or punctuation, and texts that all have the same number of words.</p>
+        <p><strong>Check before you build.</strong> <code>checkData</code> runs the preprocessor alone and says whether a build could start:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val train = source("intents.csv")
-relate(train, "intents-test.csv")
-val model = modelBuilder("intents", train)
-model.modelStatus()
-model.modelChart()`}</Code>
+          <Code lang="kotlin">{`checkData(source("messy.csv"))`}</Code>
+        </CodeBox>
+        <CodeBox label="Output">
+          <Code>{`checkData: 14 rows in, 10 kept, 4 dropped; 2 labels: lights 5, weather 5
+checkData: label 'Lights' read as 'lights'
+checkData: texts: 3.8 words on average, length spread 2 characters; 10 distinct texts
+checkData: dropped 1 row: no letters or digits in the text · "???" (weather)
+checkData: dropped 1 row: repeated row · "lamp on please" (lights)
+checkData: dropped 2 rows: same text under 2 labels with no majority (lights, weather) · "dim the lamp" (lights) · "dim the lamp" (weather)
+checkData: a build can start on these 10 rows`}</Code>
         </CodeBox>
         <ul>
-          <li><code>source</code> reads the file; the header names the columns, such as text, label or intent</li>
-          <li><code>relate</code> is optional: it validates on that file instead of a 20% split</li>
-          <li><code>modelStatus()</code> prints the validation table</li>
-          <li><code>modelChart()</code> draws the bars, the history and the confusion matrix</li>
+          <li>The rows a build dropped are in <code>AMP/models/intents/{'<'}name{'>'}/dropped.csv</code>, with the reason, so you can fix them in your file</li>
+          <li>A related test file is cleaned the same way. A test row whose text is also in the training rows is left out of the validation, and the console says how many were</li>
+          <li><code>buildOptions(preprocess = false)</code> skips the cleaning; only basic checks of the rows run then</li>
+          <li>For a model that keeps no texts, <code>buildOptions(keepTexts = false)</code>, the lines count the dropped rows without quoting them</li>
         </ul>
-        <p><code>intents.csv</code> stands for your own file. <code>source()</code> finds it as given, relative to the folder Vektor was started in, then in <code>AMP/</code>, then in <code>AMP/pluginDir/</code>; an absolute path is taken as it is. A new AMP folder has <code>sample-intents.csv</code> (45 rows) to try, and a name that is not found is reported with the folders looked in and the csv files of AMP whose names come closest.</p>
-        <p><code>modelBuilder</code> runs the <strong>preprocessor</strong> over the rows, embeds every text once, trains <strong>every candidate head</strong> on the same rows, keeps the best one by macro F1 on the validation rows, and exports it:</p>
-        <Entry name="model.onnx">
-          <p>The trained layers, written as ONNX (opset 13)</p>
-        </Entry>
-        <Entry name="module.json">
-          <p>Encoder path, input and output sizes, pooling, the label list, the data file it was trained on</p>
-        </Entry>
-        <Entry name="metrics.json">
-          <p><strong>One entry per build</strong>: accuracy and macro F1 (with how far they hold, <a href="#how-far-the-scores-hold">below</a>), per-label precision / recall / F1 / support, the confusion matrix, warnings, what it was validated on</p>
-        </Entry>
-        <Entry name="serving.json">
-          <p>Host, port, path, methods and whether it listens</p>
-        </Entry>
-        <Entry name="incoming.jsonl">
-          <p>Every request the served model received</p>
-        </Entry>
-        <Entry name={<><code>versions/v{'<'}N{'>'}/</code></>}>
-          <p>The heads it had before, with their <code>module.json</code> and scores: the ten newest, for a <a href="#versions-and-rollback">rollback</a></p>
-        </Entry>
-        <p>Accepted data shapes: a <code>DataSource</code> from <code>source(...)</code>, <code>List{'<'}Pair{'<'}text, label{'>'}{'>'}</code>, <code>Map{'<'}label, List{'<'}text{'>'}{'>'}</code>, or rows of <code>[text, …, label]</code>.</p>
       </Section>
 
       <Section>

@@ -179,19 +179,36 @@ ner.close()`}</Code>
 
       <Section>
         <h2 id="embeddings-forwardcontext">Embeddings: forwardContext</h2>
-        <p>Both use the bundled BERT NER model (people, organisations, places, misc). <code>initAmie</code> opens and closes the model for one text, so it is the right call for a one-off; <code>initMod()</code> keeps it open for many texts.</p>
+        <p><code>forwardContext(text)</code> runs the encoder, BGE, on a text and returns its hidden state, <code>[batch][token][hidden]</code>: 768 numbers for each token. Their mean is one vector for the whole text, which is what <code>modelBuilder</code> trains its head on. Texts that mean the same have vectors that point the same way:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val tags = initAmie("Angela Merkel met Tim Cook in Berlin")
-log(tags.joinToString(" "))
-
-val ner = initMod()
-listOf("Apple opened a store in Paris", "Marie Curie worked in Warsaw").forEach { text ->
-    log("$text -> \${ner.inference(text).joinToString(" ")}")
+          <Code lang="kotlin">{`fun embed(text: String): FloatArray? {
+    val hidden = forwardContext(text) ?: return null
+    val tokens = hidden[0]
+    return FloatArray(tokens[0].size) { i -> tokens.sumOf { it[i].toDouble() }.toFloat() / tokens.size }
 }
-ner.close()`}</Code>
+
+fun cosine(a: FloatArray, b: FloatArray): Double {
+    var dot = 0.0; var x = 0.0; var y = 0.0
+    for (i in a.indices) { dot += a[i] * b[i]; x += a[i] * a[i]; y += b[i] * b[i] }
+    return dot / Math.sqrt(x * y)
+}
+
+val lights = embed("turn the lights on")!!
+listOf("switch the lamp off", "will it rain tomorrow", "good morning").forEach { text ->
+    log("$text -> \${"%.3f".format(cosine(lights, embed(text)!!))}")
+}`}</Code>
         </CodeBox>
-        <p><code>initAmie</code> prints the tags and returns them, one per token: <code>O B-PER I-PER O B-PER I-PER O B-LOC O</code>. The model <code>initMod()</code> opens isn't listed on the Models page, so close it in the script.</p>
-        <p>The tags line up with the tokenizer's tokens: <code>[CLS]</code> and <code>[SEP]</code> at the ends (always <code>O</code>) and one tag per word piece, so a name split into <code>Mer</code> and <code>##kel</code> gets <code>B-PER</code> and <code>I-PER</code>. The token ids of a text come from <code>forwardContext(text) {'{'} ids -{'>'} … {'}'}</code> when you need to line them up yourself.</p>
+        <CodeBox label="Output">
+          <Code>{`switch the lamp off -> 0.778
+will it rain tomorrow -> 0.546
+good morning -> 0.650`}</Code>
+        </CodeBox>
+        <ul>
+          <li>Compare the values with each other, not with a fixed limit: with this encoder even unrelated texts score above 0.5</li>
+          <li>The block gets the token ids, when you need them: <code>forwardContext(text) {'{'} ids -{'>'} log(ids.toList()) {'}'}</code></li>
+          <li>It returns null, with an error line, when the text is blank or the encoder failed</li>
+          <li>For vectors from a model of your choice, see <a href="modelsFurther-using-a-model.html#vectors">Questions, vectors and masks</a></li>
+        </ul>
       </Section>
 
       <Section>
