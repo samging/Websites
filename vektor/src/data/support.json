@@ -136,7 +136,7 @@
   "high": 19000
  },
  "gguf": {
-  "passed": 470,
+  "passed": 497,
   "tried": 586,
   "families": [
    {
@@ -148,7 +148,7 @@
    },
    {
     "type": "Llama, SmolLM, TinyLlama, Falcon 3, MiniCPM5",
-    "passed": 157,
+    "passed": 165,
     "tried": 189,
     "hub": 12000,
     "all": 99000
@@ -169,13 +169,23 @@
    },
    {
     "type": "Qwen 3.5",
-    "passed": 1,
+    "passed": 5,
     "tried": 5
    },
    {
     "type": "LFM2",
-    "passed": 1,
+    "passed": 4,
     "tried": 5
+   },
+   {
+    "type": "Falcon H1",
+    "passed": 1,
+    "tried": 2
+   },
+   {
+    "type": "Granite 4 H",
+    "passed": 1,
+    "tried": 3
    },
    {
     "type": "Mamba",
@@ -184,7 +194,7 @@
    },
    {
     "type": "Mixtures of experts, Granite",
-    "passed": 1,
+    "passed": 3,
     "tried": 3
    },
    {
@@ -196,26 +206,31 @@
    },
    {
     "type": "Granite 4",
-    "passed": 1,
+    "passed": 2,
     "tried": 3,
     "hub": 960,
     "all": 1700
    },
    {
     "type": "ERNIE 4.5",
-    "passed": 1,
+    "passed": 3,
     "tried": 3,
     "hub": 100,
     "all": 100
    },
    {
+    "type": "Hunyuan",
+    "passed": 2,
+    "tried": 3
+   },
+   {
     "type": "EXAONE 4",
-    "passed": 1,
+    "passed": 2,
     "tried": 2
    },
    {
     "type": "OLMo",
-    "passed": 1,
+    "passed": 2,
     "tried": 2
    },
    {
@@ -225,7 +240,7 @@
    },
    {
     "type": "MiniCPM 4",
-    "passed": 1,
+    "passed": 2,
     "tried": 2,
     "hub": 370,
     "all": 370

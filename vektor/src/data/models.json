@@ -363,18 +363,50 @@
     {
       "name": "unsloth/ERNIE-4.5-0.3B-PT-GGUF",
       "parameters": "361M",
-      "export": "1:42",
-      "answer": "420 ms",
+      "export": "3:10",
+      "answer": "193 ms",
       "cosine": "0.9937",
+      "note": "GGUF, ernie4_5"
+    },
+    {
+      "name": "bartowski/baidu_ERNIE-4.5-0.3B-PT-GGUF",
+      "parameters": "361M",
+      "export": "1:41",
+      "answer": "75 ms",
+      "cosine": "0.9919",
+      "note": "GGUF, ernie4_5"
+    },
+    {
+      "name": "DevQuasar/baidu.ERNIE-4.5-0.3B-Base-PT-GGUF",
+      "parameters": "361M",
+      "export": "1:41",
+      "answer": "95 ms",
+      "cosine": "0.9953",
       "note": "GGUF, ernie4_5"
     },
     {
       "name": "LGAI-EXAONE/EXAONE-4.0-1.2B-GGUF",
       "parameters": "1.28B",
-      "export": "3:01",
-      "answer": "105 ms",
+      "export": "5:38",
+      "answer": "1843 ms",
       "cosine": "0.9965",
       "note": "GGUF, exaone4"
+    },
+    {
+      "name": "bartowski/LGAI-EXAONE_EXAONE-4.0-1.2B-GGUF",
+      "parameters": "1.28B",
+      "export": "3:06",
+      "answer": "1094 ms",
+      "cosine": "0.9751",
+      "note": "GGUF, exaone4"
+    },
+    {
+      "name": "tiiuae/Falcon-H1-0.5B-Instruct-GGUF",
+      "parameters": "521M",
+      "export": "4:44",
+      "answer": "605 ms",
+      "cosine": "0.9997",
+      "note": "GGUF, falcon-h1"
     },
     {
       "name": "bartowski/gemma-2-2b-it-GGUF",
@@ -699,17 +731,17 @@
     {
       "name": "ggml-org/gemma-3-4b-it-GGUF",
       "parameters": "3.88B",
-      "export": "7:47",
-      "answer": "4502 ms",
-      "cosine": "0.9914",
+      "export": "5:33",
+      "answer": "2298 ms",
+      "cosine": "0.9918",
       "note": "GGUF, gemma3"
     },
     {
       "name": "unsloth/gemma-3-4b-it-GGUF",
       "parameters": "3.88B",
-      "export": "11:27",
-      "answer": "4304 ms",
-      "cosine": "0.9879",
+      "export": "5:35",
+      "answer": "2257 ms",
+      "cosine": "0.9908",
       "note": "GGUF, gemma3"
     },
     {
@@ -729,6 +761,22 @@
       "note": "GGUF, granite"
     },
     {
+      "name": "ibm-granite/granite-4.0-350m-base-GGUF",
+      "parameters": "352M",
+      "export": "2:18",
+      "answer": "481 ms",
+      "cosine": "0.9970",
+      "note": "GGUF, granite"
+    },
+    {
+      "name": "Abdullahu5mani/FlowScribe-350M-GGUF",
+      "parameters": "340M",
+      "export": "6:13",
+      "answer": "2238 ms",
+      "cosine": "0.9990",
+      "note": "GGUF, granitehybrid"
+    },
+    {
       "name": "bartowski/granite-3.1-1b-a400m-instruct-GGUF",
       "parameters": "1.33B",
       "export": "21:51",
@@ -737,11 +785,67 @@
       "note": "GGUF, granitemoe"
     },
     {
+      "name": "bartowski/granite-3.0-1b-a400m-instruct-GGUF",
+      "parameters": "1.33B",
+      "export": "25:44",
+      "answer": "1238 ms",
+      "cosine": "0.9963",
+      "note": "GGUF, granitemoe"
+    },
+    {
+      "name": "TreyPrograms/HAVOC-1B-A400M-GGUF",
+      "parameters": "1.33B",
+      "export": "25:23",
+      "answer": "798 ms",
+      "cosine": "0.9981",
+      "note": "GGUF, granitemoe"
+    },
+    {
+      "name": "gabriellarson/Hunyuan-0.5B-Instruct-GGUF",
+      "parameters": "539M",
+      "export": "2:15",
+      "answer": "589 ms",
+      "cosine": "0.9902",
+      "note": "GGUF, hunyuan-dense"
+    },
+    {
+      "name": "hsilvosa/feishengmt-v2-1.2B-GGUF",
+      "parameters": "1.18B",
+      "export": "2:33",
+      "answer": "145 ms",
+      "cosine": "0.9982",
+      "note": "GGUF, hunyuan-dense"
+    },
+    {
       "name": "LiquidAI/LFM2-700M-GGUF",
       "parameters": "742M",
       "export": "1:22",
       "answer": "303 ms",
       "cosine": "0.9988",
+      "note": "GGUF, lfm2"
+    },
+    {
+      "name": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+      "parameters": "1.17B",
+      "export": "2:00",
+      "answer": "393 ms",
+      "cosine": "0.9957",
+      "note": "GGUF, lfm2"
+    },
+    {
+      "name": "LiquidAI/LFM2.5-1.2B-Thinking-GGUF",
+      "parameters": "1.17B",
+      "export": "1:57",
+      "answer": "747 ms",
+      "cosine": "0.9927",
+      "note": "GGUF, lfm2"
+    },
+    {
+      "name": "bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF",
+      "parameters": "1.17B",
+      "export": "1:40",
+      "answer": "340 ms",
+      "cosine": "0.9920",
       "note": "GGUF, lfm2"
     },
     {
@@ -756,7 +860,7 @@
       "name": "jnjj/xd_v2",
       "parameters": "13M",
       "export": "0:20",
-      "answer": "186 ms",
+      "answer": "23 ms",
       "cosine": "0.9999",
       "note": "GGUF, llama"
     },
@@ -1257,6 +1361,14 @@
       "note": "GGUF, llama"
     },
     {
+      "name": "usermma/Quark-135m-GGUF",
+      "parameters": "135M",
+      "export": "2:22",
+      "answer": "379 ms",
+      "cosine": "0.9996",
+      "note": "GGUF, llama"
+    },
+    {
       "name": "MrMeOrYou/emma-3-GGUF",
       "parameters": "150M",
       "export": "1:21",
@@ -1366,6 +1478,14 @@
       "export": "5:46",
       "answer": "1415 ms",
       "cosine": "0.9999",
+      "note": "GGUF, llama"
+    },
+    {
+      "name": "nkthebass/tinybrainbot-260m-a35m-think",
+      "parameters": "279M",
+      "export": "1:16",
+      "answer": "26 ms",
+      "cosine": "0.9995",
       "note": "GGUF, llama"
     },
     {
@@ -1550,6 +1670,46 @@
       "export": "2:05",
       "answer": "820 ms",
       "cosine": "0.9995",
+      "note": "GGUF, llama"
+    },
+    {
+      "name": "nkthebass/tinybrainbot-360m-a75m-v6-base",
+      "parameters": "383M",
+      "export": "1:18",
+      "answer": "129 ms",
+      "cosine": "0.9996",
+      "note": "GGUF, llama"
+    },
+    {
+      "name": "nkthebass/tinybrainbot-360m-a75m-v6-chat",
+      "parameters": "383M",
+      "export": "1:14",
+      "answer": "74 ms",
+      "cosine": "0.9996",
+      "note": "GGUF, llama"
+    },
+    {
+      "name": "nkthebass/tinybrainbot-360m-a75m-v6-coder",
+      "parameters": "383M",
+      "export": "1:13",
+      "answer": "76 ms",
+      "cosine": "0.9993",
+      "note": "GGUF, llama"
+    },
+    {
+      "name": "nkthebass/tinybrainbot-360m-a75m-v5.1-base",
+      "parameters": "383M",
+      "export": "1:17",
+      "answer": "321 ms",
+      "cosine": "0.9998",
+      "note": "GGUF, llama"
+    },
+    {
+      "name": "nkthebass/tinybrainbot-360m-a75m-v6-think",
+      "parameters": "383M",
+      "export": "1:20",
+      "answer": "75 ms",
+      "cosine": "0.9993",
       "note": "GGUF, llama"
     },
     {
@@ -1881,6 +2041,14 @@
       "note": "GGUF, llama"
     },
     {
+      "name": "mradermacher/deepseek-coder-1.3b-base-i1-GGUF",
+      "parameters": "1.35B",
+      "export": "2:46",
+      "answer": "984 ms",
+      "cosine": "0.9992",
+      "note": "GGUF, llama"
+    },
+    {
       "name": "MaziyarPanahi/Yi-Coder-1.5B-Chat-GGUF",
       "parameters": "1.48B",
       "export": "4:50",
@@ -1961,11 +2129,27 @@
       "note": "GGUF, minicpm"
     },
     {
+      "name": "DevQuasar/openbmb.BitCPM4-1B-GGUF",
+      "parameters": "1.36B",
+      "export": "5:41",
+      "answer": "616 ms",
+      "cosine": "0.9998",
+      "note": "GGUF, minicpm"
+    },
+    {
       "name": "lmstudio-community/AMD-OLMo-1B-SFT-DPO-GGUF",
       "parameters": "1.18B",
       "export": "1:38",
       "answer": "255 ms",
       "cosine": "0.9967",
+      "note": "GGUF, olmo"
+    },
+    {
+      "name": "bartowski/AMD-OLMo-1B-GGUF",
+      "parameters": "1.18B",
+      "export": "1:41",
+      "answer": "753 ms",
+      "cosine": "0.9985",
       "note": "GGUF, olmo"
     },
     {
@@ -2051,8 +2235,8 @@
     {
       "name": "Melvin56/Hammer2.1-0.5b-GGUF",
       "parameters": "494M",
-      "export": "2:01",
-      "answer": "401 ms",
+      "export": "2:28",
+      "answer": "187 ms",
       "cosine": "0.9991",
       "note": "GGUF, qwen2"
     },
@@ -2067,9 +2251,9 @@
     {
       "name": "unsloth/Qwen2.5-Coder-0.5B-Instruct-128K-GGUF",
       "parameters": "494M",
-      "export": "4:46",
-      "answer": "931 ms",
-      "cosine": "0.9982",
+      "export": "2:30",
+      "answer": "230 ms",
+      "cosine": "0.9992",
       "note": "GGUF, qwen2"
     },
     {
@@ -3814,6 +3998,38 @@
       "export": "2:44",
       "answer": "1012 ms",
       "cosine": "0.9990",
+      "note": "GGUF, qwen35"
+    },
+    {
+      "name": "unsloth/Qwen3.5-0.8B-GGUF",
+      "parameters": "752M",
+      "export": "2:46",
+      "answer": "1005 ms",
+      "cosine": "0.9991",
+      "note": "GGUF, qwen35"
+    },
+    {
+      "name": "openbmb/MiniCPM-V-4.7-1B-gguf",
+      "parameters": "1.01B",
+      "export": "2:48",
+      "answer": "705 ms",
+      "cosine": "0.9962",
+      "note": "GGUF, qwen35"
+    },
+    {
+      "name": "RTorney/Tarkh-Agent-Mobile-GGUF",
+      "parameters": "2.00B",
+      "export": "3:19",
+      "answer": "505 ms",
+      "cosine": "0.9705",
+      "note": "GGUF, qwen35"
+    },
+    {
+      "name": "PrinceAlhassanNasamu/nexus-planner",
+      "parameters": "2.00B",
+      "export": "4:50",
+      "answer": "649 ms",
+      "cosine": "0.9674",
       "note": "GGUF, qwen35"
     }
   ],
