@@ -37,7 +37,7 @@ export default function TcVersions() {
         <h1 id="whats-new-in-120v">What's new in 1.2.0V?</h1>
         <h3 id="library-only">The library, and only the library</h3>
         <ul>
-          <li><strong>One dependency.</strong> A program takes <code>org.amie:amie-runtime</code> from the Maven repository in the install; <code>vektor lib repo</code> prints where it is. The build runs no command any more, so it syncs in an IDE too. See <a href="library.html#setup-redirect">Set it up</a>.</li>
+          <li><strong>One dependency.</strong> A program takes <code>org.amie:amie-runtime</code> from the Maven repository in the install; <code>vektor lib repo</code> prints where it is. The build runs no command any more, so it syncs in an IDE too. See <a href="firstRun.html#project-redirect">The build file</a>.</li>
           <li><strong>What the runtime uses for itself stays out of your compile classpath,</strong> and the interpreter's own jars (its terminal, its log lines) are out of <code>vektor lib</code>. Code that used one of those libraries without declaring it has to declare it now.</li>
           <li><strong>A new name: Vektor.</strong> The command is <code>vektor</code>; <code>amie</code> still runs it, and the packages are still <code>org.amie</code>.</li>
         </ul>
@@ -66,7 +66,7 @@ export default function TcVersions() {
           <li><strong>Photos.</strong> <code>initMod("resnet-18").inference("cat.jpg")</code> reads the size, crop, channels, scale and mean the model's own files declare. See <a href="gettingStarted-serve-a-model.html#photos">Photos</a>.</li>
           <li><strong>156 image models tested.</strong> 149 answer with <code>initMod</code>, among them those that take a photo's bytes; 130 ran on ExecuTorch. The list is on <a href="validModels.html#image-models">Valid models</a>, the measurements in <code>amie/model-tests/vision</code> in the repository.</li>
           <li><strong>8-bit models stay on ONNX Runtime.</strong> <code>initModOptim</code> doesn't convert a model that computes in 8-bit integers: ExecuTorch took 33 times as long at the median. See <a href="gettingStarted-serve-a-model.html#eight-bit">8-bit models</a>.</li>
-          <li><strong>The converters check themselves.</strong> <code>setupEnvs.sh --check</code> converts a small model from ONNX to ExecuTorch and says whether it works. See <a href="firstRun.html#converters">The converters</a>.</li>
+          <li><strong>The converters check themselves.</strong> <code>setupEnvs.sh --check</code> converts a small model from ONNX to ExecuTorch and says whether it works. See <a href="install.html#converters">The converters</a>.</li>
           <li><strong><code>install.sh --envs</code> installs the converters too.</strong> Each one's <code>installer.txt</code> names its install script; they run side by side, and the installer says which worked. <code>install.sh</code> also works through <code>curl | bash</code>: it fetches Vektor's source first.</li>
         </ul>
       </Section>

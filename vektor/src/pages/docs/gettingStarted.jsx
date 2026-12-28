@@ -38,23 +38,22 @@ export default function GettingStarted() {
         <p>The install script builds the interpreter and puts it on the PATH: the distribution under <code>~/.local/lib/amie</code>, and <code>~/.local/bin/vektor</code> linked to it. The command was <code>amie</code> before; that name still runs it. It runs on a Mac and on Linux; on Windows, install a JDK 25 and the Gradle wrapper builds Vektor, as the Windows tab shows.</p>
         <CodeBox label="Shell" by={["os"]}>
           <When os="mac">
-            <Code lang="shell" out={[2, 3]}>{`amie/install.sh
+            <Code lang="shell" out={[2, 3]}>{`curl -sSf https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/amie/install.sh | bash
 Building vektor...
 Installed vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Mac OS X aarch64 at /Users/me/.local/bin/vektor`}</Code>
           </When>
           <When os="linux">
-            <Code lang="shell" out={[2, 3]}>{`amie/install.sh
+            <Code lang="shell" out={[2, 3]}>{`curl -sSf https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/amie/install.sh | bash
 Building vektor...
 Installed vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Linux amd64 at /home/me/.local/bin/vektor`}</Code>
           </When>
           <When os="windows">
-            <Code lang="shell" out={[3]}>{`winget install EclipseAdoptium.Temurin.25.JDK
-.\\gradlew.bat :amie:installDist
-BUILD SUCCESSFUL`}</Code>
+            <Code lang="shell">{`# the steps for Windows are on the Install page: docs/install.html`}</Code>
           </When>
         </CodeBox>
         <p><code>--prefix /usr/local</code> installs it for every user (build as yourself first, then <code>sudo</code> it with <code>--no-build</code>); <code>--uninstall</code> takes it out again. A JDK 25 is needed, to run as well as to build, and <code>vektor</code> finds one on its own: <code>AMIE_JAVA_HOME</code>, <code>JAVA_HOME</code> when it is one, the Mac's <code>java_home</code>, Homebrew's <code>openjdk@25</code>, sdkman's, <code>/usr/lib/jvm</code>, or one Gradle downloaded.</p>
-        <p>The script also fetches the converters <code>initModOptim</code> uses. <code>--envs</code> installs them too, about 1.3 GB (1.9 GB on a Mac): <a href="firstRun.html#converters">The converters</a>.</p>
+        <p>On Windows there is no install script: <a href="install.html">Install</a> has the steps, and everything else about installing.</p>
+        <p>The script also fetches the converters <code>initModOptim</code> uses. <code>--envs</code> installs them too, about 1.3 GB (1.9 GB on a Mac): <a href="install.html#converters">The converters</a>.</p>
         <p>From the checkout, the launcher at the root of the repository runs it without installing (on a Mac and Linux; on Windows, <code>vektor.bat</code> of the build), building it the first time and again whenever the sources changed:</p>
         <CodeBox label="Shell" by={["os"]}>
           <When os="mac">
@@ -68,7 +67,7 @@ vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Linux amd64
 License GPL-3.0-or-later: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>. This is free software: you are free to change and redistribute it. There is no warranty.`}</Code>
           </When>
           <When os="windows">
-            <Code lang="shell" out={[2, 3]}>{`vektor\\build\\install\\amie\\bin\\vektor.bat --version
+            <Code lang="shell" out={[2, 3]}>{`amie\\build\\install\\amie\\bin\\vektor.bat --version
 vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Windows 11 amd64
 License GPL-3.0-or-later: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>. This is free software: you are free to change and redistribute it. There is no warranty.`}</Code>
           </When>

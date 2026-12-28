@@ -1,13 +1,13 @@
 import { Code, CodeBox, Section, When } from "../../components/index.js";
 
 export const title = "HF_TOKEN";
-export const description = "← First run";
+export const description = "A token for the Hugging Face models that ask for one";
 
 export default function HfToken() {
   return (
     <>
       <Section id="token-top">
-        <p><a href="firstRun.html#import-redirect">← First run</a></p>
+        <p><a href="libraryModels.html#import-redirect">← Import one from Hugging Face</a></p>
         <h1 id="hf_token">HF_TOKEN</h1>
         <p>Only for a repo that asks for it. Public models need no token. A <strong>gated</strong> repo (one whose terms you accept on its page, as Llama's) or a <strong>private</strong> one does, and Vektor says so when you import it:</p>
         <CodeBox label="Shell">

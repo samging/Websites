@@ -1,10 +1,11 @@
 import { Code, CodeBox, Entry, Label, Section, When } from "../../components/index.js";
 
 export const title = "Runs and sessions";
-export const description = "Two calls return a value a Kotlin val … by can hold.";
+export const description = "How long what a program opens stays open, and how to see and close it from outside";
 
 /** The sections the side menu lists under the page */
 export const sections = [
+  ["first-redirect", "How long a model stays open"],
   ["delegation-redirect", "Delegation"],
   ["sessions-redirect", "Sessions, live"],
   ["differences-redirect", "In a program, not a script"],
@@ -16,6 +17,118 @@ export default function LibraryRuns() {
     <>
       <Section id="libraryRuns-top">
         <h1 id="page-runs-and-sessions">Runs and sessions</h1>
+        <p>An open model holds memory. These are the blocks that decide when it is closed, and the commands that show what a running program holds.</p>
+      </Section>
+
+      <Section id="first-redirect">
+        <h2 id="how-long-a-model-stays-open">How long a model stays open</h2>
+        <p>What a run opens is closed when the run ends. A block inside it can close a model sooner, or keep it longer. This program uses each of them on a small sentiment classifier:</p>
+        <CodeBox by={["lang"]} names={{"kotlin": "src/main/kotlin/demo/Main.kt", "java": "src/main/java/demo/Main.java"}}>
+          <When lang="kotlin">
+            <Code lang="kotlin">{`package demo
+
+import org.amie.api.AmieModels
+
+fun main() {
+    val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
+
+    AmieModels.run("first-program") {
+        // From Hugging Face into AMP/models/onnx/sst2: downloaded once, found there after
+        val name = huggingFace(hub, "sst2")
+
+        // ortClosable: what the block opens is closed when the block ends
+        val label = ortClosable("once") { initMod(name).predict("I love this library") }
+        println(label)
+
+        // ortStatic: kept open after the block, and after the run, until it is freed
+        val model = ortStatic("sentiment") { initMod(name) }
+        println(model.scores("This is terrible"))
+
+        // ortLimited: at most 2 kept; opening a third closes the oldest
+        repeat(3) { ortLimited("recent", 2) { initMod(name) } }
+
+        // ortAsync: the block runs on a thread of its own while the run goes on
+        val job = ortAsync("background") { initMod(name).predict("What a great day") }
+        println(job.await())
+
+        // What is kept, by name; then closed
+        ortScopes.print().forEach(::println)
+        println("closed: \${ortScopes.freeAll()}")
+    }
+}`}</Code>
+          </When>
+          <When lang="java">
+            <Code lang="java">{`package demo;
+
+import org.amie.api.AmieModels;
+import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        String hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english";
+
+        AmieModels.run("first-program", amie -> {
+            // From Hugging Face into AMP/models/onnx/sst2: downloaded once, found there after
+            String name = amie.huggingFace(hub, "sst2");
+
+            // ortClosable: what the block opens is closed when the block ends
+            String label = amie.ortClosable("once", () -> amie.initMod(name).predict("I love this library"));
+            System.out.println(label);
+
+            // ortStatic: kept open after the block, and after the run, until it is freed
+            InteractionModel model = amie.ortStatic("sentiment", () -> amie.initMod(name));
+            System.out.println(model.scores("This is terrible"));
+
+            // ortLimited: at most 2 kept; opening a third closes the oldest
+            for (int i = 0; i < 3; i++) amie.ortLimited("recent", 2, () -> amie.initMod(name));
+
+            // ortAsync: the block runs on a thread of its own while the run goes on
+            var job = amie.ortAsync("background", () -> amie.initMod(name).predict("What a great day"));
+            System.out.println(job.await());
+
+            // What is kept, by name; then closed
+            amie.getOrtScopes().print().forEach(System.out::println);
+            System.out.println("closed: " + amie.getOrtScopes().freeAll());
+            return null;
+        });
+    }
+}`}</Code>
+          </When>
+        </CodeBox>
+        <CodeBox label="Shell">
+          <Code lang="shell" out={[2, 3, 4, 5, 6, 7]}>{`gradle run
+POSITIVE
+{NEGATIVE=0.9996912, POSITIVE=3.088138E-4}
+POSITIVE
+sentiment: ONNX model_quantized
+recent: ONNX model_quantized, ONNX model_quantized (limited, 2 of 2)
+closed: 3`}</Code>
+        </CodeBox>
+        <Entry name={<><code>AmieModels.run("first-program") {'{'} ... {'}'}</code></>}>
+          <p>A run: inside it the whole script API is there. What the block opens outside the keeping blocks below is closed when the run ends. In Java the block is a lambda given the API as <code>amie</code>, and it returns a value, here <code>null</code>.</p>
+        </Entry>
+        <Entry name={<>huggingFace(hub, "sst2")</>}>
+          <p>Downloads the model (65 MB) into <code>AMP/models/onnx/sst2</code> the first time and returns its name. Later runs find it there and download nothing.</p>
+        </Entry>
+        <Entry name={<><code>ortClosable("once") {'{'} ... {'}'}</code></>}>
+          <p>What the block opens is closed when the block ends, however it ends. For a model you need for a moment.</p>
+        </Entry>
+        <Entry name={<><code>ortStatic("sentiment") {'{'} ... {'}'}</code></>}>
+          <p>What the block opens stays open after the block, and after the run, until <code>ortScopes.free("sentiment")</code> or the end of the program. Keep the model it returns and ask it later; running the block again opens another one.</p>
+        </Entry>
+        <Entry name={<><code>ortLimited("recent", 2) {'{'} ... {'}'}</code></>}>
+          <p>Keeps at most 2 under the name: opening a third closes the oldest. That is the output's <code>recent: … (limited, 2 of 2)</code>.</p>
+        </Entry>
+        <Entry name={<><code>ortRequired("name") {'{'} ... {'}'}</code></>}>
+          <p>Not in the program: keeps what it opens only while another open model needs it, such as a group over a model the block opened.</p>
+        </Entry>
+        <Entry name={<><code>ortAsync("background") {'{'} ... {'}'}</code></>}>
+          <p>Runs the block on a thread of its own and returns an <code>OrtJob</code> at once; <code>await()</code> waits and gives the block's value. What the block opened is closed when it ends.</p>
+        </Entry>
+        <Entry name={<><code>ortScopes.print()</code>, <code>ortScopes.freeAll()</code></>}>
+          <p>What the keeping blocks hold, by name, then all of it closed: 3, the static model and the two limited ones. In Java, <code>amie.getOrtScopes()</code>.</p>
+        </Entry>
+        <p>Every block, with its signature: <a href="libraryApiSessions.html#sessions-scopes-and-resources">API: sessions and errors</a>.</p>
       </Section>
 
       <Section id="delegation-redirect">
@@ -29,7 +142,7 @@ export default function LibraryRuns() {
           <p>A snapshot of a model Vektor trained (<code>AMP/models/intents</code>), shared and read-only. It goes when the block's run ends.</p>
           <p><Label>From Java:</Label> <code>try (SessionMod m = amie.sessionMod("intents")) {'{'} m.predict(text); {'}'}</code></p>
         </Entry>
-        <p>The template above was saved by the installed interpreter, into the same AMP folder the program uses:</p>
+        <p>Save the template once, from a file, with the <code>vektor</code> command:</p>
         <CodeBox label="Shell">
           <Code lang="shell">{`vektor template save shout shout.kts`}</Code>
         </CodeBox>
@@ -113,6 +226,7 @@ int closed = AmieModels.terminate("#3");                             // or a nam
 
       <Section id="errors-redirect">
         <h2 id="errors-and-pitfalls">Errors and pitfalls</h2>
+        <p>Errors of the build, before a program runs, are on <a href="firstRun-the-first-prediction.html">If it fails</a>.</p>
         <Entry name="IllegalArgumentException: no model 'x' in …/models">
           <p>The name isn't in the AMP folder in use. <code>vektor model list</code> shows what is there; <code>importFromHub</code> brings it.</p>
         </Entry>
@@ -121,15 +235,6 @@ int closed = AmieModels.terminate("#3");                             // or a nam
         </Entry>
         <Entry name={<><code>IllegalStateException</code> from <code>useAmp</code></>}>
           <p>Something already used the AMP folder. Call <code>useAmp</code> first in <code>main</code>.</p>
-        </Entry>
-        <Entry title="Gradle fails at once with only a Java version as the message">
-          <p>Gradle 8 with a <code>build.gradle.kts</code> on Java 25 or newer. Use Gradle 9: see <a href="library.html#setup-redirect">Set it up</a>.</p>
-        </Entry>
-        <Entry name="IllegalStateException: Vektor's library runs from the installed interpreter">
-          <p>The program's Vektor classes don't come from an install: from a build folder, an IDE or a copied jar. Install Vektor and take the library from the repository <code>vektor lib repo</code> names.</p>
-        </Entry>
-        <Entry title={<>The build can't find <code>org.amie:amie-runtime</code></>}>
-          <p>Vektor isn't installed, or the build names another folder than <code>vektor lib repo</code> prints. Install it with <code>amie/install.sh</code>.</p>
         </Entry>
         <Entry name={<><code>vektor session list</code> doesn't show a running program</>}>
           <p>The program uses another AMP folder (give both the same <code>AMIE_AMP_DIR</code>), or it hasn't called <code>AmieModels</code> yet: it answers from its first call on.</p>

@@ -20,7 +20,7 @@ export default function ExampleTraining() {
 
       <Section id="train-data-redirect">
         <h2 id="the-data">The data</h2>
-        <p>The build is <a href="firstRun.html">First run</a>'s Kotlin one, named <code>train-intents</code>. The data is <code>intents.csv</code> beside it: a text and its label on each line, 12 texts for each label.</p>
+        <p>The build is <a href="firstRun.html">First program</a>'s Kotlin one, named <code>train-intents</code>. The data is <code>intents.csv</code> beside it: a text and its label on each line, 12 texts for each label.</p>
         <CodeBox label="intents.csv">
           <Code>{`text,label
 turn on the lights,lights

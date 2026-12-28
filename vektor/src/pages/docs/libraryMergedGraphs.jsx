@@ -252,7 +252,7 @@ features float32 [1, 3]: 3.0, 0.0, 2.5
 m2_scores float32 [1, 2]: 0.26894143, 0.7310586
 scores float32 [1, 2]: 0.26894143, 0.7310586`}</Code>
         </CodeBox>
-        <p>The same numbers both ways, and the ones worked out by hand. Running the parts is also how to see a tensor the chain hides, such as <code>features</code>. <a href="library.html#setup-redirect">Set it up</a> has the build for a program like this.</p>
+        <p>The same numbers both ways, and the ones worked out by hand. Running the parts is also how to see a tensor the chain hides, such as <code>features</code>. <a href="firstRun.html#project-redirect">First program</a> has the build for a program like this.</p>
       </Section>
 
       <Section id="debug-redirect">

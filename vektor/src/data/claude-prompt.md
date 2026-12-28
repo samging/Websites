@@ -69,12 +69,10 @@ There are two ways to use it, and this prompt is about the first:
 
 # 3. Install and check
 
-Vektor is installed once, from the root of an AmieCli checkout.
-
-On macOS and Linux:
+Vektor is installed once. On macOS and Linux:
 
 ```shell
-amie/install.sh
+curl -sSf https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/amie/install.sh | bash
 ```
 
 It builds Vektor, puts the command in `~/.local/bin` and the library in `~/.local/lib/amie/repo`, and installs a JDK 25 when none is found. If it says `~/.local/bin` isn't on the `PATH`:
@@ -84,10 +82,15 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc    # macOS
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc   # Linux
 ```
 
-On Windows there is no installer. In PowerShell 7, from the root of the checkout:
+On Windows there is no installer. In PowerShell 7, with git and a JDK 25 (`winget install EclipseAdoptium.Temurin.25.JDK`):
 
 ```shell
-winget install EclipseAdoptium.Temurin.25.JDK
+git clone https://github.com/samging/AmieCli.git
+cd AmieCli
+git submodule update --init amie/AmieConversion
+cd amie\AmieConversion\kotlin
+.\gradlew.bat publishToMavenLocal    # modelrt, the library Vektor is built with: no public repository has it
+cd ..\..\..
 .\gradlew.bat :amie:installDist
 ```
 
@@ -112,7 +115,7 @@ vektor lib repo
 `openOptim`, `initModOptim` and `convertMod` need converters: Python programs with environments of their own. Nothing goes into the system's Python. They need `uv`, and about 1.3 GB, 1.9 GB on a Mac.
 
 ```shell
-amie/install.sh --envs                                              # Vektor and the converters
+curl -sSf https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/amie/install.sh | bash -s -- --envs   # Vektor and the converters
 ~/.local/share/amie/addOn/amieConvertor/setupEnvs.sh --check        # only says whether they work
 ~/.local/share/amie/addOn/amieConvertor/setupEnvs.sh llm2pte        # for GGUF and text generation; --envs leaves it out
 ```

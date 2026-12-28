@@ -22,12 +22,12 @@ export default function LibraryTests() {
             <tr><th>Measure</th><th>Result</th></tr>
           </thead>
           <tbody>
-            <tr><td>Tests</td><td>448: 443 passed, 5 skipped, 0 failed</td></tr>
-            <tr><td>Lines covered</td><td><strong>83.7%</strong> (15,598 of 18,636)</td></tr>
-            <tr><td>Instructions covered</td><td>75.4% (170,948 of 226,617)</td></tr>
-            <tr><td>Branches covered</td><td>59.7% (12,174 of 20,397)</td></tr>
-            <tr><td>Methods covered</td><td>76.8% (4,994 of 6,504)</td></tr>
-            <tr><td>Classes covered</td><td>89.6% (665 of 742)</td></tr>
+            <tr><td>Tests</td><td>506: 500 passed, 6 skipped, 0 failed</td></tr>
+            <tr><td>Lines covered</td><td><strong>84.2%</strong> (16,143 of 19,166)</td></tr>
+            <tr><td>Instructions covered</td><td>76.0% (179,299 of 235,792)</td></tr>
+            <tr><td>Branches covered</td><td>60.6% (13,027 of 21,507)</td></tr>
+            <tr><td>Methods covered</td><td>77.6% (5,198 of 6,696)</td></tr>
+            <tr><td>Classes covered</td><td>89.9% (680 of 756)</td></tr>
           </tbody>
         </Table>
       </Section>
@@ -36,8 +36,8 @@ export default function LibraryTests() {
         <h3>What is covered</h3>
         <ul>
           <li>Training, metrics and validation: over 90% of lines</li>
-          <li>Envs, package jars, sessions, serving, model conversion and merged graphs: 86% to 93%</li>
-          <li>Exported bundles and Hugging Face imports: 80% to 84%</li>
+          <li>Envs, package jars and sessions: 88% to 93%</li>
+          <li>Exported bundles, Hugging Face imports, the command line and model conversion: 79% to 84%</li>
           <li>Files, recursion and memory leaks: links and link loops, very deep requests, sessions and tokenizers left open</li>
         </ul>
       </Section>
@@ -46,8 +46,8 @@ export default function LibraryTests() {
         <h3>What comes next</h3>
         <p>Little covered so far, and what we are covering next:</p>
         <ul>
-          <li>PyTorch and TensorFlow models run with DJL: 1%, they need the real engines</li>
-          <li>Text generation models exported to ExecuTorch with <code>initModOptim</code>: not covered by these tests, they need large downloads</li>
+          <li>PyTorch and TensorFlow models run with DJL: 2%, they need the real engines</li>
+          <li>GGUF and text generation models on ExecuTorch: about 10% here, as they need large downloads. They are tested one by one instead: <a href="validModels.html#gguf-support">Valid models</a></li>
           <li>The CoreML and .pte files of an exported bundle: not covered yet</li>
           <li>AOTInductor models: tested against a stand-in library, not the real one</li>
         </ul>
