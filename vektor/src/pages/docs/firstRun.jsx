@@ -157,15 +157,16 @@ application {
           <When lang="kotlin">
             <Code lang="kotlin">{`package demo
 
-import org.amie.api.VInterp
 import vektor.withInterpreter
+import vektor.withInterpreterImportFromHub
+import vektor.withInterpreterOpen
 
 fun main() {
     // From Hugging Face into AMP/models/onnx/sst2: downloaded once, found there after
-    val name = VInterp.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    val name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
 
     // The first prediction
-    VInterp.open(name).use { m ->
+    withInterpreterOpen(name).use { m ->
         println(m.predict("I love this"))
         println(m.scores("This is terrible"))
     }
@@ -178,18 +179,19 @@ fun main() {
           <When lang="java">
             <Code lang="java">{`package demo;
 
-import org.amie.api.VInterp;
 import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
 
 import static vektor.Vektor.withInterpreter;
+import static vektor.Vektor.withInterpreterImportFromHub;
+import static vektor.Vektor.withInterpreterOpen;
 
 public class Main {
     public static void main(String[] args) throws Exception {
         // From Hugging Face into AMP/models/onnx/sst2: downloaded once, found there after
-        String name = VInterp.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+        String name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
 
         // The first prediction
-        try (InteractionModel m = VInterp.open(name)) {
+        try (InteractionModel m = withInterpreterOpen(name)) {
             System.out.println(m.predict("I love this"));
             System.out.println(m.scores("This is terrible"));
         }
@@ -240,7 +242,7 @@ java -cp "target/classes:$(vektor lib classpath)" demo.Main`}</Code>
 java -cp "target/classes;$(vektor lib classpath)" demo.Main`}</Code>
           </When>
         </CodeBox>
-        <p>Does the build say <code>Unresolved reference</code> for <code>vektor</code> or <code>VInterp</code>? Your Vektor is older than this page: <a href="install.html#update">update</a>, or write <a href="libraryVInterp.html#run-before">what it calls them</a>.</p>
+        <p>Does the build say <code>Unresolved reference 'vektor'</code>? Your Vektor is older than this page: <a href="install.html#update">update</a> it.</p>
         <p>The first time, it downloads the model (65 MB) and checks it. Then it prints:</p>
         <CodeBox label="Output">
           <Code>{`POSITIVE

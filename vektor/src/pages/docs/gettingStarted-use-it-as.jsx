@@ -27,45 +27,51 @@ export default function GettingStartedUseItAs() {
 }
 dependencies { implementation("org.amie:amie-runtime:1.2.0") }`}</Code>
         </CodeBox>
-        <p>Its entry is <code>org.amie.api.VInterp</code>. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code> and <code>inputs</code>.</p>
+        <p>Its functions are in the package <code>vektor</code>, and all start with <code>withInterpreter</code>. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code> and <code>inputs</code>.</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
-            <Code lang="kotlin">{`import org.amie.api.VInterp
-import java.io.File
+            <Code lang="kotlin">{`import java.io.File
+import vektor.withInterpreterImportFromHub
+import vektor.withInterpreterOpen
+import vektor.withInterpreterUseAmp
 
-VInterp.useAmp(File("/path/to/AMP"))       // optional, first: the app's AMP folder otherwise
-val name = VInterp.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-VInterp.open(name).use { m ->                // as initMod: checked on its first open
+withInterpreterUseAmp(File("/path/to/AMP"))     // optional, first: the app's AMP folder otherwise
+val name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+withInterpreterOpen(name).use { m ->            // as initMod: checked on its first open
     println(m.predict("I love this library"))   // POSITIVE
     println(m.scores("This is terrible"))       // {NEGATIVE=0.9997, POSITIVE=0.0003}
 }`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`import org.amie.api.VInterp;
-import java.io.File;
-import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
+            <Code lang="java">{`import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
 
-VInterp.useAmp(new File("/path/to/AMP"));   // optional, first: the app's AMP folder otherwise
-String name = VInterp.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
-try (InteractionModel m = VInterp.open(name)) {           // as initMod: checked on its first open
-    System.out.println(m.predict("I love this library"));     // POSITIVE
-    System.out.println(m.scores("This is terrible"));         // {NEGATIVE=0.9997, POSITIVE=0.0003}
+import java.io.File;
+
+import static vektor.Vektor.withInterpreterImportFromHub;
+import static vektor.Vektor.withInterpreterOpen;
+import static vektor.Vektor.withInterpreterUseAmp;
+
+withInterpreterUseAmp(new File("/path/to/AMP"));            // optional, first: the app's AMP folder otherwise
+String name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+try (InteractionModel m = withInterpreterOpen(name)) {      // as initMod: checked on its first open
+    System.out.println(m.predict("I love this library"));   // POSITIVE
+    System.out.println(m.scores("This is terrible"));       // {NEGATIVE=0.9997, POSITIVE=0.0003}
 }`}</Code>
           </When>
         </CodeBox>
-        <Entry name="useAmp(File)">
+        <Entry name="withInterpreterUseAmp(File)">
           <p>The AMP folder, before anything else; one per process</p>
         </Entry>
-        <Entry name="amp()">
-          <p>The AMP folder in use: the one <code>useAmp</code> gave, else <code>AMIE_AMP_DIR</code>, else the app's</p>
+        <Entry name="withInterpreterAmp()">
+          <p>The AMP folder in use: the one <code>withInterpreterUseAmp</code> gave, else <code>AMIE_AMP_DIR</code>, else the app's</p>
         </Entry>
-        <Entry name="open(name)">
+        <Entry name="withInterpreterOpen(name)">
           <p>A model of <code>AMP/models</code>, or an ONNX, .pt2 or .pte file by its path, as <code>initMod</code> opens it</p>
         </Entry>
-        <Entry name="openOptim(name)">
+        <Entry name="withInterpreterOpenOptim(name)">
           <p>The same on ExecuTorch when it converts, kept converted; else on ONNX Runtime, as <code>initModOptim</code></p>
         </Entry>
-        <Entry name="importFromHub(repo, name)">
+        <Entry name="withInterpreterImportFromHub(repo, name)">
           <p>A Hub repo into <code>AMP/models</code> (its default files), nothing downloaded when it is there already; answers the name to open it by</p>
         </Entry>
         <p>A model that failed its check is refused here as at the prompt, with the reason. ExecuTorch needs <code>--enable-native-access=ALL-UNNAMED</code> on the <code>java</code> command line. The whole of it, with setup, text generation, tensors and the pitfalls: <a href="library.html">Vektor as a library</a>.</p>

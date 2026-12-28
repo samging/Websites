@@ -69,8 +69,8 @@ shuffle my favorites,music`}</Code>
           <Code lang="kotlin">{`package demo
 
 import java.io.File
-import org.amie.api.VInterp
 import vektor.withInterpreter
+import vektor.withInterpreterOpen
 
 fun main() {
     // Train: read the labeled file, check it, build the model into AMP/models/intents/home
@@ -83,7 +83,7 @@ fun main() {
     println("accuracy %.2f, macro F1 %.2f on the rows held out".format(report.accuracy, report.macroF1))
 
     // Use: the model is in the AMP folder now, opened by its name like any other
-    VInterp.open("home").use { model ->
+    withInterpreterOpen("home").use { model ->
         for (text in listOf("turn the lamp off", "is it going to be cold tonight", "play some rock")) {
             println("$text -> \${model.predict(text)}")
         }
@@ -102,7 +102,7 @@ fun main() {
         <Entry name={<>validateMetrics("home")</>}>
           <p>The scores the build stored: accuracy, and macro F1, the F1 score averaged over the labels.</p>
         </Entry>
-        <Entry name={<><code>VInterp.open("home").use {'{'} ... {'}'}</code></>}>
+        <Entry name={<><code>withInterpreterOpen("home").use {'{'} ... {'}'}</code></>}>
           <p>Opens the new model by its name, and closes it at the end of the block. <code>predict</code> gives the one best label.</p>
         </Entry>
       </Section>

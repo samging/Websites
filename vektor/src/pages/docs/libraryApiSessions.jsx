@@ -1,7 +1,7 @@
 import { Code, CodeBox, Entry, Field, Section, Signature } from "../../components/index.js";
 
 export const title = "API: sessions and errors";
-export const description = "Calls of the interpreter's API, as the block of withInterpreter and VInterp.script() have them; the signatures are Kotlin's.";
+export const description = "Calls of the interpreter's API, as the block of withInterpreter and withInterpreterScript() have them; the signatures are Kotlin's.";
 
 /** The sections the side menu lists under the page */
 export const sections = [
@@ -15,7 +15,7 @@ export default function LibraryApiSessions() {
     <>
       <Section id="libraryApiSessions-top">
         <h1 id="page-api-sessions-and-errors">API: sessions and errors</h1>
-        <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> and <code>VInterp.script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
+        <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> and <code>withInterpreterScript()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
       </Section>
 
       <Section id="ref-sessions-scopes-and-resources">
@@ -140,7 +140,7 @@ export default function LibraryApiSessions() {
           <p>Closes it.</p>
         </Entry>
         <h3 id="type-ortscopes">OrtScopes <span className="type-kind">object</span></h3>
-        <p><code>ortScopes</code> in a run: the models kept open by name. A run closes what it opened when it ends; a model opened inside <code>ortStatic("name") {'{'} {'}'}</code> is kept open instead, until <code>ortScopes.free("name")</code>, <code>ortScopes.freeAll()</code> or the end of the program. Keep the model the block gives you and ask it in later runs: it answers without being opened again. The block doesn't look anything up: running it again opens one more model under the same name. <code>ortRequired("name") {'{'} {'}'}</code> keeps what it opens only while another open model needs it, and <code>ortLimited("name", max) {'{'} {'}'}</code> keeps at most <code>max</code>, closing the oldest when one more is opened. A model asked after it was closed opens again by itself, which costs the opening again. In a program, <code>VInterp.open</code> is the simpler way to keep one model: it stays open until you close it.</p>
+        <p><code>ortScopes</code> in a run: the models kept open by name. A run closes what it opened when it ends; a model opened inside <code>ortStatic("name") {'{'} {'}'}</code> is kept open instead, until <code>ortScopes.free("name")</code>, <code>ortScopes.freeAll()</code> or the end of the program. Keep the model the block gives you and ask it in later runs: it answers without being opened again. The block doesn't look anything up: running it again opens one more model under the same name. <code>ortRequired("name") {'{'} {'}'}</code> keeps what it opens only while another open model needs it, and <code>ortLimited("name", max) {'{'} {'}'}</code> keeps at most <code>max</code>, closing the oldest when one more is opened. A model asked after it was closed opens again by itself, which costs the opening again. In a program, <code>withInterpreterOpen</code> is the simpler way to keep one model: it stays open until you close it.</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
 
