@@ -104,7 +104,7 @@ cd ~/.local/share/amie/addOn/amieConvertor
             <tr><td><code>llm2pte</code></td><td>A GGUF or a text model's weights to ExecuTorch</td><td><code>setupEnvs.sh llm2pte</code></td></tr>
           </tbody>
         </Table>
-        <p>When the check says <code>libpte_runtime</code> is missing, <code>runtime/build.sh</code> in the same folder builds it. Until everything is there, <code>initModOptim</code> runs ONNX models on ONNX Runtime and says why. On Windows the converters aren't set up.</p>
+        <p>When the check says <code>libpte_runtime</code> is missing, <code>runtime/build.sh</code> in the same folder builds it. Then delete <code>~/.m2/repository/modelrt</code> and run the install command again, so that Vektor is built with it. Until everything is there, <code>initModOptim</code> runs ONNX models on ONNX Runtime and says why. On Windows the converters aren't set up.</p>
       </Section>
 
       <Section id="read-first">
