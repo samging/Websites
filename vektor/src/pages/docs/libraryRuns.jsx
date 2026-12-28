@@ -161,10 +161,10 @@ closed: 3`}</Code>
         <p>From its first use of Vektor, a program answers the interpreter on a socket of its own, as <code>vektor run</code> and the prompt do. So <code>vektor session list</code>, typed in any terminal, shows what every program using the same AMP folder holds right now, and <code>vektor session terminate</code> closes a session inside a program, which keeps running. Nothing needs to stop to be looked at.</p>
         <p>A program opens a model and keeps it (<code>ortStatic</code>), then checks every second whether it is still open:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`VInterp.script().ortStatic("held") { VInterp.script().initMod("sst2") }
+          <Code lang="kotlin">{`withInterpreterScript().ortStatic("held") { withInterpreterScript().initMod("sst2") }
 for (second in 1..40) {
     Thread.sleep(1000)
-    if (VInterp.sessions().isEmpty()) { println("closed from outside after \${second}s, and this program is still running"); break }
+    if (withInterpreterSessions().isEmpty()) { println("closed from outside after \${second}s, and this program is still running"); break }
 }`}</Code>
         </CodeBox>
         <p>While it runs, in another terminal:</p>
@@ -191,14 +191,14 @@ vektor session terminate 59380#1
         <p>From inside the program, the same views:</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
-            <Code lang="kotlin">{`VInterp.onLog { line -> println("[vektor] $line") }   // the console's lines
-val open = VInterp.sessions()                       // this process's sessions
-val closed = VInterp.terminate("#3")                // or a name, or "all"`}</Code>
+            <Code lang="kotlin">{`withInterpreterOnLog { line -> println("[vektor] $line") }   // the console's lines
+val open = withInterpreterSessions()                         // this process's sessions
+val closed = withInterpreterTerminate("#3")                  // or a name, or "all"`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`VInterp.onLog(line -> System.out.println("[vektor] " + line));   // the console's lines
-List<String> open = VInterp.sessions();                          // this process's sessions
-int closed = VInterp.terminate("#3");                             // or a name, or "all"`}</Code>
+            <Code lang="java">{`withInterpreterOnLog(line -> System.out.println("[vektor] " + line));   // the console's lines
+List<String> open = withInterpreterSessions();                          // this process's sessions
+int closed = withInterpreterTerminate("#3");                            // or a name, or "all"`}</Code>
           </When>
         </CodeBox>
         <p>Inside a block, <code>amie.getSessions()</code>, <code>amie.ortSessions()</code> and <code>amie.getOrtScopes()</code> give them as objects, with their scopes.</p>
@@ -229,19 +229,19 @@ int closed = VInterp.terminate("#3");                             // or a name, 
         <h2 id="errors-and-pitfalls">Errors and pitfalls</h2>
         <p>Errors of the build, before a program runs, are on <a href="firstRun-the-first-prediction.html">If it fails</a>.</p>
         <Entry name="IllegalArgumentException: no model 'x' in …/models">
-          <p>The name isn't in the AMP folder in use. <code>vektor model list</code> shows what is there; <code>importFromHub</code> brings it.</p>
+          <p>The name isn't in the AMP folder in use. <code>vektor model list</code> shows what is there; <code>withInterpreterImportFromHub</code> brings it.</p>
         </Entry>
         <Entry title="A model refused with its reason">
           <p>It failed its check on its first open, and stays refused until it passes. The reason says what went wrong. <code>vektor model check {'<'}name{'>'}</code> checks it again.</p>
         </Entry>
-        <Entry name={<><code>IllegalStateException</code> from <code>useAmp</code></>}>
-          <p>Something already used the AMP folder. Call <code>useAmp</code> first in <code>main</code>.</p>
+        <Entry name={<><code>IllegalStateException</code> from <code>withInterpreterUseAmp</code></>}>
+          <p>Something already used the AMP folder. Call <code>withInterpreterUseAmp</code> first in <code>main</code>.</p>
         </Entry>
         <Entry name={<><code>vektor session list</code> doesn't show a running program</>}>
           <p>The program uses another AMP folder (give both the same <code>AMIE_AMP_DIR</code>), or it hasn't used Vektor yet: it answers from its first call on.</p>
         </Entry>
         <Entry title="A model used after its block fails as closed">
-          <p>The block closed it when it ended. Return the answer, not the model, or open the model with <code>VInterp.open</code> and close it yourself.</p>
+          <p>The block closed it when it ended. Return the answer, not the model, or open the model with <code>withInterpreterOpen</code> and close it yourself.</p>
         </Entry>
         <Entry name={<><code>error("…")</code> in a Kotlin block doesn't stop it</>}>
           <p>It is the interpreter's <code>error</code>, which logs. Use <code>throw</code>.</p>
@@ -249,7 +249,7 @@ int closed = VInterp.terminate("#3");                             // or a name, 
         <Entry title="An ExecuTorch model fails to load native code">
           <p>Add <code>--enable-native-access=ALL-UNNAMED</code> to the JVM arguments.</p>
         </Entry>
-        <p>The classes a model hands back live in the runtime's internal packages (<code>org.example.project…</code>) for now. Only <code>vektor.withInterpreter</code> and <code>org.amie.api.VInterp</code> are meant as stable entry points; the package names of the others may change.</p>
+        <p>The classes a model hands back live in the runtime's internal packages (<code>org.example.project…</code>) for now. Only the functions of the package <code>vektor</code> are meant as stable entry points; the package names of the others may change.</p>
       </Section>
     </>
   );

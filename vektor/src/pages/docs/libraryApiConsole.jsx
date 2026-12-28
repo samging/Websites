@@ -1,7 +1,7 @@
 import { Entry, Field, Section, Signature } from "../../components/index.js";
 
 export const title = "API: console and models";
-export const description = "Every call of the interpreter's API, as the block of withInterpreter and VInterp.script() have it.";
+export const description = "Every call of the interpreter's API, as the block of withInterpreter and withInterpreterScript() have it.";
 
 /** The sections the side menu lists under the page */
 export const sections = [
@@ -17,12 +17,12 @@ export default function LibraryApiConsole() {
       <Section id="libraryApiConsole-top">
         <h1 id="page-api-console-and-models">API: console and models</h1>
         <span id="reference-redirect"></span>
-        <p>Every call of the interpreter's API, as the block of <code>withInterpreter</code> and <code>VInterp.script()</code> have it. The signatures are Kotlin's: <code>= …</code> is a default value, which Java must pass itself. <code>T</code> is what a block returns, and <code>() -{'>'} T</code> a block, a lambda in Java too. The descriptions are the interpreter's own, the ones <code>:api</code> at the prompt shows.</p>
+        <p>Every call of the interpreter's API, as the block of <code>withInterpreter</code> and <code>withInterpreterScript()</code> have it. The signatures are Kotlin's: <code>= …</code> is a default value, which Java must pass itself. <code>T</code> is what a block returns, and <code>() -{'>'} T</code> a block, a lambda in Java too. The descriptions are the interpreter's own, the ones <code>:api</code> at the prompt shows.</p>
       </Section>
 
       <Section id="ref-the-console">
         <h2 id="the-console">The console</h2>
-        <p className="group-intro">What a program prints and reads. <code>log</code> writes a line at a level, and <code>info</code>, <code>error</code> and <code>data</code> are the same at one level each. <code>output</code> and <code>input</code> are how a template and <code>main.kts</code> pass lines to each other. <code>logInfo</code> lays out a data file. In a program these lines go to Vektor's console: <code>VInterp.onLog</code> hands them to you.</p>
+        <p className="group-intro">What a program prints and reads. <code>log</code> writes a line at a level, and <code>info</code>, <code>error</code> and <code>data</code> are the same at one level each. <code>output</code> and <code>input</code> are how a template and <code>main.kts</code> pass lines to each other. <code>logInfo</code> lays out a data file. In a program these lines go to Vektor's console: <code>withInterpreterOnLog</code> hands them to you.</p>
         <Entry id="call-log" name="log">
           <Signature>log(message: String, level: LogLevel = LogLevel.INFO)</Signature>
           <p>Prints a line in the console at the given level</p>

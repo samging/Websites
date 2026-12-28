@@ -1,7 +1,7 @@
 import { Entry, Field, Section, Signature } from "../../components/index.js";
 
 export const title = "API: metrics";
-export const description = "Calls of the interpreter's API, as the block of withInterpreter and VInterp.script() have them; the signatures are Kotlin's.";
+export const description = "Calls of the interpreter's API, as the block of withInterpreter and withInterpreterScript() have them; the signatures are Kotlin's.";
 
 /** The sections the side menu lists under the page */
 export const sections = [
@@ -14,7 +14,7 @@ export default function LibraryApiMetrics() {
     <>
       <Section id="libraryApiMetrics-top">
         <h1 id="page-api-metrics">API: metrics</h1>
-        <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> and <code>VInterp.script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
+        <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> and <code>withInterpreterScript()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
       </Section>
 
       <Section id="ref-metrics">

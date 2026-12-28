@@ -223,7 +223,7 @@ vektor group graph dummy-chain        # a merged graph, by its name`}</Code>
 
       <Section id="kotlin-redirect">
         <h2 id="from-a-program">From a program</h2>
-        <p>Merging and checking are commands of <code>vektor</code>; <code>VInterp</code> has no call for them. The merged graph itself is a model as any other. This program asks it, then runs the two models one after another and compares:</p>
+        <p>Merging and checking are commands of <code>vektor</code>. The library has no function for them. The merged graph itself is a model as any other. This program asks it, then runs the two models one after another and compares:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`import vektor.withInterpreter
 
