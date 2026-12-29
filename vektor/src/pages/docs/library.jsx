@@ -36,7 +36,7 @@ export default function Library() {
           <li><a href="validModels.html">Valid models</a>: find one that does what you need.</li>
           <li><a href="libraryModels.html">Asking a model</a>: labels, chat, tensors, and work in the background.</li>
         </ol>
-        <p>The pages after those go deeper, one subject each: <a href="libraryVInterp.html">withInterpreter</a>, the entry point; <a href="libraryRuns.html">how long a model stays open</a>; <a href="libraryConversions.html">converting a model</a>; <a href="libraryMergedGraphs.html">merging two</a>. Whole programs are under Examples, and every call is under Library API.</p>
+        <p>The pages after those go deeper, one subject each: <a href="withInterpreter.html">withInterpreter</a>, the entry point; <a href="libraryRuns.html">how long a model stays open</a>; <a href="libraryConversions.html">converting a model</a>; <a href="libraryMergedGraphs.html">merging two</a>. Whole programs are under Examples, and every call is under Library API.</p>
       </Section>
     </>
   );

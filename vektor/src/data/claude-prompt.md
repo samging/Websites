@@ -374,7 +374,7 @@ java --enable-native-access=ALL-UNNAMED -cp "target/classes;$(vektor lib classpa
 | `SessionMod` | `org.example.project.components.terminal.window.controller.modules.SessionMod` |
 | `TemplateDelegate` | `org.example.project.components.terminal.window.controller.script.TemplateDelegate` |
 
-In Kotlin, most programs need `import vektor.withInterpreter` or nothing at all: the types of the rest are inferred. Don't name a variable `vektor`: it would hide the package. A program you are shown may call `withInterpreterOpen`, `withInterpreterSessions` and so on: they are the first names of `vektor.open` and `vektor.sessions`, and still work.
+In Kotlin, most programs need `import vektor.withInterpreter` or nothing at all: the types of the rest are inferred. Don't name a variable `vektor`: it would hide the package.
 
 # 7. withInterpreter, the entry point
 

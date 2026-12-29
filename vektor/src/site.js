@@ -20,7 +20,7 @@ export const LIBRARY = {
         part("firstRun-the-first-prediction", "If it fails"),
         page("validModels", "Valid models"),
         page("libraryModels", "Asking a model"),
-        page("libraryVInterp", "withInterpreter"),
+        page("withInterpreter", "withInterpreter"),
         page("libraryRuns", "Runs and sessions"),
         page("libraryConversions", "Converting a model"),
         page("libraryMergedGraphs", "Merged graphs"),
