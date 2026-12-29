@@ -42,7 +42,7 @@ Vektor runs machine-learning models on the local machine, from Kotlin and Java. 
 - It imports models from Hugging Face, trains small text classifiers, fine-tunes them, measures them, serves models over HTTP and merges ONNX graphs.
 - Its command is `vektor`. Its packages are still called `org.amie` and `org.example.project`: that is not a mistake, don't rename them.
 - The library is one dependency: `org.amie:amie-runtime:1.2.0`. It is **not on Maven Central**. It comes with the install, in a Maven repository on this machine.
-- A program uses the engine of the installed Vektor. Copying its jars elsewhere, into a `libs` folder or a fat jar, is refused at runtime with an `IllegalStateException`.
+- A finished program carries the library like any other: what `gradle installDist` or `gradle distZip` makes runs on a machine without Vektor, with Java 25 there.
 - It brings no web framework, logging backend or dependency injection. If the program needs one, add it as in any project.
 - It is open source under the Apache License 2.0. A program that uses it can have any license, closed source included; one that ships Vektor keeps its LICENSE and NOTICE.
 
@@ -287,7 +287,7 @@ tasks.named<JavaExec>("run") { standardInput = System.`in` }
 
 ## Maven
 
-Maven copies artifacts out of the repository, which is refused at runtime. So compile against the install's own jars, and run with its class path.
+Maven keeps its own copy of a library by its version, and would go on using that copy after Vektor is updated. So compile against the install's own jars, and run with its class path.
 
 `pom.xml` for Java:
 
@@ -688,7 +688,7 @@ println(chat(listOf("system" to "Answer in one word.", "user" to "The capital of
 - A base model, one without a chat template (GPT-2, Pythia), goes on with the text it is given.
 - Small models (135M to 500M) are for trying things out. For answers worth reading take Qwen2.5 0.5B Instruct, Gemma 3 1B or Llama 3.2 1B.
 - For speed, open it with `initModOptim`: Qwen3 0.6B answers 60 tokens in 1.1 s on ExecuTorch and 2.6 s on ONNX Runtime.
-- On ExecuTorch the program keeps 1,024 tokens, the question and the answer together. Drop the oldest turns of a long chat.
+- On ExecuTorch the program keeps a fixed number of tokens, the question and the answer together. A GGUF's keeps 4,096, or fewer when the model was made for less or the computer has little memory; `initModOptim(name, sequenceLength = 8192)` asks for more and converts it again. A text model exported from its Hugging Face weights keeps 1,024. Drop the oldest turns of a long chat.
 - There is no streaming: `run` returns when the answer is whole. Use `inBackground` to keep the program going meanwhile.
 
 # 11. Tensors
@@ -798,7 +798,7 @@ It prints `The capital of France is Paris.` The conversions, to `.pt2` and from 
 - A `.gguf` already on disk opens by its path. The import takes the 8-bit file.
 - Families that run: Gemma 2 and 3, Llama 3 and its likes (SmolLM, TinyLlama, Falcon 3, MiniCPM5), Qwen 2, 2.5 and 3, Phi 4 mini, GPT-2, StableLM, StarCoder 2. Up to 8B on a computer with 16 GB.
 - It is checked against the file's own weights before you get it.
-- It may fail for: too little memory (Llama 3.2 1B took 5.3 GB, an 8B 10.2 GB) or disk (free: about 5.3 bytes a parameter and 5 GB, so 48 GB for an 8B), an embedding model, a reranker or a LoRA adapter (refused), one part of a split file, a drafter (dflash, EAGLE), and a K2 Horizon with a mixture of experts. New and little tested, with files that passed: Qwen 3.5, LFM2, Granite 4 (Granite and Llama mixtures of experts too), Hunyuan, MiniCPM 4, ERNIE 4.5, EXAONE 4, OLMo, Falcon H1, Granite 4 H, Mamba, Pythia, K2 Horizon and T5; some files of Falcon H1, Granite 4 H, Hunyuan and Mamba answer but missed at least one text of nine. BLOOM opens, but neither of two files passed.
+- It may fail for: too little memory (Llama 3.2 1B took 5.3 GB, an 8B 10.2 GB) or disk (free: about 5.5 bytes a parameter and 5 GB, so 48 GB for an 8B), an embedding model, a reranker or a LoRA adapter (refused), one part of a split file, a drafter (dflash, EAGLE), and a K2 Horizon with a mixture of experts. New and little tested, with files that passed: Qwen 3.5, LFM2, Granite 4 (Granite and Llama mixtures of experts too), Hunyuan, MiniCPM 4, ERNIE 4.5, EXAONE 4, OLMo, Falcon H1, Granite 4 H, Mamba, Pythia, K2 Horizon and T5; some files of Falcon H1, Granite 4 H, Hunyuan and Mamba answer but missed at least one text of nine. BLOOM opens, but neither of two files passed.
 - Text from pictures: `initModOptim(huggingFace("ggml-org/granite-docling-258M-GGUF")).answer("page.png")` gives a page's text, tables too; `ggml-org/SmolVLM-500M-Instruct-GGUF` answers `"photo.jpg What is this?"`. Another model that also sees opens as text only.
 
 ## convertMod
@@ -1694,7 +1694,7 @@ It prints `POSITIVE`. The model the block opened is closed by then.
 | The message | What it means, and the fix |
 | --- | --- |
 | `Could not find org.amie:amie-runtime:1.2.0` | Vektor isn't installed, or the build names another folder than `vektor lib repo` prints |
-| `Vektor's library runs from the installed interpreter` | Its classes came from a copied jar, a fat jar or Maven's own repository. Take it from the install |
+| `Vektor's library runs from the installed interpreter` | The installed Vektor is an older one, which refused copied jars. Run the installer again, which updates it |
 | Gradle stops with only `25.0.2` | Gradle 8 on Java 25. Use Gradle 9.2 or newer |
 | `Unsupported class file major version` | Gradle itself runs on a Java newer than it knows. Set `JAVA_HOME`, or the Gradle JVM in IntelliJ |
 | `Unresolved reference 'mainClass'` | The `application` plugin is missing in `plugins { }` |

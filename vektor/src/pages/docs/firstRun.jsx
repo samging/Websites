@@ -253,8 +253,13 @@ POSITIVE`}</Code>
       <Section id="build-notes">
         <h2>About the build</h2>
         <Entry title="Where the library comes from">
-          <p>From the Vektor installed on your machine, not from Maven Central, so a program and the <code>vektor</code> command are always the same version. A copied jar is refused.</p>
+          <p>From the Vektor installed on your machine, not from Maven Central.</p>
         </Entry>
+        <When build="gradle">
+          <Entry title="On another computer">
+            <p><code>gradle installDist</code> puts the program and every jar it needs, Vektor's too, in <code>build/install</code>. That folder runs where Vektor isn't installed; Java 25 has to be there.</p>
+          </Entry>
+        </When>
         <Entry title="Java 25">
           <p>The library is compiled for it. In IntelliJ, set it as the project's SDK too.</p>
         </Entry>
@@ -263,7 +268,7 @@ POSITIVE`}</Code>
         </Entry>
         <When build="maven">
           <Entry title="Maven names the jars">
-            <p>Maven would copy the library out of the install, so the jars are <code>system</code> dependencies, with their versions in their names. When an update renames them, <code>ls "$(vektor lib)"</code> shows the new names.</p>
+            <p>Maven would keep its own copy of the library and go on using it after an update, so the jars are <code>system</code> dependencies, with their versions in their names. When an update renames them, <code>ls "$(vektor lib)"</code> shows the new names.</p>
           </Entry>
         </When>
         <Entry title="Which models folder">

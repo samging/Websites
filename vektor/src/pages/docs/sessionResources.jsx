@@ -204,7 +204,7 @@ val same = sessionMod("dummy")`}</Code>
         <Entry name="close">
           <p>the session was closed, with the number of runs</p>
         </Entry>
-        <p>Read it on the Models page, <strong>Log</strong> on the session's row, or in the file next to the owner: <code>AMP/models/intents/{'<'}name{'>'}/sessions.log</code> for a model, <code>AMP/pluginDir/{'<'}jar{'>'}.sessions.log</code> for a package. The file keeps the history of terminated sessions too; the page keeps the last 300 lines of an open one and <strong>Log</strong> shows the last 60 (with <em>… n earlier lines in sessions.log</em>).</p>
+        <p>Read it on the Models page, <strong>Log</strong> on the session's row, or in the file next to the owner: <code>AMP/models/intents/{'<'}name{'>'}/sessions.log</code> for a model, <code>AMP/pluginDir/{'<'}jar{'>'}.sessions.log</code> for a package. A package, a text model and an imported model can be asked anything, so their logs hold only the length of each text and answer: <code>VEKTOR_LOG_TEXTS=on</code> in the environment logs the texts too, and <code>off</code> keeps them out of every log, a trained model's as well. The file keeps the history of terminated sessions too; the page keeps the last 300 lines of an open one and <strong>Log</strong> shows the last 60 (with <em>… n earlier lines in sessions.log</em>).</p>
         <CodeBox label="Output">
           <Code>{`2026-10-14T17:40:02.118Z dummy #3 open  opened as session #3
 2026-10-14T17:40:05.402Z dummy #3 run   "turn the lights on" -> lights:0.61, weather:0.22, greeting:0.17 (14 ms)

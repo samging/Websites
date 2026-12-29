@@ -250,7 +250,7 @@ function GgufSupport() {
           <tr><td>Qwen3 8B</td><td>5.0 GB</td><td>4 bits</td><td>48 GB</td><td>10.0 GB</td><td>7 min</td></tr>
         </tbody>
       </Table>
-      <p className="quiet">On a Mac with 16 GB, without the download. Up to 1.5B the weights keep 8 bits, above it 4, and a program whose check fails is made again in 8. Free disk is about 5.3 bytes a parameter and 5 GB; what stays is the program.</p>
+      <p className="quiet">On a Mac with 16 GB, without the download. Up to 1.5B the weights keep 8 bits, above it 4, and a program whose check fails is made again in 8. Free disk is about 5.5 bytes a parameter and 5 GB; what stays is the program. Memory and time were measured with programs that keep 1,024 tokens.</p>
       <h3>Where a GGUF may fail</h3>
       <ul>
         <li><strong>Memory.</strong> The weights stay on the disk while it converts, in files of up to 1 GB, and end in <code>.ptd</code> files beside the <code>.pte</code>. The converter takes 2.7 GB of memory at most for Qwen3 0.6B. Llama 3.2 1B took 5.3 GB, with Vektor and the check of its answers.</li>
@@ -263,7 +263,7 @@ function GgufSupport() {
         <li><strong>T5.</strong> It reads a text of up to 1,024 tokens and writes another of up to 512, such as a corrected sentence or a commit message, so it answers each text by itself and keeps no chat. Three of three files passed.</li>
         <li><strong>Drafters.</strong> A dflash or EAGLE file only guesses the next words of a larger model, so it is refused.</li>
         <li><strong>An incomplete file.</strong> One part of a split GGUF, or a header that leaves out the model's sizes or names a tokenizer Vektor doesn't know.</li>
-        <li><strong>Long chats.</strong> The program keeps 1,024 tokens, its answer included.</li>
+        <li><strong>Long chats.</strong> The program keeps 4,096 tokens, its answer included, or fewer when the model was made for less or the computer has little memory. <code>initModOptim(name, sequenceLength = 8192)</code> asks for more: the model is converted again, and takes more memory each time it is open. A program converted by an older Vektor keeps its 1,024 until you ask for more.</li>
       </ul>
       <p>Each is refused with the reason in the console; an <a href="modelsFurther-using-a-model.html#gguf">ONNX export</a> of an embedding model opens with <code>initMod</code>.</p>
     </Section>

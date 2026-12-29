@@ -80,7 +80,7 @@ export default function AmpDirectory() {
           <p><Label>Tracked in git:</Label> yes</p>
         </Entry>
         <Entry name="pluginDir/*.jar.sessions.log">
-          <p>What every session of that package was asked and answered (open, run, error, close lines)</p>
+          <p>When every session of that package was opened, asked and closed, with the length of each text and answer instead of the text itself. <code>VEKTOR_LOG_TEXTS=on</code> in the environment logs the texts too</p>
           <p><Label>Tracked in git:</Label> yes</p>
         </Entry>
         <Entry name="models/intents/modules.json">
