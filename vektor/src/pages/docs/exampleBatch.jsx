@@ -69,7 +69,7 @@ fun main() {
           <p>A run: inside it the whole script API is there, and whatever the block opens is closed when it ends, however it ends. It returns the block's last value, here the counts.</p>
         </Entry>
         <Entry name={<>huggingFace(repo, "sst2")</>}>
-          <p><code>withInterpreterImportFromHub</code> inside a run: it downloads the model the first time and returns its name.</p>
+          <p><code>vektor.importFromHub</code> inside a run: it downloads the model the first time and returns its name.</p>
         </Entry>
         <Entry name="initMod(name)">
           <p>Opens the model, for this run.</p>

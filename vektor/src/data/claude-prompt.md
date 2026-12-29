@@ -125,7 +125,7 @@ The first prints a line such as `vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit 
 
 ## The converters, for ExecuTorch and GGUF
 
-`withInterpreterOpenOptim`, `initModOptim` and `convertMod` need converters: Python programs with environments of their own. Nothing goes into the system's Python. They need [uv](https://docs.astral.sh/uv/) and about 1.3 GB of disk, 1.9 GB on a Mac.
+`vektor.openOptim`, `initModOptim` and `convertMod` need converters: Python programs with environments of their own. Nothing goes into the system's Python. They need [uv](https://docs.astral.sh/uv/) and about 1.3 GB of disk, 1.9 GB on a Mac.
 
 Vektor and the converters for ONNX models:
 
@@ -166,7 +166,7 @@ Models, their checks, logs, groups and templates live in one folder, called AMP.
 
 - The `vektor` command and every program share it, so a model imported at the prompt opens in the program and the other way round.
 - `AMIE_AMP_DIR=/path/to/AMP` in the environment names another, for the program and the command alike.
-- `withInterpreterUseAmp(File("..."))` does the same from code. It must be the first call of the library: once a folder is in use, another is refused with an `IllegalStateException`. There is one per process.
+- `vektor.useAmp(File("..."))` does the same from code. It must be the first call of the library: once a folder is in use, another is refused with an `IllegalStateException`. There is one per process.
 - Don't read the AMP folder from the program's arguments, and don't copy files into it by hand: import them.
 
 What is in it:
@@ -367,14 +367,14 @@ java --enable-native-access=ALL-UNNAMED -cp "target/classes;$(vektor lib classpa
 | Class | Import |
 | --- | --- |
 | `withInterpreter` | `vektor.withInterpreter`; in Java `import static vektor.Vektor.withInterpreter` |
-| `withInterpreterOpen` and the others of section 7 | `vektor.withInterpreterOpen`; in Java `import static vektor.Vektor.withInterpreterOpen`. All at once: `vektor.*` |
+| `vektor.open` and the others of section 7 | None in Kotlin: `vektor` is the package, so write `vektor.open(...)` as it stands. In Java `import vektor.Vektor`, then `Vektor.open(...)`, with a capital V |
 | `InteractionModel` | `org.example.project.components.terminal.integrations.amiePilot.InteractionModel` |
 | `Tensor` | `org.example.project.components.terminal.integrations.amiePilot.Tensor` |
 | `ModelJob` | `org.example.project.components.terminal.window.controller.modules.ModelJob` |
 | `SessionMod` | `org.example.project.components.terminal.window.controller.modules.SessionMod` |
 | `TemplateDelegate` | `org.example.project.components.terminal.window.controller.script.TemplateDelegate` |
 
-In Kotlin, most programs need those of `vektor` only: the types of the rest are inferred.
+In Kotlin, most programs need `import vektor.withInterpreter` or nothing at all: the types of the rest are inferred. Don't name a variable `vektor`: it would hide the package. A program you are shown may call `withInterpreterOpen`, `withInterpreterSessions` and so on: they are the first names of `vektor.open` and `vektor.sessions`, and still work.
 
 # 7. withInterpreter, the entry point
 
@@ -383,40 +383,37 @@ The smallest program that is known to work:
 ```kotlin
 package demo
 
-import vektor.withInterpreterImportFromHub
-import vektor.withInterpreterOpen
-
 fun main() {
-    val name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    val name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
 
-    withInterpreterOpen(name).use { m ->
+    vektor.open(name).use { m ->
         println(m.predict("I love this"))
         println(m.scores("This is terrible"))
     }
 }
 ```
 
-`withInterpreterImportFromHub` downloads the model into `AMP/models/onnx/sst2` once, and finds it there after. It prints `POSITIVE`, then `{NEGATIVE=0.9996912, POSITIVE=3.088138E-4}`.
+`vektor.importFromHub` downloads the model into `AMP/models/onnx/sst2` once, and finds it there after. It prints `POSITIVE`, then `{NEGATIVE=0.9996912, POSITIVE=3.088138E-4}`.
 
 The functions, each imported from `vektor`:
 
 | Function | What it does |
 | --- | --- |
 | `withInterpreter(options...) { ... }` | A block with the whole script API, cleaned up when it ends. Returns the block's value |
-| `withInterpreterOpen(name, options...): InteractionModel` | Opens a model by its name, or an ONNX file by its path. It stays open until `close()`. Takes `--gpu`, `--threads N`, `--amp DIR` |
-| `withInterpreterOpenOptim(name, options...): InteractionModel` | The same on ExecuTorch when it can be, else on ONNX Runtime |
-| `withInterpreterImportFromHub(repo, name): String` | Downloads a model the first time, finds it after. Without a name, the repo's own. Returns the name to open it by |
-| `withInterpreterUseAmp(folder: File)` | Chooses the AMP folder. Before anything else, or it is refused |
-| `withInterpreterAmp(): File` | The AMP folder in use |
-| `withInterpreterHome(): File?` | The install the classes came from |
-| `withInterpreterScript(): ScriptLogger` | The same API with nothing managed: what it opens stays open |
-| `withInterpreterOnLog(lines: Consumer<String>?)` | Vektor's console lines, `null` to stop |
-| `withInterpreterSessions(): List<String>` | What is open in this process, a line each |
-| `withInterpreterTerminate(what: String): Int` | Closes by `"#3"`, by name, or `"all"`. Returns how many |
+| `vektor.open(name, options...): InteractionModel` | Opens a model by its name, or an ONNX file by its path. It stays open until `close()`. Takes `--gpu`, `--threads N`, `--amp DIR` |
+| `vektor.openOptim(name, options...): InteractionModel` | The same on ExecuTorch when it can be, else on ONNX Runtime |
+| `vektor.importFromHub(repo, name): String` | Downloads a model the first time, finds it after. Without a name, the repo's own. Returns the name to open it by |
+| `vektor.useAmp(folder: File)` | Chooses the AMP folder. Before anything else, or it is refused |
+| `vektor.amp(): File` | The AMP folder in use |
+| `vektor.home(): File?` | The install the classes came from |
+| `vektor.script(): ScriptLogger` | The same API with nothing managed: what it opens stays open |
+| `vektor.onLog(lines: Consumer<String>?)` | Vektor's console lines, `null` to stop |
+| `vektor.sessions(): List<String>` | What is open in this process, a line each |
+| `vektor.terminate(what: String): Int` | Closes by `"#3"`, by name, or `"all"`. Returns how many |
 
-## withInterpreterOpen, or withInterpreter?
+## vektor.open, or withInterpreter?
 
-- `withInterpreterOpen(name)` for a program that keeps a model: a server, a desktop app, a loop. Open it once, share it, close it at the end.
+- `vektor.open(name)` for a program that keeps a model: a server, a desktop app, a loop. Open it once, share it, close it at the end.
 - `withInterpreter { ... }` for a piece of work with a beginning and an end, and for everything else: training, groups, serving, conversions, templates.
 
 Inside the block, the API is its receiver, so the calls need no prefix:
@@ -427,14 +424,14 @@ val label = withInterpreter {
     initMod(name).predict("I love this library")
 }
 println(label)
-println(withInterpreterSessions())
+println(vektor.sessions())
 ```
 
 It prints `POSITIVE`, then `[]`, since the model was closed when the block ended.
 
 - What the block opened is closed when it ends, however it ends, also when it throws. So are the templates and jobs it started.
 - The value of the block's last line is what `withInterpreter` returns.
-- `initMod(name)` inside the block is `withInterpreterOpen(name)` outside, and `huggingFace(repo, name)` is `withInterpreterImportFromHub(repo, name)`.
+- `initMod(name)` inside the block is `vektor.open(name)` outside, and `huggingFace(repo, name)` is `vektor.importFromHub(repo, name)`.
 - `error("...")` inside the block is Vektor's: it logs an error line and goes on. To stop, use `throw IllegalStateException("...")` or `check(...) { }`.
 
 ## The interpreter's options
@@ -773,7 +770,7 @@ Only a gated repo (Llama, Google's own Gemma) or a private one needs a token. Ve
 
 # 13. ExecuTorch, GGUF and conversions
 
-`initModOptim(name)`, or `withInterpreterOpenOptim(name)`, opens a model on ExecuTorch. It is converted once, checked against its source and kept in `AMP/models/ptdPte/<name>`. It answers as the same model of `initMod` does. It needs the converters of section 3.
+`initModOptim(name)`, or `vektor.openOptim(name)`, opens a model on ExecuTorch. It is converted once, checked against its source and kept in `AMP/models/ptdPte/<name>`. It answers as the same model of `initMod` does. It needs the converters of section 3.
 
 ```kotlin
 val fast = initModOptim("my-model")
@@ -860,7 +857,7 @@ withInterpreter { println(ortScopes.free("sentiment")) }
 
 The first prints `POSITIVE` without opening the model again, the second `1`.
 
-Outside a run, `withInterpreterOpen(name)` is the simpler way to do the same.
+Outside a run, `vektor.open(name)` is the simpler way to do the same.
 
 # 15. Background work and threads
 
@@ -934,7 +931,7 @@ println("accuracy ${report.accuracy}, macro F1 ${report.macroF1}")
 | `modelBuilder(name, data, options)` | The same with your `buildOptions` |
 | `hasModel(name): Boolean` | Whether there is a model of that name |
 
-After that it opens by its name as any other: `withInterpreterOpen("home").use { it.predict("turn the lamp off") }`. Building again under the same name makes the next version and keeps the one before.
+After that it opens by its name as any other: `vektor.open("home").use { it.predict("turn the lamp off") }`. Building again under the same name makes the next version and keeps the one before.
 
 ## Options
 
@@ -1199,11 +1196,11 @@ println(safe)
 # 25. The console and logs
 
 - `log`, `info`, `error` and `data` write a line to Vektor's console, which is `AMP/logs.txt`. Lists print a line for each element.
-- `withInterpreterOnLog { line -> ... }` hands you those lines as they come. It is the first thing to switch on when something is unclear.
+- `vektor.onLog { line -> ... }` hands you those lines as they come. It is the first thing to switch on when something is unclear.
 - The library prints nothing of its own on stdout. ONNX Runtime and the tokenizer may write some lines on stderr.
 
 ```kotlin
-withInterpreterOnLog { line -> System.err.println("[vektor] $line") }
+vektor.onLog { line -> System.err.println("[vektor] $line") }
 ```
 
 # 26. Sessions from outside
@@ -1223,7 +1220,7 @@ pid 59380 · library MainKt · since 00:12:40
 ```
 
 - `<pid>#<id>` closes one session, `<pid>:<name>` by name, `<pid>:all` all of a process. The program goes on.
-- From inside: `withInterpreterSessions()` and `withInterpreterTerminate("#1")`.
+- From inside: `vektor.sessions()` and `vektor.terminate("#1")`.
 - Both must use the same AMP folder.
 
 # 27. The vektor command
@@ -1319,12 +1316,9 @@ It needs the `standardInput` line of section 5 in the build.
 ```kotlin
 package demo
 
-import vektor.withInterpreterImportFromHub
-import vektor.withInterpreterOpen
-
 fun main() {
-    val name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-    withInterpreterOpen(name).use { model ->
+    val name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    vektor.open(name).use { model ->
         println("Type a sentence, an empty line ends")
         while (true) {
             val text = readlnOrNull()?.trim().orEmpty()
@@ -1343,8 +1337,6 @@ package demo
 
 import kotlin.math.sqrt
 import org.example.project.components.terminal.integrations.amiePilot.InteractionModel
-import vektor.withInterpreterImportFromHub
-import vektor.withInterpreterOpen
 
 val notes = listOf("The invoice is due on Friday", "Our cat sleeps all day", "The server ran out of memory", "Paris is lovely in spring")
 
@@ -1361,8 +1353,8 @@ fun alike(a: FloatArray, b: FloatArray): Double {
 }
 
 fun main() {
-    val name = withInterpreterImportFromHub("Xenova/all-MiniLM-L6-v2", "minilm")
-    withInterpreterOpen(name).use { model ->
+    val name = vektor.importFromHub("Xenova/all-MiniLM-L6-v2", "minilm")
+    vektor.open(name).use { model ->
         val vectors = notes.associateWith { vector(model, it) }
         val asked = vector(model, "When do I have to pay?")
         vectors.entries.map { (note, v) -> alike(asked, v) to note }.sortedByDescending { it.first }.take(2)
@@ -1463,8 +1455,6 @@ It sends all the turns each time, since the model remembers nothing. It needs `s
 package demo
 
 import kotlinx.serialization.json.*
-import vektor.withInterpreterImportFromHub
-import vektor.withInterpreterOpen
 
 fun chat(turns: List<Pair<String, String>>): String = buildJsonObject {
     putJsonArray("messages") {
@@ -1475,8 +1465,8 @@ fun chat(turns: List<Pair<String, String>>): String = buildJsonObject {
 }.toString()
 
 fun main() {
-    val name = withInterpreterImportFromHub("onnx-community/Qwen2.5-0.5B-Instruct", "qwen")
-    withInterpreterOpen(name).use { model ->
+    val name = vektor.importFromHub("onnx-community/Qwen2.5-0.5B-Instruct", "qwen")
+    vektor.open(name).use { model ->
         val system = "system" to "You answer in one short sentence."
         val turns = mutableListOf<Pair<String, String>>()
         while (true) {
@@ -1500,8 +1490,6 @@ package demo
 
 import java.io.File
 import org.example.project.components.terminal.integrations.amiePilot.InteractionModel
-import vektor.withInterpreterImportFromHub
-import vektor.withInterpreterOpen
 
 fun write(m: InteractionModel, input: Any, vararg names: String, most: Int = 60): String {
     val encoded = if (input is File) m.encode(input) else m.encode(input.toString())
@@ -1520,8 +1508,8 @@ fun write(m: InteractionModel, input: Any, vararg names: String, most: Int = 60)
 }
 
 fun main() {
-    val name = withInterpreterImportFromHub("google-t5/t5-small", "t5-small")
-    withInterpreterOpen(name).use { t5 ->
+    val name = vektor.importFromHub("google-t5/t5-small", "t5-small")
+    vektor.open(name).use { t5 ->
         println(write(t5, "translate English to German: The house is wonderful."))
     }
 }
@@ -1542,7 +1530,6 @@ package demo
 
 import java.io.File
 import vektor.withInterpreter
-import vektor.withInterpreterOpen
 
 fun main() {
     withInterpreter {
@@ -1553,7 +1540,7 @@ fun main() {
         println("accuracy %.2f, macro F1 %.2f on the rows held out".format(report.accuracy, report.macroF1))
     }
 
-    withInterpreterOpen("home").use { model ->
+    vektor.open("home").use { model ->
         for (text in listOf("turn the lamp off", "is it going to be cold tonight", "play some rock")) {
             println("$text -> ${model.predict(text)}")
         }
@@ -1593,12 +1580,10 @@ Those scores come from 6 rows, too few to trust much.
 package demo
 
 import kotlinx.coroutines.*
-import vektor.withInterpreterImportFromHub
-import vektor.withInterpreterOpen
 
 fun main() = runBlocking {
-    val name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-    withInterpreterOpen(name).use { model ->
+    val name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    vektor.open(name).use { model ->
         val texts = List(40) { if (it % 2 == 0) "I love it, number $it" else "I hate it, number $it" }
         val labels = texts.map { text -> async(Dispatchers.IO) { model.predict(text) } }.awaitAll()
         println(labels.groupingBy { it }.eachCount())
@@ -1641,7 +1626,8 @@ The API is the same. What differs:
 - Java has no default values: pass every argument. `amie.huggingFace(repo, name)`, `amie.ortClosable("name", () -> ...)`.
 - Properties are getters: `model.getInputs()`, `tensor.getShape()`, `amie.getOrtScopes()`, `amie.getSessions()`.
 - `Tensor.Companion.of(...)` in place of `Tensor.of(...)`.
-- `try (InteractionModel m = withInterpreterOpen(name)) { }` in place of `use { }`.
+- `Vektor.open(name)`, with `import vektor.Vektor`, where Kotlin writes `vektor.open(name)`, and so for the others of section 7.
+- `try (InteractionModel m = Vektor.open(name)) { }` in place of `use { }`.
 - The full `answer` takes four arguments, `null` for those not used: `m.answer(question, about, null, null)`.
 - A Kotlin lambda that returns nothing must return `kotlin.Unit.INSTANCE`.
 - For training, options with many defaults are awkward from Java: write that file in Kotlin, or train with `vektor model build` and open the model from Java.
@@ -1656,15 +1642,14 @@ import org.example.project.components.terminal.integrations.amiePilot.Tensor;
 import java.util.List;
 import java.util.Map;
 
+import vektor.Vektor;
 import static vektor.Vektor.withInterpreter;
-import static vektor.Vektor.withInterpreterImportFromHub;
-import static vektor.Vektor.withInterpreterOpen;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        String name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+        String name = Vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
 
-        try (InteractionModel m = withInterpreterOpen(name)) {
+        try (InteractionModel m = Vektor.open(name)) {
             System.out.println(m.predict("I love this"));
             System.out.println(m.scores("This is terrible"));
 
@@ -1719,7 +1704,7 @@ It prints `POSITIVE`. The model the block opened is closed by then.
 | `vektor: command not found` | `~/.local/bin` isn't on the `PATH` of this terminal |
 | Maven: `Could not find artifact ... runtime-1.2.0.jar` | The jar has another version now: `ls "$(vektor lib)"` |
 | `no model 'x' in .../models` | It isn't in this AMP folder: import it, or give both the same `AMIE_AMP_DIR` |
-| `IllegalStateException` from `withInterpreterUseAmp` | An AMP folder was in use already. Call it first in `main` |
+| `IllegalStateException` from `vektor.useAmp` | An AMP folder was in use already. Call it first in `main` |
 | `... is gated: accept its terms ...` | Section 12, HF_TOKEN |
 | A model refused with a reason | It failed its check. Try another export of it, then `vektor model check <name>` |
 | `the model answered nothing` | The text was blank, or the model gives no label. The console says which |
@@ -1728,7 +1713,7 @@ It prints `POSITIVE`. The model the block opened is closed by then.
 | `this model is one session, not an encoder and decoder pair` | `encode` and `decoder` are for pairs only |
 | `this model has no tokenizer beside it` | Give the ids yourself: `answer(text, tokens = { t -> ids })`, or import a repo with a `tokenizer.json` |
 | An input is missing, or not the model's | Print `m.inputs`. The message lists them too |
-| A model used after its block fails as closed | Return the answer, not the model, or keep it with `ortStatic` or `withInterpreterOpen` |
+| A model used after its block fails as closed | Return the answer, not the model, or keep it with `ortStatic` or `vektor.open` |
 | `error("...")` in a block doesn't stop it | It is Vektor's, and logs. Use `throw` |
 | `port ... taken`, or `serve` gives `null` | Another program listens there: pick another port, or `vektor served list` |
 | A conversion says a converter is missing | Section 3, the converters |
@@ -1738,7 +1723,7 @@ It prints `POSITIVE`. The model the block opened is closed by then.
 
 When the message isn't enough:
 
-1. Switch on `withInterpreterOnLog { System.err.println(it) }`, or read the end of `AMP/logs.txt`.
+1. Switch on `vektor.onLog { System.err.println(it) }`, or read the end of `AMP/logs.txt`.
 2. Try the model without the program: `vektor -c 'log(initMod("name").run("some text"))'`.
 3. Check it again: `vektor model check name`, and its files: `vektor hf verify name`.
 4. Show me the message as it is. Don't hide an exception to make a program look as if it worked.

@@ -26,13 +26,10 @@ dependencies { implementation("org.amie:amie-runtime:1.2.0") }`}</Code>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
             <Code lang="kotlin">{`import java.io.File
-import vektor.withInterpreterImportFromHub
-import vektor.withInterpreterOpen
-import vektor.withInterpreterUseAmp
 
-withInterpreterUseAmp(File("/path/to/AMP"))
-val name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-withInterpreterOpen(name).use { m ->
+vektor.useAmp(File("/path/to/AMP"))
+val name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+vektor.open(name).use { m ->
     println(m.predict("I love this library"))
     println(m.scores("This is terrible"))
 }`}</Code>
@@ -42,32 +39,30 @@ withInterpreterOpen(name).use { m ->
 
 import java.io.File;
 
-import static vektor.Vektor.withInterpreterImportFromHub;
-import static vektor.Vektor.withInterpreterOpen;
-import static vektor.Vektor.withInterpreterUseAmp;
+import vektor.Vektor;
 
-withInterpreterUseAmp(new File("/path/to/AMP"));
-String name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
-try (InteractionModel m = withInterpreterOpen(name)) {
+Vektor.useAmp(new File("/path/to/AMP"));
+String name = Vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+try (InteractionModel m = Vektor.open(name)) {
     System.out.println(m.predict("I love this library"));
     System.out.println(m.scores("This is terrible"));
 }`}</Code>
           </When>
         </CodeBox>
-        <p><code>withInterpreterUseAmp</code> is optional and comes first; without it, the app's AMP folder is used. <code>withInterpreterOpen</code> checks the model on its first open, as <code>initMod</code> does. The program prints <code>POSITIVE</code>, then <code>{'{'}NEGATIVE=0.9997, POSITIVE=0.0003{'}'}</code>.</p>
-        <Entry name="withInterpreterUseAmp(File)">
+        <p><code>vektor.useAmp</code> is optional and comes first; without it, the app's AMP folder is used. <code>vektor.open</code> checks the model on its first open, as <code>initMod</code> does. The program prints <code>POSITIVE</code>, then <code>{'{'}NEGATIVE=0.9997, POSITIVE=0.0003{'}'}</code>.</p>
+        <Entry name="vektor.useAmp(File)">
           <p>The AMP folder, before anything else; one per process</p>
         </Entry>
-        <Entry name="withInterpreterAmp()">
-          <p>The AMP folder in use: the one <code>withInterpreterUseAmp</code> gave, else <code>AMIE_AMP_DIR</code>, else the app's</p>
+        <Entry name="vektor.amp()">
+          <p>The AMP folder in use: the one <code>vektor.useAmp</code> gave, else <code>AMIE_AMP_DIR</code>, else the app's</p>
         </Entry>
-        <Entry name="withInterpreterOpen(name)">
+        <Entry name="vektor.open(name)">
           <p>A model of <code>AMP/models</code>, or an ONNX, .pt2 or .pte file by its path, as <code>initMod</code> opens it</p>
         </Entry>
-        <Entry name="withInterpreterOpenOptim(name)">
+        <Entry name="vektor.openOptim(name)">
           <p>The same on ExecuTorch when it converts, kept converted; else on ONNX Runtime, as <code>initModOptim</code></p>
         </Entry>
-        <Entry name="withInterpreterImportFromHub(repo, name)">
+        <Entry name="vektor.importFromHub(repo, name)">
           <p>A Hub repo into <code>AMP/models</code> (its default files), nothing downloaded when it is there already; answers the name to open it by</p>
         </Entry>
         <p>A model that failed its check is refused here as at the prompt, with the reason. ExecuTorch needs <code>--enable-native-access=ALL-UNNAMED</code> on the <code>java</code> command line. The whole of it, with setup, text generation, tensors and the pitfalls: <a href="library.html">Vektor as a library</a>.</p>

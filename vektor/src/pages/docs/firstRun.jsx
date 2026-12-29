@@ -159,13 +159,11 @@ application {
             <Code lang="kotlin">{`package demo
 
 import vektor.withInterpreter
-import vektor.withInterpreterImportFromHub
-import vektor.withInterpreterOpen
 
 fun main() {
-    val name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    val name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
 
-    withInterpreterOpen(name).use { m ->
+    vektor.open(name).use { m ->
         println(m.predict("I love this"))
         println(m.scores("This is terrible"))
     }
@@ -179,15 +177,14 @@ fun main() {
 
 import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
 
+import vektor.Vektor;
 import static vektor.Vektor.withInterpreter;
-import static vektor.Vektor.withInterpreterImportFromHub;
-import static vektor.Vektor.withInterpreterOpen;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        String name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+        String name = Vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
 
-        try (InteractionModel m = withInterpreterOpen(name)) {
+        try (InteractionModel m = Vektor.open(name)) {
             System.out.println(m.predict("I love this"));
             System.out.println(m.scores("This is terrible"));
         }
@@ -199,8 +196,8 @@ public class Main {
           </When>
         </CodeBox>
         <ul>
-          <li><code>withInterpreterImportFromHub</code> downloads the model into <code>AMP/models/onnx/sst2</code> once, and finds it there after</li>
-          <li><code>withInterpreterOpen</code> opens it for the first prediction, and it is closed at the end of its block</li>
+          <li><code>vektor.importFromHub</code> downloads the model into <code>AMP/models/onnx/sst2</code> once, and finds it there after</li>
+          <li><code>vektor.open</code> opens it for the first prediction, and it is closed at the end of its block</li>
           <li><code>withInterpreter</code> does the same in a run, which closes what it opened</li>
         </ul>
       </Section>

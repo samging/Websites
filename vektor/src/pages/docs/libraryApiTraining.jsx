@@ -1,7 +1,7 @@
 import { Entry, Field, Section, Signature } from "../../components/index.js";
 
 export const title = "API: data and training";
-export const description = "Calls of the interpreter's API, as the block of withInterpreter and withInterpreterScript() have them; the signatures are Kotlin's.";
+export const description = "Calls of the interpreter's API, as the block of withInterpreter and vektor.script() have them; the signatures are Kotlin's.";
 
 /** The sections the side menu lists under the page */
 export const sections = [
@@ -13,7 +13,7 @@ export default function LibraryApiTraining() {
     <>
       <Section id="libraryApiTraining-top">
         <h1 id="page-api-data-and-training">API: data and training</h1>
-        <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> and <code>withInterpreterScript()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
+        <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> and <code>vektor.script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
         <p id="data-and-training" className="group-intro">Building your own intent model from labeled text, and improving it. <code>source</code> reads a labeled file and <code>checkData</code> says what the preprocessor would do with it. <code>modelBuilder</code> trains the model and exports it; <code>buildOptions</code>, <code>architecture</code> and <code>searchSpace</code> choose the heads it compares. <code>fineTune</code> teaches a trained model more, <code>calibrate</code> makes its scores honest, and <code>versions</code> and <code>rollback</code> undo. <code>textsToLabel</code>, <code>teach</code>, <code>queue</code>, <code>planFineTune</code> and <code>regradeQueue</code> keep the queue of texts for the next fine-tune.</p>
         <Entry id="call-source" name="source">
           <Signature>source(path: String): DataSource?</Signature>
