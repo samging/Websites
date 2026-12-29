@@ -22,7 +22,7 @@ export default function Library() {
         <p>One install gives you two things: the <code>vektor</code> command, and the library your programs use. Both work on the same models, so a model imported in the terminal opens in your program, and the other way round.</p>
         <p>There are two ways to use a model in a program:</p>
         <ul>
-          <li><strong>Open it</strong>: <code>withInterpreterOpen("sst2")</code>. You ask it, and you close it.</li>
+          <li><strong>Open it</strong>: <code>vektor.open("sst2")</code>. You ask it, and you close it.</li>
           <li><strong>In a block</strong>: <code>withInterpreter {'{'} initMod("sst2") {'}'}</code>. Everything Vektor can do is there, and what the block opened is closed when it ends.</li>
         </ul>
         <p>What comes back depends on the model: labels and scores, a written answer, vectors, or plain tensors. Each model is checked the first time it opens, and one that fails is refused with the reason.</p>

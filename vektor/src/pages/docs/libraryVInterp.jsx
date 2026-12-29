@@ -7,7 +7,7 @@ export const description = "The entry points of a program: a block with everythi
 export const sections = [
   ["block-redirect", "A block with everything"],
   ["options-redirect", "The interpreter's options"],
-  ["amp-redirect", "withInterpreterOpen and the rest"],
+  ["amp-redirect", "vektor.open and the rest"],
   ["amieblock-redirect", "Signatures"],
   ["before-redirect", "The names before"],
 ];
@@ -17,10 +17,10 @@ export default function LibraryVInterp() {
     <>
       <Section id="libraryVInterp-top">
         <h1 id="page-amiemodels">withInterpreter</h1>
-        <p>A program uses Vektor through functions of the package <code>vektor</code>. All their names start with <code>withInterpreter</code>:</p>
+        <p>A program uses Vektor in one of two ways:</p>
         <ul>
           <li><a href="#block-redirect"><code>withInterpreter {'{'} ... {'}'}</code></a> runs a block that has everything Vektor can do, and closes what the block opened.</li>
-          <li><a href="#amp-redirect"><code>withInterpreterOpen("sst2")</code></a> opens one model, which you ask and close yourself.</li>
+          <li><a href="#amp-redirect"><code>vektor.open("sst2")</code></a> opens one model, which you ask and close yourself. The other calls are written the same way, such as <code>vektor.sessions()</code>.</li>
         </ul>
       </Section>
 
@@ -66,30 +66,28 @@ public class Main {
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
             <Code lang="kotlin">{`import vektor.withInterpreter
-import vektor.withInterpreterSessions
 
 val label = withInterpreter { initMod("sst2").predict("I love this library") }
 println(label)
-println(withInterpreterSessions())`}</Code>
+println(vektor.sessions())`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`import static vektor.Vektor.withInterpreter;
-import static vektor.Vektor.withInterpreterSessions;
+            <Code lang="java">{`import vektor.Vektor;
+import static vektor.Vektor.withInterpreter;
 
 String label = withInterpreter(amie -> amie.initMod("sst2").predict("I love this library"));
 System.out.println(label);
-System.out.println(withInterpreterSessions());`}</Code>
+System.out.println(Vektor.sessions());`}</Code>
           </When>
         </CodeBox>
         <p>A longer one, which also calls a <a href="libraryRuns.html#delegation-redirect">saved template</a>:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`import vektor.withInterpreter
-import vektor.withInterpreterSessions
 
 val answer = withInterpreter("--name", "demo") {
     val sst2 = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
     val model = initMod(sst2)
-    log("open now: \${withInterpreterSessions()}")
+    log("open now: \${vektor.sessions()}")
     val shout by template("shout")
     "\${model.predict("I love this library")} / \${shout("hello")}"
 }
@@ -102,8 +100,8 @@ println(answer)`}</Code>
 [vektor] closed when ortClosable 'library:demo' ended: 1 session closed
 answer: POSITIVE / HELLO!`}</Code>
         </CodeBox>
-        <p>Blocks nest as they do in a script: an <code>ortClosable</code>, <code>ortStatic</code> or <code>ortLimited</code> block inside keeps its own rules, and an inner <code>ortClosable</code> closes what it opened when it ends, before the outer block does. Return answers from the block, not the models it opened: those are closed by the time <code>withInterpreter</code> returns. To keep a model open across blocks, open it with <code>withInterpreterOpen</code>, or in an <code>ortStatic</code> block, and close it yourself.</p>
-        <p><code>withInterpreterScript()</code> is the same API with none of this: no run, no env change, no cleanup. It is the prompt's way of working, where what is opened stays open until it is closed or terminated.</p>
+        <p>Blocks nest as they do in a script: an <code>ortClosable</code>, <code>ortStatic</code> or <code>ortLimited</code> block inside keeps its own rules, and an inner <code>ortClosable</code> closes what it opened when it ends, before the outer block does. Return answers from the block, not the models it opened: those are closed by the time <code>withInterpreter</code> returns. To keep a model open across blocks, open it with <code>vektor.open</code>, or in an <code>ortStatic</code> block, and close it yourself.</p>
+        <p><code>vektor.script()</code> is the same API with none of this: no run, no env change, no cleanup. It is the prompt's way of working, where what is opened stays open until it is closed or terminated.</p>
       </Section>
 
       <Section id="options-redirect">
@@ -115,7 +113,7 @@ answer: POSITIVE / HELLO!`}</Code>
             <tr><td><code>--gpu</code></td><td>The ONNX models the block opens run on the GPU</td><td>On the CPU</td></tr>
             <tr><td><code>--threads N</code></td><td>How many CPU threads each ONNX model gets</td><td>One per core</td></tr>
             <tr><td><code>--env NAME</code></td><td>The env the block runs in, with its packages and groups</td><td>The default env</td></tr>
-            <tr><td><code>--amp DIR</code></td><td>The AMP folder. A process has one, so give it before anything else uses Vektor</td><td>As <code>withInterpreterAmp()</code> says</td></tr>
+            <tr><td><code>--amp DIR</code></td><td>The AMP folder. A process has one, so give it before anything else uses Vektor</td><td>As <code>vektor.amp()</code> says</td></tr>
             <tr><td><code>--name NAME</code></td><td>What <code>vektor session list</code> calls the run</td><td>The program's main class</td></tr>
           </tbody>
         </Table>
@@ -168,61 +166,57 @@ gradle run --args="--threads 4 --env ml"`}</Code>
       </Section>
 
       <Section id="amp-redirect">
-        <h2 id="amiemodels">withInterpreterOpen and the rest</h2>
+        <h2 id="amiemodels">vektor.open and the rest</h2>
         <p>For a program that keeps a model, such as a server or a desktop app: open it once, ask it as often as you like, close it at the end. This prints <code>POSITIVE</code>:</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
-            <Code lang="kotlin">{`import vektor.withInterpreterImportFromHub
-import vektor.withInterpreterOpen
-
-fun main() {
-    val name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-    withInterpreterOpen(name).use { println(it.predict("I love this library")) }
+            <Code lang="kotlin">{`fun main() {
+    val name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    vektor.open(name).use { println(it.predict("I love this library")) }
 }`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`import static vektor.Vektor.withInterpreterImportFromHub;
-import static vektor.Vektor.withInterpreterOpen;
+            <Code lang="java">{`import vektor.Vektor;
 
 public class Main {
     public static void main(String[] args) {
-        String name = withInterpreterImportFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
-        try (var model = withInterpreterOpen(name)) {
+        String name = Vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+        try (var model = Vektor.open(name)) {
             System.out.println(model.predict("I love this library"));
         }
     }
 }`}</Code>
           </When>
         </CodeBox>
-        <p>Import each one you use, or all with <code>import vektor.*</code> (in Java, <code>import static vektor.Vektor.*</code>).</p>
-        <Entry name="withInterpreterOpen(name, options...)">
-          <p>Opens a model as a script's <code>initMod</code> does: by its name in <code>AMP/models</code>, or an ONNX, <code>.pt2</code> or <code>.pte</code> file by its path. It is checked on its first open. It takes the options that say how a model runs, <code>--gpu</code>, <code>--threads N</code> and <code>--amp DIR</code>: <code>withInterpreterOpen("sst2", "--gpu")</code>.</p>
+        <p>Kotlin needs no import for them: <code>vektor</code> is the package. Java writes <code>Vektor</code> with a capital V, after <code>import vektor.Vektor</code>.</p>
+        <Entry name="vektor.open(name, options...)">
+          <p>Opens a model as a script's <code>initMod</code> does: by its name in <code>AMP/models</code>, or an ONNX, <code>.pt2</code> or <code>.pte</code> file by its path. It is checked on its first open. It takes the options that say how a model runs, <code>--gpu</code>, <code>--threads N</code> and <code>--amp DIR</code>: <code>vektor.open("sst2", "--gpu")</code>.</p>
         </Entry>
-        <Entry name="withInterpreterOpenOptim(name, options...)">
+        <Entry name="vektor.openOptim(name, options...)">
           <p>Opens it as <code>initModOptim</code> does: on ExecuTorch when it converts, converted once and kept in <code>AMP/models/ptdPte</code>, and otherwise on ONNX Runtime.</p>
         </Entry>
-        <Entry name="withInterpreterImportFromHub(repo, name)">
+        <Entry name="vektor.importFromHub(repo, name)">
           <p>Imports a Hugging Face repo (<code>owner/name</code> or its address) into <code>AMP/models</code> as <code>name</code>; leave the name out for the repo's own. It takes the repo's default files, as <code>vektor hf import</code> does, and downloads nothing when the model is there already. Returns the name to open it by.</p>
         </Entry>
-        <Entry name="withInterpreterUseAmp(folder)">
+        <Entry name="vektor.useAmp(folder)">
           <p>Chooses the AMP folder. Call it before anything else: once a folder is in use, another one is refused with an <code>IllegalStateException</code>. There is one per process.</p>
         </Entry>
-        <Entry name="withInterpreterAmp()">
-          <p>The AMP folder in use: the one <code>withInterpreterUseAmp</code> or <code>--amp</code> gave, else the <code>AMIE_AMP_DIR</code> environment variable, else the app's own, the folder the <code>vektor</code> command uses.</p>
+        <Entry name="vektor.amp()">
+          <p>The AMP folder in use: the one <code>vektor.useAmp</code> or <code>--amp</code> gave, else the <code>AMIE_AMP_DIR</code> environment variable, else the app's own, the folder the <code>vektor</code> command uses.</p>
         </Entry>
-        <Entry name="withInterpreterScript()">
+        <Entry name="vektor.script()">
           <p>The API of the block with nothing managed: what it opens stays open until it is closed or terminated, as at the prompt.</p>
         </Entry>
-        <Entry name="withInterpreterOnLog(lines)">
+        <Entry name="vektor.onLog(lines)">
           <p>Where the lines the API logs go, besides <code>AMP/logs.txt</code>; <code>null</code> stops it.</p>
         </Entry>
-        <Entry name="withInterpreterSessions()">
+        <Entry name="vektor.sessions()">
           <p>The sessions open in this process, one line each, as <code>vektor session list</code> prints them.</p>
         </Entry>
-        <Entry name="withInterpreterTerminate(what)">
+        <Entry name="vektor.terminate(what)">
           <p>Closes a session by its name or <code>#id</code>, or every one with <code>"all"</code>; returns how many closed.</p>
         </Entry>
-        <Entry name="withInterpreterHome()">
+        <Entry name="vektor.home()">
           <p>The install the classes came from, the folder with <code>bin/vektor</code> and <code>lib/</code>.</p>
         </Entry>
         <p>The AMP folder holds the models, their checks, the native libraries' cache and <code>logs.txt</code>. A folder of your own keeps a program's models apart; without it, the program shares those of the <code>vektor</code> command.</p>
@@ -248,15 +242,16 @@ public class Main {
 
       <Section id="before-redirect">
         <h2 id="name-before">The names before</h2>
-        <p id="run-before">If your build says <code>Unresolved reference 'vektor'</code>, your Vektor is from before 28 December 2026: <a href="install.html#update">update</a>.</p>
-        <p>Programs written before that still run. They call the same things on an object, <code>org.amie.api.VInterp</code>, or <code>AmieModels</code> in the oldest:</p>
+        <p id="run-before">If your build says <code>Unresolved reference 'vektor'</code> or <code>Unresolved reference 'open'</code>, your Vektor is from before 29 December 2026: <a href="install.html#update">update</a>.</p>
+        <p>Programs with the older names still run. The oldest call <code>org.amie.api.VInterp</code>, or <code>AmieModels</code>:</p>
         <Table>
           <thead><tr><th>Before</th><th>Now</th></tr></thead>
           <tbody>
             <tr><td><code>VInterp.run("job") {'{'} ... {'}'}</code></td><td><code>withInterpreter {'{'} ... {'}'}</code></td></tr>
-            <tr><td><code>VInterp.open(name)</code></td><td><code>withInterpreterOpen(name)</code></td></tr>
-            <tr><td><code>VInterp.importFromHub(repo, name)</code></td><td><code>withInterpreterImportFromHub(repo, name)</code></td></tr>
-            <tr><td>Any other call of <code>VInterp</code></td><td><code>withInterpreter</code> and its name: <code>sessions()</code> is <code>withInterpreterSessions()</code></td></tr>
+            <tr><td><code>VInterp.open(name)</code></td><td><code>vektor.open(name)</code></td></tr>
+            <tr><td><code>VInterp.importFromHub(repo, name)</code></td><td><code>vektor.importFromHub(repo, name)</code></td></tr>
+            <tr><td>Any other call of <code>VInterp</code>, such as <code>VInterp.sessions()</code></td><td><code>vektor.sessions()</code></td></tr>
+            <tr><td>A name that starts with <code>withInterpreter</code>, such as <code>withInterpreter<wbr />Open(name)</code></td><td><code>vektor.open(name)</code></td></tr>
           </tbody>
         </Table>
       </Section>

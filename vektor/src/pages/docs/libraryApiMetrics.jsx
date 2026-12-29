@@ -1,7 +1,7 @@
 import { Entry, Field, Section, Signature } from "../../components/index.js";
 
 export const title = "API: metrics";
-export const description = "Calls of the interpreter's API, as the block of withInterpreter and withInterpreterScript() have them; the signatures are Kotlin's.";
+export const description = "Calls of the interpreter's API, as the block of withInterpreter and vektor.script() have them; the signatures are Kotlin's.";
 
 /** The sections the side menu lists under the page */
 export const sections = [
@@ -13,7 +13,7 @@ export default function LibraryApiMetrics() {
     <>
       <Section id="libraryApiMetrics-top">
         <h1 id="page-api-metrics">API: metrics</h1>
-        <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> and <code>withInterpreterScript()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
+        <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> and <code>vektor.script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
         <p id="metrics" className="group-intro">How good a built model is, read from its stored validation. <code>validateMetrics</code> prints it; <code>metricsChart</code>, <code>metricsHistory</code> and <code>confusionMatrix</code> draw it. <code>mistakes</code> and <code>suspects</code> list the rows worth a look, <code>calibrationChart</code> says how far the scores can be trusted, and <code>trainingCurves</code> shows the last training.</p>
         <Entry id="call-validatemetrics" name="validateMetrics">
           <Signature>validateMetrics(modelPath: Path, train: Path, test: Path)</Signature>
