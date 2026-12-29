@@ -395,7 +395,7 @@ fun main() {
 
 `vektor.importFromHub` downloads the model into `AMP/models/onnx/sst2` once, and finds it there after. It prints `POSITIVE`, then `{NEGATIVE=0.9996912, POSITIVE=3.088138E-4}`.
 
-The functions, each imported from `vektor`:
+The functions. Only `withInterpreter` needs an import in Kotlin:
 
 | Function | What it does |
 | --- | --- |
@@ -1699,7 +1699,7 @@ It prints `POSITIVE`. The model the block opened is closed by then.
 | `Unsupported class file major version` | Gradle itself runs on a Java newer than it knows. Set `JAVA_HOME`, or the Gradle JVM in IntelliJ |
 | `Unresolved reference 'mainClass'` | The `application` plugin is missing in `plugins { }` |
 | `A problem occurred starting process 'command 'vektor''` | The build runs `vektor`. Take the library from its repository instead |
-| `Unresolved reference 'vektor'`, or `'withInterpreter...'` | The installed Vektor is an older one: run the installer again, which updates it |
+| `Unresolved reference 'vektor'`, `'open'` or `'withInterpreter'`; in Java `cannot find symbol` at `Vektor.open` | The installed Vektor is an older one: run the installer again, which updates it |
 | `... can't be opened on the GPU here` | No usable GPU: leave `--gpu` out |
 | `vektor: command not found` | `~/.local/bin` isn't on the `PATH` of this terminal |
 | Maven: `Could not find artifact ... runtime-1.2.0.jar` | The jar has another version now: `ls "$(vektor lib)"` |
