@@ -15,7 +15,6 @@ const amie = {
   // Pages that are gone, to the nearest that is left
   "docs-pages/libraryAmieModels": "docs/withInterpreter",
   "docs-pages/libraryVInterp": "docs/withInterpreter",
-  "docs-pages/exampleSpring": "docs/library",
   "docs-pages/exampleKtor": "docs/library",
   "docs-pages/furtherModels": "docs/modelsFurther",
   "docs-pages/docs-select/library-site": "docs/library",

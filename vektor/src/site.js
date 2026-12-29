@@ -32,6 +32,7 @@ export const LIBRARY = {
     {
       name: "Examples",
       pages: [
+        page("exampleSpring", "Spring Boot MVC"),
         page("exampleBatch", "Batch job"),
         page("exampleTraining", "Training a model"),
         page("exampleSearch", "Search by meaning"),
