@@ -44,7 +44,7 @@ Vektor runs machine-learning models on the local machine, from Kotlin and Java. 
 - The library is one dependency: `org.amie:amie-runtime:1.2.0`. It is **not on Maven Central**. It comes with the install, in a Maven repository on this machine.
 - A program uses the engine of the installed Vektor. Copying its jars elsewhere, into a `libs` folder or a fat jar, is refused at runtime with an `IllegalStateException`.
 - It brings no web framework, logging backend or dependency injection. If the program needs one, add it as in any project.
-- It is free software under the GNU GPL, version 3 or later.
+- It is open source under the Apache License 2.0. A program that uses it can have any license, closed source included; one that ships Vektor keeps its LICENSE and NOTICE.
 
 There are two ways to use it, and this prompt is about the first:
 

@@ -30,7 +30,7 @@ export default function GettingStarted() {
         <p>Vektor trains small intent models on your own labeled text, runs them, groups them, serves them over HTTP and scripts all of it in Kotlin. A script is <code>main.kts</code>, and the functions it calls (<code>initMod</code>, <code>modelBuilder</code>, <code>group</code>, <code>database</code>, <code>log</code> and the rest) are in scope with nothing to import.</p>
         <p>It works the way the Python interpreter does: a prompt where each line runs as you type it, script files, <code>-c</code> for a line of code, and a command for every feature. Everything a script makes lives in one folder, the AMP, so a model built by one script is there for the next, and a package added at the command line opens in a script.</p>
         <p>It is a library too. The runtime under the interpreter is published as <code>org.amie:amie-runtime</code>, and a Java or any JVM program opens the same models through <code>vektor.withInterpreter</code>, with no script and no prompt: see <a href="gettingStarted-use-it-as.html#use-as-library">Use it as a library</a>.</p>
-        <p>Vektor is free software under the GNU General Public License, version 3 or later. The full text is the LICENSE file at the root of the repository; <code>vektor --version</code> says so too.</p>
+        <p>Vektor is open source under the Apache License 2.0, so a program that uses it can be closed source. The full text is the LICENSE file at the root of the repository; <code>vektor --version</code> says so too.</p>
       </Section>
 
       <Section>
@@ -65,17 +65,17 @@ cd ..\\..\\..
           <When os="mac">
             <Code lang="shell" out={[2, 3]}>{`./vektor --version
 vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Mac OS X aarch64
-License GPL-3.0-or-later: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>. This is free software: you are free to change and redistribute it. There is no warranty.`}</Code>
+License Apache-2.0: Apache License, Version 2.0 <https://www.apache.org/licenses/LICENSE-2.0>. There is no warranty.`}</Code>
           </When>
           <When os="linux">
             <Code lang="shell" out={[2, 3]}>{`./vektor --version
 vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Linux amd64
-License GPL-3.0-or-later: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>. This is free software: you are free to change and redistribute it. There is no warranty.`}</Code>
+License Apache-2.0: Apache License, Version 2.0 <https://www.apache.org/licenses/LICENSE-2.0>. There is no warranty.`}</Code>
           </When>
           <When os="windows">
             <Code lang="shell" out={[2, 3]}>{`amie\\build\\install\\amie\\bin\\vektor.bat --version
 vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Windows 11 amd64
-License GPL-3.0-or-later: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>. This is free software: you are free to change and redistribute it. There is no warranty.`}</Code>
+License Apache-2.0: Apache License, Version 2.0 <https://www.apache.org/licenses/LICENSE-2.0>. There is no warranty.`}</Code>
           </When>
         </CodeBox>
         <p>Built by hand, <code>./gradlew :amie:installDist</code> at the repository root leaves it in <code>amie/build/install/amie</code>, the folder the install script copies. The rest of this book writes <code>vektor</code> for any of these.</p>
