@@ -9,13 +9,12 @@ export const sections = [
   ["options-redirect", "The interpreter's options"],
   ["amp-redirect", "vektor.open and the rest"],
   ["amieblock-redirect", "Signatures"],
-  ["before-redirect", "The names before"],
 ];
 
-export default function LibraryVInterp() {
+export default function WithInterpreter() {
   return (
     <>
-      <Section id="libraryVInterp-top">
+      <Section id="withInterpreter-top">
         <h1 id="page-amiemodels">withInterpreter</h1>
         <p>A program uses Vektor in one of two ways:</p>
         <ul>
@@ -238,22 +237,6 @@ public class Main {
           <Signature>fun run(amie: ScriptLogger): T</Signature>
           <p>Vektor calls it with the API, and <code>withInterpreter</code> returns what it returns.</p>
         </Entry>
-      </Section>
-
-      <Section id="before-redirect">
-        <h2 id="name-before">The names before</h2>
-        <p id="run-before">If your build says <code>Unresolved reference 'vektor'</code> or <code>Unresolved reference 'open'</code>, your Vektor is from before 29 December 2026: <a href="install.html#update">update</a>.</p>
-        <p>Programs with the older names still run. The oldest call <code>org.amie.api.VInterp</code>, or <code>AmieModels</code>:</p>
-        <Table>
-          <thead><tr><th>Before</th><th>Now</th></tr></thead>
-          <tbody>
-            <tr><td><code>VInterp.run("job") {'{'} ... {'}'}</code></td><td><code>withInterpreter {'{'} ... {'}'}</code></td></tr>
-            <tr><td><code>VInterp.open(name)</code></td><td><code>vektor.open(name)</code></td></tr>
-            <tr><td><code>VInterp.importFromHub(repo, name)</code></td><td><code>vektor.importFromHub(repo, name)</code></td></tr>
-            <tr><td>Any other call of <code>VInterp</code>, such as <code>VInterp.sessions()</code></td><td><code>vektor.sessions()</code></td></tr>
-            <tr><td>A name that starts with <code>withInterpreter</code>, such as <code>withInterpreter<wbr />Open(name)</code></td><td><code>vektor.open(name)</code></td></tr>
-          </tbody>
-        </Table>
       </Section>
     </>
   );
