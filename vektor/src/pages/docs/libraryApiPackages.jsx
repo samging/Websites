@@ -105,7 +105,7 @@ export default function LibraryApiPackages() {
         <Field><code>val configDir: File</code> The folder its configuration files are read from</Field>
         <Field><code>val openedAt: Instant</code> When it was opened.</Field>
         <Field><code>val shownName: String</code> The name the console shows.</Field>
-        <Field><code>val log</code> What this session was asked and answered; also appended to AMP/pluginDir/{'<'}jar{'>'}.sessions.log</Field>
+        <Field><code>val log</code> When this session was asked and how long the texts were, or the texts themselves with VEKTOR_LOG_TEXTS=on; also appended to AMP/pluginDir/{'<'}jar{'>'}.sessions.log</Field>
         <Field><code>val runs: Int</code> Finished calls of run(text)</Field>
         <Field><code>val running: Int</code> Calls of run(text) in flight right now</Field>
         <Field><code>val answerMillis: Long</code> The time run(text) took, over every call</Field>

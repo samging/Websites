@@ -74,7 +74,7 @@ export default function Home() {
       </Block>
 
       <Block id="contribution" title="Contribution">
-        <p>Free software under the GNU GPL, version 3 or later.</p>
+        <p>Open source under the Apache License 2.0.</p>
         <p className="links">
           <a className="button" href={docs("contributing")}>Send a change</a>
           <a className="button" href={`${REPO}/issues`}>Issues</a>

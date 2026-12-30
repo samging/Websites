@@ -31,7 +31,7 @@ export default function FirstProgramFails() {
           <p>The jar has another version now: <code>ls "$(vektor lib)"</code> and change the names in <code>pom.xml</code>.</p>
         </Entry>
         <Entry name="IllegalStateException: Vektor's library runs from the installed interpreter">
-          <p>The program's Vektor classes came from somewhere other than the install, such as a copied jar or a build folder. Take it from the repository <code>vektor lib repo</code> prints; with Maven, run with <code>vektor lib classpath</code>.</p>
+          <p>An older Vektor refused to run from a copied jar. <a href="install.html">Run the installer again</a>, which updates it, and build your program again.</p>
         </Entry>
         <Entry title={<>"… is gated: accept its terms …" or "HF_TOKEN can't read …"</>}>
           <p>The repo needs a token: <a href="hfToken.html">set HF_TOKEN</a>, with the account that accepted the terms.</p>
