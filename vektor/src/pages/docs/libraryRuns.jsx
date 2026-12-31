@@ -35,7 +35,7 @@ fun main() {
     withInterpreter {
         val name = importFromHub(hub, "sst2")
 
-        val label = ortClosable("once") { initMod(name).predict("I love this library") }
+        val label by ortClosable("once") { initMod(name).predict("I love this library") }
         println(label)
 
         val model by ortStatic("sentiment") { initMod(name) }
@@ -43,8 +43,8 @@ fun main() {
 
         repeat(3) { ortLimited("recent", 2) { initMod(name) } }
 
-        val job = ortAsync("background") { initMod(name).predict("What a great day") }
-        println(job.await())
+        val later by ortAsync("background") { initMod(name).predict("What a great day") }
+        println(later)
 
         ortScopes.print().forEach(::println)
         println("closed: \${ortScopes.freeAll()}")

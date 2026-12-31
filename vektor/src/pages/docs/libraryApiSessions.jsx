@@ -32,13 +32,14 @@ export default function LibraryApiSessions() {
         <Entry id="call-ortclosable" name="ortClosable">
           <Signature>ortClosable(name: String = "closable", block: () -{'>'} T): T</Signature>
           <p>What the block opens is for that block alone: closed when it ends, however it ends, the last opened first, so a handle kept past it fails as closed. A template started in the block works inside it and ends with it, and what it opened closes too. A session open before the block is used and left open. Returns the block's value</p>
+          <p>By delegation too: <code>val label by ortClosable("one") {'{'} initMod("sst2").predict(text) {'}'}</code>. It takes a model, a text, a list, a number, a Boolean, a FloatArray or a LongArray; a value of another type goes by <code>.lazy</code>, below</p>
           <Signature>ortClosable(name: String = "closable"): OrtLater</Signature>
           <p>By delegation, the block run at the first use, once: <code>val label by ortClosable("one").lazy {'{'} initMod("sst2").predict(text) {'}'}</code>. Nothing opens for a value that is never used</p>
         </Entry>
         <Entry id="call-ortstatic" name="ortStatic">
           <Signature>ortStatic(name: String = "static", block: () -{'>'} T): T</Signature>
           <p>What the block opens stays open across runs until it is terminated or freed, and a session open before the block is kept too. Returns the block's value</p>
-          <p>A model also by delegation, open at that line: <code>val model by ortStatic("sentiment") {'{'} initMod("sst2") {'}'}</code>. So do ortRequired and ortLimited</p>
+          <p>By delegation too, open at that line: <code>val model by ortStatic("sentiment") {'{'} initMod("sst2") {'}'}</code>. So do ortRequired and ortLimited</p>
           <Signature>ortStatic(name: String = "static"): OrtLater</Signature>
           <p>By delegation, the block run at the first use, once: <code>val model by ortStatic("sentiment").lazy {'{'} initMod("sst2") {'}'}</code>. Nothing opens for a value that is never used</p>
         </Entry>
