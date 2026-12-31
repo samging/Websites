@@ -2,7 +2,7 @@ import { REPO } from "../site.js";
 import { Glyph } from "./Glyph.jsx";
 import { useAddress } from "./root.js";
 
-const LINKS = [["firstRun", "Getting started"], ["library", "Docs"], ["validModels", "Models"], ["tcVersions", "What's new"]];
+const LINKS = [["firstRun", "Getting started"], ["library", "Docs"], ["validModels", "Models"]];
 
 /** The bar over every page: the way home from a page of the docs, the links and the ways in. A narrow window has the links behind a button */
 export function TopBar({ page }) {
