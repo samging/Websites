@@ -105,19 +105,19 @@ listOf("turn the lights on", "what's the weather", "hi").forEach { text ->
       <Section>
         <h2 id="scope-functions">Scope functions</h2>
         <p>A script can say how long what it opens should live, instead of closing each session by hand. The four block functions take a name and a block, run the block and return its value, so <code>val label by ortClosable {'{'} ... {'}'}</code> has it. A bare <code>initMod</code> outside any block behaves exactly as the rest of this page says, so scripts without them don't change.</p>
-        <Entry name={<><code>ortClosable(name) {'{'} {'}'}</code></>}>
+        <Entry name={<><code>val label by ortClosable(name) {'{'} {'}'}</code></>}>
           <p>What the block opens is for that block alone. It is closed when the block ends, by a return or an exception, the last opened first. A handle kept past the block fails with <code>is closed</code>, which is what one-time use means</p>
           <p><Label>A session that was already open:</Label> Used and left open, with a console line saying so: the block frees only what it opened itself</p>
         </Entry>
-        <Entry name={<><code>ortStatic(name) {'{'} {'}'}</code></>}>
+        <Entry name={<><code>val model by ortStatic(name) {'{'} {'}'}</code></>}>
           <p>What the block opens stays open across runs until it is terminated or freed. Running the block again finds the same model session</p>
           <p><Label>A session that was already open:</Label> Adopted: the scope keeps it from now on. If a closable around the block held it, static wins and the closable no longer closes it</p>
         </Entry>
-        <Entry name={<><code>ortRequired(name) {'{'} {'}'}</code></>}>
+        <Entry name={<><code>val model by ortRequired(name) {'{'} {'}'}</code></>}>
           <p>Kept like <code>ortStatic</code> while anything else is in session: a model, package, group, template or background job that no required scope holds. Once nothing else is open it is freed, within a couple of seconds, and the block opens it again when next run. For what other models need beside them</p>
           <p><Label>A session that was already open:</Label> Adopted, and freed with the rest</p>
         </Entry>
-        <Entry name={<><code>ortLimited(name, max) {'{'} {'}'}</code></>}>
+        <Entry name={<><code>val model by ortLimited(name, max) {'{'} {'}'}</code></>}>
           <p>Kept like <code>ortStatic</code>, at most <code>max</code> sessions under the name: when one more is opened the oldest is closed first</p>
           <p><Label>A session that was already open:</Label> Adopted, and one of the <code>max</code></p>
         </Entry>
@@ -134,22 +134,34 @@ listOf("turn the lights on", "what's the weather", "hi").forEach { text ->
           <p><Label>A session that was already open:</Label> Closed if a scope adopted it; a session no scope holds stays open</p>
         </Entry>
         <p>A template called in an <code>ortClosable</code> block belongs to that block, however deep the call is. It runs inside the block, so what it opens is the block's too, and when the block ends the template ends with it: first its input closes so it can finish, then, if it still goes on after its grace time, it is cancelled. Only then does the block close what was opened. A <code>template(...)</code> called inside that template belongs to the same block, and so does a <code>coroutineTemplate</code>. An <code>ortStatic</code> block inside keeps what it opens, as the innermost block decides. A delegate used again in a later block starts a new run.</p>
-        <p>The names are optional for the first two: <code>ortClosable {'{'} {'}'}</code> and <code>ortStatic {'{'} {'}'}</code> go by <code>closable</code> and <code>static</code>. Write a scope around a function's body, so each call lives as its scope says; a model a script only asks needs no block, <code>val m by sessionMod("name")</code> opens it. The starter <strong>Scope functions: ortClosable and ortStatic</strong> in the sandbox's Templates pane runs the same scopes:</p>
+        <p>The names are optional for the first two: <code>ortClosable</code> and <code>ortStatic</code> go by <code>closable</code> and <code>static</code>. Write a scope inside a function and return what it gives, so each call lives as its scope says; a model a script only asks needs no block, <code>val m by sessionMod("name")</code> opens it. The starter <strong>Scope functions: ortClosable and ortStatic</strong> in the sandbox's Templates pane runs the same scopes:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val m by sessionMod("dummy")
 log(m.predict("turn the lights on"))
 
-fun labelOnce(text: String) = ortClosable("one time") { initMod("dummy").predict(text) }
+fun labelOnce(text: String): String {
+    val label by ortClosable("one time") { initMod("dummy").predict(text) }
+    return label
+}
 log(labelOnce("turn the lights on"))
 
-fun search(text: String) = ortStatic("search") { initMod("dummy").predict(text) }
+fun search(text: String): String {
+    val label by ortStatic("search") { initMod("dummy").predict(text) }
+    return label
+}
 log(search("what's the weather"))
 ortScopes.print().forEach { log(it) }
 log("freed \${ortScopes.free("search")} session(s)")
 
-fun recent(text: String) = ortRequired("recent") { initMod("dummy").predict(text) }
+fun recent(text: String): String {
+    val label by ortRequired("recent") { initMod("dummy").predict(text) }
+    return label
+}
 
-fun echo(text: String) = ortLimited("pool", 2) { initMod("echo-1.0.jar").run(text) }
+fun echo(text: String): List<String> {
+    val answers by ortLimited("pool", 2) { initMod("echo-1.0.jar").run(text) }
+    return answers
+}
 
 log("freed \${ortScopes.freeAll()} more")`}</Code>
         </CodeBox>

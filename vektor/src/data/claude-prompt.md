@@ -845,14 +845,14 @@ An open model holds memory until it is closed.
 | Block, inside a run | What it opens is closed |
 | --- | --- |
 | none | when the run ends |
-| `ortClosable("name") { }` | when the block ends |
-| `ortStatic("name") { }` | by `ortScopes.free("name")`, `ortScopes.freeAll()`, or the end of the program. Not by the run |
-| `ortLimited("name", max) { }` | the oldest one, when one more than `max` is opened |
-| `ortRequired("name") { }` | when no other open model needs it any more |
-| `ortAsync("name") { }` | when its block, on a thread of its own, ends |
+| `val label by ortClosable("name") { }` | when the block ends |
+| `val model by ortStatic("name") { }` | by `ortScopes.free("name")`, `ortScopes.freeAll()`, or the end of the program. Not by the run |
+| `val model by ortLimited("name", max) { }` | the oldest one, when one more than `max` is opened |
+| `val model by ortRequired("name") { }` | when no other open model needs it any more |
+| `val label by ortAsync("name") { }` | when its block, on a thread of its own, ends |
 
 - `ortStatic` keeps the model; it doesn't look it up. Keep the model the block returns and ask that. Running the block again opens another one.
-- Take what a block gives by delegation: `val model by ortStatic("sentiment") { initMod("sst2") }`, `val label by ortClosable("once") { initMod("sst2").predict(text) }`. The block runs at that line. It works for a model, a text, a list, a number, a Boolean and a FloatArray or LongArray; for any other type use `.lazy` or `=`. `val model by ortStatic("sentiment").lazy { initMod("sst2") }` runs the block at the first use, once; `.lazy` is on every one of them but `ortAsync` and takes a value of any type. `val label by ortAsync { ... }` starts at once and waits where `label` is read.
+- Always take what a block gives by delegation, `val <name> by ort...`, never with `=`: `val model by ortStatic("sentiment") { initMod("sst2") }`, `val label by ortClosable("once") { initMod("sst2").predict(text) }`. The block runs at that line. It works for a model, a text, a list, a number, a Boolean and a FloatArray or LongArray; for any other type use `.lazy`. `val model by ortStatic("sentiment").lazy { initMod("sst2") }` runs the block at the first use, once; `.lazy` is on every one of them but `ortAsync` and takes a value of any type. `val label by ortAsync { ... }` starts at once and waits where `label` is read.
 - `ortScopes.print()` lists what is kept, a line each. `free` and `freeAll` return how many were closed.
 - `quietly { ... }` leaves out the console line of each answer. Use it around thousands of questions.
 - `sessions.print()` shows every ONNX Runtime session: its inputs, its runs and whether it is busy.
@@ -861,7 +861,10 @@ Keep a model for the whole program, asked by several runs:
 
 ```kotlin
 val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
-val model = withInterpreter { ortStatic("sentiment") { initMod(importFromHub(hub, "sst2")) } }
+val model = withInterpreter {
+    val kept by ortStatic("sentiment") { initMod(importFromHub(hub, "sst2")) }
+    kept
+}
 
 withInterpreter { println(model.predict("I love this")) }
 withInterpreter { println(ortScopes.free("sentiment")) }
@@ -891,7 +894,7 @@ println(label)
 
 It prints `POSITIVE`: the block starts at once, and reading `label` waits for its value. The model the block opened is closed by then.
 
-- For the job itself, write `val job = ortAsync("label") { ... }`. `await()` rethrows what failed. `await(5_000)` waits that many milliseconds and gives `null` if it hasn't ended. `done` says whether it has, `cancel()` stops it.
+- Reading `label` rethrows what failed. The job itself is what `ortAsync` returns without `by`, needed only to stop it or to ask how it stands: `await()` waits and rethrows. `await(5_000)` waits that many milliseconds and gives `null` if it hasn't ended. `done` says whether it has, `cancel()` stops it.
 - Close the model after its jobs have ended: closing it ends the jobs still on it.
 - One open model answers from several threads at once. Open it once and share it; don't open a copy for each thread.
 - From coroutines, ask it on `Dispatchers.IO`: a question blocks its thread.

@@ -1,4 +1,5 @@
-// `npm run check`, after a build: every link, image and #anchor of dist/ leads somewhere, and the menu lists every docs page
+// `npm run check`, after a build: every link, image and #anchor of dist/ leads somewhere, the menu lists every docs page, and
+// what an ort block gives is taken by delegation: val label by ortClosable { … }
 import { access, readdir, readFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,5 +27,13 @@ for (const file of files.filter((f) => f.startsWith("docs/"))) {
   if (!menu.includes(`href="${file.slice(5)}`) && file !== "docs/hfToken.html") problems.push(`${file} is in no menu`);
 }
 
-console.log(problems.length ? problems.join("\n") : `${files.length} pages: every link and anchor leads somewhere`);
+const text = (html) => html.replace(/<\/?(?:span|code|a|strong|em)\b[^>]*>/g, "").replace(/<[^>]+>/g, "\n").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
+const prompt = join(dirname(fileURLToPath(import.meta.url)), "../src/data/claude-prompt.md");
+for (const [name, words] of [...[...pages].map(([file, html]) => [relative(dist, file), text(html)]), ["claude-prompt.md", await readFile(prompt, "utf8")]]) {
+  for (const m of words.matchAll(/\bort(?:Closable|Static|Required|Limited|Async)\b *(?:\([^()\n]*\))?(?:\.lazy)? *\{/g)) {
+    if (!/\bval \w+(?:: [\w<>?, ]+)? by (?:[\w.]+(?:\(\))?\.)?$/.test(words.slice(0, m.index))) problems.push(`${name}: write val <name> by ${m[0]}, not ${words.slice(Math.max(0, m.index - 30), m.index + m[0].length).replace(/\s+/g, " ")}`);
+  }
+}
+
+console.log(problems.length ? problems.join("\n") : `${files.length} pages: every link and anchor leads somewhere, every ort block is taken by delegation`);
 process.exitCode = problems.length ? 1 : 0;
