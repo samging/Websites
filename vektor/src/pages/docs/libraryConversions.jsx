@@ -1,11 +1,11 @@
 import { Code, CodeBox, Entry, Section, Table } from "../../components/index.js";
 
 export const title = "Converting a model";
-export const description = "convertMod and initModOptim: ONNX, .pt2, .pt and GGUF to ExecuTorch, CoreML and AOTInductor";
+export const description = "convertModel and initModelOptimized: ONNX, .pt2, .pt and GGUF to ExecuTorch, CoreML and AOTInductor";
 
 /** The sections the side menu lists under the page */
 export const sections = [
-  ["conversions-top", "convertMod"],
+  ["conversions-top", "convertModel"],
   ["conversions-to", "From what, to what"],
   ["conversions-gguf", "GGUF to .pte"],
   ["conversions-text", "Text from ONNX and .pt"],
@@ -18,7 +18,7 @@ export default function LibraryConversions() {
     <>
       <Section id="conversions-top">
         <h1>Converting a model</h1>
-        <p><code>initModOptim</code> converts what it opens when it has to. <code>convertMod</code> only makes the file, to keep or to take elsewhere, and checks it before you get it.</p>
+        <p><code>initModelOptimized</code> converts what it opens when it has to. <code>convertModel</code> only makes the file, to keep or to take elsewhere, and checks it before you get it.</p>
         <p>The first conversion makes a <code>.pte</code> for ExecuTorch, with its weights in a <code>.ptd</code>. The second makes a CoreML model, on a Mac.</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`import java.io.File
@@ -26,12 +26,12 @@ import vektor.floats
 import vektor.withInterpreter
 
 withInterpreter {
-    val pte = convertMod(File("head.onnx"), vektor.convert.PTE, output = File("out"))
+    val pte = convertModel(File("head.onnx"), vektor.convert.PTE, output = File("out"))
     println(pte.files.map { it.name })
-    val coreml = convertMod(File("head.onnx"), vektor.convert.MLPACKAGE, output = File("out"))
+    val coreml = convertModel(File("head.onnx"), vektor.convert.MLPACKAGE, output = File("out"))
 
-    initModOptim(pte.file).use { println(it.run(FloatArray(512) { i -> i / 512f }).values.first().floats().toList()) }
-    initMod(coreml.file).use { println(it.run(FloatArray(512) { i -> i / 512f }).values.first().floats().toList()) }
+    initModelOptimized(pte.file).use { println(it.run(FloatArray(512) { i -> i / 512f }).values.first().floats().toList()) }
+    initModel(coreml.file).use { println(it.run(FloatArray(512) { i -> i / 512f }).values.first().floats().toList()) }
 }`}</Code>
         </CodeBox>
         <CodeBox label="Output">
@@ -46,10 +46,10 @@ withInterpreter {
         <Table>
           <thead><tr><th><code>to</code></th><th>What it is</th><th>From</th><th>Opens with</th></tr></thead>
           <tbody>
-            <tr><td><code>vektor.convert.PTE</code></td><td>ExecuTorch, its weights in <code>.ptd</code> files beside it</td><td>ONNX, <code>.pt2</code>, <code>.pt</code>, GGUF</td><td><code>initModOptim</code></td></tr>
+            <tr><td><code>vektor.convert.PTE</code></td><td>ExecuTorch, its weights in <code>.ptd</code> files beside it</td><td>ONNX, <code>.pt2</code>, <code>.pt</code>, GGUF</td><td><code>initModelOptimized</code></td></tr>
             <tr><td><code>vektor.convert.PT2</code></td><td>A PyTorch ExportedProgram, the step on the way</td><td>ONNX, <code>.pt</code>, GGUF</td><td>nothing: convert it on</td></tr>
-            <tr><td><code>vektor.convert.MLPACKAGE</code></td><td>CoreML, on a Mac</td><td>ONNX, <code>.pt2</code>, <code>.pt</code>, GGUF</td><td><code>initMod</code></td></tr>
-            <tr><td><code>vektor.convert.AOTI</code></td><td>AOTInductor, compiled for this machine</td><td>ONNX, <code>.pt2</code>, <code>.pt</code>, GGUF</td><td><code>initMod</code></td></tr>
+            <tr><td><code>vektor.convert.MLPACKAGE</code></td><td>CoreML, on a Mac</td><td>ONNX, <code>.pt2</code>, <code>.pt</code>, GGUF</td><td><code>initModel</code></td></tr>
+            <tr><td><code>vektor.convert.AOTI</code></td><td>AOTInductor, compiled for this machine</td><td>ONNX, <code>.pt2</code>, <code>.pt</code>, GGUF</td><td><code>initModel</code></td></tr>
           </tbody>
         </Table>
         <p>A <code>.pt</code> is TorchScript, from <code>torch.jit.save</code>. It says no image size: give <code>inputShape</code>, else it is 224. One from <code>torch.save</code> has only weights and is refused.</p>
@@ -61,20 +61,20 @@ withInterpreter {
         <h2>GGUF to .pte</h2>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`withInterpreter {
-    val gemma = initModOptim(importFromHub("unsloth/gemma-3-270m-it-GGUF"))
+    val gemma = initModelOptimized(importFromHuggingFace("unsloth/gemma-3-270m-it-GGUF"))
     println(gemma.answer("What is the capital of France?"))
 }`}</Code>
         </CodeBox>
         <p>It prints <code>The capital of France is Paris.</code> The two conversions, to <code>.pt2</code> and from there to <code>.pte</code>, are done for you, once.</p>
-        <p><code>convertMod("name", vektor.convert.PTE)</code> or <code>vektor.convert.PT2</code> makes the file only. <code>MLPACKAGE</code> and <code>AOTI</code> make a text model that <code>initMod</code> opens:</p>
+        <p><code>convertModel("name", vektor.convert.PTE)</code> or <code>vektor.convert.PT2</code> makes the file only. <code>MLPACKAGE</code> and <code>AOTI</code> make a text model that <code>initModel</code> opens:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`withInterpreter {
-    val smol = convertMod(File("SmolLM2-135M-Instruct-Q8_0.gguf"), vektor.convert.MLPACKAGE, output = File("out"))
-    println(initMod(smol.file).answer("What is the capital of France?"))
+    val smol = convertModel(File("SmolLM2-135M-Instruct-Q8_0.gguf"), vektor.convert.MLPACKAGE, output = File("out"))
+    println(initModel(smol.file).answer("What is the capital of France?"))
 }`}</Code>
         </CodeBox>
         <p>Those two are for small models, up to 1.5B parameters. The weights are in float, a text and its answer have 512 tokens (<code>sequenceLength</code> sets another number), and every token reads all of them again.</p>
-        <p>The file opens as a text model from any folder, on its own or in another program: keep <code>tokenizer.json</code> and <code>config.json</code> beside it, as <code>convertMod</code> leaves them.</p>
+        <p>The file opens as a text model from any folder, on its own or in another program: keep <code>tokenizer.json</code> and <code>config.json</code> beside it, as <code>convertModel</code> leaves them.</p>
         <p>Which families run and where one may fail: <a href="validModels.html#gguf-support">Valid models</a>. Three models in every format, timed: <a href="validModels.html#text-formats">the same model everywhere</a>.</p>
       </Section>
 
@@ -82,15 +82,15 @@ withInterpreter {
         <h2>A text generator from ONNX or .pt</h2>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`withInterpreter {
-    importFromHub("HuggingFaceTB/SmolLM2-135M-Instruct", "smol")
-    val coreml = convertMod("smol", vektor.convert.MLPACKAGE)
-    println(initMod(coreml.file).answer("What is the capital of France?"))
+    importFromHuggingFace("HuggingFaceTB/SmolLM2-135M-Instruct", "smol")
+    val coreml = convertModel("smol", vektor.convert.MLPACKAGE)
+    println(initModel(coreml.file).answer("What is the capital of France?"))
 }`}</Code>
         </CodeBox>
         <p>An ONNX text generator hands its cache from one run to the next. A converted one has fixed sizes, so it goes without: it reads the whole text again for each token, and gives the scores of the next one only. A text and its answer have 512 tokens, or <code>sequenceLength</code>.</p>
-        <p>So convert the GGUF when there is one: its <code>.pte</code> keeps the cache and 8-bit weights, and answers in 0.3 seconds where the one from ONNX takes 7 to 19. From ONNX alone, <code>MLPACKAGE</code> is the fastest on a Mac. For the same reason <code>initModOptim</code> leaves an ONNX text generator on ONNX Runtime, which is faster there.</p>
+        <p>So convert the GGUF when there is one: its <code>.pte</code> keeps the cache and 8-bit weights, and answers in 0.3 seconds where the one from ONNX takes 7 to 19. From ONNX alone, <code>MLPACKAGE</code> is the fastest on a Mac. For the same reason <code>initModelOptimized</code> leaves an ONNX text generator on ONNX Runtime, which is faster there.</p>
         <p>The full-precision <code>model.onnx</code> converts, with ONNX Runtime's own attention operators in it. The 4-bit files (<code>model_q4.onnx</code>) don't, and a merged decoder (<code>decoder_model_merged.onnx</code>) doesn't.</p>
-        <p>A traced <code>.pt</code> of a text generator converts too, with its <code>config.json</code> and <code>tokenizer.json</code> beside it, and what comes out chats. It has 128 tokens unless <code>sequenceLength</code> says more. The <code>.pt</code> itself, opened with <code>initMod</code>, only writes a text on.</p>
+        <p>A traced <code>.pt</code> of a text generator converts too, with its <code>config.json</code> and <code>tokenizer.json</code> beside it, and what comes out chats. It has 128 tokens unless <code>sequenceLength</code> says more. The <code>.pt</code> itself, opened with <code>initModel</code>, only writes a text on.</p>
       </Section>
 
       <Section id="conversions-memory">
@@ -112,8 +112,8 @@ withInterpreter {
         <Entry name="ConvertedModel">
           <p><code>file</code> is the model's file, <code>files</code> every file that belongs with it, <code>checks</code> how it was checked: <code>executorch matches onnxruntime on [[1, 512]]: 1 output, max diff 4.34e-19</code>.</p>
         </Entry>
-        <Entry name="convertMod(what, to, output, inputShape, backend, dtype, sequenceLength)">
-          <p><code>inputShape</code> and <code>sequenceLength</code> set the sizes a model leaves open, <code>dtype = "float16"</code> halves the weights, <code>backend</code> is ExecuTorch's (<code>"xnnpack"</code>). <a href="libraryApiConsole.html#call-convertmod">The call</a></p>
+        <Entry name="convertModel(what, to, output, inputShape, backend, dtype, sequenceLength)">
+          <p><code>inputShape</code> and <code>sequenceLength</code> set the sizes a model leaves open, <code>dtype = "float16"</code> halves the weights, <code>backend</code> is ExecuTorch's (<code>"xnnpack"</code>). <a href="libraryApiConsole.html#call-convertmodel">The call</a></p>
         </Entry>
         <Entry title="When it can't">
           <p>It throws with the reason, and keeps no file that failed its check: an operator the target lacks, a GGUF that writes no text, a type that can't be made of that source.</p>

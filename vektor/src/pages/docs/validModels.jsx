@@ -90,7 +90,7 @@ export default function ValidModels() {
   const total = models(rows);
   const count = !words.length && !tagged ? `${total} verified models`
     : found.length ? `${models(found)} of ${total} verified models match`
-    : "No verified model matches; it may still run, see amie/ONNX_MODELS.txt";
+    : "No verified model matches; it may still run, see vektor/ONNX_MODELS.txt";
   const generation = data.textGeneration.filter((m) => shown.has(m));
 
   return (
@@ -122,7 +122,7 @@ export default function ValidModels() {
 
       {order === "listed" && generation.length > 0 && (
         <Section id="textgen-redirect">
-          <h2>Text generation models (initModOptim): {data.textGeneration.length}</h2>
+          <h2>Text generation models (initModelOptimized): {data.textGeneration.length}</h2>
           <Names open={narrowed}>
           <Table>
             <thead><tr><th>Model</th><th>Parameters</th><th>Export, once</th><th>Answer</th><th>Cosine to the original</th><th>Note</th></tr></thead>
@@ -131,7 +131,7 @@ export default function ValidModels() {
             </tbody>
           </Table>
           <p className="quiet">Answer: "Name three colors.", at most 40 tokens, temperature 0, timed on the second ask (macOS arm64, 16 GB). Export: download, llm2pte export and the check, done once and kept. The GGUF rows were timed with other conversions running, so theirs take less alone.</p>
-          <p className="quiet">Against ONNX Runtime: qwen3-0.6b answers 60 tokens in 1.1 s on ExecuTorch (initModOptim), 2.6 s on ONNX Runtime (initMod), about 2.4 times faster.</p>
+          <p className="quiet">Against ONNX Runtime: qwen3-0.6b answers 60 tokens in 1.1 s on ExecuTorch (initModelOptimized), 2.6 s on ONNX Runtime (initModel), about 2.4 times faster.</p>
           <p className="quiet">The check: logits at cosine 0.95 or closer to the float32 original and the same next token among its best 5; under 0.95 runs with a warning, under 0.80 is removed. A GGUF is compared with its own weights, and here with llama.cpp on the same file.</p>
           </Names>
         </Section>
@@ -237,11 +237,11 @@ function GgufSupport() {
   return (
     <Section id="gguf-support">
       <h2>GGUF</h2>
-      <p>A <code>.gguf</code> is supported: <code>initModOptim</code> converts it to <code>.pt2</code>, then to <code>.pte</code>, once, and it runs on ExecuTorch. Nothing else is downloaded. {about(gguf.tried)} files were tried, of up to 8B parameters, and {about(gguf.passed)} passed.</p>
+      <p>A <code>.gguf</code> is supported: <code>initModelOptimized</code> converts it to <code>.pt2</code>, then to <code>.pte</code>, once, and it runs on ExecuTorch. Nothing else is downloaded. {about(gguf.tried)} files were tried, of up to 8B parameters, and {about(gguf.passed)} passed.</p>
       <SupportedRows rows={gguf.families.map((row) => ({ icon: familyIcon(row.type), ...row, hub: row.hub ? `about ${about(row.hub)}` : "" }))} />
       <p className="quiet">Tested: it answers, and its next word is always among llama.cpp's best five on the same file. Of these families about {about(gguf.small)} repos up to 1.5B parameters should work on a computer with 16 GB; with the larger ones there are about {about(gguf.all)}. Of 33 files of 1.5B to 8B that were tried on such a computer, 29 passed.</p>
       <h3 id="text-formats">The same model in every format</h3>
-      <p>Three small text generators, each from its GGUF and from its ONNX file, converted with <a href="libraryConversions.html#conversions-to"><code>convertMod</code></a>, opened and asked for one sentence about the sea. Each time is the whole answer.</p>
+      <p>Three small text generators, each from its GGUF and from its ONNX file, converted with <a href="libraryConversions.html#conversions-to"><code>convertModel</code></a>, opened and asked for one sentence about the sea. Each time is the whole answer.</p>
       <Table>
         <thead><tr><th>Model</th><th>From</th><th><code>PTE</code></th><th><code>MLPACKAGE</code></th><th><code>AOTI</code></th></tr></thead>
         <tbody>
@@ -277,9 +277,9 @@ function GgufSupport() {
         <li><strong>T5.</strong> It reads a text of up to 1,024 tokens and writes another of up to 512, such as a corrected sentence or a commit message, so it answers each text by itself and keeps no chat. Three of three files passed.</li>
         <li><strong>Drafters.</strong> A dflash or EAGLE file only guesses the next words of a larger model, so it is refused.</li>
         <li><strong>An incomplete file.</strong> One part of a split GGUF, or a header that leaves out the model's sizes or names a tokenizer Vektor doesn't know.</li>
-        <li><strong>Long chats.</strong> The program keeps 4,096 tokens, its answer included, or fewer when the model was made for less or the computer has little memory. <code>initModOptim(name, sequenceLength = 8192)</code> asks for more: the model is converted again, and takes more memory each time it is open. A program converted by an older Vektor keeps its 1,024 until you ask for more.</li>
+        <li><strong>Long chats.</strong> The program keeps 4,096 tokens, its answer included, or fewer when the model was made for less or the computer has little memory. <code>initModelOptimized(name, sequenceLength = 8192)</code> asks for more: the model is converted again, and takes more memory each time it is open. A program converted by an older Vektor keeps its 1,024 until you ask for more.</li>
       </ul>
-      <p>Each is refused with the reason in the console; an <a href="modelsFurther-using-a-model.html#gguf">ONNX export</a> of an embedding model opens with <code>initMod</code>.</p>
+      <p>Each is refused with the reason in the console; an <a href="modelsFurther-using-a-model.html#gguf">ONNX export</a> of an embedding model opens with <code>initModel</code>.</p>
     </Section>
   );
 }
@@ -289,13 +289,13 @@ function PictureSupport() {
   return (
     <Section id="pictures-support">
       <h2>Text from pictures</h2>
-      <p>A GGUF with its projector beside it (<code>mmproj-….gguf</code>) reads pictures. The import brings both, and <code>initModOptim</code> makes one program of them.</p>
+      <p>A GGUF with its projector beside it (<code>mmproj-….gguf</code>) reads pictures. The import brings both, and <code>initModelOptimized</code> makes one program of them.</p>
       <SupportedRows rows={support.gguf.pictures.map((row) => ({ icon: "huggingface", hub: "", ...row }))} />
       <CodeBox label="Kotlin">
-        <Code lang="kotlin">{`val docling = initModOptim(importFromHub("ggml-org/granite-docling-258M-GGUF"))
+        <Code lang="kotlin">{`val docling = initModelOptimized(importFromHuggingFace("ggml-org/granite-docling-258M-GGUF"))
 docling.answer("page.png")
 
-val smolvlm = initModOptim(importFromHub("ggml-org/SmolVLM-500M-Instruct-GGUF"))
+val smolvlm = initModelOptimized(importFromHuggingFace("ggml-org/SmolVLM-500M-Instruct-GGUF"))
 smolvlm.answer("photo.jpg What is this?")`}</Code>
       </CodeBox>
       <p>The first gives the page's text, with a table's cells between bars. The second takes the file, then the question.</p>

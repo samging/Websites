@@ -28,13 +28,13 @@ export default function SessionResources() {
       <Section>
         <h2 id="the-five-kinds">The five kinds</h2>
         <Entry title={<><strong>Intent model</strong></>}>
-          <p><code>initMod("name")</code> in a script, <strong>Open session</strong> on the Models page</p>
-          <p><Label>How many:</Label> <strong>One per model.</strong> A second <code>initMod("name")</code> returns the session that is already open</p>
+          <p><code>initModel("name")</code> in a script, <strong>Open session</strong> on the Models page</p>
+          <p><Label>How many:</Label> <strong>One per model.</strong> A second <code>initModel("name")</code> returns the session that is already open</p>
           <p><Label>What <code>run(text)</code> returns:</Label> <code>label:probability</code> lines, best first (<code>lights:0.91</code>, <code>weather:0.06</code>, …); <code>predict(text)</code> is the label alone, <code>scores(text)</code> a label → score map</p>
         </Entry>
         <Entry title={<><strong>Package</strong></>}>
-          <p><code>initMod("name.jar")</code></p>
-          <p><Label>How many:</Label> <strong>One per call.</strong> Every <code>initMod</code> makes a fresh instance of the jar's class in its own class loader</p>
+          <p><code>initModel("name.jar")</code></p>
+          <p><Label>How many:</Label> <strong>One per call.</strong> Every <code>initModel</code> makes a fresh instance of the jar's class in its own class loader</p>
           <p><Label>What <code>run(text)</code> returns:</Label> What the package's <code>run(text)</code> returned, one line per element; <code>answer(text)</code> the first. No <code>predict</code>/<code>scores</code>: a package has no labels</p>
         </Entry>
         <Entry title={<><strong>Session model</strong></>}>
@@ -52,7 +52,7 @@ export default function SessionResources() {
           <p><Label>How many:</Label> <strong>One per group.</strong> A swarm over one session per model of the group (each the model's own session, reused if open); closing the swarm closes the sessions it opened</p>
           <p><Label>What <code>run(text)</code> returns:</Label> The labels merged over the models, each with its best score; <code>vote(text)</code> the label most models give, <code>each(text)</code> every model's own label, <code>ask(text)</code> every raw answer. Logged to <code>AMP/env/{'<'}env{'>'}/{'<'}group{'>'}.sessions.log</code>; a group with a model that keeps no texts logs only each text's length, there and in its models' logs</p>
         </Entry>
-        <p>The bundled NER model, <code>initMod()</code> with no name, is not a listed session: it is an ordinary object your script owns, so close it yourself when you are done, or open it in a <a href="#scope-functions">scope function</a>.</p>
+        <p>The bundled NER model, <code>initModel()</code> with no name, is not a listed session: it is an ordinary object your script owns, so close it yourself when you are done, or open it in a <a href="#scope-functions">scope function</a>.</p>
         <p>A template running in the background is listed with them as a <em>background template</em>, though it answers nothing and has no log: it is there so that it can be seen and terminated. See <a href="gettingStarted-templates-and-the.html">Templates in the background</a>.</p>
       </Section>
 
@@ -60,51 +60,51 @@ export default function SessionResources() {
         <h2 id="open-one-and-ask-it-something">Open one and ask it something</h2>
         <p>Every fresh <code>AMP/</code> folder has the <strong>dummy</strong> model (labels <code>greeting</code>, <code>lights</code>, <code>weather</code>), so this script works before anything was trained:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val m = initMod("dummy")
+          <Code lang="kotlin">{`val m = initModel("dummy")
 log(m.predict("turn the lights on"))
 log(m.inference("turn the lights on").first())
 m.inference("hello there").forEach { log(it) }
 val scores = m.scores("hello there")
 log(m.getStatus().toString())`}</Code>
         </CodeBox>
-        <p><code>initMod</code> opens the session, or returns the open one. The answers are <code>lights</code>, then <code>lights:0.61</code>, and <code>scores</code> is <code>{'{'}greeting=0.65, weather=0.48, lights=0.36{'}'}</code>. <code>getStatus()</code> is the module's manifest: encoder, dims, labels.</p>
+        <p><code>initModel</code> opens the session, or returns the open one. The answers are <code>lights</code>, then <code>lights:0.61</code>, and <code>scores</code> is <code>{'{'}greeting=0.65, weather=0.48, lights=0.36{'}'}</code>. <code>getStatus()</code> is the module's manifest: encoder, dims, labels.</p>
         <p><code>predict</code> is the label alone, <code>scores</code> every label with its score, <code>inference</code> the raw lines; all three are described in <a href="libraryModels.html#asking-a-model">Reading a prediction</a>.</p>
-        <p>Press <strong>Run</strong>. The console shows <code>initMod: 'dummy' session ready (…)</code>, then your lines; the strip over it says <code>Finished in 2s</code>. Open <strong>Models</strong> (second sidebar icon) and the <strong>Sessions</strong> tab: <code>dummy #1</code>, <em>intent model</em>, <code>2 runs</code>, open for a few seconds. The session is still there: the script ended, the session did not.</p>
-        <p>Run the script again. This time the console says <code>initMod: 'dummy' is already open as session #1, that one is used</code>, the run count goes up and no new session appears. A model has one session at most, on purpose: a script run ten times does not pile up ten copies of the model in memory.</p>
+        <p>Press <strong>Run</strong>. The console shows <code>initModel: 'dummy' session ready (…)</code>, then your lines; the strip over it says <code>Finished in 2s</code>. Open <strong>Models</strong> (second sidebar icon) and the <strong>Sessions</strong> tab: <code>dummy #1</code>, <em>intent model</em>, <code>2 runs</code>, open for a few seconds. The session is still there: the script ended, the session did not.</p>
+        <p>Run the script again. This time the console says <code>initModel: 'dummy' is already open as session #1, that one is used</code>, the run count goes up and no new session appears. A model has one session at most, on purpose: a script run ten times does not pile up ten copies of the model in memory.</p>
         <p>A package behaves differently, because packages are bottles with their own state:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val echo = initMod("amie-demo-1.0.0.jar")
+          <Code lang="kotlin">{`val echo = initModel("echo-1.0.0.jar")
 echo.run("hello").forEach { log(it) }
 log(echo.getStatus().toString())
 echo.close()`}</Code>
         </CodeBox>
-        <p>Every <code>initMod</code> of the demo package is a new instance. <code>getStatus()</code> gives its id, jar, class, source, url, page and runs, and <code>close()</code> releases the instance and its class loader.</p>
-        <p>Without the <code>close()</code>, every run of the script leaves one more <code>amie-demo-1.0.0.jar #n</code> open under Sessions. That is fine while you experiment (terminate them on the page, or <code>packages.closeAll()</code> at the top of the script), but a script you run often should close the packages it opens.</p>
-        <p>Where the jar comes from: the active environment, then <code>AMP/pluginDir</code>, then a path, then the GitHub repositories of <code>AMP/github.json</code>; a download is stored in <code>AMP/pluginDir</code> so the next open is local. <code>packages.available()</code> lists what those repositories offer. The Vektor server is off, like accounts and Keycloak, until <code>AMIE_ACCOUNTS=1</code> turns them on.</p>
+        <p>Every <code>initModel</code> of the demo package is a new instance. <code>getStatus()</code> gives its id, jar, class, source, url, page and runs, and <code>close()</code> releases the instance and its class loader.</p>
+        <p>Without the <code>close()</code>, every run of the script leaves one more <code>echo-1.0.0.jar #n</code> open under Sessions. That is fine while you experiment (terminate them on the page, or <code>packages.closeAll()</code> at the top of the script), but a script you run often should close the packages it opens.</p>
+        <p>Where the jar comes from: the active environment, then <code>AMP/pluginDir</code>, then a path, then the GitHub repositories of <code>AMP/github.json</code>; a download is stored in <code>AMP/pluginDir</code> so the next open is local. <code>packages.available()</code> lists what those repositories offer.</p>
       </Section>
 
       <Section>
         <h2 id="keep-a-session-warm-between-runs">Keep a session warm between runs</h2>
         <p>Loading a model takes a moment (the encoder is a BERT model); asking it takes milliseconds. Because an intent model's session outlives the script, the pattern for iterating on a script is simply to open the model at the top and <strong>not</strong> close it:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val m = initMod("intents")
+          <Code lang="kotlin">{`val m = initModel("intents")
 listOf("turn the lights on", "what's the weather", "hi").forEach { text ->
     log("$text -> \${m.predict(text)}")
 }`}</Code>
         </CodeBox>
         <p>The first run loads the model; every later run has it at once. <code>predict</code> gives the label, and <code>m.inference(text)</code> a <code>label:score</code> line for each.</p>
-        <p>Edit the texts, press Run, read the console, repeat. The session keeps counting runs across your edits. Close it when you are done (<code>m.close()</code>, or Terminate on the page) and the next <code>initMod("intents")</code> loads it again.</p>
+        <p>Edit the texts, press Run, read the console, repeat. The session keeps counting runs across your edits. Close it when you are done (<code>m.close()</code>, or Terminate on the page) and the next <code>initModel("intents")</code> loads it again.</p>
         <p>For a package, keep the session across runs by not closing it and reusing the <strong>same</strong> session on the next run:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val echo = packages.open.firstOrNull { it.jarName == "amie-demo-1.0.0.jar" && !it.closed }
-    ?: initMod("amie-demo-1.0.0.jar")`}</Code>
+          <Code lang="kotlin">{`val echo = packages.open.firstOrNull { it.jarName == "echo-1.0.0.jar" && !it.closed }
+    ?: initModel("echo-1.0.0.jar")`}</Code>
         </CodeBox>
         <p>(<code>packages.open</code> is the list of open package sessions, oldest first.)</p>
       </Section>
 
       <Section>
         <h2 id="scope-functions">Scope functions</h2>
-        <p>A script can say how long what it opens should live, instead of closing each session by hand. The four block functions take a name and a block, run the block and return its value, so <code>val label by ortClosable {'{'} ... {'}'}</code> has it. A bare <code>initMod</code> outside any block behaves exactly as the rest of this page says, so scripts without them don't change.</p>
+        <p>A script can say how long what it opens should live, instead of closing each session by hand. The four block functions take a name and a block, run the block and return its value, so <code>val label by ortClosable {'{'} ... {'}'}</code> has it. A bare <code>initModel</code> outside any block behaves exactly as the rest of this page says, so scripts without them don't change.</p>
         <Entry name={<><code>val label by ortClosable(name) {'{'} {'}'}</code></>}>
           <p>What the block opens is for that block alone. It is closed when the block ends, by a return or an exception, the last opened first. A handle kept past the block fails with <code>is closed</code>, which is what one-time use means</p>
           <p><Label>A session that was already open:</Label> Used and left open, with a console line saying so: the block frees only what it opened itself</p>
@@ -139,14 +139,14 @@ listOf("turn the lights on", "what's the weather", "hi").forEach { text ->
           <Code lang="kotlin">{`val m by sessionMod("dummy")
 log(m.predict("turn the lights on"))
 
-fun labelOnce(text: String) = ortClosable("one time") { initMod("dummy").predict(text) }
+fun labelOnce(text: String) = ortClosable("one time") { initModel("dummy").predict(text) }
 log(labelOnce("turn the lights on"))
 
-fun search(text: String) = ortStatic("search") { initMod("dummy").predict(text) }
+fun search(text: String) = ortStatic("search") { initModel("dummy").predict(text) }
 log(search("what's the weather"))
 
 fun rooms(texts: List<String>): List<String> {
-    val model by ortStatic("search") { initMod("dummy") }
+    val model by ortStatic("search") { initModel("dummy") }
     if (texts.isEmpty()) return emptyList()
     return texts.filter { model.predict(it) == "lights" }
 }
@@ -155,9 +155,9 @@ log(rooms(listOf("turn the lights on", "good morning")))
 ortScopes.print().forEach { log(it) }
 log("freed \${ortScopes.free("search")} session(s)")
 
-fun recent(text: String) = ortRequired("recent") { initMod("dummy").predict(text) }
+fun recent(text: String) = ortRequired("recent") { initModel("dummy").predict(text) }
 
-fun echo(text: String) = ortLimited("pool", 2) { initMod("echo-1.0.jar").run(text) }
+fun echo(text: String) = ortLimited("pool", 2) { initModel("echo-1.0.jar").run(text) }
 
 log("freed \${ortScopes.freeAll()} more")`}</Code>
         </CodeBox>
@@ -174,7 +174,7 @@ log("freed \${ortScopes.freeAll()} more")`}</Code>
 
       <Section>
         <h2 id="ask-without-touching-the-model-sessionmod">Ask without touching the model: sessionMod</h2>
-        <p><code>initMod("name")</code> gives you the model's session, which is the model as it is: it moves to every new head and logs what it is asked. <code>sessionMod("name")</code> gives you a <strong>snapshot</strong>: the head and the labels the model has now, read together and kept in memory. It is a model to ask and nothing more, and works on its own, with nothing else open:</p>
+        <p><code>initModel("name")</code> gives you the model's session, which is the model as it is: it moves to every new head and logs what it is asked. <code>sessionMod("name")</code> gives you a <strong>snapshot</strong>: the head and the labels the model has now, read together and kept in memory. It is a model to ask and nothing more, and works on its own, with nothing else open:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val m by sessionMod("dummy")
 log(m.predict("turn the lights on"))
@@ -191,7 +191,7 @@ val same = sessionMod("dummy")`}</Code>
           <li><strong>It is cheap to share.</strong> Everything that asks for the same head shares one snapshot, on the model's shared encoder, so a snapshot costs its head and no more.</li>
           <li><strong>It goes by itself.</strong> The block form when the block ends, the others when the run ends or with <code>.close()</code>, the last to let go closing the snapshot. <strong>Terminate</strong> ends it for all who hold it. Neither touches the model.</li>
         </ul>
-        <p>A jar has no head, so <code>sessionMod("x.jar")</code> is refused. Use <code>initMod</code> for a session to keep warm between runs, with its log, and <code>sessionMod</code> for a script that must answer the same through a retrain or has no business in the model's log. The starters <strong>A model to ask, nothing more</strong> and <strong>sessionMod as a block</strong> are ready to run.</p>
+        <p>A jar has no head, so <code>sessionMod("x.jar")</code> is refused. Use <code>initModel</code> for a session to keep warm between runs, with its log, and <code>sessionMod</code> for a script that must answer the same through a retrain or has no business in the model's log. The starters <strong>A model to ask, nothing more</strong> and <strong>sessionMod as a block</strong> are ready to run.</p>
         <p><code>sessionMod</code> was called <code>sharedModel</code> before. A saved script that still says <code>sharedModel</code> runs as it did, in all three forms, with one console line naming the new name; the editor no longer offers the old one.</p>
       </Section>
 
@@ -219,7 +219,7 @@ val same = sessionMod("dummy")`}</Code>
 2026-10-14T17:40:05.402Z dummy #3 run   "turn the lights on" -> lights:0.61, weather:0.22, greeting:0.17 (14 ms)
 2026-10-14T17:41:10.009Z dummy #3 close closed after 1 runs`}</Code>
         </CodeBox>
-        <p>From a script, <code>packages.print()</code> logs one line per open package session (<code>#1 amie-demo-1.0.0.jar (org.example.Echo) · pluginDir · runs 4</code>), and <code>sessions.print()</code> lists every ONNX Runtime session with its inputs, outputs, runs and whether it is busy; an intent model's head shows there as <code>module:{'<'}name{'>'}</code>. The Sessions tab shows the same at a glance: owner and <code>#id</code>, kind, <em>inferring</em> while it answers (a gray mark when idle), runs, open for how long.</p>
+        <p>From a script, <code>packages.print()</code> logs one line per open package session (<code>#1 echo-1.0.0.jar (org.example.Echo) · pluginDir · runs 4</code>), and <code>sessions.print()</code> lists every ONNX Runtime session with its inputs, outputs, runs and whether it is busy; an intent model's head shows there as <code>module:{'<'}name{'>'}</code>. The Sessions tab shows the same at a glance: owner and <code>#id</code>, kind, <em>inferring</em> while it answers (a gray mark when idle), runs, open for how long.</p>
       </Section>
 
       <Section>
@@ -335,16 +335,16 @@ head 9 KB · encoder 415.6 MB, shared by 3 · 12 ms a run · last used 3s ago`}<
         <Entry name="the snapshot of dummy v1 was terminated">
           <p><strong>Terminate</strong> ended it for all who held it. Take it again for the head the model has now</p>
         </Entry>
-        <Entry name="initMod: 'x' is already open as session #3, that one is used">
+        <Entry name="initModel: 'x' is already open as session #3, that one is used">
           <p>Normal: a model has one session; you got the open one</p>
         </Entry>
         <Entry name="Error: Model x (#3) is closed">
-          <p>The session was terminated (<strong>Terminate</strong> or <strong>Terminate all</strong> on the page, <code>close()</code>), or the <code>ortClosable</code> block it was opened in has ended; call <code>initMod("x")</code> again</p>
+          <p>The session was terminated (<strong>Terminate</strong> or <strong>Terminate all</strong> on the page, <code>close()</code>), or the <code>ortClosable</code> block it was opened in has ended; call <code>initModel("x")</code> again</p>
         </Entry>
         <Entry name="ortClosable 'closable': model x #3 was open already, so it is used and left open">
           <p>Normal: a closable frees only what it opened itself</p>
         </Entry>
-        <Entry name="initMod: 'x' head was cancelled, opened again as #12">
+        <Entry name="initModel: 'x' head was cancelled, opened again as #12">
           <p>A cancel (<code>sessions.cancel</code>, <code>cancelAll()</code>, Terminate all) ended the model's head; it was opened again for this text</p>
         </Entry>
         <Entry name="encoder: bge was cancelled, opened again as #14">
@@ -354,10 +354,10 @@ head 9 KB · encoder 415.6 MB, shared by 3 · 12 ms a run · last used 3s ago`}<
           <p>No model of that name was built; see the Models tab or <code>AMP/models/intents/</code></p>
         </Entry>
         <Entry name="Module 'x' can't run: head: model.onnx missing in x/; labels: 1 for 2 outputs: a">
-          <p>The model lacks something it needs, so nothing of it was opened; the message names all of it. <code>initMod</code>, <strong>Open session</strong> and Listen refuse when the encoder folder, its <code>model.onnx</code>, <code>tokenizer.json</code> or <code>config.json</code> is missing, when the encoder's hidden size isn't what the head expects, when the head file is missing, or when there isn't one label per output. A <code>config.json</code> with no <code>hidden_size</code> doesn't count, since a DistilBERT config says <code>dim</code>. The model's <strong>Requirements</strong> tab shows the same lines</p>
+          <p>The model lacks something it needs, so nothing of it was opened; the message names all of it. <code>initModel</code>, <strong>Open session</strong> and Listen refuse when the encoder folder, its <code>model.onnx</code>, <code>tokenizer.json</code> or <code>config.json</code> is missing, when the encoder's hidden size isn't what the head expects, when the head file is missing, or when there isn't one label per output. A <code>config.json</code> with no <code>hidden_size</code> doesn't count, since a DistilBERT config says <code>dim</code>. The model's <strong>Requirements</strong> tab shows the same lines</p>
         </Entry>
         <Entry name="Package 'x.jar' can't run: key.properties: still its template, fill it in; $API_KEY: not set and required. Its config folder is …">
-          <p>The package lacks something its metadata says it needs, so no instance of it was made; the message names all of it and the folder. <code>initMod</code> and <strong>Test run</strong> refuse when a required config file is missing, when a required one still equals its template (written there on that first open, for you to fill in) or when a required environment variable is not set. Fill it in with <code>vektor package setup x.jar</code>, or <code>vektor package config x.jar key=value</code>, and open it again. A package that declares nothing runs as before, and its panel's <strong>REQUIREMENTS</strong> shows the same verdict</p>
+          <p>The package lacks something its metadata says it needs, so no instance of it was made; the message names all of it and the folder. <code>initModel</code> and <strong>Test run</strong> refuse when a required config file is missing, when a required one still equals its template (written there on that first open, for you to fill in) or when a required environment variable is not set. Fill it in with <code>vektor package setup x.jar</code>, or <code>vektor package config x.jar key=value</code>, and open it again. A package that declares nothing runs as before, and its panel's <strong>REQUIREMENTS</strong> shows the same verdict</p>
         </Entry>
         <Entry name="Package x.jar not found: not in the env, AMP/pluginDir, as a path, or in the GitHub repositories of AMP/github.json">
           <p>The jar is nowhere local and no repository of <code>AMP/github.json</code> has it; check <code>packages.available()</code> and the token for a private repository</p>
@@ -369,7 +369,7 @@ head 9 KB · encoder 415.6 MB, shared by 3 · 12 ms a run · last used 3s ago`}<
           <p>Wait for <code>Finished</code> or <code>Failed</code>; sessions are unaffected</p>
         </Entry>
         <Entry title={<>Many <code>name.jar #n</code> rows under Sessions</>}>
-          <p>Package sessions are one per <code>initMod</code> call; close them in the script or press Terminate all</p>
+          <p>Package sessions are one per <code>initModel</code> call; close them in the script or press Terminate all</p>
         </Entry>
       </Section>
     </>

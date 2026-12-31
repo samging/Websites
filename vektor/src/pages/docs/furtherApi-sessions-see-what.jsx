@@ -32,7 +32,7 @@ sessions.cancelAll()`}</Code>
           <li><code>sessions.cancelAll()</code>: ends everything, encoders included. Open models load them again on their next text</li>
         </ul>
         <p>A build, a fine-tune or texts to label running texts through an encoder stops at a cancel of it, also one that lands between two of its texts; one started after the cancel runs as usual.</p>
-        <p>A model has one session at most, so running a script ten times does not pile up ten copies. Packages are the opposite: every <code>initMod("x.jar")</code> is a new instance, so a script that opens one should close it, or start with <code>packages.closeAll()</code>.</p>
+        <p>A model has one session at most, so running a script ten times does not pile up ten copies. Packages are the opposite: every <code>initModel("x.jar")</code> is a new instance, so a script that opens one should close it, or start with <code>packages.closeAll()</code>.</p>
         <p><code>sessionMod("name")</code> is a model to ask and nothing more, a snapshot of the head it has now: it can't train or change the model, writes nothing to its log, needs nothing else open and stays on that head through a fine-tune.</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val m by sessionMod("dummy")
@@ -48,9 +48,9 @@ log("v\${m.version}: \${m.labels}")`}</Code>
         <h2 id="packages-jars-with-runtext-and-close">Packages: jars with run(text) and close()</h2>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`packages.available().forEach { log("\${it.name} \${it.version ?: ""}") }
-packages.fetch("amie-demo-1.0.0.jar")
+packages.fetch("echo-1.0.0.jar")
 
-val echo = runCatching { initMod("amie-demo-1.0.0.jar") }
+val echo = runCatching { initModel("echo-1.0.0.jar") }
     .onFailure { error("package not opened: \${it.message}") }
     .getOrNull()
 if (echo != null) {
@@ -65,7 +65,7 @@ if (echo != null) {
         <ul>
           <li><code>packages.available()</code>: what the server offers</li>
           <li><code>packages.fetch(...)</code>: downloads a jar into <code>AMP/pluginDir</code>, and gives null when it isn't there</li>
-          <li><code>initMod("amie-demo-1.0.0.jar")</code>: a new instance in its own class loader. It fails when the jar isn't found anywhere, or has no class with <code>run(String)</code> and <code>close()</code></li>
+          <li><code>initModel("echo-1.0.0.jar")</code>: a new instance in its own class loader. It fails when the jar isn't found anywhere, or has no class with <code>run(String)</code> and <code>close()</code></li>
           <li><code>echo.run(text)</code>: every answer. <code>echo.answer(text)</code> gives the first</li>
           <li><code>echo.getStatus()</code>: the id, jar, class, source, url, page and runs</li>
         </ul>
@@ -85,7 +85,7 @@ if (echo != null) {
 import com.google.gson.GsonBuilder
 
 val gson = GsonBuilder().setPrettyPrinting().create()
-val m = initMod("dummy")
+val m = initModel("dummy")
 val answer = mapOf("text" to "turn the lights on", "scores" to m.scores("turn the lights on"))
 log(gson.toJson(answer))`}</Code>
         </CodeBox>

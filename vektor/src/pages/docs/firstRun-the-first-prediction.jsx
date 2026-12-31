@@ -9,7 +9,7 @@ export default function FirstProgramFails() {
       <Section id="problems-redirect">
         <h1 id="if-it-fails">If it fails</h1>
         <p>What the errors of a <a href="firstRun.html">first program</a> mean. If the install itself failed: <a href="install.html#troubleshooting">Troubleshooting</a>.</p>
-        <Entry title={<>"Could not find org.amie:amie-runtime:1.2.0"</>}>
+        <Entry title={<>"Could not find org.vektor:vektor-runtime:1.2.0"</>}>
           <p>Vektor isn't installed, or the build names another folder. <a href="install.html">Install it</a>, then compare the folder in <code>build.gradle.kts</code> with what <code>vektor lib repo</code> prints.</p>
         </Entry>
         <Entry title={<>"Unresolved reference 'vektor'", or "package vektor does not exist"</>}>
@@ -37,7 +37,7 @@ export default function FirstProgramFails() {
           <p>The repo needs a token: <a href="hfToken.html">set HF_TOKEN</a>, with the account that accepted the terms.</p>
         </Entry>
         <Entry title={<>"no model 'sst2' in …/models"</>}>
-          <p>The model is in another AMP folder. Import it there, or give the program and <code>vektor</code> the same <code>AMIE_AMP_DIR</code>.</p>
+          <p>The model is in another AMP folder. Import it there, or give the program and <code>vektor</code> the same <code>VEKTOR_AMP_DIR</code>.</p>
         </Entry>
         <Entry title="Something else">
           <p>Errors while a program runs are on <a href="libraryRuns.html#errors-redirect">Runs and sessions</a>. If it isn't there either, open an <a href="https://github.com/samging/AmieCli/issues">issue</a>.</p>

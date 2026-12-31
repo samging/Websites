@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 const TYPING = 28, ANSWER = 700, NEXT = 1100;
 /** The library's own calls, the ones a program makes too */
-const CALLS = /(\binitMod|\.answer|\.close\(\))/;
+const CALLS = /(\binitModel|\.answer|\.close\(\))/;
 const START = { step: 0, typed: 0, answered: false };
 
 /** The first [count] letters of a typed line, the library's calls on a ground of their own */

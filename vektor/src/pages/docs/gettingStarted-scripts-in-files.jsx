@@ -16,7 +16,7 @@ export default function GettingStartedScriptsInFiles() {
         <h1 id="getting-started-2">Scripts in files</h1>
         <p>A file of script runs as <code>main.kts</code>, with the same API in scope and nothing to import:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin" file="label.kts">{`val m = initMod("intents")
+          <Code lang="kotlin" file="label.kts">{`val m = initModel("intents")
 val lines = generateSequence { input() }
 lines.forEach { log("\${m.predict(it)}\\t$it") }`}</Code>
         </CodeBox>
@@ -43,9 +43,9 @@ weather	is it raining`}</Code>
           <p>Runs the file</p>
         </Entry>
         <Entry name="vektor label.kts a b">
-          <p>With arguments, read as <code>System.getProperty("amie.args")</code>, one a line</p>
+          <p>With arguments, read as <code>System.getProperty("vektor.args")</code>, one a line</p>
         </Entry>
-        <Entry name={<>vektor -c 'log(initMod("intents").predict("hi"))'</>}>
+        <Entry name={<>vektor -c 'log(initModel("intents").predict("hi"))'</>}>
           <p>Runs the code given</p>
         </Entry>
         <Entry name="vektor -i label.kts">
@@ -116,7 +116,7 @@ greeting  1.00       1.00    1.00  3
 lights    1.00       1.00    1.00  3
 weather   1.00       1.00    1.00  3`}</Code>
         </CodeBox>
-        <p>The model is in <code>AMP/models/intents/intents</code>, ready for <code>initMod("intents")</code>. Validated on a split of its own rows by default, it validates on a test file instead with <code>--test test.csv</code>.</p>
+        <p>The model is in <code>AMP/models/intents/intents</code>, ready for <code>initModel("intents")</code>. Validated on a split of its own rows by default, it validates on a test file instead with <code>--test test.csv</code>.</p>
         <p>The same build as script, which is what the command runs for you. <code>intents.csv</code> stands for your own file: <code>readFile()</code> finds it as given, relative to the folder Vektor was started in, then in <code>AMP/</code>, then in <code>AMP/pluginDir/</code>. A new AMP folder has <code>sample-intents.csv</code> to try.</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val train = readFile(File("intents.csv"))

@@ -5,9 +5,9 @@ export const title = "Further API reading";
 /** The sections the side menu lists under the page */
 export const sections = [
   ["logging-four-levels-four-toggles", "Logging: four levels, four toggles"],
-  ["ask-a-model-initmod-and-its-interface", "Ask a model: initMod and its interface"],
+  ["ask-a-model-initmodel-and-its-interface", "Ask a model: initModel and its interface"],
   ["train-your-own-model-from-a-csv", "Train your own model from a csv"],
-  ["named-entities-initamie-and-initmod", "Named entities: initAmie and initMod()"],
+  ["named-entities", "Named entities: namedEntities and initModel()"],
   ["embeddings-forwardcontext", "Embeddings: forwardContext"],
   ["any-onnx-model-importmodelonnx", "Any ONNX model: importModelOnnx"],
 ];
@@ -44,10 +44,10 @@ log("explicit", LogLevel.INTERNAL)`}</Code>
       </Section>
 
       <Section>
-        <h2 id="ask-a-model-initmod-and-its-interface">Ask a model: initMod and its interface</h2>
+        <h2 id="ask-a-model-initmodel-and-its-interface">Ask a model: initModel and its interface</h2>
         <p>Every fresh <code>AMP/</code> has a model called <strong>dummy</strong> (labels <code>greeting</code>, <code>lights</code>, <code>weather</code>), so this runs before anything is trained:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val m = initMod("dummy")
+          <Code lang="kotlin">{`val m = initModel("dummy")
 
 log(m.predict("turn the lights on"))
 log(m.scores("turn the lights on").toString())
@@ -55,8 +55,8 @@ m.predictions("hello there").forEach { p -> log("\${p.label} \${p.score}") }
 m.inference("hello there").forEach { log(it) }
 log(m.getStatus().toString())`}</Code>
         </CodeBox>
-        <p><code>initMod</code> opens the model's session, or gives the one already open. Here <code>predict</code> answers <code>lights</code>, the label with the best score, and <code>scores</code> gives <code>{'{'}lights=0.67, weather=0.50, greeting=0.33{'}'}</code>. Leave the model open while you iterate, or end with <code>m.close()</code>.</p>
-        <p>What <code>initMod</code> gives you is an <code>InteractionModel</code>:</p>
+        <p><code>initModel</code> opens the model's session, or gives the one already open. Here <code>predict</code> answers <code>lights</code>, the label with the best score, and <code>scores</code> gives <code>{'{'}lights=0.67, weather=0.50, greeting=0.33{'}'}</code>. Leave the model open while you iterate, or end with <code>m.close()</code>.</p>
+        <p>What <code>initModel</code> gives you is an <code>InteractionModel</code>:</p>
         <Entry name="predict(text)">
           <p><code>String</code></p>
           <p><Label>Use it for:</Label> The label. Throws when the model answers nothing</p>
@@ -80,22 +80,22 @@ log(m.getStatus().toString())`}</Code>
         <Entry name="close()">
           <p><Label>Use it for:</Label> Frees the session; the Models page's Terminate does the same</p>
         </Entry>
-        <p>The three forms of <code>initMod</code>:</p>
-        <Entry name={<>initMod("name")</>}>
+        <p>The three forms of <code>initModel</code>:</p>
+        <Entry name={<>initModel("name")</>}>
           <p>A model exported to <code>AMP/models/intents/{'<'}name{'>'}</code></p>
           <p><Label>How many:</Label> <strong>One per model.</strong> A second call returns the open session</p>
         </Entry>
-        <Entry name={<>initMod("name.jar")</>}>
+        <Entry name={<>initModel("name.jar")</>}>
           <p>A package jar (env, <code>AMP/pluginDir</code>, a path, or fetched from the server)</p>
           <p><Label>How many:</Label> <strong>A new instance every call</strong>; close what you open</p>
         </Entry>
-        <Entry name="initMod()">
+        <Entry name="initModel()">
           <p>The bundled BERT NER model</p>
           <p><Label>How many:</Label> A plain object you own; close it yourself</p>
         </Entry>
         <p>A confidence gate, the most common thing to write around <code>scores</code>:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val m = initMod("dummy")
+          <Code lang="kotlin">{`val m = initModel("dummy")
 listOf("turn the lights on", "what's the weather", "asdf qwerty").forEach { text ->
     val scores = m.scores(text)
     val (label, score) = scores.entries.first()
@@ -116,7 +116,7 @@ val built = modelBuilder("intents", train)
 built.modelStatus()
 built.modelChart()
 
-val m = initMod("intents")
+val m = initModel("intents")
 log(m.predict("switch off the kitchen light"))`}</Code>
         </CodeBox>
         <ul>
@@ -161,19 +161,19 @@ confusionMatrix("intents")`}</Code>
       </Section>
 
       <Section>
-        <h2 id="named-entities-initamie-and-initmod">Named entities: initAmie and initMod()</h2>
-        <p>Both use the bundled BERT NER model (people, organisations, places, misc). <code>initAmie</code> opens and closes the model for one text, so it is the right call for a one-off; <code>initMod()</code> keeps it open for many texts.</p>
+        <h2 id="named-entities">Named entities: namedEntities and initModel()</h2>
+        <p>Both use the bundled BERT NER model (people, organisations, places, misc). <code>namedEntities</code> opens and closes the model for one text, so it is the right call for a one-off; <code>initModel()</code> keeps it open for many texts.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val tags = initAmie("Angela Merkel met Tim Cook in Berlin")
+          <Code lang="kotlin">{`val tags = namedEntities("Angela Merkel met Tim Cook in Berlin")
 log(tags.joinToString(" "))
 
-val ner = initMod()
+val ner = initModel()
 listOf("Apple opened a store in Paris", "Marie Curie worked in Warsaw").forEach { text ->
     log("$text -> \${ner.inference(text).joinToString(" ")}")
 }
 ner.close()`}</Code>
         </CodeBox>
-        <p><code>initAmie</code> prints the tags and returns them, one per token: <code>O B-PER I-PER O B-PER I-PER O B-LOC O</code>. The model <code>initMod()</code> opens isn't listed on the Models page, so close it in the script.</p>
+        <p><code>namedEntities</code> prints the tags and returns them, one per token: <code>O B-PER I-PER O B-PER I-PER O B-LOC O</code>. The model <code>initModel()</code> opens isn't listed on the Models page, so close it in the script.</p>
         <p>The tags line up with the tokenizer's tokens: <code>[CLS]</code> and <code>[SEP]</code> at the ends (always <code>O</code>) and one tag per word piece, so a name split into <code>Mer</code> and <code>##kel</code> gets <code>B-PER</code> and <code>I-PER</code>. The token ids of a text come from <code>forwardContext(text) {'{'} ids -{'>'} … {'}'}</code> when you need to line them up yourself.</p>
       </Section>
 

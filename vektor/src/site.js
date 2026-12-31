@@ -124,4 +124,4 @@ export function neighbours(address) {
 }
 
 export const REPO = "https://github.com/samging/AmieCli";
-export const INSTALL = "curl -sSf https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/amie/install.sh | bash";
+export const INSTALL = "curl -sSf https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/vektor/install.sh | bash";

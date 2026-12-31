@@ -13,8 +13,8 @@ export default function Library() {
   return (
     <>
       <Section id="library-top">
-        <h1 id="page-amie-as-a-library">Vektor as a library</h1>
-        <p>Vektor runs, trains and serves machine learning models on your own machine. A Kotlin or Java program uses it as one dependency, <code>org.amie:amie-runtime</code>.</p>
+        <h1 id="page-vektor-as-a-library">Vektor as a library</h1>
+        <p>Vektor runs, trains and serves machine learning models on your own machine. A Kotlin or Java program uses it as one dependency, <code>org.vektor:vektor-runtime</code>.</p>
       </Section>
 
       <Section id="overview-redirect">
@@ -22,8 +22,8 @@ export default function Library() {
         <p>One install gives you two things: the <code>vektor</code> command, and the library your programs use. Both work on the same models, so a model imported in the terminal opens in your program, and the other way round.</p>
         <p>There are two ways to use a model in a program:</p>
         <ul>
-          <li><strong>Open it</strong>: <code>vektor.initMod("sst2")</code>. You ask it, and you close it.</li>
-          <li><strong>In a block</strong>: <code>withInterpreter {'{'} initMod("sst2") {'}'}</code>. Everything Vektor can do is there, and what the block opened is closed when it ends.</li>
+          <li><strong>Open it</strong>: <code>vektor.initModel("sst2")</code>. You ask it, and you close it.</li>
+          <li><strong>In a block</strong>: <code>withInterpreter {'{'} initModel("sst2") {'}'}</code>. Everything Vektor can do is there, and what the block opened is closed when it ends.</li>
         </ul>
         <p>What comes back depends on the model: labels and scores, a written answer, vectors, or plain tensors. Each model is checked the first time it opens, and one that fails is refused with the reason.</p>
       </Section>

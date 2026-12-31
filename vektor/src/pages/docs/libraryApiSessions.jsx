@@ -21,6 +21,10 @@ export default function LibraryApiSessions() {
       <Section id="ref-sessions-scopes-and-resources">
         <h2 id="sessions-scopes-and-resources">Sessions, scopes and resources</h2>
         <p className="group-intro">An open model holds memory until it is closed. These blocks decide how long what they open stays open: <code>ortClosable</code> closes it when the block ends, <code>ortStatic</code> keeps it across runs, <code>ortLimited</code> keeps at most a number, and <code>ortAsync</code> runs the block in the background. <code>sessions</code> and <code>ortScopes</code> show what is open and close it; <code>quietly</code> leaves out the console line of each answer.</p>
+        <Entry id="call-terminate" name="terminate">
+          <Signature>terminate(what: String): Int</Signature>
+          <p>Closes every session open of a model by its name, or the one of a <code>#id</code>, or all for <code>"all"</code>; how many closed</p>
+        </Entry>
         <Entry id="call-sessions" name="sessions">
           <Signature>sessions: OrtSessions</Signature>
           <p>Global ORT sessions: sessions.print(), sessions.cancel("name"), sessions.cancelAll()</p>
@@ -32,28 +36,28 @@ export default function LibraryApiSessions() {
         <Entry id="call-ortclosable" name="ortClosable">
           <Signature>ortClosable(name: String = "closable", block: () -{'>'} T): T</Signature>
           <p>What the block opens is for that block alone: closed when it ends, however it ends, the last opened first, so a handle kept past it fails as closed. A template started in the block works inside it and ends with it, and what it opened closes too. A session open before the block is used and left open. Returns the block's value</p>
-          <p>By delegation too: <code>val label by ortClosable("one") {'{'} initMod("sst2").predict(text) {'}'}</code>. It takes a model, a text, a list, a number, a Boolean, a FloatArray or a LongArray; a value of another type goes by <code>.lazy</code>, below</p>
+          <p>By delegation too: <code>val label by ortClosable("one") {'{'} initModel("sst2").predict(text) {'}'}</code>. It takes a model, a text, a list, a number, a Boolean, a FloatArray or a LongArray; a value of another type goes by <code>.lazy</code>, below</p>
           <Signature>ortClosable(name: String = "closable"): OrtLater</Signature>
-          <p>By delegation, the block run at the first use, once: <code>val label by ortClosable("one").lazy {'{'} initMod("sst2").predict(text) {'}'}</code>. Nothing opens for a value that is never used</p>
+          <p>By delegation, the block run at the first use, once: <code>val label by ortClosable("one").lazy {'{'} initModel("sst2").predict(text) {'}'}</code>. Nothing opens for a value that is never used</p>
         </Entry>
         <Entry id="call-ortstatic" name="ortStatic">
           <Signature>ortStatic(name: String = "static", block: () -{'>'} T): T</Signature>
           <p>What the block opens stays open across runs until it is terminated or freed, and a session open before the block is kept too. Returns the block's value</p>
-          <p>By delegation too, open at that line: <code>val model by ortStatic("sentiment") {'{'} initMod("sst2") {'}'}</code>. So do ortRequired and ortLimited</p>
+          <p>By delegation too, open at that line: <code>val model by ortStatic("sentiment") {'{'} initModel("sst2") {'}'}</code>. So do ortRequired and ortLimited</p>
           <Signature>ortStatic(name: String = "static"): OrtLater</Signature>
-          <p>By delegation, the block run at the first use, once: <code>val model by ortStatic("sentiment").lazy {'{'} initMod("sst2") {'}'}</code>. Nothing opens for a value that is never used</p>
+          <p>By delegation, the block run at the first use, once: <code>val model by ortStatic("sentiment").lazy {'{'} initModel("sst2") {'}'}</code>. Nothing opens for a value that is never used</p>
         </Entry>
         <Entry id="call-ortrequired" name="ortRequired">
           <Signature>ortRequired(name: String = "required", block: () -{'>'} T): T</Signature>
           <p>Kept like ortStatic while an open model outside the required scopes needs what it holds (a group over a model opened in the block, say); other sessions, such as a package, neither keep nor free it. Once no model needs it, it is freed and the block opens it again when next run; a model asked after what it needs is gone fails with an error naming it. Returns the block's value</p>
           <Signature>ortRequired(name: String = "required"): OrtLater</Signature>
-          <p>By delegation, the block run at the first use, once: <code>val model by ortRequired("shared").lazy {'{'} initMod("sst2") {'}'}</code>. Nothing opens for a value that is never used</p>
+          <p>By delegation, the block run at the first use, once: <code>val model by ortRequired("shared").lazy {'{'} initModel("sst2") {'}'}</code>. Nothing opens for a value that is never used</p>
         </Entry>
         <Entry id="call-ortlimited" name="ortLimited">
           <Signature>ortLimited(name: String, max: Int, block: () -{'>'} T): T</Signature>
           <p>Kept like ortStatic, at most max sessions under the name: when one more is opened the oldest is closed first. Returns the block's value</p>
           <Signature>ortLimited(name: String, max: Int): OrtLater</Signature>
-          <p>By delegation, the block run at the first use, once: <code>val model by ortLimited("three", 3).lazy {'{'} initMod("sst2") {'}'}</code>. Nothing opens for a value that is never used</p>
+          <p>By delegation, the block run at the first use, once: <code>val model by ortLimited("three", 3).lazy {'{'} initModel("sst2") {'}'}</code>. Nothing opens for a value that is never used</p>
         </Entry>
         <Entry id="call-ortasync" name="ortAsync">
           <Signature>ortAsync(name: String = "async", block: () -{'>'} T): OrtJob{'<'}T{'>'}</Signature>
@@ -151,12 +155,12 @@ export default function LibraryApiSessions() {
           <p>Closes it.</p>
         </Entry>
         <h3 id="type-ortscopes">OrtScopes <span className="type-kind">object</span></h3>
-        <p><code>ortScopes</code> in a run: the models kept open by name. A run closes what it opened when it ends; a model opened inside <code>ortStatic("name")</code> is kept open instead, until <code>ortScopes.free("name")</code>, <code>ortScopes.freeAll()</code> or the end of the program. Keep the model the block gives you and ask it in later runs: it answers without being opened again. The block doesn't look anything up: running it again opens one more model under the same name. <code>ortRequired("name")</code> keeps what it opens only while another open model needs it, and <code>ortLimited("name", max)</code> keeps at most <code>max</code>, closing the oldest when one more is opened. A model asked after it was closed opens again by itself, which costs the opening again. In a program, <code>vektor.initMod</code> is the simpler way to keep one model: it stays open until you close it.</p>
+        <p><code>ortScopes</code> in a run: the models kept open by name. A run closes what it opened when it ends; a model opened inside <code>ortStatic("name")</code> is kept open instead, until <code>ortScopes.free("name")</code>, <code>ortScopes.freeAll()</code> or the end of the program. Keep the model the block gives you and ask it in later runs: it answers without being opened again. The block doesn't look anything up: running it again opens one more model under the same name. <code>ortRequired("name")</code> keeps what it opens only while another open model needs it, and <code>ortLimited("name", max)</code> keeps at most <code>max</code>, closing the oldest when one more is opened. A model asked after it was closed opens again by itself, which costs the opening again. In a program, <code>vektor.initModel</code> is the simpler way to keep one model: it stays open until you close it.</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
 
 val model = withInterpreter {
-    val kept by ortStatic("sentiment") { initMod(importFromHub(hub, "sst2")) }
+    val kept by ortStatic("sentiment") { initModel(importFromHuggingFace(hub, "sst2")) }
     kept
 }
 
@@ -187,7 +191,7 @@ withInterpreter { ortScopes.free("sentiment") }`}</Code>
           <Code lang="kotlin">{`val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
 
 val label = withInterpreter {
-    val answer by ortAsync("label") { initMod(importFromHub(hub, "sst2")).predict("What a great day") }
+    val answer by ortAsync("label") { initModel(importFromHuggingFace(hub, "sst2")).predict("What a great day") }
     log("labeling in the background")
     answer
 }`}</Code>

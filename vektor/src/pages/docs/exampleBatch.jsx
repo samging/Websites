@@ -50,7 +50,7 @@ fun main() {
         .map { it.substringBefore(',') to it.substringAfter(',') }
 
     val counts = withInterpreter {
-        val model = initMod(importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"))
+        val model = initModel(importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"))
         val counts = mutableMapOf<String, Int>()
         output.printWriter().use { out ->
             out.println("id,label,score")
@@ -68,10 +68,10 @@ fun main() {
         <Entry name={<><code>withInterpreter {'{'} ... {'}'}</code></>}>
           <p>A run: inside it the whole script API is there, and whatever the block opens is closed when it ends, however it ends. It returns the block's last value, here the counts.</p>
         </Entry>
-        <Entry name={<>importFromHub(repo, "sst2")</>}>
-          <p><code>vektor.importFromHub</code> inside a run: it downloads the model the first time and returns its name.</p>
+        <Entry name={<>importFromHuggingFace(repo, "sst2")</>}>
+          <p><code>vektor.importFromHuggingFace</code> inside a run: it downloads the model the first time and returns its name.</p>
         </Entry>
-        <Entry name="initMod(name)">
+        <Entry name="initModel(name)">
           <p>Opens the model, for this run.</p>
         </Entry>
         <Entry name="model.scores(text).entries.first()">
@@ -84,7 +84,7 @@ fun main() {
 
       <Section id="batch-run-redirect">
         <h2 id="run-it">Run it</h2>
-        <p>It uses the app's own AMP folder, the one the <code>vektor</code> command uses; <code>AMIE_AMP_DIR=/path/to/AMP</code> in the environment names another.</p>
+        <p>It uses the app's own AMP folder, the one the <code>vektor</code> command uses; <code>VEKTOR_AMP_DIR=/path/to/AMP</code> in the environment names another.</p>
         <CodeBox label="Shell">
           <Code lang="shell" out={[2]}>{`gradle run -q
 8 reviews labeled into labeled.csv: {POSITIVE=3, NEGATIVE=5}`}</Code>

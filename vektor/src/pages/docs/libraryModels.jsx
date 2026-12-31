@@ -36,16 +36,16 @@ vektor hf info Xenova/distilbert-base-uncased-finetuned-sst-2-english
   labels: NEGATIVE, POSITIVE
 
 vektor hf import Xenova/distilbert-base-uncased-finetuned-sst-2-english --model-name sst2
-importFromHub: Xenova/distilbert-base-uncased-finetuned-sst-2-english is in AMP/models/onnx/sst2; initMod("sst2") opens it`}</Code>
+importFromHuggingFace: Xenova/distilbert-base-uncased-finetuned-sst-2-english is in AMP/models/onnx/sst2; initModel("sst2") opens it`}</Code>
         </CodeBox>
         <p><code>hf info</code> shows which file <code>import</code> takes; <code>--take {'<'}number or file{'>'}</code> takes another. <code>vektor --amp {'<'}folder{'>'} hf …</code> imports into another AMP folder.</p>
         <h3 id="from-the-program">From the program</h3>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
-            <Code lang="kotlin">{`val name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")`}</Code>
+            <Code lang="kotlin">{`val name = vektor.importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`String name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");`}</Code>
+            <Code lang="java">{`String name = vektor.importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");`}</Code>
           </When>
         </CodeBox>
         <p>It downloads on the first run and returns at once on the later ones, when the folder is there. It returns the name to open the model by.</p>
@@ -59,23 +59,23 @@ importFromHub: Xenova/distilbert-base-uncased-finetuned-sst-2-english is in AMP/
         </CodeBox>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
-            <Code lang="kotlin">{`val names = vektor.importFromHub(File("models.json"))`}</Code>
+            <Code lang="kotlin">{`val names = vektor.importFromHuggingFace(File("models.json"))`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`List<String> names = vektor.importFromHub(new File("models.json"));`}</Code>
+            <Code lang="java">{`List<String> names = vektor.importFromHuggingFace(new File("models.json"));`}</Code>
           </When>
         </CodeBox>
         <p><code>repo</code> is a repo, or the address of one file in it. <code>name</code> is what you open the model by; without it, the repo's own name. The names come back in the file's order, and the models that are there already are not downloaded again. If some can't be had, the rest still come in, and the exception names the missing ones.</p>
         <h3 id="from-a-script-or-a-run-block">From a script, or a <code>run</code> block</h3>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val m = initMod(importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"))`}</Code>
+          <Code lang="kotlin">{`val m = initModel(importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"))`}</Code>
         </CodeBox>
         <p>A gated repo, one whose terms you accept on its page as Llama's, or a private one, answers that it needs a token. Then <a href="hfToken.html">set HF_TOKEN</a>.</p>
       </Section>
 
       <Section id="ask-redirect">
         <h2 id="asking-a-model">Ask it</h2>
-        <p><code>vektor.initMod("sst2")</code> gives an <code>InteractionModel</code>. The answers below are those of the sentiment classifier of the <a href="firstRun.html">first program</a>. These calls are on every model:</p>
+        <p><code>vektor.initModel("sst2")</code> gives an <code>InteractionModel</code>. The answers below are those of the sentiment classifier of the <a href="firstRun.html">first program</a>. These calls are on every model:</p>
         <Entry name="predict(text)">
           <p>The best label</p>
           <p><Label>Here:</Label> <code>POSITIVE</code></p>
@@ -123,14 +123,14 @@ importFromHub: Xenova/distilbert-base-uncased-finetuned-sst-2-english is in AMP/
         <p>A text-generation model has <code>getAbilities()</code> of <code>[run, chat, generate]</code>. That covers an ONNX Runtime GenAI build, a decoder-only ONNX export such as onnx-community's Qwen, Gemma 3, SmolLM2, Llama 3.2 and Phi-3.5, and an LLM on ExecuTorch through <code>openOptim</code>. <code>run</code> takes either a plain text or a chat as JSON:</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
-            <Code lang="kotlin">{`val smol = vektor.importFromHub("onnx-community/SmolLM2-135M-Instruct-ONNX-MHA", "smol")
-vektor.initMod(smol).use { m ->
+            <Code lang="kotlin">{`val smol = vektor.importFromHuggingFace("onnx-community/SmolLM2-135M-Instruct-ONNX-MHA", "smol")
+vektor.initModel(smol).use { m ->
     println(m.run("""{"messages":[{"role":"user","content":"Name three colors."}],"temperature":0,"max_tokens":20}"""))
 }`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`String smol = vektor.importFromHub("onnx-community/SmolLM2-135M-Instruct-ONNX-MHA", "smol");
-try (InteractionModel m = vektor.initMod(smol)) {
+            <Code lang="java">{`String smol = vektor.importFromHuggingFace("onnx-community/SmolLM2-135M-Instruct-ONNX-MHA", "smol");
+try (InteractionModel m = vektor.initModel(smol)) {
     System.out.println(m.run("{\\"messages\\":[{\\"role\\":\\"user\\",\\"content\\":\\"Name three colors.\\"}],"
             + "\\"temperature\\":0,\\"max_tokens\\":20}"));
 }`}</Code>
@@ -289,7 +289,7 @@ List<String> answers = job.await();`}</Code>
           <p>Asks for <code>run</code> of <code>text</code> on a thread of its own and returns at once: <code>job.await()</code> is its answers. See <code>ModelJob</code></p>
         </Entry>
         <h3 id="type-interactionmodel">InteractionModel <span className="type-kind">interface</span></h3>
-        <p>An open model. <code>vektor.initMod(name)</code> gives you one, and so does <code>initMod(name)</code> inside a run. Ask it with <code>predict</code> (one label), <code>scores</code> (every label and its score) or <code>run</code> (the raw answer), and close it when you are done; a <code>try</code>-with-resources or a Kotlin <code>use {'{'} {'}'}</code> does that for you. A model opened from a file also takes tensors: <code>inputs</code> and <code>outputs</code> say which, <code>run(values)</code> runs it on numbers.</p>
+        <p>An open model. <code>vektor.initModel(name)</code> gives you one, and so does <code>initModel(name)</code> inside a run. Ask it with <code>predict</code> (one label), <code>scores</code> (every label and its score) or <code>run</code> (the raw answer), and close it when you are done; a <code>try</code>-with-resources or a Kotlin <code>use {'{'} {'}'}</code> does that for you. A model opened from a file also takes tensors: <code>inputs</code> and <code>outputs</code> say which, <code>run(values)</code> runs it on numbers.</p>
         <Field><code>val inputs: List{'<'}TensorSpec{'>'}</code> The tensors it takes: name, shape and type. Empty for a model that takes text only</Field>
         <Field><code>val outputs: List{'<'}TensorSpec{'>'}</code> The tensors it gives; a TorchScript model knows them after its first run</Field>
         <Field><code>val encoder: InteractionModel</code> The encoder of an encoder and decoder pair, a model that takes tensors; every other model refuses</Field>

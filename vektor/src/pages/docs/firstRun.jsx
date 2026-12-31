@@ -33,10 +33,10 @@ export default function FirstRun() {
 }
 
 repositories {
-    maven(uri(File(System.getProperty("user.home"), ".local/lib/amie/repo")))
+    maven(uri(File(System.getProperty("user.home"), ".local/lib/vektor/repo")))
     mavenCentral()
 }
-dependencies { implementation("org.amie:amie-runtime:1.2.0") }
+dependencies { implementation("org.vektor:vektor-runtime:1.2.0") }
 
 kotlin { jvmToolchain(25) }
 application {
@@ -48,10 +48,10 @@ application {
             <Code lang="kotlin" file="build.gradle.kts">{`plugins { application }
 
 repositories {
-    maven(uri(File(System.getProperty("user.home"), ".local/lib/amie/repo")))
+    maven(uri(File(System.getProperty("user.home"), ".local/lib/vektor/repo")))
     mavenCentral()
 }
-dependencies { implementation("org.amie:amie-runtime:1.2.0") }
+dependencies { implementation("org.vektor:vektor-runtime:1.2.0") }
 
 java { toolchain { languageVersion.set(JavaLanguageVersion.of(25)) } }
 application {
@@ -69,25 +69,25 @@ application {
   <properties>
     <kotlin.version>2.3.21</kotlin.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <!-- The installed interpreter's jars: \`vektor lib\` prints the folder; override with -Damie.lib=$(vektor lib) -->
-    <amie.lib>\${user.home}/.local/lib/amie/lib</amie.lib>
+    <!-- The installed interpreter's jars: \`vektor lib\` prints the folder; override with -Dvektor.lib=$(vektor lib) -->
+    <vektor.lib>\${user.home}/.local/lib/vektor/lib</vektor.lib>
   </properties>
 
   <dependencies>
     <!-- Compiled against the install's own jars: Vektor's runtime and the Kotlin library its API uses -->
     <dependency>
-      <groupId>org.amie</groupId>
+      <groupId>org.vektor</groupId>
       <artifactId>runtime</artifactId>
       <version>installed</version>
       <scope>system</scope>
-      <systemPath>\${amie.lib}/runtime-1.2.0.jar</systemPath>
+      <systemPath>\${vektor.lib}/runtime-1.2.0.jar</systemPath>
     </dependency>
     <dependency>
       <groupId>org.jetbrains.kotlin</groupId>
       <artifactId>kotlin-stdlib</artifactId>
       <version>installed</version>
       <scope>system</scope>
-      <systemPath>\${amie.lib}/kotlin-stdlib-\${kotlin.version}.jar</systemPath>
+      <systemPath>\${vektor.lib}/kotlin-stdlib-\${kotlin.version}.jar</systemPath>
     </dependency>
   </dependencies>
 
@@ -120,25 +120,25 @@ application {
   <properties>
     <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <!-- The installed interpreter's jars: \`vektor lib\` prints the folder; override with -Damie.lib=$(vektor lib) -->
-    <amie.lib>\${user.home}/.local/lib/amie/lib</amie.lib>
+    <!-- The installed interpreter's jars: \`vektor lib\` prints the folder; override with -Dvektor.lib=$(vektor lib) -->
+    <vektor.lib>\${user.home}/.local/lib/vektor/lib</vektor.lib>
   </properties>
 
   <dependencies>
     <!-- Compiled against the install's own jars: Vektor's runtime and the Kotlin library its API uses -->
     <dependency>
-      <groupId>org.amie</groupId>
+      <groupId>org.vektor</groupId>
       <artifactId>runtime</artifactId>
       <version>installed</version>
       <scope>system</scope>
-      <systemPath>\${amie.lib}/runtime-1.2.0.jar</systemPath>
+      <systemPath>\${vektor.lib}/runtime-1.2.0.jar</systemPath>
     </dependency>
     <dependency>
       <groupId>org.jetbrains.kotlin</groupId>
       <artifactId>kotlin-stdlib</artifactId>
       <version>installed</version>
       <scope>system</scope>
-      <systemPath>\${amie.lib}/kotlin-stdlib-2.3.21.jar</systemPath>
+      <systemPath>\${vektor.lib}/kotlin-stdlib-2.3.21.jar</systemPath>
     </dependency>
   </dependencies>
 </project>`}</Code>
@@ -148,7 +148,7 @@ application {
           <p>The first repository is Vektor's library, from its install.</p>
         </When>
         <When build="gradle" os="windows">
-          <p>On Windows, put the folder <code>vektor lib repo</code> prints in place of the one under your home, with <code>/</code> in it: <code>{'maven(uri("C:/Users/you/AmieCli/amie/build/install/amie/repo"))'}</code>.</p>
+          <p>On Windows, put the folder <code>vektor lib repo</code> prints in place of the one under your home, with <code>/</code> in it: <code>{'maven(uri("C:/Users/you/AmieCli/vektor/build/install/vektor/repo"))'}</code>.</p>
         </When>
       </Section>
 
@@ -161,14 +161,14 @@ application {
 import vektor.withInterpreter
 
 fun main() {
-    val name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    val name = vektor.importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
 
-    vektor.initMod(name).use { m ->
+    vektor.initModel(name).use { m ->
         println(m.predict("I love this"))
         println(m.scores("This is terrible"))
     }
 
-    val label = withInterpreter { initMod("sst2").predict("What a great day") }
+    val label = withInterpreter { initModel("sst2").predict("What a great day") }
     println(label)
 }`}</Code>
           </When>
@@ -182,22 +182,22 @@ import static vektor.vektor.withInterpreter;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        String name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+        String name = vektor.importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
 
-        try (InteractionModel m = vektor.initMod(name)) {
+        try (InteractionModel m = vektor.initModel(name)) {
             System.out.println(m.predict("I love this"));
             System.out.println(m.scores("This is terrible"));
         }
 
-        String label = withInterpreter(amie -> amie.initMod("sst2").predict("What a great day"));
+        String label = withInterpreter(vektor -> vektor.initModel("sst2").predict("What a great day"));
         System.out.println(label);
     }
 }`}</Code>
           </When>
         </CodeBox>
         <ul>
-          <li><code>vektor.importFromHub</code> downloads the model into <code>AMP/models/onnx/sst2</code> once, and finds it there after</li>
-          <li><code>vektor.initMod</code> opens it for the first prediction, and it is closed at the end of its block</li>
+          <li><code>vektor.importFromHuggingFace</code> downloads the model into <code>AMP/models/onnx/sst2</code> once, and finds it there after</li>
+          <li><code>vektor.initModel</code> opens it for the first prediction, and it is closed at the end of its block</li>
           <li><code>withInterpreter</code> does the same in a run, which closes what it opened</li>
         </ul>
       </Section>
@@ -215,27 +215,27 @@ public class Main {
             <Code lang="shell">{`gradle run`}</Code>
           </When>
           <When build="maven" lang="kotlin" os="mac">
-            <Code lang="shell">{`mvn -q -Damie.lib="$(vektor lib)" compile
+            <Code lang="shell">{`mvn -q -Dvektor.lib="$(vektor lib)" compile
 java -cp "target/classes:$(vektor lib classpath)" demo.MainKt`}</Code>
           </When>
           <When build="maven" lang="kotlin" os="linux">
-            <Code lang="shell">{`mvn -q -Damie.lib="$(vektor lib)" compile
+            <Code lang="shell">{`mvn -q -Dvektor.lib="$(vektor lib)" compile
 java -cp "target/classes:$(vektor lib classpath)" demo.MainKt`}</Code>
           </When>
           <When build="maven" lang="kotlin" os="windows">
-            <Code lang="shell">{`mvn -q "-Damie.lib=$(vektor lib)" compile
+            <Code lang="shell">{`mvn -q "-Dvektor.lib=$(vektor lib)" compile
 java -cp "target/classes;$(vektor lib classpath)" demo.MainKt`}</Code>
           </When>
           <When build="maven" lang="java" os="mac">
-            <Code lang="shell">{`mvn -q -Damie.lib="$(vektor lib)" compile
+            <Code lang="shell">{`mvn -q -Dvektor.lib="$(vektor lib)" compile
 java -cp "target/classes:$(vektor lib classpath)" demo.Main`}</Code>
           </When>
           <When build="maven" lang="java" os="linux">
-            <Code lang="shell">{`mvn -q -Damie.lib="$(vektor lib)" compile
+            <Code lang="shell">{`mvn -q -Dvektor.lib="$(vektor lib)" compile
 java -cp "target/classes:$(vektor lib classpath)" demo.Main`}</Code>
           </When>
           <When build="maven" lang="java" os="windows">
-            <Code lang="shell">{`mvn -q "-Damie.lib=$(vektor lib)" compile
+            <Code lang="shell">{`mvn -q "-Dvektor.lib=$(vektor lib)" compile
 java -cp "target/classes;$(vektor lib classpath)" demo.Main`}</Code>
           </When>
         </CodeBox>
@@ -264,7 +264,7 @@ POSITIVE`}</Code>
           <p>The library is compiled for it. In IntelliJ, set it as the project's SDK too.</p>
         </Entry>
         <Entry name="--enable-native-access=ALL-UNNAMED">
-          <p>For models on ExecuTorch, which <code>initModOptim</code> opens.</p>
+          <p>For models on ExecuTorch, which <code>initModelOptimized</code> opens.</p>
         </Entry>
         <When build="maven">
           <Entry title="Maven names the jars">
@@ -272,7 +272,7 @@ POSITIVE`}</Code>
           </Entry>
         </When>
         <Entry title="Which models folder">
-          <p>The one <code>vektor</code> uses, the AMP folder. <code>AMIE_AMP_DIR=/path/to/AMP</code> in the environment names another.</p>
+          <p>The one <code>vektor</code> uses, the AMP folder. <code>VEKTOR_AMP_DIR=/path/to/AMP</code> in the environment names another.</p>
         </Entry>
         <Entry title="Without a build tool">
           <p><code>vektor lib classpath</code> prints every jar the library needs:</p>

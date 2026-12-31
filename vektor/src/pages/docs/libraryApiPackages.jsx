@@ -20,11 +20,11 @@ export default function LibraryApiPackages() {
         <h2 id="types">Types</h2>
         <p className="group-intro">What the calls above return and take, member by member.</p>
         <h3 id="type-jarpackages">JarPackages <span className="type-kind">object</span></h3>
-        <p><code>packages</code> in a run: package jars, plugins that answer like a model (a jar with a <code>run(text)</code>). List the ones on offer, fetch one, check or test it, read what it says about itself; open one with <code>initMod("x.jar")</code>.</p>
-        <Field><code>val open: List{'<'}JarPackageSession{'>'}</code> Opens a new session on the jar, as <code>initMod("x.jar")</code> does.</Field>
+        <p><code>packages</code> in a run: package jars, plugins that answer like a model (a jar with a <code>run(text)</code>). List the ones on offer, fetch one, check or test it, read what it says about itself; open one with <code>initModel("x.jar")</code>.</p>
+        <Field><code>val open: List{'<'}JarPackageSession{'>'}</code> Opens a new session on the jar, as <code>initModel("x.jar")</code> does.</Field>
         <Entry name="open">
           <Signature>fun open(name: String): JarPackageSession</Signature>
-          <p>Opens a new session on the jar, as <code>initMod("x.jar")</code> does.</p>
+          <p>Opens a new session on the jar, as <code>initModel("x.jar")</code> does.</p>
         </Entry>
         <Entry name="meta">
           <Signature>fun meta(name: String): PackageMeta?</Signature>
@@ -40,7 +40,7 @@ export default function LibraryApiPackages() {
         </Entry>
         <Entry name="test">
           <Signature>fun test(name: String): PackageTestReport</Signature>
-          <p>Runs the tests the jar declares on a fresh session (opened as initMod would, configuration and all) and closes it: every test's input through run, the answer checked against expect, contains and lines. With no tests declared, one call with "hello" that must not throw. The report is printed, kept beside the jar as {'<'}jar{'>'}.tests.json and returned.</p>
+          <p>Runs the tests the jar declares on a fresh session (opened as initModel would, configuration and all) and closes it: every test's input through run, the answer checked against expect, contains and lines. With no tests declared, one call with "hello" that must not throw. The report is printed, kept beside the jar as {'<'}jar{'>'}.tests.json and returned.</p>
         </Entry>
         <Entry name="resolve">
           <Signature>fun resolve(name: String): Pair{'<'}File, String{'>'}?</Signature>
@@ -84,18 +84,18 @@ export default function LibraryApiPackages() {
         </Entry>
         <Entry name="check">
           <Signature>fun check(name: String): JarCheck</Signature>
-          <p><code>check</code> for a jar by name (found, or fetched, as initMod would), with the verdict printed</p>
+          <p><code>check</code> for a jar by name (found, or fetched, as initModel would), with the verdict printed</p>
         </Entry>
         <Entry name="github">
           <Signature>fun github(repo: String? = null): List{'<'}String{'>'}</Signature>
-          <p>The jars the GitHub repositories offer, one line each, also printed: those of AMP/github.json, or of <code>repo</code> ("owner/repo"). Open one with initMod("x.jar"), or initMod("github:owner/repo/x.jar") for that repository's.</p>
+          <p>The jars the GitHub repositories offer, one line each, also printed: those of AMP/github.json, or of <code>repo</code> ("owner/repo"). Open one with initModel("x.jar"), or initModel("github:owner/repo/x.jar") for that repository's.</p>
         </Entry>
         <Entry name="print">
           <Signature>fun print(): List{'<'}String{'>'}</Signature>
           <p>One line per open session, also printed to the console</p>
         </Entry>
         <h3 id="type-jarpackagesession">JarPackageSession <span className="type-kind">class</span></h3>
-        <p>One open package jar, what <code>initMod("x.jar")</code> opens: ask it like a model with <code>run(text)</code> and close it when you are done. Each <code>initMod</code> of a jar opens a new one.</p>
+        <p>One open package jar, what <code>initModel("x.jar")</code> opens: ask it like a model with <code>run(text)</code> and close it when you are done. Each <code>initModel</code> of a jar opens a new one.</p>
         <Field><code>val id: Int</code> The session's id.</Field>
         <Field><code>val jarName: String</code> The jar's file name.</Field>
         <Field><code>val file: File</code> The jar.</Field>
@@ -113,7 +113,7 @@ export default function LibraryApiPackages() {
         <h3 id="type-jarcheck">JarCheck <span className="type-kind">data class</span></h3>
         <p>Whether a jar can be opened as a package, as <code>packages.check("x.jar")</code> finds out without running any of its code, and what is wrong when it can't.</p>
         <Field><code>val entryClass: String?</code> The class found to run.</Field>
-        <Field><code>val amiePackage: Boolean</code> Whether it is a Vektor package.</Field>
+        <Field><code>val vektorPackage: Boolean</code> Whether it is a Vektor package.</Field>
         <Field><code>val problem: String?</code> What is wrong with it; null when nothing.</Field>
         <Field><code>val ok: Boolean</code> Whether it can be opened.</Field>
         <Field><code>val describe: String</code> The check in words.</Field>

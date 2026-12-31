@@ -1,5 +1,5 @@
 [
-  { "type": "val clip = initMod(\"clip-vit-b-32-text\")", "wait": 1500, "out": [] },
+  { "type": "val clip = initModel(\"clip-vit-b-32-text\")", "wait": 1500, "out": [] },
   { "type": "clip.answer(\"a photo of two cats\") { v -> log(\"${v.size} numbers\") }", "out": ["512 numbers"] },
   { "type": ":session", "out": ["1 open here:", "  onnx:model #1 · ONNX session"] },
   { "type": "clip.close()", "out": [] },

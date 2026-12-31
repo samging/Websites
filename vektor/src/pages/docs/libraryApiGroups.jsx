@@ -53,7 +53,7 @@ export default function LibraryApiGroups() {
         </Entry>
         <Entry id="call-environment" name="environment">
           <Signature>environment(it: SettingsEnv)</Signature>
-          <p>Alias of amie.import(SettingsEnv(...)): selects the package environment the script is sourced with <em>(a script only: in a program, <code>withInterpreter("--env", "NAME")</code>)</em></p>
+          <p>Alias of vektor.import(SettingsEnv(...)): selects the package environment the script is sourced with <em>(a script only: in a program, <code>withInterpreter("--env", "NAME")</code>)</em></p>
         </Entry>
       </Section>
 

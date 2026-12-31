@@ -6,7 +6,7 @@ export default function AmpDirectory() {
     <>
       <Section>
         <h2 id="cli-commands">The AMP Directory</h2>
-        <p>Everything the app writes lives in <code>AMP/</code>. Both <code>./gradlew :desktopApp:run</code> and the packaged app (DMG, MSI, DEB) keep it in the user's application-data folder: <code>~/Library/Application Support/amie pilot/AMP</code> on macOS, <code>%APPDATA%\amie pilot\AMP</code> on Windows, <code>~/.local/share/amie-pilot/AMP</code> on Linux (under <code>$XDG_DATA_HOME</code> when that is set). The Gradle run task hands the app its resources folder, just as the packaged app has one, and that is what picks this folder. On its first start the folder is seeded from the <code>AMP/</code> shipped inside the app (<code>backend.json</code>, <code>keycloak.json</code>, <code>componentSettings.json</code>, <code>pluginDir/</code>, <code>env/</code>, <code>sample-intents.csv</code>), which is made from <code>amieApplication/desktopApp/AMP/</code> in the repository; the dummy model is written next. Started some other way, such as running <code>MainKt</code> straight from the IDE, the app keeps <code>AMP/</code> in its working directory instead. <code>AMIE_AMP_DIR</code> names another folder in every case; the tests use it to work in <code>amieApplication/desktopApp/build/test-amp</code>. The <code>amie.amp.dir</code> system property does the same when <code>AMIE_AMP_DIR</code> isn't set: an <a href="tcVersions.html#exporting">exported bundle</a>'s runner uses it for the <code>AMP/</code> beside it, and <code>amie.models.dir</code> for its <code>models/bert/</code>. Every model lives under <code>models/</code>, one folder per kind (<a href="modelDirectory.html#the-models-folder">The models folder</a>). Nothing is kept anywhere else on the machine, so copying this folder moves your scripts, models, metrics, plugins and sign-in to another checkout or machine.</p>
+        <p>Everything Vektor writes about your models and scripts lives in <code>AMP/</code>, in the user's application-data folder: <code>~/Library/Application Support/Vektor/AMP</code> on macOS, <code>%APPDATA%\Vektor\AMP</code> on Windows, <code>~/.local/share/vektor/AMP</code> on Linux (under <code>$XDG_DATA_HOME</code> when that is set). <code>VEKTOR_AMP_DIR</code> or <code>--amp</code> names another folder. The <code>vektor.amp.dir</code> system property does the same when <code>VEKTOR_AMP_DIR</code> isn't set: an <a href="tcVersions.html#exporting">exported bundle</a>'s runner uses it for the <code>AMP/</code> beside it, and <code>vektor.models.dir</code> for its <code>models/bert/</code>. Every model lives under <code>models/</code>, one folder per kind (<a href="modelDirectory.html#the-models-folder">The models folder</a>). Copying this folder moves your scripts, models, metrics and plugins to another machine.</p>
         <Entry name="pluginDir/main.kts">
           <p>The sandbox script, saved as you type</p>
           <p><Label>Tracked in git:</Label> yes</p>
@@ -40,7 +40,7 @@ export default function AmpDirectory() {
           <p><Label>Tracked in git:</Label> no (this machine's runs)</p>
         </Entry>
         <Entry name="pluginDir/*.jar">
-          <p>Package jars, opened by scripts with <code>initMod("x.jar")</code>; jars fetched from the Vektor server land here</p>
+          <p>Package jars, opened by scripts with <code>initModel("x.jar")</code>; jars fetched from the Vektor server land here</p>
           <p><Label>Tracked in git:</Label> yes</p>
         </Entry>
         <Entry name="pluginDir/*.jar.source.json">
@@ -108,7 +108,7 @@ export default function AmpDirectory() {
           <p><Label>Tracked in git:</Label> yes</p>
         </Entry>
         <Entry name={<><code>models/intents/{'<'}name{'>'}/guide.md</code></>}>
-          <p>The model's guide, its <strong>Guide</strong> tab, published with it; between its two <code>amie:model-card</code> marker lines the <a href="modelsFurther-using-a-model.html#the-model-card">model card</a>, written again after every run</p>
+          <p>The model's guide, its <strong>Guide</strong> tab, published with it; between its two <code>vektor:model-card</code> marker lines the <a href="modelsFurther-using-a-model.html#the-model-card">model card</a>, written again after every run</p>
           <p><Label>Tracked in git:</Label> yes</p>
         </Entry>
         <Entry name={<><code>models/intents/{'<'}name{'>'}/versions/v{'<'}N{'>'}/</code></>}>

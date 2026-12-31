@@ -28,7 +28,7 @@ export default function ModelDirectory() {
           <p><Label>Was, before November 2026:</Label> <code>pluginDir/config/speech/models/</code></p>
         </Entry>
         <Entry name={<><code>models/imported/{'<'}name{'>'}/</code></>}>
-          <p>Models brought in from outside, such as a Hugging Face repo: the downloaded files under their repo paths (<code>onnx/model.onnx</code> stays as it is) and a <code>source.json</code>; <code>initMod("{'<'}name{'>'}")</code> opens one</p>
+          <p>Models brought in from outside, such as a Hugging Face repo: the downloaded files under their repo paths (<code>onnx/model.onnx</code> stays as it is) and a <code>source.json</code>; <code>initModel("{'<'}name{'>'}")</code> opens one</p>
           <p><Label>Was, before November 2026:</Label> new</p>
         </Entry>
         <p>The app moves an older folder into place when it starts (<code>ModelsMigration</code>, before anything reads a model): an old folder whose new one isn't there yet is renamed, on the same volume, so nothing is copied; a symbolic link moves as a link. When both are there nothing moves: the app reads the new one and the console says which folder to tidy. Nothing is deleted or overwritten, and every move is logged. A folder that can't be written is read as it is. <code>speech.jar</code> reads its models where <code>models=</code> in <code>pluginDir/config/speech/speech.properties</code> says, so the move sets that to <code>models/speech</code> when the setting is empty or names a folder that is gone; a setting that names a folder that is there is left alone. <code>ModelFolders</code> is the one owner of these paths in the code; until the next release it still reads an old folder whose new one isn't there.</p>
@@ -61,7 +61,7 @@ export default function ModelDirectory() {
 }`}</Code>
         </CodeBox>
         <p>Environment variables <code>KEYCLOAK_URL</code>, <code>KEYCLOAK_REALM</code>, <code>KEYCLOAK_CLIENT_ID</code>, <code>KEYCLOAK_CLIENT_SECRET</code> override it.</p>
-        <p><code>backend.json</code> names the Vektor backend, the website and the S3 service that keeps package jars; <code>AMIE_BACKEND_URL</code>, <code>AMIE_SITE_URL</code> and <code>AMIE_S3_URL</code> override it. With Keycloak on port 8080, run the backend on another port (<code>AMIE_BACKEND_PORT=8090</code>) and set <code>baseUrl</code> here.</p>
+        <p><code>backend.json</code> names the Vektor backend, the website and the S3 service that keeps package jars.</p>
       </Section>
     </>
   );
