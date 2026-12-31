@@ -43,7 +43,7 @@ export default function SessionResources() {
           <p><Label>What <code>run(text)</code> returns:</Label> <code>label:probability</code> lines, from the head it was taken on</p>
         </Entry>
         <Entry title={<><strong>ONNX session</strong></>}>
-          <p><code>importModelOnnx("file.onnx")</code></p>
+          <p><code>importModelOnnx(File("file.onnx"))</code></p>
           <p><Label>How many:</Label> One per call</p>
           <p><Label>What <code>run(text)</code> returns:</Label> The raw model's output; no log is kept</p>
         </Entry>

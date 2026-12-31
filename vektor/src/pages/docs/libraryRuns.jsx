@@ -33,12 +33,12 @@ fun main() {
     val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
 
     withInterpreter {
-        val name = huggingFace(hub, "sst2")
+        val name = importFromHub(hub, "sst2")
 
         val label = ortClosable("once") { initMod(name).predict("I love this library") }
         println(label)
 
-        val model = ortStatic("sentiment") { initMod(name) }
+        val model by ortStatic("sentiment") { initMod(name) }
         println(model.scores("This is terrible"))
 
         repeat(3) { ortLimited("recent", 2) { initMod(name) } }
@@ -54,16 +54,16 @@ fun main() {
           <When lang="java">
             <Code lang="java">{`package demo;
 
-import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
+import vektor.InteractionModel;
 
-import static vektor.Vektor.withInterpreter;
+import static vektor.vektor.withInterpreter;
 
 public class Main {
     public static void main(String[] args) throws Exception {
         String hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english";
 
         withInterpreter(amie -> {
-            String name = amie.huggingFace(hub, "sst2");
+            String name = amie.importFromHub(hub, "sst2");
 
             String label = amie.ortClosable("once", () -> amie.initMod(name).predict("I love this library"));
             System.out.println(label);
@@ -85,7 +85,7 @@ public class Main {
           </When>
         </CodeBox>
         <ul>
-          <li><code>huggingFace</code> downloads the model into <code>AMP/models/onnx/sst2</code> once, and finds it there after</li>
+          <li><code>importFromHub</code> downloads the model into <code>AMP/models/onnx/sst2</code> once, and finds it there after</li>
           <li><code>ortClosable</code>: what the block opens is closed when the block ends</li>
           <li><code>ortStatic</code>: kept open after the block, and after the run, until it is freed</li>
           <li><code>ortLimited</code>: at most 2 are kept, and opening a third closes the oldest</li>
@@ -104,7 +104,7 @@ closed: 3`}</Code>
         <Entry name={<><code>withInterpreter {'{'} ... {'}'}</code></>}>
           <p>A run: inside it the whole script API is there. What the block opens outside the keeping blocks below is closed when the run ends. In Java the block is a lambda given the API as <code>amie</code>, and it returns a value, here <code>null</code>.</p>
         </Entry>
-        <Entry name={<>huggingFace(hub, "sst2")</>}>
+        <Entry name={<>importFromHub(hub, "sst2")</>}>
           <p>Downloads the model (65 MB) into <code>AMP/models/onnx/sst2</code> the first time and returns its name. Later runs find it there and download nothing.</p>
         </Entry>
         <Entry name={<><code>ortClosable("once") {'{'} ... {'}'}</code></>}>
@@ -112,6 +112,7 @@ closed: 3`}</Code>
         </Entry>
         <Entry name={<><code>ortStatic("sentiment") {'{'} ... {'}'}</code></>}>
           <p>What the block opens stays open after the block, and after the run, until <code>ortScopes.free("sentiment")</code> or the end of the program. Keep the model it returns and ask it later; running the block again opens another one.</p>
+          <p><code>val model by</code> takes the model from the block, open at that line. With <code>.lazy</code>, <code>val model by ortStatic("sentiment").lazy {'{'} initMod(name) {'}'}</code>, the block runs at the first use of <code>model</code>, once, and never if nothing uses it. <code>ortClosable</code>, <code>ortRequired</code> and <code>ortLimited</code> have <code>.lazy</code> too, for a value of any type; <code>val label by ortAsync {'{'} … {'}'}</code> starts at once and waits for the answer where <code>label</code> is read.</p>
         </Entry>
         <Entry name={<><code>ortLimited("recent", 2) {'{'} ... {'}'}</code></>}>
           <p>Keeps at most 2 under the name: opening a third closes the oldest. That is the output's <code>recent: … (limited, 2 of 2)</code>.</p>
@@ -167,7 +168,7 @@ for (second in 1..40) {
         <CodeBox label="Shell">
           <Code lang="shell" out={[2, 3, 5]}>{`vektor session list
 pid 59380 · library MainKt · since 00:12:40
-  #1  onnx:model_quantized · ONNX session · static held
+  #1  onnx:sst2 · ONNX session · static held
 vektor session terminate 59380#1
 1 session closed in process 59380`}</Code>
         </CodeBox>
@@ -189,15 +190,15 @@ vektor session terminate 59380#1
           <When lang="kotlin">
             <Code lang="kotlin">{`vektor.onLog { line -> println("[vektor] $line") }
 val open = vektor.sessions()
-val closed = vektor.terminate("#3")`}</Code>
+val closed = vektor.terminate("sst2")`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`Vektor.onLog(line -> System.out.println("[vektor] " + line));
-List<String> open = Vektor.sessions();
-int closed = Vektor.terminate("#3");`}</Code>
+            <Code lang="java">{`vektor.onLog(line -> System.out.println("[vektor] " + line));
+List<String> open = vektor.sessions();
+int closed = vektor.terminate("sst2");`}</Code>
           </When>
         </CodeBox>
-        <p><code>vektor.onLog</code> hands you the console's lines, <code>vektor.sessions</code> lists this process's sessions, and <code>vektor.terminate</code> closes one by its number, by its name, or <code>"all"</code>.</p>
+        <p><code>vektor.onLog</code> hands you the console's lines, <code>vektor.sessions</code> lists this process's sessions, and <code>vektor.terminate</code> closes a model by its name, one session by its number as <code>"#3"</code>, or <code>"all"</code>.</p>
         <p>Inside a block, <code>amie.getSessions()</code>, <code>amie.ortSessions()</code> and <code>amie.getOrtScopes()</code> give them as objects, with their scopes.</p>
         <p>How it works: each process opens a Unix domain socket, <code>AMP/live/{'<'}pid{'>'}.sock</code>. When the AMP folder's path is too long for a socket, it goes in a short folder under <code>/tmp</code> named after the AMP folder instead. The folder is yours alone (mode 700). A socket answers two requests and nothing else: <code>list</code> and <code>terminate</code>. No code runs through it. It costs one idle thread per process, and nothing is loaded or kept in memory for it. A process that ends removes its socket, and one left by a process that died is removed the next time anyone lists.</p>
       </Section>
@@ -238,7 +239,7 @@ int closed = Vektor.terminate("#3");`}</Code>
           <p>The program uses another AMP folder (give both the same <code>AMIE_AMP_DIR</code>), or it hasn't used Vektor yet: it answers from its first call on.</p>
         </Entry>
         <Entry title="A model used after its block fails as closed">
-          <p>The block closed it when it ended. Return the answer, not the model, or open the model with <code>vektor.open</code> and close it yourself.</p>
+          <p>The block closed it when it ended. Return the answer, not the model, or open the model with <code>vektor.initMod</code> and close it yourself.</p>
         </Entry>
         <Entry name={<><code>error("…")</code> in a Kotlin block doesn't stop it</>}>
           <p>It is the interpreter's <code>error</code>, which logs. Use <code>throw</code>.</p>

@@ -36,7 +36,7 @@ vektor hf info Xenova/distilbert-base-uncased-finetuned-sst-2-english
   labels: NEGATIVE, POSITIVE
 
 vektor hf import Xenova/distilbert-base-uncased-finetuned-sst-2-english --model-name sst2
-huggingFace: Xenova/distilbert-base-uncased-finetuned-sst-2-english is in AMP/models/onnx/sst2; initMod("sst2") opens it`}</Code>
+importFromHub: Xenova/distilbert-base-uncased-finetuned-sst-2-english is in AMP/models/onnx/sst2; initMod("sst2") opens it`}</Code>
         </CodeBox>
         <p><code>hf info</code> shows which file <code>import</code> takes; <code>--take {'<'}number or file{'>'}</code> takes another. <code>vektor --amp {'<'}folder{'>'} hf …</code> imports into another AMP folder.</p>
         <h3 id="from-the-program">From the program</h3>
@@ -45,20 +45,37 @@ huggingFace: Xenova/distilbert-base-uncased-finetuned-sst-2-english is in AMP/mo
             <Code lang="kotlin">{`val name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`String name = Vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");`}</Code>
+            <Code lang="java">{`String name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");`}</Code>
           </When>
         </CodeBox>
         <p>It downloads on the first run and returns at once on the later ones, when the folder is there. It returns the name to open the model by.</p>
+        <h3 id="from-a-file">Several, from a JSON file</h3>
+        <CodeBox label="models.json">
+          <Code lang="json">{`{"models": [
+    {"repo": "Xenova/distilbert-base-uncased-finetuned-sst-2-english", "name": "sst2"},
+    {"repo": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/blob/main/onnx/model.onnx", "name": "minilm"},
+    "Xenova/bert-base-NER"
+]}`}</Code>
+        </CodeBox>
+        <CodeBox by={["lang"]}>
+          <When lang="kotlin">
+            <Code lang="kotlin">{`val names = vektor.importFromHub(File("models.json"))`}</Code>
+          </When>
+          <When lang="java">
+            <Code lang="java">{`List<String> names = vektor.importFromHub(new File("models.json"));`}</Code>
+          </When>
+        </CodeBox>
+        <p><code>repo</code> is a repo, or the address of one file in it. <code>name</code> is what you open the model by; without it, the repo's own name. The names come back in the file's order, and the models that are there already are not downloaded again. If some can't be had, the rest still come in, and the exception names the missing ones.</p>
         <h3 id="from-a-script-or-a-run-block">From a script, or a <code>run</code> block</h3>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val m = initMod(huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"))`}</Code>
+          <Code lang="kotlin">{`val m = initMod(importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"))`}</Code>
         </CodeBox>
         <p>A gated repo, one whose terms you accept on its page as Llama's, or a private one, answers that it needs a token. Then <a href="hfToken.html">set HF_TOKEN</a>.</p>
       </Section>
 
       <Section id="ask-redirect">
         <h2 id="asking-a-model">Ask it</h2>
-        <p><code>vektor.open("sst2")</code> gives an <code>InteractionModel</code>. The answers below are those of the sentiment classifier of the <a href="firstRun.html">first program</a>. These calls are on every model:</p>
+        <p><code>vektor.initMod("sst2")</code> gives an <code>InteractionModel</code>. The answers below are those of the sentiment classifier of the <a href="firstRun.html">first program</a>. These calls are on every model:</p>
         <Entry name="predict(text)">
           <p>The best label</p>
           <p><Label>Here:</Label> <code>POSITIVE</code></p>
@@ -107,13 +124,13 @@ huggingFace: Xenova/distilbert-base-uncased-finetuned-sst-2-english is in AMP/mo
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
             <Code lang="kotlin">{`val smol = vektor.importFromHub("onnx-community/SmolLM2-135M-Instruct-ONNX-MHA", "smol")
-vektor.open(smol).use { m ->
+vektor.initMod(smol).use { m ->
     println(m.run("""{"messages":[{"role":"user","content":"Name three colors."}],"temperature":0,"max_tokens":20}"""))
 }`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`String smol = Vektor.importFromHub("onnx-community/SmolLM2-135M-Instruct-ONNX-MHA", "smol");
-try (InteractionModel m = Vektor.open(smol)) {
+            <Code lang="java">{`String smol = vektor.importFromHub("onnx-community/SmolLM2-135M-Instruct-ONNX-MHA", "smol");
+try (InteractionModel m = vektor.initMod(smol)) {
     System.out.println(m.run("{\\"messages\\":[{\\"role\\":\\"user\\",\\"content\\":\\"Name three colors.\\"}],"
             + "\\"temperature\\":0,\\"max_tokens\\":20}"));
 }`}</Code>
@@ -142,44 +159,51 @@ try (InteractionModel m = Vektor.open(smol)) {
 
       <Section id="tensors-redirect">
         <h2 id="tensors">Tensors</h2>
-        <p><code>run(Map{'<'}String, Object{'>'} feeds)</code> runs a model on tensors you give it, one per input it declares. Each value is a <code>long[]</code>, <code>float[]</code>, <code>int[]</code> or a <code>Tensor</code>. A plain array takes the declared shape, with the last open size filling up and the others 1. It returns the outputs by name:</p>
+        <p><code>run(Map{'<'}String, Object{'>'} feeds)</code> runs a model on tensors you give it, one per input it declares. Each value is a <code>long[]</code>, <code>float[]</code>, <code>int[]</code> or an <code>OnnxTensor</code>. A plain array takes the declared shape, with the last open size filling up and the others 1. It returns the outputs by name:</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
-            <Code lang="kotlin">{`val out = m.run(mapOf(
+            <Code lang="kotlin">{`import vektor.floats
+import vektor.shape
+
+val out = m.run(mapOf(
     "input_ids" to longArrayOf(101, 1045, 2293, 2023, 3075, 102),
     "attention_mask" to longArrayOf(1, 1, 1, 1, 1, 1)))
 val logits = out.getValue("logits")
-println(logits)
-val values = logits.floats()`}</Code>
+println(logits.shape)
+println(logits.floats().toList())`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`import org.example.project.components.terminal.integrations.amiePilot.Tensor;
+            <Code lang="java">{`import ai.onnxruntime.OnnxTensor;
+import java.util.Arrays;
 import java.util.Map;
+import static vektor.Tensors.*;
 
-Map<String, Tensor> out = m.run(Map.of(
+Map<String, OnnxTensor> out = m.run(Map.of(
         "input_ids", new long[]{101, 1045, 2293, 2023, 3075, 102},
         "attention_mask", new long[]{1, 1, 1, 1, 1, 1}));
-Tensor logits = out.get("logits");
-System.out.println(logits);
-float[] values = logits.floats();`}</Code>
+OnnxTensor logits = out.get("logits");
+System.out.println(getShape(logits));
+System.out.println(Arrays.toString(floats(logits)));`}</Code>
           </When>
         </CodeBox>
-        <p>It prints <code>logits float32 [1, 2]: -4.3560143, 4.690282</code>.</p>
-        <p>A missing input or one the model doesn't have is refused, with the inputs it takes in the message. For a shape of your own, build a <code>Tensor</code>. Its factories are on the Kotlin companion, so from Java they are <code>Tensor.Companion.of(...)</code>:</p>
+        <p>It prints <code>[1, 2]</code>, then <code>[-4.3560143, 4.690282]</code>. In a <code>main.kts</code>, which needs no imports for these, <code>log(logits)</code> prints both in one line: <code>float32 [1, 2]: -4.3560143, 4.690282</code>.</p>
+        <p>A missing input or one the model doesn't have is refused, with the inputs it takes in the message. For a shape of your own, make a tensor with <code>tensorOf</code>:</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
-            <Code lang="kotlin">{`import org.example.project.components.terminal.integrations.amiePilot.Tensor
+            <Code lang="kotlin">{`import vektor.tensorOf
 
-val ids = Tensor.of(longArrayOf(101, 102))
-val image = Tensor.of(pixels, 1, 3, 224, 224)`}</Code>
+val ids = tensorOf(longArrayOf(101, 102))
+val image = tensorOf(pixels, 1, 3, 224, 224)`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`Tensor ids = Tensor.Companion.of(new long[]{101, 102});
-Tensor image = Tensor.Companion.of(pixels, 1, 3, 224, 224);`}</Code>
+            <Code lang="java">{`import static vektor.Tensors.tensorOf;
+
+OnnxTensor ids = tensorOf(new long[]{101, 102});
+OnnxTensor image = tensorOf(pixels, 1, 3, 224, 224);`}</Code>
           </When>
         </CodeBox>
         <p>The first has the shape <code>[1, 2]</code>. The second takes an array of floats in the shape you give.</p>
-        <p><code>Tensor</code> has <code>getName()</code>, <code>getShape()</code>, <code>getType()</code> (<code>float32</code>, <code>int64</code>, <code>int32</code>, <code>float64</code>), <code>floats()</code> and <code>longs()</code>. A float16 or bfloat16 output comes back as float32.</p>
+        <p>A tensor is ONNX Runtime's own <a href="https://onnxruntime.ai/docs/api/java/ai/onnxruntime/OnnxTensor.html"><code>OnnxTensor</code></a>, whatever runtime the model runs on. Vektor adds <code>shape</code>, <code>floats()</code> and <code>longs()</code> to it, in Kotlin with an import from <code>vektor</code>, in Java as functions of <code>vektor.Tensors</code>. A tensor you got is yours: it can be read after its model is closed, and goes into another model as it is.</p>
       </Section>
 
       <Section id="background-redirect">
@@ -264,7 +288,7 @@ List<String> answers = job.await();`}</Code>
           <p>Asks for <code>run</code> of <code>text</code> on a thread of its own and returns at once: <code>job.await()</code> is its answers. See <code>ModelJob</code></p>
         </Entry>
         <h3 id="type-interactionmodel">InteractionModel <span className="type-kind">interface</span></h3>
-        <p>An open model. <code>vektor.open(name)</code> gives you one, and so does <code>initMod(name)</code> inside a run. Ask it with <code>predict</code> (one label), <code>scores</code> (every label and its score) or <code>run</code> (the raw answer), and close it when you are done; a <code>try</code>-with-resources or a Kotlin <code>use {'{'} {'}'}</code> does that for you. A model opened from a file also takes tensors: <code>inputs</code> and <code>outputs</code> say which, <code>run(values)</code> runs it on numbers.</p>
+        <p>An open model. <code>vektor.initMod(name)</code> gives you one, and so does <code>initMod(name)</code> inside a run. Ask it with <code>predict</code> (one label), <code>scores</code> (every label and its score) or <code>run</code> (the raw answer), and close it when you are done; a <code>try</code>-with-resources or a Kotlin <code>use {'{'} {'}'}</code> does that for you. A model opened from a file also takes tensors: <code>inputs</code> and <code>outputs</code> say which, <code>run(values)</code> runs it on numbers.</p>
         <Field><code>val inputs: List{'<'}TensorSpec{'>'}</code> The tensors it takes: name, shape and type. Empty for a model that takes text only</Field>
         <Field><code>val outputs: List{'<'}TensorSpec{'>'}</code> The tensors it gives; a TorchScript model knows them after its first run</Field>
         <Field><code>val encoder: InteractionModel</code> The encoder of an encoder and decoder pair, a model that takes tensors; every other model refuses</Field>
@@ -278,16 +302,16 @@ List<String> answers = job.await();`}</Code>
           <p>Closes the model and frees what it holds; a model opened in a try-with-resources or a use block is closed for you.</p>
         </Entry>
         <Entry name="run">
-          <Signature>fun run(values: FloatArray): Map{'<'}String, Tensor{'>'}</Signature>
+          <Signature>fun run(values: FloatArray): Map{'<'}String, OnnxTensor{'>'}</Signature>
           <p>Runs it on these floats, as its one input in the shape it declares; every output by name</p>
         </Entry>
         <Entry name="run">
-          <Signature>fun run(values: LongArray): Map{'<'}String, Tensor{'>'}</Signature>
+          <Signature>fun run(values: LongArray): Map{'<'}String, OnnxTensor{'>'}</Signature>
           <p>The same with longs, such as token ids</p>
         </Entry>
         <Entry name="run">
-          <Signature>fun run(feeds: Map{'<'}String, Any{'>'}): Map{'<'}String, Tensor{'>'}</Signature>
-          <p>Runs it on one value per input name: a FloatArray, LongArray, IntArray or DoubleArray in the shape the input declares, or a <code>Tensor</code> with a shape of its own. Every output by name</p>
+          <Signature>fun run(feeds: Map{'<'}String, Any{'>'}): Map{'<'}String, OnnxTensor{'>'}</Signature>
+          <p>Runs it on one value per input name: a FloatArray, LongArray, IntArray or DoubleArray in the shape the input declares, or an <code>OnnxTensor</code> with a shape of its own. Every output by name</p>
         </Entry>
         <Entry name="startTokens">
           <Signature>fun startTokens(encoded: Encoded? = null, vararg tokens: String): LongArray</Signature>
@@ -334,26 +358,30 @@ List<String> answers = job.await();`}</Code>
         <Field><code>val name: String</code> The tensor's name in the model, the key its feeds and outputs go by.</Field>
         <Field><code>val shape: List{'<'}Long{'>'}?</code> Its shape, -1 for a dimension the model leaves open (the batch, the sequence); null when the model doesn't say.</Field>
         <Field><code>val type: String?</code> Its element type as the model declares it, such as FLOAT or INT64; null when the model doesn't say.</Field>
-        <h3 id="type-tensor">Tensor <span className="type-kind">class</span></h3>
-        <p>Numbers with a name and a shape: what <code>model.run(values)</code> gives back, one per output. <code>data</code> holds the values flat; <code>shape</code> says how to read them.</p>
-        <Field><code>val name: String</code> The output's name.</Field>
-        <Field><code>val shape: List{'<'}Long{'>'}</code> Its shape, outermost dimension first.</Field>
-        <Field><code>val type: String</code> Its element type: float, long, int or double.</Field>
-        <Field><code>val data: Any</code> The values, flat, in row-major order: a FloatArray, LongArray, IntArray or DoubleArray.</Field>
-        <Field><code>val size: Int</code> How many values it has</Field>
+        <h3 id="type-tensor">OnnxTensor <span className="type-kind">class of ONNX Runtime</span></h3>
+        <p>Numbers with a shape: what <code>model.run(values)</code> gives back, one per output, and what it takes. It is <code>ai.onnxruntime.OnnxTensor</code> with every function ONNX Runtime gives it; these come from the package <code>vektor</code> (in Java from <code>vektor.Tensors</code>, the tensor as the first argument).</p>
+        <Entry name="tensorOf">
+          <Signature>fun tensorOf(values: FloatArray, vararg shape: Long): OnnxTensor</Signature>
+          <p>A tensor of the values, copied, in the shape; without one, <code>[1, n]</code>. Also of a LongArray, an IntArray or a DoubleArray</p>
+        </Entry>
+        <Field><code>val OnnxTensor.shape: List{'<'}Long{'>'}</code> Its shape, outermost dimension first.</Field>
         <Entry name="floats">
-          <Signature>fun floats(): FloatArray</Signature>
-          <p>Its values as floats, whatever their type; a text tensor has none</p>
+          <Signature>fun OnnxTensor.floats(): FloatArray</Signature>
+          <p>Its values as floats, flat, whatever their type; a text tensor has none</p>
         </Entry>
         <Entry name="longs">
-          <Signature>fun longs(): LongArray</Signature>
+          <Signature>fun OnnxTensor.longs(): LongArray</Signature>
           <p>Its values as longs, a float cut to its whole part</p>
+        </Entry>
+        <Entry name="close">
+          <Signature>fun close()</Signature>
+          <p>Frees it at once. One never closed gives its values' memory back when Java collects it, so only a loop over many large ones needs it</p>
         </Entry>
         <h3 id="type-encoded">Encoded <span className="type-kind">class</span></h3>
         <p>What the encoder of an encoder and decoder pair (Whisper, T5, a vision model) made of its input, as <code>model.encode(text or file)</code> gives it. You hand it to the decoder step by step with <code>decoderFeeds</code>.</p>
-        <Field><code>val outputs: Map{'<'}String, Tensor{'>'}</code> Every output of the encoder, by name.</Field>
+        <Field><code>val outputs: Map{'<'}String, OnnxTensor{'>'}</code> Every output of the encoder, by name.</Field>
         <Field><code>val mask: LongArray?</code> The attention mask of what went in; null for audio or an image.</Field>
-        <Field><code>val hidden: Tensor</code> The states a decoder takes: last_hidden_state, else the encoder's first output.</Field>
+        <Field><code>val hidden: OnnxTensor</code> The states a decoder takes: last_hidden_state, else the encoder's first output.</Field>
         <h3 id="type-tokens">Tokens <span className="type-kind">class</span></h3>
         <p>A text as token ids, as <code>model.tokens(text)</code> gives it from the tokenizer next to the model, ready to feed a tensor run; <code>model.text(ids)</code> turns ids back into words.</p>
         <Field><code>val ids: LongArray</code> The token ids.</Field>

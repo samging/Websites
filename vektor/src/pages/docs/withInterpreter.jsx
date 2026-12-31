@@ -7,7 +7,7 @@ export const description = "The entry points of a program: a block with everythi
 export const sections = [
   ["block-redirect", "A block with everything"],
   ["options-redirect", "The interpreter's options"],
-  ["amp-redirect", "vektor.open and the rest"],
+  ["amp-redirect", "vektor.initMod and the rest"],
   ["amieblock-redirect", "Signatures"],
 ];
 
@@ -19,7 +19,7 @@ export default function WithInterpreter() {
         <p>A program uses Vektor in one of two ways:</p>
         <ul>
           <li><a href="#block-redirect"><code>withInterpreter {'{'} ... {'}'}</code></a> runs a block that has everything Vektor can do, and closes what the block opened.</li>
-          <li><a href="#amp-redirect"><code>vektor.open("sst2")</code></a> opens one model, which you ask and close yourself. The other calls are written the same way, such as <code>vektor.sessions()</code>.</li>
+          <li><a href="#amp-redirect"><code>vektor.initMod("sst2")</code></a> opens one model, which you ask and close yourself. The other calls are written the same way, such as <code>vektor.sessions()</code>.</li>
         </ul>
       </Section>
 
@@ -30,17 +30,17 @@ export default function WithInterpreter() {
             <Code lang="kotlin">{`import vektor.withInterpreter
 
 fun main() = withInterpreter {
-    val name = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    val name = importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
     println(initMod(name).predict("I love this library"))
 }`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`import static vektor.Vektor.withInterpreter;
+            <Code lang="java">{`import static vektor.vektor.withInterpreter;
 
 public class Main {
     public static void main(String[] args) throws Exception {
         withInterpreter(amie -> {
-            String name = amie.huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+            String name = amie.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
             System.out.println(amie.initMod(name).predict("I love this library"));
             return null;
         });
@@ -71,12 +71,12 @@ println(label)
 println(vektor.sessions())`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`import vektor.Vektor;
-import static vektor.Vektor.withInterpreter;
+            <Code lang="java">{`import vektor.vektor;
+import static vektor.vektor.withInterpreter;
 
 String label = withInterpreter(amie -> amie.initMod("sst2").predict("I love this library"));
 System.out.println(label);
-System.out.println(Vektor.sessions());`}</Code>
+System.out.println(vektor.sessions());`}</Code>
           </When>
         </CodeBox>
         <p>A longer one, which also calls a <a href="libraryRuns.html#delegation-redirect">saved template</a>:</p>
@@ -84,7 +84,7 @@ System.out.println(Vektor.sessions());`}</Code>
           <Code lang="kotlin">{`import vektor.withInterpreter
 
 val answer = withInterpreter("--name", "demo") {
-    val sst2 = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    val sst2 = importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
     val model = initMod(sst2)
     log("open now: \${vektor.sessions()}")
     val shout by template("shout")
@@ -94,12 +94,12 @@ println(answer)`}</Code>
         </CodeBox>
         <p>Run, it printed, through <code>onLog</code>, among the check's lines:</p>
         <CodeBox label="Output">
-          <Code>{`[vektor] open now: [#1  onnx:model_quantized  ONNX session  closable library:demo]
+          <Code>{`[vektor] open now: [#1  onnx:sst2  ONNX session  closable library:demo]
 [vektor] shout: HELLO!
 [vektor] closed when ortClosable 'library:demo' ended: 1 session closed
 answer: POSITIVE / HELLO!`}</Code>
         </CodeBox>
-        <p>Blocks nest as they do in a script: an <code>ortClosable</code>, <code>ortStatic</code> or <code>ortLimited</code> block inside keeps its own rules, and an inner <code>ortClosable</code> closes what it opened when it ends, before the outer block does. Return answers from the block, not the models it opened: those are closed by the time <code>withInterpreter</code> returns. To keep a model open across blocks, open it with <code>vektor.open</code>, or in an <code>ortStatic</code> block, and close it yourself.</p>
+        <p>Blocks nest as they do in a script: an <code>ortClosable</code>, <code>ortStatic</code> or <code>ortLimited</code> block inside keeps its own rules, and an inner <code>ortClosable</code> closes what it opened when it ends, before the outer block does. Return answers from the block, not the models it opened: those are closed by the time <code>withInterpreter</code> returns. To keep a model open across blocks, open it with <code>vektor.initMod</code>, or in an <code>ortStatic</code> block, and close it yourself.</p>
         <p><code>vektor.script()</code> is the same API with none of this: no run, no env change, no cleanup. It is the prompt's way of working, where what is opened stays open until it is closed or terminated.</p>
       </Section>
 
@@ -126,7 +126,7 @@ fun main(args: Array<String>) = withInterpreter(*args) {
 }`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`import static vektor.Vektor.withInterpreter;
+            <Code lang="java">{`import static vektor.vektor.withInterpreter;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -165,34 +165,40 @@ gradle run --args="--threads 4 --env ml"`}</Code>
       </Section>
 
       <Section id="amp-redirect">
-        <h2 id="amiemodels">vektor.open and the rest</h2>
+        <h2 id="amiemodels">vektor.initMod and the rest</h2>
         <p>For a program that keeps a model, such as a server or a desktop app: open it once, ask it as often as you like, close it at the end. This prints <code>POSITIVE</code>:</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
             <Code lang="kotlin">{`fun main() {
     val name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-    vektor.open(name).use { println(it.predict("I love this library")) }
+    vektor.initMod(name).use { println(it.predict("I love this library")) }
 }`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`import vektor.Vektor;
+            <Code lang="java">{`import vektor.vektor;
 
 public class Main {
     public static void main(String[] args) {
-        String name = Vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
-        try (var model = Vektor.open(name)) {
+        String name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+        try (var model = vektor.initMod(name)) {
             System.out.println(model.predict("I love this library"));
         }
     }
 }`}</Code>
           </When>
         </CodeBox>
-        <p>Kotlin needs no import for them: <code>vektor</code> is the package. Java writes <code>Vektor</code> with a capital V, after <code>import vektor.Vektor</code>.</p>
-        <Entry name="vektor.open(name, options...)">
-          <p>Opens a model as a script's <code>initMod</code> does: by its name in <code>AMP/models</code>, or an ONNX, <code>.pt2</code> or <code>.pte</code> file by its path. It is checked on its first open. It takes the options that say how a model runs, <code>--gpu</code>, <code>--threads N</code> and <code>--amp DIR</code>: <code>vektor.open("sst2", "--gpu")</code>.</p>
+        <p>They are written the same in both. Kotlin needs no import for them, <code>vektor</code> is the package; Java needs <code>import vektor.vektor</code>.</p>
+        <Entry name="vektor.initMod(name, options...)">
+          <p>Opens a model as a script's <code>initMod</code> does: by its name in <code>AMP/models</code>, or a model file as a <code>File</code>. It is checked on its first open, and that is marked, so the next open tests nothing. It takes the options that say how a model runs, <code>--gpu</code>, <code>--threads N</code> and <code>--amp DIR</code>: <code>vektor.initMod("sst2", "--gpu")</code>.</p>
         </Entry>
-        <Entry name="vektor.openOptim(name, options...)">
-          <p>Opens it as <code>initModOptim</code> does: on ExecuTorch when it converts, converted once and kept in <code>AMP/models/ptdPte</code>, and otherwise on ONNX Runtime.</p>
+        <Entry name="vektor.openMod(name, options...)">
+          <p>Opens it without its tests. It reads the mark <code>vektor.initMod</code> left in <code>AMP/models/checks.json</code> and opens only a model marked as checked; one that was never checked, failed, or has changed since is refused with a <code>ModelNotCheckedException</code> that says so. The marks belong to an AMP folder: another machine or folder checks once with <code>vektor.initMod</code>.</p>
+        </Entry>
+        <Entry name="vektor.initModOptim(name, options...)">
+          <p>Opens it as <code>initModOptim</code> does: on ExecuTorch when it converts, converted once and kept in <code>AMP/models/ptdPte</code>, and otherwise on ONNX Runtime. <code>vektor.openModOptim(name)</code> opens what it made and checked, without the tests.</p>
+        </Entry>
+        <Entry name="vektor.initModForce(name), vektor.initModOptimForce(name)">
+          <p>Open it with no check at all: nothing is tested, no mark is read and none is written, and nothing is asked. For a model that should never be tested, or one whose check failed or crashed although you know it is fine.</p>
         </Entry>
         <Entry name="vektor.importFromHub(repo, name)">
           <p>Imports a Hugging Face repo (<code>owner/name</code> or its address) into <code>AMP/models</code> as <code>name</code>; leave the name out for the repo's own. It takes the repo's default files, as <code>vektor hf import</code> does, and downloads nothing when the model is there already. Returns the name to open it by.</p>
@@ -213,7 +219,7 @@ public class Main {
           <p>The sessions open in this process, one line each, as <code>vektor session list</code> prints them.</p>
         </Entry>
         <Entry name="vektor.terminate(what)">
-          <p>Closes a session by its name or <code>#id</code>, or every one with <code>"all"</code>; returns how many closed.</p>
+          <p>Closes the model of that name, <code>vektor.terminate("sst2")</code>, on whatever runtime it is open; or one session by its <code>#id</code>; or every one with <code>"all"</code>. Returns how many closed.</p>
         </Entry>
         <Entry name="vektor.home()">
           <p>The install the classes came from, the folder with <code>bin/vektor</code> and <code>lib/</code>.</p>
@@ -229,7 +235,7 @@ public class Main {
         </Entry>
         <Entry title="withInterpreter (Java)">
           <Signature>static {'<'}T{'>'} T withInterpreter(AmieBlock{'<'}T{'>'} block, String... arguments) throws Exception</Signature>
-          <p>A static method of <code>vektor.Vektor</code>.</p>
+          <p>A static method of <code>vektor.vektor</code>.</p>
         </Entry>
         <h3 id="type-amieblock">AmieBlock <span className="type-kind">interface</span></h3>
         <p>The block of a Java program: a lambda that gets the whole API as its argument, <code>amie -{'>'} amie.initMod("sst2").predict(text)</code>. It must return a value; <code>null</code> is fine.</p>

@@ -101,7 +101,7 @@ listStates().forEach { log(it) }
 val config = loadState("intents-config")
 log(config ?: "nothing saved yet")
 
-val file = java.io.File(System.getProperty("user.home"), "intents-config.json")
+val file = File(System.getProperty("user.home"), "intents-config.json")
 file.writeText("""{"threshold": 0.6}""")
 log(file.readText())`}</Code>
         </CodeBox>

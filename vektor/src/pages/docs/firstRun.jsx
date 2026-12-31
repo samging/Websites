@@ -163,7 +163,7 @@ import vektor.withInterpreter
 fun main() {
     val name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
 
-    vektor.open(name).use { m ->
+    vektor.initMod(name).use { m ->
         println(m.predict("I love this"))
         println(m.scores("This is terrible"))
     }
@@ -175,16 +175,16 @@ fun main() {
           <When lang="java">
             <Code lang="java">{`package demo;
 
-import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
+import vektor.InteractionModel;
 
-import vektor.Vektor;
-import static vektor.Vektor.withInterpreter;
+import vektor.vektor;
+import static vektor.vektor.withInterpreter;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        String name = Vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+        String name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
 
-        try (InteractionModel m = Vektor.open(name)) {
+        try (InteractionModel m = vektor.initMod(name)) {
             System.out.println(m.predict("I love this"));
             System.out.println(m.scores("This is terrible"));
         }
@@ -197,7 +197,7 @@ public class Main {
         </CodeBox>
         <ul>
           <li><code>vektor.importFromHub</code> downloads the model into <code>AMP/models/onnx/sst2</code> once, and finds it there after</li>
-          <li><code>vektor.open</code> opens it for the first prediction, and it is closed at the end of its block</li>
+          <li><code>vektor.initMod</code> opens it for the first prediction, and it is closed at the end of its block</li>
           <li><code>withInterpreter</code> does the same in a run, which closes what it opened</li>
         </ul>
       </Section>
@@ -264,7 +264,7 @@ POSITIVE`}</Code>
           <p>The library is compiled for it. In IntelliJ, set it as the project's SDK too.</p>
         </Entry>
         <Entry name="--enable-native-access=ALL-UNNAMED">
-          <p>For models on ExecuTorch, which <code>openOptim</code> and <code>initModOptim</code> open.</p>
+          <p>For models on ExecuTorch, which <code>initModOptim</code> opens.</p>
         </Entry>
         <When build="maven">
           <Entry title="Maven names the jars">

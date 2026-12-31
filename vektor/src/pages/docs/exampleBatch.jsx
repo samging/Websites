@@ -50,7 +50,7 @@ fun main() {
         .map { it.substringBefore(',') to it.substringAfter(',') }
 
     val counts = withInterpreter {
-        val model = initMod(huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"))
+        val model = initMod(importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"))
         val counts = mutableMapOf<String, Int>()
         output.printWriter().use { out ->
             out.println("id,label,score")
@@ -68,7 +68,7 @@ fun main() {
         <Entry name={<><code>withInterpreter {'{'} ... {'}'}</code></>}>
           <p>A run: inside it the whole script API is there, and whatever the block opens is closed when it ends, however it ends. It returns the block's last value, here the counts.</p>
         </Entry>
-        <Entry name={<>huggingFace(repo, "sst2")</>}>
+        <Entry name={<>importFromHub(repo, "sst2")</>}>
           <p><code>vektor.importFromHub</code> inside a run: it downloads the model the first time and returns its name.</p>
         </Entry>
         <Entry name="initMod(name)">

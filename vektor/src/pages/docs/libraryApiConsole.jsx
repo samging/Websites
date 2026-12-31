@@ -59,26 +59,56 @@ export default function LibraryApiConsole() {
         </Entry>
         <Entry id="call-loginfo" name="logInfo">
           <Signature>logInfo(source: DataSource?)</Signature>
-          <p>Logs a data file as pandas' df.info() lays it out: logInfo(source("x.csv")), the same as log(source("x.csv"))</p>
+          <p>Logs a data file as pandas' df.info() lays it out: logInfo(readFile(File("x.csv"))), the same as log(readFile(File("x.csv")))</p>
         </Entry>
       </Section>
 
       <Section id="ref-models">
         <h2 id="models">Models</h2>
-        <p className="group-intro">Opening a model and asking it. <code>initMod</code> is the call you will use most: it opens a model by its name, whether you built it, imported it from the Hub, or it is a package jar or a path. <code>initModOptim</code> opens the same model on ExecuTorch when it can, which is faster for text generation. <code>sessionMod</code> asks a model without holding a session of it. <code>importModel</code> opens a model file by its path, <code>convertMod</code> converts one by hand, and <code>hasModel</code> says whether a name is taken before you build.</p>
+        <p className="group-intro">Opening a model and asking it. <code>initMod</code> is the call you will use most: it opens a model by its name, whether you built it, imported it from the Hub, or it is a package jar. A file is given as a <code>File</code>: <code>initMod(File("model.onnx"))</code>. <code>initModOptim</code> opens the same model on ExecuTorch when it can, which is faster for text generation. <code>sessionMod</code> asks a model without holding a session of it. <code>importModel</code> opens a model file by its path, <code>convertMod</code> converts one by hand, and <code>hasModel</code> says whether a name is taken before you build.</p>
         <Entry id="call-initmod" name="initMod">
           <Signature>initMod(): InteractionModel</Signature>
           <p>Opens the default interaction model</p>
           <Signature>initMod(modelName: String): InteractionModel</Signature>
-          <p>The session of the module modelBuilder exported to AMP/models/intents/{'<'}modelName{'>'}: the one already open on it, else a new one; one that lacks something it needs is refused, naming it. A new instance of a package jar when the name ends in .jar (local, else fetched from the Vektor server or the GitHub repositories of AMP/github.json; "github:owner/repo/x.jar[@ref]" takes it from that repository). A fetched jar is kept only when it has a package class. A model: .predict(text) is the label, .scores(text) every label with its score, .run(text) the raw label:score lines. A package: .run(text) is every answer of its run(text), .answer(text) the first, null when none. After those, a model of AMP/models/{'<'}type{'>'}/{'<'}name{'>'} (a Hugging Face repo or a folder copied in) or a model by its path ("/path/model.pt"), as importModel opens it: ONNX, TorchScript or a TensorFlow SavedModel, text in with its tokenizer.json, labels from its config.json, a question answered from a text through .answer(question, about = text), an embedding model's vector through .answer(text) {'{'} v -{'>'} … {'}'}, and .answer(text, tokens = {'{'} t -{'>'} ids {'}'}) for a model without a tokenizer.json, tensors through .inputs, .outputs and .run(floatArrayOf(…)). A folder of several formats opens its ONNX, else the format its source.json names, else the first that runs here. What convertMod wrote that is no .pte runs too: an .mlpackage on CoreML (macOS), an AOTInductor .pt2 on libtorch</p>
+          <p>The session of the module modelBuilder exported to AMP/models/intents/{'<'}modelName{'>'}: the one already open on it, else a new one; one that lacks something it needs is refused, naming it. A new instance of a package jar when the name ends in .jar (local, else fetched from the Vektor server or the GitHub repositories of AMP/github.json; "github:owner/repo/x.jar[@ref]" takes it from that repository). A fetched jar is kept only when it has a package class. A model: .predict(text) is the label, .scores(text) every label with its score, .run(text) the raw label:score lines. A package: .run(text) is every answer of its run(text), .answer(text) the first, null when none. After those, a model of AMP/models/{'<'}type{'>'}/{'<'}name{'>'} (a Hugging Face repo or a folder copied in) or, as initMod(File("/path/model.pt")), a model file: ONNX, TorchScript or a TensorFlow SavedModel, text in with its tokenizer.json, labels from its config.json, a question answered from a text through .answer(question, about = text), an embedding model's vector through .answer(text) {'{'} v -{'>'} … {'}'}, and .answer(text, tokens = {'{'} t -{'>'} ids {'}'}) for a model without a tokenizer.json, tensors through .inputs, .outputs and .run(floatArrayOf(…)). A folder of several formats opens its ONNX, else the format its source.json names, else the first that runs here. What convertMod wrote that is no .pte runs too: an .mlpackage on CoreML (macOS), an AOTInductor .pt2 on libtorch</p>
+          <Signature>initMod(model: File): InteractionModel</Signature>
+          <p>The same for a model file or folder: <code>initMod(File("model.onnx"))</code></p>
+        </Entry>
+        <Entry id="call-openmod" name="openMod">
+          <Signature>openMod(modelName: String): InteractionModel</Signature>
+          <p>The model as initMod opens it, without its tests: it reads the mark in AMP/models/checks.json and opens only what is marked as checked. One never checked, failed, or changed since is refused: initMod checks it and marks it</p>
+          <Signature>openMod(model: File): InteractionModel</Signature>
+          <p>The same for a model file or folder: <code>openMod(File("model.onnx"))</code></p>
+        </Entry>
+        <Entry id="call-initmodforce" name="initModForce">
+          <Signature>initModForce(modelName: String): InteractionModel</Signature>
+          <p>The model as initMod opens it with no check at all: no test and no look at AMP/models/checks.json, so also one that failed there or whose test crashed. For a model you know is fine; it asks nothing and marks nothing</p>
+          <Signature>initModForce(model: File): InteractionModel</Signature>
+          <p>The same for a model file or folder: <code>initModForce(File("model.onnx"))</code></p>
         </Entry>
         <Entry id="call-initmodoptim" name="initModOptim">
           <Signature>initModOptim(modelName: String, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128, from: String? = null): InteractionModel</Signature>
           <p>The model on ExecuTorch when it can be (an ONNX model that computes in 8-bit integers stays on ONNX Runtime, which runs it many times faster): AmieConversion digests it (ONNX IR and opset, inputs, outputs, operators), its rules plan the route, and it is converted (ONNX -{'>'} .pt2 -{'>'} .pte + .ptd, a .pt2 -{'>'} .pte + .ptd, a .pte as it is; kept in AMP/models/ptdPte/{'<'}name{'>'} and converted again only when its source really changed) or, for ONNX they rule out, opened on ONNX Runtime as initMod does, saying why. The first open checks it against its source and as initMod checks hers. It answers as initMod's models do, text in with its tokenizer; its shapes are fixed by the conversion (inputShape for the first input, else batch 1 and sequenceLength tokens). For a GGUF sequenceLength is how many tokens its program keeps, the answer included: 4,096 when you give none, or fewer when the model or the memory asks for it. backend "xnnpack" or "portable", dtype "float32", "float16" or "bfloat16"</p>
+          <Signature>initModOptim(model: File, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128, from: String? = null): InteractionModel</Signature>
+          <p>The same for a model file or folder: <code>initModOptim(File("model.onnx"))</code></p>
+        </Entry>
+        <Entry id="call-openmodoptim" name="openModOptim">
+          <Signature>openModOptim(modelName: String, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128): InteractionModel</Signature>
+          <p>What initModOptim made of the model with the same options, opened without the digest, the conversion and the tests; refused when AMP/models/checks.json doesn't mark it as checked, or it has changed since</p>
+          <Signature>openModOptim(model: File, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128): InteractionModel</Signature>
+          <p>The same for a model file or folder: <code>openModOptim(File("model.onnx"))</code></p>
+        </Entry>
+        <Entry id="call-initmodoptimforce" name="initModOptimForce">
+          <Signature>initModOptimForce(modelName: String, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128): InteractionModel</Signature>
+          <p>initModOptim with no check at all: the program is neither compared with its source nor tested, and one that failed before is made again and opened; it marks nothing</p>
+          <Signature>initModOptimForce(model: File, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128): InteractionModel</Signature>
+          <p>The same for a model file or folder: <code>initModOptimForce(File("model.onnx"))</code></p>
         </Entry>
         <Entry id="call-convertmod" name="convertMod">
-          <Signature>convertMod(what: String, to: String, output: String? = null, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128): ConvertedModel</Signature>
-          <p>A model converted by hand with AmieConversion to "pt2" (ExportedProgram), "pte" (ExecuTorch + .ptd), "mlpackage" (CoreML) or "aoti" (AOTInductor), written to output (a file or folder) or kept in AMP/models/{'<'}type{'>'}/{'<'}name{'>'} (converted again only when its source really changed, every change in AMP/models/changes.log), and checked: .path, .files</p>
+          <Signature>convertMod(what: String, to: vektor.convert, output: File? = null, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128): ConvertedModel</Signature>
+          <p>A model (ONNX, a .pt2, a TorchScript .pt or a GGUF) converted by hand with AmieConversion to vektor.convert.PT2 (ExportedProgram), PTE (ExecuTorch + .ptd), MLPACKAGE (CoreML) or AOTI (AOTInductor), written to output (a file or folder) or kept in AMP/models/{'<'}type{'>'}/{'<'}name{'>'} (converted again only when its source really changed, every change in AMP/models/changes.log), and checked: .file, .files</p>
+          <Signature>convertMod(what: File, to: vektor.convert, output: File? = null, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128): ConvertedModel</Signature>
+          <p>The same for a model file: <code>convertMod(File("ok.onnx"), vektor.convert.PTE, output = File("out"))</code></p>
         </Entry>
         <Entry id="call-hasmodel" name="hasModel">
           <Signature>hasModel(modelName: String): Boolean</Signature>
@@ -91,16 +121,12 @@ export default function LibraryApiConsole() {
           <p>The same for one block, the model's functions at hand: sessionMod("name") {'{'} predict("text") {'}'}. It goes when the block ends; returns the block's value</p>
         </Entry>
         <Entry id="call-importmodel" name="importModel">
-          <Signature>importModel(path: Path): InteractionModel?</Signature>
-          <p>Any model by its path with initMod's interface: an .onnx file, a TorchScript file (.pt, .pth, .torchscript), a TensorFlow SavedModel folder, or a folder holding one such as a Hugging Face repo. Text in when a tokenizer.json is next to it, labels from its config.json, tensors through .inputs, .outputs, .run(floatArrayOf(…)), .run(longArrayOf(…)) and .run(mapOf("name" to values)). PyTorch's and TensorFlow's natives are downloaded on first use. TFLite, frozen graphs and weights alone are refused with what would work: an error line and null</p>
-          <Signature>importModel(path: String): InteractionModel?</Signature>
-          <p>Any model by its path with initMod's interface: ONNX, TorchScript, a TensorFlow SavedModel or a folder holding one; an error line and null when it can't be opened</p>
+          <Signature>importModel(file: File): InteractionModel?</Signature>
+          <p>Any model file or folder with initMod's interface: an .onnx file, a TorchScript file (.pt, .pth, .torchscript), a TensorFlow SavedModel folder, or a folder holding one such as a Hugging Face repo. Text in when a tokenizer.json is next to it, labels from its config.json, tensors through .inputs, .outputs, .run(floatArrayOf(…)), .run(longArrayOf(…)) and .run(mapOf("name" to values)). PyTorch's and TensorFlow's natives are downloaded on first use. TFLite, frozen graphs and weights alone are refused with what would work: an error line and null</p>
         </Entry>
         <Entry id="call-importmodelonnx" name="importModelOnnx">
-          <Signature>importModelOnnx(it: Path): InteractionModel?</Signature>
+          <Signature>importModelOnnx(file: File): InteractionModel?</Signature>
           <p>A fixed ONNX model with initMod's interface; its session is managed by sessions</p>
-          <Signature>importModelOnnx(path: String): InteractionModel?</Signature>
-          <p>A fixed ONNX model with initMod's interface, by file path</p>
         </Entry>
         <Entry id="call-initamie" name="initAmie">
           <Signature>initAmie(text: String): List{'<'}String{'>'}</Signature>
@@ -114,12 +140,14 @@ export default function LibraryApiConsole() {
 
       <Section id="ref-hugging-face">
         <h2 id="hugging-face">Hugging Face</h2>
-        <p className="group-intro">Getting models from the Hub. <code>huggingFace.search</code> finds the repos that <code>initMod</code> can open; <code>huggingFace("owner/repo")</code> downloads one into the AMP folder once and returns the name to open it by. A gated or private repo needs <a href="hfToken.html">HF_TOKEN</a>.</p>
-        <Entry id="call-huggingface" name="huggingFace">
-          <Signature>huggingFace(repo: String, name: String = ""): String</Signature>
-          <p>A model of the Hugging Face Hub as AMP/models/{'<'}type{'>'}/{'<'}name{'>'}, by its repo id (owner/name) or huggingface.co address; returns the name, so initMod(huggingFace("owner/repo")) opens it. The first call downloads the file the Models page would pick (a plain model.onnx when there is one) with its config and tokenizer files; later calls find the folder and ask nothing. name is the folder's name, blank for the repo's last part; a private or gated repo needs HF_TOKEN in the app's environment</p>
+        <p className="group-intro">Getting models from the Hub. <code>huggingFace.search</code> finds the repos that <code>initMod</code> can open; <code>importFromHub("owner/repo")</code> downloads one into the AMP folder once and returns the name to open it by. A gated or private repo needs <a href="hfToken.html">HF_TOKEN</a>.</p>
+        <Entry id="call-huggingface" name={<>importFromHub, huggingFace</>}>
+          <Signature>importFromHub(repo: String, name: String = ""): String</Signature>
+          <p>A model of the Hugging Face Hub as AMP/models/{'<'}type{'>'}/{'<'}name{'>'}, by its repo id (owner/name) or huggingface.co address; returns the name, so initMod(importFromHub("owner/repo")) opens it. The first call downloads the file the Models page would pick (a plain model.onnx when there is one) with its config and tokenizer files; later calls find the folder and ask nothing. name is the folder's name, blank for the repo's last part; a private or gated repo needs HF_TOKEN in the app's environment</p>
+          <Signature>importFromHub(models: File): List{'<'}String{'>'}</Signature>
+          <p>The models a JSON file lists, {'{'}"models": [{'{'}"repo": "owner/name", "name": "mine"{'}'}, "owner/other"]{'}'}; returns their names in the file's order. Those that can't be had are named in the exception, once the rest are in</p>
           <Signature>huggingFace: HuggingFaceScript</Signature>
-          <p>The Hugging Face Hub searched for models initMod opens: huggingFace.search("bert", format = "onnx") the repo ids, the most downloaded first, each printed with its task, downloads and formats; format is onnx, torchscript, tensorflow, tflite or all (the default), limit how many (20), task a Hugging Face task such as text-to-speech or text-classification (or a word for it: tts, ner, embeddings) or any (the default). An id goes on to huggingFace("…")</p>
+          <p>The Hugging Face Hub searched for models initMod opens: huggingFace.search("bert", format = "onnx") the repo ids, the most downloaded first, each printed with its task, downloads and formats; format is onnx, torchscript, tensorflow, tflite or all (the default), limit how many (20), task a Hugging Face task such as text-to-speech or text-classification (or a word for it: tts, ner, embeddings) or any (the default). An id goes on to importFromHub("…")</p>
         </Entry>
       </Section>
 
@@ -151,7 +179,7 @@ export default function LibraryApiConsole() {
           <p>What lets val m by sessionMod("name") hold it as a Kotlin delegate.</p>
         </Entry>
         <h3 id="type-convertedmodel">ConvertedModel <span className="type-kind">data class</span></h3>
-        <p>What <code>convertMod</code> wrote: the converted model's file, every file that belongs with it and how it was checked against the original. Open the result with <code>initMod(converted.path)</code>.</p>
+        <p>What <code>convertMod</code> wrote: the converted model's file, every file that belongs with it and how it was checked against the original. Open the result with <code>initMod(converted.file)</code>.</p>
         <Field><code>val file: File</code> The model file written.</Field>
         <Field><code>val format: ModelFile</code> Its format.</Field>
         <Field><code>val files: List{'<'}File{'>'}</code> Every file of it: a .pte and its .ptd, say.</Field>
@@ -160,19 +188,18 @@ export default function LibraryApiConsole() {
         <h3 id="type-modelfile">ModelFile <span className="type-kind">enum</span></h3>
         <p>The model file formats <code>convertMod</code> converts between, and which runtime opens each.</p>
         <p>Its values: <code>ONNX</code>, <code>PROGRAM</code>, <code>PTE</code>, <code>COREML</code>, <code>AOTI</code>.</p>
-        <Field><code>val word: String</code> As convertMod's <code>to</code> and the messages name it</Field>
+        <Field><code>val word: String</code> As the messages name it</Field>
         <Field><code>val extension: String</code> The extension of the file written</Field>
-        <Field><code>val aliases: Set{'<'}String{'>'}</code> What else convertMod's <code>to</code> takes for it</Field>
         <Field><code>val label: String</code> Its name in messages, such as "an ExportedProgram (.pt2)".</Field>
         <Field><code>val kind: ModelKind</code> The kind modelrt knows it as</Field>
         <Field><code>val target: Target?</code> The target modelrt's plan has for it; null for ONNX, which nothing converts to</Field>
         <Field><code>val opens: Boolean</code> Whether initModOptim takes a model given as this file: converted to a .pte on the way, or a .pte as it is</Field>
         <Field><code>val runsOnInitMod: Boolean</code> Whether initMod runs this file as it is: the converted formats that are no .pte</Field>
         <h3 id="type-huggingfacescript">HuggingFaceScript <span className="type-kind">class</span></h3>
-        <p><code>huggingFace</code> in a run, for searching the Hub: <code>huggingFace.search("bert")</code> lists models you could import, and <code>format = "supported"</code> only the ones Vektor can open. Importing is <code>huggingFace("owner/repo", "name")</code>.</p>
+        <p><code>huggingFace</code> in a run, for searching the Hub: <code>huggingFace.search("bert")</code> lists models you could import, and <code>format = "supported"</code> only the ones Vektor can open. Importing is <code>importFromHub("owner/repo", "name")</code>.</p>
         <Entry name="search">
           <Signature>fun search(text: String = "", format: String = "all", limit: Int = 20, task: String = "any", size: String? = null): List{'<'}String{'>'}</Signature>
-          <p>The repo ids of up to <code>limit</code> models matching <code>text</code>, the most downloaded first, in <code>format</code>: all, the default, for every type of model; supported for only those initMod runs; or one format, onnx, torchscript, tensorflow, tflite, or gguf, which initModOptim runs, or safetensors, pytorch-weights, keras, which nothing runs yet and of <code>task</code> (the Hub's pipeline tag, such as text-to-speech or text-classification, a word for it such as tts or ner, or any, the default); each found one is printed with its task, downloads and formats. Blank <code>text</code> lists the most downloaded of the format and task. Pass an id to huggingFace("…") to bring it in</p>
+          <p>The repo ids of up to <code>limit</code> models matching <code>text</code>, the most downloaded first, in <code>format</code>: all, the default, for every type of model; supported for only those initMod runs; or one format, onnx, torchscript, tensorflow, tflite, or gguf, which initModOptim runs, or safetensors, pytorch-weights, keras, which nothing runs yet and of <code>task</code> (the Hub's pipeline tag, such as text-to-speech or text-classification, a word for it such as tts or ner, or any, the default); each found one is printed with its task, downloads and formats. Blank <code>text</code> lists the most downloaded of the format and task. Pass an id to importFromHub("…") to bring it in</p>
         </Entry>
       </Section>
     </>

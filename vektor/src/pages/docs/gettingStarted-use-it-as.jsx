@@ -29,41 +29,47 @@ dependencies { implementation("org.amie:amie-runtime:1.2.0") }`}</Code>
 
 vektor.useAmp(File("/path/to/AMP"))
 val name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-vektor.open(name).use { m ->
+vektor.initMod(name).use { m ->
     println(m.predict("I love this library"))
     println(m.scores("This is terrible"))
 }`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
+            <Code lang="java">{`import vektor.InteractionModel;
 
 import java.io.File;
 
-import vektor.Vektor;
+import vektor.vektor;
 
-Vektor.useAmp(new File("/path/to/AMP"));
-String name = Vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
-try (InteractionModel m = Vektor.open(name)) {
+vektor.useAmp(new File("/path/to/AMP"));
+String name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+try (InteractionModel m = vektor.initMod(name)) {
     System.out.println(m.predict("I love this library"));
     System.out.println(m.scores("This is terrible"));
 }`}</Code>
           </When>
         </CodeBox>
-        <p><code>vektor.useAmp</code> is optional and comes first; without it, the app's AMP folder is used. <code>vektor.open</code> checks the model on its first open, as <code>initMod</code> does. The program prints <code>POSITIVE</code>, then <code>{'{'}NEGATIVE=0.9997, POSITIVE=0.0003{'}'}</code>.</p>
+        <p><code>vektor.useAmp</code> is optional and comes first; without it, the app's AMP folder is used. <code>vektor.initMod</code> checks the model on its first open, as <code>initMod</code> does. The program prints <code>POSITIVE</code>, then <code>{'{'}NEGATIVE=0.9997, POSITIVE=0.0003{'}'}</code>.</p>
         <Entry name="vektor.useAmp(File)">
           <p>The AMP folder, before anything else; one per process</p>
         </Entry>
         <Entry name="vektor.amp()">
           <p>The AMP folder in use: the one <code>vektor.useAmp</code> gave, else <code>AMIE_AMP_DIR</code>, else the app's</p>
         </Entry>
-        <Entry name="vektor.open(name)">
-          <p>A model of <code>AMP/models</code>, or an ONNX, .pt2 or .pte file by its path, as <code>initMod</code> opens it</p>
+        <Entry name="vektor.initMod(name)">
+          <p>A model of <code>AMP/models</code>, or a model file as a <code>File</code>, as <code>initMod</code> opens it</p>
         </Entry>
-        <Entry name="vektor.openOptim(name)">
+        <Entry name="vektor.openMod(name)">
+          <p>The same without the tests, for a model already marked as checked; any other is refused. <code>vektor.openModOptim(name)</code> does it on ExecuTorch, and <code>vektor.initModForce(name)</code> opens with no check at all: <a href="withInterpreter.html#amp-redirect">each of them</a></p>
+        </Entry>
+        <Entry name="vektor.initModOptim(name)">
           <p>The same on ExecuTorch when it converts, kept converted; else on ONNX Runtime, as <code>initModOptim</code></p>
         </Entry>
         <Entry name="vektor.importFromHub(repo, name)">
           <p>A Hub repo into <code>AMP/models</code> (its default files), nothing downloaded when it is there already; answers the name to open it by</p>
+        </Entry>
+        <Entry name={<>vektor.importFromHub(File("models.json"))</>}>
+          <p>The models a JSON file lists; answers their names. See <a href="libraryModels.html#from-a-file">the file</a></p>
         </Entry>
         <p>A model that failed its check is refused here as at the prompt, with the reason. ExecuTorch needs <code>--enable-native-access=ALL-UNNAMED</code> on the <code>java</code> command line. The whole of it, with setup, text generation, tensors and the pitfalls: <a href="library.html">Vektor as a library</a>.</p>
       </Section>
@@ -109,7 +115,7 @@ try (InteractionModel m = Vektor.open(name)) {
         <CodeBox label="Vektor">
           <Code lang="prompt">{`>>> val m by sessionMod("intents")
 >>> val right = quietly {
-...     sourceFile("intents-test.csv").second.values.count { (text, label) -> m.predict(text) == label }
+...     sourceFile(File("intents-test.csv")).second.values.count { (text, label) -> m.predict(text) == label }
 ... }
 >>> log("$right right")
 412 right`}</Code>
@@ -122,7 +128,7 @@ try (InteractionModel m = Vektor.open(name)) {
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val m = runCatching { initMod("intents") }.getOrElse { e ->
     error("no intents model yet (\${e.message}); building one")
-    modelBuilder("intents", source("intents.csv"))
+    modelBuilder("intents", readFile(File("intents.csv")))
     initMod("intents")
 }`}</Code>
         </CodeBox>

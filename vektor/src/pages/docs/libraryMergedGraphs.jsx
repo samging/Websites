@@ -191,7 +191,9 @@ vektor group graph dummy-chain`}</Code>
     },
     "outputs": {
         "scores": { "name": "m2_scores", "type": "float[1, 2]" }
-    }
+    },
+    "debugParams": { "one": [] },
+    "checkRules": {}
 }`}</Code>
         </CodeBox>
         <Table>
@@ -205,6 +207,8 @@ vektor group graph dummy-chain`}</Code>
             <tr><td><code>name</code></td><td>What the input or output is called in the merged graph. <code>null</code>: it was wired inside, and can't be fed or read from outside</td></tr>
             <tr><td><code>from</code>, <code>to</code></td><td>The other end of the wire. <code>left</code>'s <code>features</code> has the <code>to</code> that matches this <code>from</code></td></tr>
             <tr><td><code>initModOptim</code></td><td>What it ran on when it was merged</td></tr>
+            <tr><td><code>debugParams</code></td><td>Inputs you write, for <a href="#debug-params">group debug</a></td></tr>
+            <tr><td><code>checkRules</code></td><td>Rules you write, for <a href="#check-rules">group check</a></td></tr>
           </tbody>
         </Table>
         <p>In <code>dummy-parallel.json</code> the same input has <code>"name": "m2_features"</code> and no <code>from</code>. <code>vektor group info dummy-chain</code> prints the record in short:</p>
@@ -227,7 +231,8 @@ vektor group graph dummy-chain`}</Code>
         <p>Merging and checking are commands of <code>vektor</code>. The library has no function for them. The merged graph itself is a model as any other. This program asks it, then runs the two models one after another and compares:</p>
         <p><code>features</code> is what the merged graph no longer shows.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`import vektor.withInterpreter
+          <Code lang="kotlin">{`import java.io.File
+import vektor.withInterpreter
 
 fun main() {
     val x = floatArrayOf(1f, 2f, 3f, 4f)
@@ -239,9 +244,9 @@ fun main() {
     }
 
     val apart = withInterpreter {
-        val features = initMod("./left.onnx").run(mapOf("x" to x)).getValue("features")
+        val features = initMod(File("left.onnx")).run(mapOf("x" to x)).getValue("features")
         println(features)
-        initMod("./right.onnx").run(mapOf("features" to features))["scores"]
+        initMod(File("right.onnx")).run(mapOf("features" to features))["scores"]
     }
 
     println(whole)
@@ -284,6 +289,58 @@ scores float32 [1, 2]: 0.26894143, 0.7310586`}</Code>
             <tr><td><code>wrong</code></td><td>Tested, and it doesn't hold. The check fails, with exit code 1</td></tr>
           </tbody>
         </Table>
+        <h3 id="debug-params">See what goes over each wire</h3>
+        <p>Write inputs into the record, in the model they are for. <code>vektor group info dummy-chain</code> says where the graph is; its <code>.json</code> is beside it. In <code>left</code>:</p>
+        <CodeBox label="dummy-chain.json">
+          <Code lang="json">{`"debugParams": { "one": [[1, 2, 3, 4]] }`}</Code>
+        </CodeBox>
+        <CodeBox label="Shell">
+          <Code lang="shell">{`vektor group debug --paramsFrom one --on dummy-chain`}</Code>
+        </CodeBox>
+        <CodeBox label="Output">
+          <Code>{`dummy-chain on debugParams "one"
+  left
+    in   x float32 [1, 4]: 1.0, 2.0, 3.0, 4.0  (debugParams one)
+    out  features float32 [1, 3]: 3.0, 0.0, 2.5
+  right
+    in   features float32 [1, 3]: 3.0, 0.0, 2.5  (features of left)
+    out  scores float32 [1, 2]: 0.26894143, 0.7310586
+  merged graph
+    ok     right: scores is the same from the merged graph`}</Code>
+        </CodeBox>
+        <ul>
+          <li>A set is a list, one value for each input in the record's order, or an object: <code>{`{ "x": [1, 2, 3, 4] }`}</code>. For an image, a value may be a picture's path</li>
+          <li>What a set leaves out comes over its wire, else it is made up. <code>[]</code>, as the merge writes it, makes up all of it</li>
+          <li>Given to <code>right</code>, a set takes the place of what <code>left</code> gives, so you can try <code>right</code> alone</li>
+          <li>Without <code>--paramsFrom</code> every set runs. NaN and infinite values are pointed out where they first show</li>
+        </ul>
+        <h3 id="check-rules">Your own rules</h3>
+        <p><code>group check</code> also holds a model's outputs to rules you write into the record. In <code>right</code>:</p>
+        <CodeBox label="dummy-chain.json">
+          <Code lang="json">{`"checkRules": {
+    "a probability": { "output": "scores", "min": 0, "max": 1, "sum": 1 },
+    "the second wins": { "params": "one", "argmax": 0 }
+}`}</Code>
+        </CodeBox>
+        <CodeBox label="Output of vektor group check dummy-chain">
+          <Code>{`  ok      right: your rule "a probability"
+  wrong   right: your rule "the second wins": scores is largest at 1, not 0
+'dummy-chain' has 1 thing wrong, above`}</Code>
+        </CodeBox>
+        <Table>
+          <thead>
+            <tr><th>Key</th><th>What must hold</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>min</code>, <code>max</code></td><td>Every value is in between</td></tr>
+            <tr><td><code>sum</code>, <code>argmax</code></td><td>Each row adds up to it, is largest at that position, counted from 0</td></tr>
+            <tr><td><code>shape</code></td><td>The sizes, <code>null</code> for any</td></tr>
+            <tr><td><code>equals</code></td><td>The values themselves</td></tr>
+            <tr><td><code>tolerance</code></td><td>How far off <code>sum</code> and <code>equals</code> may be, 0.001 unless given</td></tr>
+            <tr><td><code>output</code>, <code>params</code></td><td>Which output, not needed when there is one; which <code>debugParams</code> to run on, else made-up input</td></tr>
+          </tbody>
+        </Table>
+        <p>Both stay when you merge again with <code>--overwrite</code>.</p>
         <h3 id="break-it">Break it on purpose</h3>
         <Entry title="Shapes that don't fit">
           <p><code>wrong.onnx</code> is <code>right</code>, but it wants five features. <code>vektor onnx merge left.onnx wrong.onnx -o out/no.onnx</code> ends with the line below and writes nothing. View both files and compare the output of one with the input of the other.</p>

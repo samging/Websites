@@ -28,8 +28,8 @@ fun alike(a: FloatArray, b: FloatArray): Double {
 }
 
 withInterpreter {
-    val seen = initMod(huggingFace("Xenova/vit-base-patch16-224", "vit")).use { it.predict("bear.jpg") }
-    initMod(huggingFace("Xenova/all-MiniLM-L6-v2", "minilm")).use { model ->
+    val seen = initMod(importFromHub("Xenova/vit-base-patch16-224", "vit")).use { it.predict("bear.jpg") }
+    initMod(importFromHub("Xenova/all-MiniLM-L6-v2", "minilm")).use { model ->
         fun vector(text: String): FloatArray { lateinit var out: FloatArray; model.answer(text) { v -> out = v }; return out }
         val name = vector(seen)
         println("$seen -> \${shelves.maxBy { alike(name, vector(it)) }}")
@@ -45,7 +45,7 @@ withInterpreter {
         <h2>What goes from one model to the next</h2>
         <ul>
           <li><code>use</code> gives back its last value and closes the model, so only one is in memory at a time.</li>
-          <li>Here a <code>String</code> goes on. Numbers go the same way: a <code>FloatArray</code> or a <code>Tensor</code> into <code>run</code>, in <a href="modelsFurther-using-a-model.html#model-to-model">Model to model</a>.</li>
+          <li>Here a <code>String</code> goes on. Numbers go the same way: a <code>FloatArray</code> or an <code>OnnxTensor</code> into <code>run</code>, in <a href="modelsFurther-using-a-model.html#model-to-model">Model to model</a>.</li>
         </ul>
       </Section>
     </>

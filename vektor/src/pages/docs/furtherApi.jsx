@@ -109,8 +109,8 @@ listOf("turn the lights on", "what's the weather", "asdf qwerty").forEach { text
         <h2 id="train-your-own-model-from-a-csv">Train your own model from a csv</h2>
         <p><code>AMP/sample-intents.csv</code> (45 rows, <code>text,label</code>) is written on first start; any csv with a text column and a label column works (the columns are found by their headers: <code>text</code>, <code>label</code>, <code>intent</code>, …).</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val train = source("sample-intents.csv")
-relate(train, "intents-test.csv")
+          <Code lang="kotlin">{`val train = readFile(File("sample-intents.csv"))
+relate(train, File("intents-test.csv"))
 
 val built = modelBuilder("intents", train)
 built.modelStatus()
@@ -120,7 +120,7 @@ val m = initMod("intents")
 log(m.predict("switch off the kitchen light"))`}</Code>
         </CodeBox>
         <ul>
-          <li><code>source</code> looks the file up as given, then in <code>AMP/</code>, then in <code>AMP/pluginDir/</code></li>
+          <li><code>readFile</code> looks the file up as given, then in <code>AMP/</code>, then in <code>AMP/pluginDir/</code></li>
           <li><code>relate</code> is optional: it validates on that file instead of a 20% split</li>
           <li><code>modelBuilder</code> cleans the rows, embeds them, tries four heads, keeps the best and exports it as ONNX</li>
           <li><code>modelStatus()</code> prints the validation table: precision, recall and F1 per label</li>
@@ -129,7 +129,7 @@ log(m.predict("switch off the kitchen light"))`}</Code>
         </ul>
         <p>Before building, <code>checkData(train)</code> prints what the preprocessor would clean, drop and refuse, and whether a build could start. The console tells you what the preprocessor did to the rows (what it dropped and why), how every candidate head scored, which one was kept, and what the validation says about it (a head that memorises, one that barely beats the majority label, labels it confuses). When the data cannot give a classifier the build stops with the reason in red (<code>label 'weather' has 3 rows after cleaning, at least 5 are needed…</code>); the reasons and what to do about each are in <a href="modelsFurther.html#before-training-the-preprocessor">Models and metrics</a>. Your own heads instead of the four defaults:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val train = source("sample-intents.csv")
+          <Code lang="kotlin">{`val train = readFile(File("sample-intents.csv"))
 val options = buildOptions(
     candidates = listOf(
         architecture(hidden = listOf(32, 16), epochs = 200, learningRate = 0.005),
@@ -215,7 +215,7 @@ good morning -> 0.650`}</Code>
         <h2 id="any-onnx-model-importmodelonnx">Any ONNX model: importModelOnnx</h2>
         <p>A model file with the same <code>inference / getStatus / close</code> interface. A transformer (an <code>input_ids</code> input) reads text with the <code>tokenizer.json</code> next to it, or with the ids <a href="modelsFurther-using-a-model.html#vectors"><code>tokens</code></a> gives; labels come from a <code>config.json</code> (<code>id2label</code>) next to it when there is one; a model with one float input takes the text as comma-separated numbers.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val m = importModelOnnx("/Users/me/models/sentiment/model.onnx")
+          <Code lang="kotlin">{`val m = importModelOnnx(File("/Users/me/models/sentiment/model.onnx"))
 if (m == null) {
     error("the model could not be opened; the console says why")
 } else {

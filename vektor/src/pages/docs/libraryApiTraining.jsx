@@ -14,17 +14,17 @@ export default function LibraryApiTraining() {
       <Section id="libraryApiTraining-top">
         <h1 id="page-api-data-and-training">API: data and training</h1>
         <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> and <code>vektor.script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
-        <p id="data-and-training" className="group-intro">Building your own intent model from labeled text, and improving it. <code>source</code> reads a labeled file and <code>checkData</code> says what the preprocessor would do with it. <code>modelBuilder</code> trains the model and exports it; <code>buildOptions</code>, <code>architecture</code> and <code>searchSpace</code> choose the heads it compares. <code>fineTune</code> teaches a trained model more, <code>calibrate</code> makes its scores honest, and <code>versions</code> and <code>rollback</code> undo. <code>textsToLabel</code>, <code>teach</code>, <code>queue</code>, <code>planFineTune</code> and <code>regradeQueue</code> keep the queue of texts for the next fine-tune.</p>
-        <Entry id="call-source" name="source">
-          <Signature>source(path: String): DataSource?</Signature>
+        <p id="data-and-training" className="group-intro">Building your own intent model from labeled text, and improving it. <code>readFile</code> reads a labeled file and <code>checkData</code> says what the preprocessor would do with it. <code>modelBuilder</code> trains the model and exports it; <code>buildOptions</code>, <code>architecture</code> and <code>searchSpace</code> choose the heads it compares. <code>fineTune</code> teaches a trained model more, <code>calibrate</code> makes its scores honest, and <code>versions</code> and <code>rollback</code> undo. <code>textsToLabel</code>, <code>teach</code>, <code>queue</code>, <code>planFineTune</code> and <code>regradeQueue</code> keep the queue of texts for the next fine-tune.</p>
+        <Entry id="call-readfile" name="readFile">
+          <Signature>readFile(file: File): DataSource?</Signature>
           <p>Labeled data file with its text/label columns inferred; log(it) or it.info() lays it out as pandas' df.info() does, no !! needed</p>
         </Entry>
         <Entry id="call-sourcefile" name="sourceFile">
-          <Signature>sourceFile(it: String, column: String = ""): Pair{'<'}Int, Map{'<'}Int, List{'<'}String{'>'}{'>'}{'>'}</Signature>
+          <Signature>sourceFile(file: File, column: String = ""): Pair{'<'}Int, Map{'<'}Int, List{'<'}String{'>'}{'>'}{'>'}</Signature>
           <p>Rows of the file keyed by row index with their count; a named column keeps only that cell per row</p>
         </Entry>
         <Entry id="call-relate" name="relate">
-          <Signature>relate(train: DataSource?, test: String): DataSource?</Signature>
+          <Signature>relate(train: DataSource?, test: File): DataSource?</Signature>
           <p>Gives the model a test file to validate on after training on train</p>
         </Entry>
         <Entry id="call-checkdata" name="checkData">
@@ -74,11 +74,11 @@ export default function LibraryApiTraining() {
           <p>Makes an earlier version the model again, as a new version (a rollback can be undone); true when it did</p>
         </Entry>
         <Entry id="call-textstolabel" name="textsToLabel">
-          <Signature>textsToLabel(modelName: String, path: String? = null, limit: Int = 50, diverse: Boolean = false): String?</Signature>
+          <Signature>textsToLabel(modelName: String, file: File? = null, limit: Int = 50, diverse: Boolean = false): File?</Signature>
           <p>The texts the model is least sure about (a csv's text column, a text file's lines, else what it was asked over HTTP), written with its guess to AMP/{'<'}modelName{'>'}-to-label.csv; returns the file. diverse = true picks texts unlike each other among its closest calls</p>
         </Entry>
         <Entry id="call-teach" name="teach">
-          <Signature>teach(modelName: String, text: String, label: String): String?</Signature>
+          <Signature>teach(modelName: String, text: String, label: String): File?</Signature>
           <p>A text the model answers wrongly with the label it should give, written labeled at the top of its queue (AMP/{'<'}modelName{'>'}-to-label.csv) for the next fineTune on it; returns the queue's path, null when it isn't written (a model that keeps no texts has no queue)</p>
         </Entry>
         <Entry id="call-queue" name="queue">
@@ -103,7 +103,7 @@ export default function LibraryApiTraining() {
         <h2 id="the-types-these-calls-hand-you">The types these calls hand you</h2>
         <p className="group-intro">What the calls above return and take, member by member.</p>
         <h3 id="type-datasource">DataSource <span className="type-kind">class</span></h3>
-        <p>A labeled data file, what <code>source("train.csv")</code> gives you: its columns, rows and labels, with the text and label columns found for you. Hand it to <code>modelBuilder</code>, <code>checkData</code> or <code>fineTune</code>; <code>relate(train, "test.csv")</code> gives it a test file to validate on.</p>
+        <p>A labeled data file, what <code>readFile(File("train.csv"))</code> gives you: its columns, rows and labels, with the text and label columns found for you. Hand it to <code>modelBuilder</code>, <code>checkData</code> or <code>fineTune</code>; <code>relate(train, File("test.csv"))</code> gives it a test file to validate on.</p>
         <Field><code>val file: File</code> The file it was read from.</Field>
         <Field><code>val headers: List{'<'}String{'>'}</code> The file's column names.</Field>
         <Field><code>val rows: List{'<'}List{'<'}String{'>'}{'>'}</code> Its rows, each a list of cells.</Field>
@@ -116,12 +116,12 @@ export default function LibraryApiTraining() {
           <p>Its rows as labeled texts.</p>
         </Entry>
         <Entry name="relate">
-          <Signature>fun relate(test: String): DataSource</Signature>
+          <Signature>fun relate(test: File): DataSource</Signature>
           <p>Relates a test file read with this source's structure; it validates the model trained on this one</p>
         </Entry>
         <Entry name="info">
           <Signature>fun info(): String</Signature>
-          <p>The file as pandas' <code>df.info()</code> lays a DataFrame out: the entries, each column with its non-null count and dtype (int64, float64, bool or object, read off its values) and the role Vektor gave it, the dtypes, the size, and the labels with their rows. What <code>log(source("x.csv"))</code> prints</p>
+          <p>The file as pandas' <code>df.info()</code> lays a DataFrame out: the entries, each column with its non-null count and dtype (int64, float64, bool or object, read off its values) and the role Vektor gave it, the dtypes, the size, and the labels with their rows. What <code>log(readFile(File("x.csv")))</code> prints</p>
         </Entry>
         <h3 id="type-datastructure">DataStructure <span className="type-kind">data class</span></h3>
         <p>Which column of a data file holds the text and which the label.</p>

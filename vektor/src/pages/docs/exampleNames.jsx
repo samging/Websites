@@ -19,7 +19,7 @@ export default function ExampleNames() {
           <Code lang="kotlin">{`import vektor.withInterpreter
 
 withInterpreter {
-    initMod(huggingFace("Xenova/bert-base-NER", "ner")).use { it.run("Ada Lovelace worked with Charles Babbage in London.").forEach(::println) }
+    initMod(importFromHub("Xenova/bert-base-NER", "ner")).use { it.run("Ada Lovelace worked with Charles Babbage in London.").forEach(::println) }
 }`}</Code>
         </CodeBox>
         <CodeBox label="Output">

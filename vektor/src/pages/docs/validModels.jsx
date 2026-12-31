@@ -240,6 +240,20 @@ function GgufSupport() {
       <p>A <code>.gguf</code> is supported: <code>initModOptim</code> converts it to <code>.pt2</code>, then to <code>.pte</code>, once, and it runs on ExecuTorch. Nothing else is downloaded. {about(gguf.tried)} files were tried, of up to 8B parameters, and {about(gguf.passed)} passed.</p>
       <SupportedRows rows={gguf.families.map((row) => ({ icon: familyIcon(row.type), ...row, hub: row.hub ? `about ${about(row.hub)}` : "" }))} />
       <p className="quiet">Tested: it answers, and its next word is always among llama.cpp's best five on the same file. Of these families about {about(gguf.small)} repos up to 1.5B parameters should work on a computer with 16 GB; with the larger ones there are about {about(gguf.all)}. Of 33 files of 1.5B to 8B that were tried on such a computer, 29 passed.</p>
+      <h3 id="text-formats">The same model in every format</h3>
+      <p>Three small text generators, each from its GGUF and from its ONNX file, converted with <a href="libraryConversions.html#conversions-to"><code>convertMod</code></a>, opened and asked for one sentence about the sea. Each time is the whole answer.</p>
+      <Table>
+        <thead><tr><th>Model</th><th>From</th><th><code>PTE</code></th><th><code>MLPACKAGE</code></th><th><code>AOTI</code></th></tr></thead>
+        <tbody>
+          <tr><td>SmolLM2 135M</td><td>GGUF</td><td>138 MB, 0.3 s</td><td>270 MB, 0.7 s</td><td>543 MB, 4.1 s</td></tr>
+          <tr><td>SmolLM2 135M</td><td>ONNX</td><td>541 MB, 9.7 s</td><td>271 MB, 0.9 s</td><td>545 MB, 4.8 s</td></tr>
+          <tr><td>Gemma 3 270M</td><td>GGUF</td><td>270 MB, 0.3 s</td><td>538 MB, 0.5 s</td><td>1.1 GB, 2.7 s</td></tr>
+          <tr><td>Gemma 3 270M</td><td>ONNX</td><td>1.1 GB, 7.2 s</td><td>541 MB, 0.5 s</td><td>1.1 GB, 2.7 s</td></tr>
+          <tr><td>Qwen3 0.6B</td><td>GGUF</td><td>617 MB, 0.3 s</td><td>1.2 GB, 2.2 s</td><td>2.4 GB, 10.1 s</td></tr>
+          <tr><td>Qwen3 0.6B</td><td>ONNX</td><td>2.4 GB, 19.4 s</td><td>1.2 GB, 2.2 s</td><td>2.4 GB, 9.4 s</td></tr>
+        </tbody>
+      </Table>
+      <p className="quiet">On a Mac with 16 GB. All of them named Paris as the capital of France, and each was checked against its source; SmolLM2 words its sentence otherwise in some, as fewer bits round otherwise. Only the <code>PTE</code> of a GGUF keeps a cache and 8-bit weights; the others compute in float and read the whole text again for each token, 512 at most. <code>PT2</code>, the step to a <code>.pte</code>, was made from every one too, and SmolLM2 also converted from a TorchScript <code>.pt</code>.</p>
       <h3>How large a model can be</h3>
       <Table>
         <thead><tr><th>Model</th><th>GGUF</th><th>Weights, once converted</th><th>Free disk, while it converts</th><th>Most memory, with the check</th><th>First open</th></tr></thead>
@@ -278,10 +292,10 @@ function PictureSupport() {
       <p>A GGUF with its projector beside it (<code>mmproj-….gguf</code>) reads pictures. The import brings both, and <code>initModOptim</code> makes one program of them.</p>
       <SupportedRows rows={support.gguf.pictures.map((row) => ({ icon: "huggingface", hub: "", ...row }))} />
       <CodeBox label="Kotlin">
-        <Code lang="kotlin">{`val docling = initModOptim(huggingFace("ggml-org/granite-docling-258M-GGUF"))
+        <Code lang="kotlin">{`val docling = initModOptim(importFromHub("ggml-org/granite-docling-258M-GGUF"))
 docling.answer("page.png")
 
-val smolvlm = initModOptim(huggingFace("ggml-org/SmolVLM-500M-Instruct-GGUF"))
+val smolvlm = initModOptim(importFromHub("ggml-org/SmolVLM-500M-Instruct-GGUF"))
 smolvlm.answer("photo.jpg What is this?")`}</Code>
       </CodeBox>
       <p>The first gives the page's text, with a table's cells between bars. The second takes the file, then the question.</p>

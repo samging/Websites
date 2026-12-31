@@ -6,7 +6,7 @@ export const title = "Further API reading";
 export const sections = [
   ["scores-you-can-trust-cross-validation-calibration-mistakes", "Scores you can trust: cross-validation, calibration, mistakes"],
   ["when-something-goes-wrong", "When something goes wrong"],
-  ["from-java", "From Java: Vektor.open"],
+  ["from-java", "From Java: vektor.open"],
   ["shell-commands-look-something-up-on-the-computer", "Shell commands: look something up on the computer"],
 ];
 
@@ -56,7 +56,7 @@ log(initMod("intents").predict("play some jazz"))`}</Code>
         <h2 id="scores-you-can-trust-cross-validation-calibration-mistakes">Scores you can trust: cross-validation, calibration, mistakes</h2>
         <p>On a small file one validation split is luck, and a head is often surer than it is right. Cross-validation compares the heads on rows they did not see, five times over. Calibration makes a score of 0.8 right about 80% of the time. The reports then say which rows the model got wrong and which labels look wrong:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val train = source("sample-intents.csv")
+          <Code lang="kotlin">{`val train = readFile(File("sample-intents.csv"))
 val options = buildOptions(
     candidates = searchSpace(hidden = listOf(emptyList(), listOf(32)), dropouts = listOf(0.0, 0.2), patience = 10),
     folds = 5,
@@ -84,12 +84,12 @@ log(if (score >= 0.8) label else "not sure ($label \${"%.2f".format(score)})")`}
         </CodeBox>
         <p><strong>What to label next.</strong> <code>textsToLabel</code> takes the texts the model is least sure about and writes them, with its guess, to <code>AMP/{'<'}name{'>'}-to-label.csv</code>:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val asked = java.io.File.createTempFile("asked", ".txt")
+          <Code lang="kotlin">{`val asked = File.createTempFile("asked", ".txt")
 asked.writeText("is it bright out\\ndim it a little\\nhey\\nwill I need sunglasses\\nmake it cosy in here")
-val file = textsToLabel("intents", asked.path, limit = 3)
+val file = textsToLabel("intents", asked, limit = 3)
 log(file ?: "nothing to label")`}</Code>
         </CodeBox>
-        <p>Fill in the label column, then teach it the rows with <code>fineTune("intents", source("intents-to-label.csv"))</code>. With <code>diverse = true</code> it picks texts unlike each other among its closest calls.</p>
+        <p>Fill in the label column, then teach it the rows with <code>fineTune("intents", readFile(File("intents-to-label.csv")))</code>. With <code>diverse = true</code> it picks texts unlike each other among its closest calls.</p>
         <p><strong>Corrections from a script.</strong> <code>teach</code> puts a text with its right label in the same file, the model's queue. <code>planFineTune</code> says what a fine-tune on the labeled rows would do, and trains nothing. After the fine-tune, <code>regradeQueue</code> asks the new head about every text of the queue:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val queued = teach("intents", "put the radio on", "music")
@@ -99,7 +99,7 @@ queue("intents").forEach { log("\${it.label.ifBlank { "?" }} · \${it.text}") }
 
 val plan = planFineTune("intents")
 if (plan.ok && queued != null) {
-    fineTune("intents", source(queued))
+    fineTune("intents", readFile(queued))
     val graded = regradeQueue("intents")
     log("\${graded.count { it.labeled && it.guess == it.label }} of \${graded.count { it.labeled }} corrections answered right")
 } else log("not yet: \${plan.problems + plan.tooFew}")`}</Code>
@@ -107,7 +107,7 @@ if (plan.ok && queued != null) {
         <ul>
           <li>The last line prints <code>3 of 3 corrections answered right</code></li>
           <li><code>teach</code> returns the queue's path, or null for a model that keeps no texts</li>
-          <li><code>planFineTune("intents", source("more.csv"))</code> plans on a file instead</li>
+          <li><code>planFineTune("intents", readFile(File("more.csv")))</code> plans on a file instead</li>
           <li>The vectors of texts already embedded are kept, so a second build of the same file is mostly training. <code>embeddingCache.print()</code> shows them, and <code>embeddingCache.clear()</code> frees the disk</li>
         </ul>
         <p>How each of these works: <a href="modelsFurther.html#cross-validation-and-searching-heads">cross-validation</a>, <a href="modelsFurther.html#scores-you-can-trust-calibration">calibration</a>, <a href="modelsFurther.html#what-to-label-next">what to label next</a>.</p>
@@ -122,7 +122,7 @@ if (plan.ok && queued != null) {
             <CodeBox label="Kotlin">
               <Code lang="kotlin">{`val m = runCatching { initMod("intents") }.getOrElse { e ->
     error("no 'intents' model yet (\${e.message}); building one")
-    modelBuilder("intents", source("sample-intents.csv"))
+    modelBuilder("intents", readFile(File("sample-intents.csv")))
     initMod("intents")
 }`}</Code>
             </CodeBox>
@@ -134,15 +134,15 @@ if (plan.ok && queued != null) {
       </Section>
 
       <Section>
-        <h2 id="from-java">From Java: Vektor.open</h2>
-        <p>A Java or Kotlin program asks the same models with no script around it, through <code>vektor.open(name)</code>. The build file, the imports and a whole example in both languages: <a href="gettingStarted-use-it-as.html">Use it as a library</a>. The full guide: <a href="library.html">Vektor as a library</a>.</p>
+        <h2 id="from-java">From Java: vektor.initMod</h2>
+        <p>A Java or Kotlin program asks the same models with no script around it, through <code>vektor.initMod(name)</code>. The build file, the imports and a whole example in both languages: <a href="gettingStarted-use-it-as.html">Use it as a library</a>. The full guide: <a href="library.html">Vektor as a library</a>.</p>
       </Section>
 
       <Section>
         <h2 id="shell-commands-look-something-up-on-the-computer">Shell commands: look something up on the computer</h2>
         <p><code>shell</code> runs a command in your login shell and gives back what it printed. A command that fails is not an exception, so the script decides what it means. The console shows each command as an info line; turn on <strong>data</strong> and <strong>error</strong> to read its output there as it runs.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val du = shell("du -sh .", dir = "~/Documents", timeoutSeconds = 60)
+          <Code lang="kotlin">{`val du = shell("du -sh .", dir = File("~/Documents"), timeoutSeconds = 60)
 log("Documents: \${du.out}")
 
 val found = shell("grep -rl TODO ~/notes")
@@ -157,7 +157,7 @@ when {
         <p>A script file gets its arguments one by one, whatever is in them. Use it for text the script did not write itself, which in the command line of <code>shell</code> would be read as a command:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val text = queue("intents").firstOrNull()?.text ?: "nothing yet"
-val r = shellScript("~/bin/lookup.sh", listOf(text, "it's a second argument"))
+val r = shellScript(File("~/bin/lookup.sh"), listOf(text, "it's a second argument"))
 if (r.ok) log("$r") else error("lookup.sh: exit \${r.exit}: \${r.err}")`}</Code>
         </CodeBox>
         <p>A template from someone else runs its commands with your rights, so read it before you press <strong>Run</strong>.</p>
