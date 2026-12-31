@@ -203,7 +203,8 @@ OnnxTensor image = tensorOf(pixels, 1, 3, 224, 224);`}</Code>
           </When>
         </CodeBox>
         <p>The first has the shape <code>[1, 2]</code>. The second takes an array of floats in the shape you give.</p>
-        <p>A tensor is ONNX Runtime's own <a href="https://onnxruntime.ai/docs/api/java/ai/onnxruntime/OnnxTensor.html"><code>OnnxTensor</code></a>, whatever runtime the model runs on. Vektor adds <code>shape</code>, <code>floats()</code> and <code>longs()</code> to it, in Kotlin with an import from <code>vektor</code>, in Java as functions of <code>vektor.Tensors</code>. A tensor you got is yours: it can be read after its model is closed, and goes into another model as it is.</p>
+        <p><strong>Vektor is not a tensor library and has no tensor type of its own.</strong> What a model takes and gives is ONNX Runtime's <a href="https://onnxruntime.ai/docs/api/java/ai/onnxruntime/OnnxTensor.html"><code>OnnxTensor</code></a>, on every runtime. An AOTInductor model computes on LibTorch's own tensors (ATen) inside, and its answers reach you as <code>OnnxTensor</code> too.</p>
+        <p>Four short functions save you ONNX Runtime's buffers: <code>tensorOf</code> makes one of its tensors from an array, and <code>shape</code>, <code>floats()</code> and <code>longs()</code> read one. In Kotlin they are imported from <code>vektor</code>, in Java they are functions of <code>vektor.Tensors</code>. There is no tensor math: do it in the model, or give the array to a library made for it. A tensor you got is yours: it can be read after its model is closed, and goes into another model as it is.</p>
       </Section>
 
       <Section id="background-redirect">
@@ -359,7 +360,7 @@ List<String> answers = job.await();`}</Code>
         <Field><code>val shape: List{'<'}Long{'>'}?</code> Its shape, -1 for a dimension the model leaves open (the batch, the sequence); null when the model doesn't say.</Field>
         <Field><code>val type: String?</code> Its element type as the model declares it, such as FLOAT or INT64; null when the model doesn't say.</Field>
         <h3 id="type-tensor">OnnxTensor <span className="type-kind">class of ONNX Runtime</span></h3>
-        <p>Numbers with a shape: what <code>model.run(values)</code> gives back, one per output, and what it takes. It is <code>ai.onnxruntime.OnnxTensor</code> with every function ONNX Runtime gives it; these come from the package <code>vektor</code> (in Java from <code>vektor.Tensors</code>, the tensor as the first argument).</p>
+        <p>Numbers with a shape: what <code>model.run(values)</code> gives back, one per output, and what it takes. It is <code>ai.onnxruntime.OnnxTensor</code> with every function ONNX Runtime gives it, not a class of Vektor. To make and read one in a line, these come from the package <code>vektor</code> (in Java from <code>vektor.Tensors</code>, the tensor as the first argument).</p>
         <Entry name="tensorOf">
           <Signature>fun tensorOf(values: FloatArray, vararg shape: Long): OnnxTensor</Signature>
           <p>A tensor of the values, copied, in the shape; without one, <code>[1, n]</code>. Also of a LongArray, an IntArray or a DoubleArray</p>
