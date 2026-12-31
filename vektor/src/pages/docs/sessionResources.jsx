@@ -134,34 +134,30 @@ listOf("turn the lights on", "what's the weather", "hi").forEach { text ->
           <p><Label>A session that was already open:</Label> Closed if a scope adopted it; a session no scope holds stays open</p>
         </Entry>
         <p>A template called in an <code>ortClosable</code> block belongs to that block, however deep the call is. It runs inside the block, so what it opens is the block's too, and when the block ends the template ends with it: first its input closes so it can finish, then, if it still goes on after its grace time, it is cancelled. Only then does the block close what was opened. A <code>template(...)</code> called inside that template belongs to the same block, and so does a <code>coroutineTemplate</code>. An <code>ortStatic</code> block inside keeps what it opens, as the innermost block decides. A delegate used again in a later block starts a new run.</p>
-        <p>The names are optional for the first two: <code>ortClosable</code> and <code>ortStatic</code> go by <code>closable</code> and <code>static</code>. Write a scope inside a function and return what it gives, so each call lives as its scope says; a model a script only asks needs no block, <code>val m by sessionMod("name")</code> opens it. The starter <strong>Scope functions: ortClosable and ortStatic</strong> in the sandbox's Templates pane runs the same scopes:</p>
+        <p>The names are optional for the first two: <code>ortClosable</code> and <code>ortStatic</code> go by <code>closable</code> and <code>static</code>. A function that is one scope is written <code>fun name(…) = ortClosable {'{'} … {'}'}</code>, so each call lives as its scope says. A function with a body of its own takes the model with <code>val model by ortStatic(…) {'{'} … {'}'}</code> and goes on from there, with its own <code>if</code> and <code>return</code>; a model a script only asks needs no block, <code>val m by sessionMod("name")</code> opens it. The starter <strong>Scope functions: ortClosable and ortStatic</strong> in the sandbox's Templates pane runs the same scopes:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val m by sessionMod("dummy")
 log(m.predict("turn the lights on"))
 
-fun labelOnce(text: String): String {
-    val label by ortClosable("one time") { initMod("dummy").predict(text) }
-    return label
-}
+fun labelOnce(text: String) = ortClosable("one time") { initMod("dummy").predict(text) }
 log(labelOnce("turn the lights on"))
 
-fun search(text: String): String {
-    val label by ortStatic("search") { initMod("dummy").predict(text) }
-    return label
-}
+fun search(text: String) = ortStatic("search") { initMod("dummy").predict(text) }
 log(search("what's the weather"))
+
+fun rooms(texts: List<String>): List<String> {
+    val model by ortStatic("search") { initMod("dummy") }
+    if (texts.isEmpty()) return emptyList()
+    return texts.filter { model.predict(it) == "lights" }
+}
+log(rooms(listOf("turn the lights on", "good morning")))
+
 ortScopes.print().forEach { log(it) }
 log("freed \${ortScopes.free("search")} session(s)")
 
-fun recent(text: String): String {
-    val label by ortRequired("recent") { initMod("dummy").predict(text) }
-    return label
-}
+fun recent(text: String) = ortRequired("recent") { initMod("dummy").predict(text) }
 
-fun echo(text: String): List<String> {
-    val answers by ortLimited("pool", 2) { initMod("echo-1.0.jar").run(text) }
-    return answers
-}
+fun echo(text: String) = ortLimited("pool", 2) { initMod("echo-1.0.jar").run(text) }
 
 log("freed \${ortScopes.freeAll()} more")`}</Code>
         </CodeBox>
@@ -169,6 +165,7 @@ log("freed \${ortScopes.freeAll()} more")`}</Code>
           <li><code>sessionMod</code>: a model to ask, a delegate with no block</li>
           <li><code>ortClosable</code>: what a call opens is closed when the call ends, however it ends</li>
           <li><code>ortStatic</code>: kept across runs under its name, until <code>ortScopes</code> frees it or it is terminated</li>
+          <li><code>rooms</code>: a body of its own, so it takes the kept model with <code>val model by</code>. An <code>ortClosable</code> there would have closed the model at that line</li>
           <li><code>ortRequired</code>: kept while an open model needs it, such as a group over it, and freed by itself once none does</li>
           <li><code>ortLimited</code>: at most two under the name; the oldest is closed when a third is opened</li>
           <li><code>ortScopes.freeAll()</code> closes what every scope keeps, so this script leaves nothing open</li>

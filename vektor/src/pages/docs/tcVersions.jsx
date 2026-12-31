@@ -244,12 +244,9 @@ export default function TcVersions() {
         <h2 id="template-closures">Templates end with the block that called them</h2>
         <p>A template called in an <code>ortClosable</code> block now ends when that block ends, and what it opened closes with it. Before, it went on running after the block, and its session stayed open. This holds at any depth, so a template called by a template ends too, and a delegate used again in a later block starts a new run.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`fun ask(text: String): String {
-    val answer by ortClosable("one question") {
-        val label by template("Function: label a text")
-        label(text)
-    }
-    return answer
+          <Code lang="kotlin">{`fun ask(text: String) = ortClosable("one question") {
+    val label by template("Function: label a text")
+    label(text)
 }
 log(ask("turn the lights on"))`}</Code>
         </CodeBox>
@@ -269,23 +266,16 @@ log(ask("turn the lights on"))`}</Code>
           <Code lang="kotlin">{`val m by sessionMod("dummy")
 log(m.predict("turn the lights on"))
 
-fun labelOnce(text: String): String {
-    val label by ortClosable("one time") { initMod("dummy").predict(text) }
-    return label
+fun labelOnce(text: String) = ortClosable("one time") {
+    initMod("dummy").predict(text)
 }
 
-fun search(text: String): String {
-    val label by ortStatic("search") { initMod("dummy").predict(text) }
-    return label
-}
+fun search(text: String) = ortStatic("search") { initMod("dummy").predict(text) }
 log(search("what's the weather"))
 
 fun recent(text: String) = ortTimed("recent", 40) { initMod("dummy").predict(text) }
 
-fun echo(text: String): List<String> {
-    val answers by ortLimited("pool", 3) { initMod("echo-1.0.jar").run(text) }
-    return answers
-}
+fun echo(text: String) = ortLimited("pool", 3) { initMod("echo-1.0.jar").run(text) }
 
 ortScopes.print().forEach { log(it) }
 ortScopes.free("search")`}</Code>
