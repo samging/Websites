@@ -700,6 +700,8 @@ println(chat(listOf("system" to "Answer in one word.", "user" to "The capital of
 
 `run(feeds)` runs a model on numbers: one value for each input it declares, by name. It returns every output by name.
 
+Vektor is not a tensor library and has no tensor type of its own: a tensor is ONNX Runtime's `OnnxTensor` on every runtime, AOTInductor (LibTorch) included. `tensorOf`, `shape`, `floats()` and `longs()` only make and read one. There is no tensor math in Vektor; don't write code that expects any.
+
 ```kotlin
 val out = m.run(mapOf(
     "input_ids" to longArrayOf(101, 1045, 2293, 2023, 3075, 102),
