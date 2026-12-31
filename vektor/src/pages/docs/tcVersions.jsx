@@ -138,7 +138,7 @@ export default function TcVersions() {
           <li><strong>The encoder's input made for you.</strong> <code>m.encode(text)</code> runs the tokenizer and the encoder; <code>m.encode(file)</code> reads the model's <code>preprocessor_config.json</code> and turns a wav or aiff into Whisper's log-mel spectrogram, or an image into normalized pixels, then runs the encoder. <code>m.decoderFeeds(encoded, ids)</code> fills the decoder's inputs by name, and <code>m.startTokens(encoded, "de", "translate")</code> gives the decoder's first ids from the config's forced tokens, each replaceable by a name the config knows, Whisper's language detected when none is given. A script's own part is the twelve-line greedy loop. Whisper tiny transcribes a spoken wav exactly, and a quantized T5 translates.</li>
           <li><strong><code>vektor model remove {'<'}name{'>'}</code>.</strong> Removes a model's folder whatever its kind, an intent, text, speech or imported model, closing a session of it first. Paths are printed as a shell takes them, <code>Application\ Support</code>.</li>
           <li><strong><code>vektor model info</code> on an imported model</strong> lists its files by role (the encoder, the decoders, or the model and the files beside it), the config and tokenizer files with their sizes, the start and end tokens, its labels, and how <code>initMod</code> opens it.</li>
-          <li><strong><code>ortRequired</code> in place of <code>ortTimed</code>.</strong> <code>ortRequired("name") {'{'} {'}'}</code> keeps what its block opens while anything else is in session, a model, package, group, template or background job, and frees it within a couple of seconds once nothing else is open; its block opens it again when next run, as lazily as <code>ortStatic</code>. For what other models need beside them. <code>ortTimed</code> is gone from scripts: a saved script that calls it no longer compiles. The starter <strong>Scope functions</strong> is brought up to date in every AMP folder where it was never saved over.</li>
+          <li><strong><code>ortRequired</code> in place of <code>ortTimed</code>.</strong> <code>ortRequired("name")</code> keeps what its block opens while anything else is in session, a model, package, group, template or background job, and frees it within a couple of seconds once nothing else is open; its block opens it again when next run, as lazily as <code>ortStatic</code>. For what other models need beside them. <code>ortTimed</code> is gone from scripts: a saved script that calls it no longer compiles. The starter <strong>Scope functions</strong> is brought up to date in every AMP folder where it was never saved over.</li>
           <li><strong>Help that reads.</strong> <code>vektor {'<'}command{'>'} --help</code> puts every action on its own line with its description wrapped beneath and a blank line between them, as wide as the terminal; <code>:help</code> wraps the same way.</li>
           <li><strong>Projects.</strong> <code>vektor new {'<'}name{'>'}</code> makes <code>AMP/projects/{'<'}name{'>'}/main.kts</code> to start from, in an env of the same name; <code>vektor run {'<'}name{'>'}</code> runs it.</li>
           <li><strong>Export without the jars.</strong> <code>vektor template export {'<'}name{'>'} --out {'<'}folder{'>'} --no-jars</code> leaves the env's Maven jars and the package jars out of the bundle and writes <code>require.txt</code>, one line a file with the path to put it at under the bundle; the README has the same table. <code>run.jar --check</code> says which are still missing. A run with a Maven jar missing fetches it from Maven Central when it can reach it, and with a package jar missing stops and names it. Compiled bundles from <code>vektor</code> now carry the app's own classes: before this the runner was missing from <code>run.jar</code>.</li>
@@ -224,7 +224,7 @@ export default function TcVersions() {
           <li><strong>New template.</strong> The Templates window has a <strong>New template</strong> button at the top: it starts a new, empty script (the one in the editor is kept under Previous scripts) and opens the save form with the cursor in Name. It used to keep the script in the editor, which made copies of whatever was open.</li>
           <li><strong>Talk to Vektor exports.</strong> Its Whisper and voice were taken for intent models and stopped the export; they now go along with <code>speech.jar</code>, and a script that opens only speech or text models carries no encoder.</li>
           <li><strong>Export from a script.</strong> <code>exportJvm("main.kts")</code> writes the same bundle as <strong>Export…</strong>; <code>planOnly = true</code> only says what would go in. See <a href="template.html#scripting-api-2">Scripting API</a>.</li>
-          <li><strong><code>ortAsync</code> and <code>handleBy</code>.</strong> <code>ortAsync("warm") {'{'} {'}'}</code> is <code>ortClosable</code> on a thread of its own, returning a job that ends with the script; <code>handleBy({'{'} e -{'>'} "" {'}'}) {'{'} {'}'}</code> gives the handler's value when the block throws, never for a stop or a cancel. See <a href="template.html#scripting-api-2">Scripting API</a>. A running block is a row of the Sessions tab, <em>Background block</em>, with Terminate.</li>
+          <li><strong><code>ortAsync</code> and <code>handleBy</code>.</strong> <code>ortAsync("warm")</code> is <code>ortClosable</code> on a thread of its own, returning a job that ends with the script; <code>handleBy({'{'} e -{'>'} "" {'}'}) {'{'} {'}'}</code> gives the handler's value when the block throws, never for a stop or a cancel. See <a href="template.html#scripting-api-2">Scripting API</a>. A running block is a row of the Sessions tab, <em>Background block</em>, with Terminate.</li>
           <li><strong>The export panel after writing.</strong> Show it stands alone: the export button, which had nothing left to write into that folder, no longer squeezes in beside it.</li>
           <li><strong>Words level with their icons, badges that fit their words.</strong> Text that named no line height took Material's 24sp, and Compose Desktop put that line's room nearly all above an 11-13sp word, so words sat low: under the icon of a button or a list row, at the bottom of a badge. Such text now has its font's own line. A list row's icon sits on its name's line, the flags and the meta under the name. The UI goldens are now taken in the app's theme, as the window shows it; before, they never had the 24sp line, so they never saw this.</li>
         </ul>
@@ -244,9 +244,12 @@ export default function TcVersions() {
         <h2 id="template-closures">Templates end with the block that called them</h2>
         <p>A template called in an <code>ortClosable</code> block now ends when that block ends, and what it opened closes with it. Before, it went on running after the block, and its session stayed open. This holds at any depth, so a template called by a template ends too, and a delegate used again in a later block starts a new run.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`fun ask(text: String) = ortClosable("one question") {
-    val label by template("Function: label a text")
-    label(text)
+          <Code lang="kotlin">{`fun ask(text: String): String {
+    val answer by ortClosable("one question") {
+        val label by template("Function: label a text")
+        label(text)
+    }
+    return answer
 }
 log(ask("turn the lights on"))`}</Code>
         </CodeBox>
@@ -266,16 +269,23 @@ log(ask("turn the lights on"))`}</Code>
           <Code lang="kotlin">{`val m by sessionMod("dummy")
 log(m.predict("turn the lights on"))
 
-fun labelOnce(text: String) = ortClosable("one time") {
-    initMod("dummy").predict(text)
+fun labelOnce(text: String): String {
+    val label by ortClosable("one time") { initMod("dummy").predict(text) }
+    return label
 }
 
-fun search(text: String) = ortStatic("search") { initMod("dummy").predict(text) }
+fun search(text: String): String {
+    val label by ortStatic("search") { initMod("dummy").predict(text) }
+    return label
+}
 log(search("what's the weather"))
 
 fun recent(text: String) = ortTimed("recent", 40) { initMod("dummy").predict(text) }
 
-fun echo(text: String) = ortLimited("pool", 3) { initMod("echo-1.0.jar").run(text) }
+fun echo(text: String): List<String> {
+    val answers by ortLimited("pool", 3) { initMod("echo-1.0.jar").run(text) }
+    return answers
+}
 
 ortScopes.print().forEach { log(it) }
 ortScopes.free("search")`}</Code>
@@ -290,7 +300,7 @@ ortScopes.free("search")`}</Code>
         </ul>
         <ul>
           <li><code>ortTimed(name, idleSeconds) {'{'} {'}'}</code> keeps what its block opens like <code>ortStatic</code>, and frees it once nothing has used it for that long: the block not run again, no session it holds asked. One daemon timer serves every timed scope, and the <strong>Sessions</strong> tab counts down on its rows, as in <em>timed recent, 40s left</em>.</li>
-          <li><code>ortLimited(name, max) {'{'} {'}'}</code> keeps at most <code>max</code> sessions under the name, freeing the oldest first when one more is opened; the tab says <em>limited pool, 2 of 3</em>.</li>
+          <li><code>ortLimited(name, max)</code> keeps at most <code>max</code> sessions under the name, freeing the oldest first when one more is opened; the tab says <em>limited pool, 2 of 3</em>.</li>
           <li><code>ortForever</code> is <code>ortStatic</code> now. A saved script that calls it still runs, the console says the new name, and the editor no longer offers it.</li>
         </ul>
         <p>The Models page, <strong>Sessions</strong> tab, says which scope holds a session, as in <em>static search</em>. The whole starter is <strong>Scope functions: ortClosable and ortStatic</strong> in the sandbox's Templates pane; an existing <code>AMP</code> folder gets it once, and one that has it under its old title gets it renamed and brought up to date, as long as it is still the starter. See <a href="sessionResources.html#scope-functions">Scope functions</a>.</p>

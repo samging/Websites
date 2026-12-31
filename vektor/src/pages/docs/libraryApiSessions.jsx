@@ -151,12 +151,13 @@ export default function LibraryApiSessions() {
           <p>Closes it.</p>
         </Entry>
         <h3 id="type-ortscopes">OrtScopes <span className="type-kind">object</span></h3>
-        <p><code>ortScopes</code> in a run: the models kept open by name. A run closes what it opened when it ends; a model opened inside <code>ortStatic("name") {'{'} {'}'}</code> is kept open instead, until <code>ortScopes.free("name")</code>, <code>ortScopes.freeAll()</code> or the end of the program. Keep the model the block gives you and ask it in later runs: it answers without being opened again. The block doesn't look anything up: running it again opens one more model under the same name. <code>ortRequired("name") {'{'} {'}'}</code> keeps what it opens only while another open model needs it, and <code>ortLimited("name", max) {'{'} {'}'}</code> keeps at most <code>max</code>, closing the oldest when one more is opened. A model asked after it was closed opens again by itself, which costs the opening again. In a program, <code>vektor.initMod</code> is the simpler way to keep one model: it stays open until you close it.</p>
+        <p><code>ortScopes</code> in a run: the models kept open by name. A run closes what it opened when it ends; a model opened inside <code>ortStatic("name")</code> is kept open instead, until <code>ortScopes.free("name")</code>, <code>ortScopes.freeAll()</code> or the end of the program. Keep the model the block gives you and ask it in later runs: it answers without being opened again. The block doesn't look anything up: running it again opens one more model under the same name. <code>ortRequired("name")</code> keeps what it opens only while another open model needs it, and <code>ortLimited("name", max)</code> keeps at most <code>max</code>, closing the oldest when one more is opened. A model asked after it was closed opens again by itself, which costs the opening again. In a program, <code>vektor.initMod</code> is the simpler way to keep one model: it stays open until you close it.</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
 
 val model = withInterpreter {
-    ortStatic("sentiment") { initMod(importFromHub(hub, "sst2")) }
+    val kept by ortStatic("sentiment") { initMod(importFromHub(hub, "sst2")) }
+    kept
 }
 
 withInterpreter { model.predict("I love this") }
@@ -181,17 +182,17 @@ withInterpreter { ortScopes.free("sentiment") }`}</Code>
           <p>Closes what every kept scope holds, the last opened first; how many were closed</p>
         </Entry>
         <h3 id="type-ortjob">OrtJob <span className="type-kind">class</span></h3>
-        <p>Work running in the background, what <code>ortAsync("name") {'{'} {'}'}</code> gives you: the block runs on a thread of its own and your code goes on. <code>await()</code> waits for it and gives its value (or throws what it threw), <code>cancel()</code> stops it. Whatever the block opened is closed when it ends.</p>
+        <p>Work running in the background, what <code>ortAsync("name")</code> starts: the block runs on a thread of its own and your code goes on. <code>val label by ortAsync</code> waits for the value where <code>label</code> is read, which is all most code needs. <code>await()</code> waits for it and gives its value (or throws what it threw), <code>cancel()</code> stops it. Whatever the block opened is closed when it ends.</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
 
 val label = withInterpreter {
-    val job = ortAsync("label") { initMod(importFromHub(hub, "sst2")).predict("What a great day") }
+    val answer by ortAsync("label") { initMod(importFromHub(hub, "sst2")).predict("What a great day") }
     log("labeling in the background")
-    job.await()
+    answer
 }`}</Code>
         </CodeBox>
-        <p>The run goes on at once. <code>await()</code> waits, then gives <code>POSITIVE</code>; the model the block opened is closed by then.</p>
+        <p>The run goes on at once. Reading <code>answer</code> waits, then gives <code>POSITIVE</code>; the model the block opened is closed by then. To stop it or ask how it stands you need the job itself, which is what the call returns without <code>by</code>.</p>
         <Field><code>val id: Int</code> The job's number.</Field>
         <Field><code>val name: String</code> The name you gave <code>ortAsync</code>; its console lines go by it.</Field>
         <Field><code>val startedAt: Instant</code> When it started.</Field>

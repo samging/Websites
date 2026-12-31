@@ -41,7 +41,7 @@ fun main() {
         val model by ortStatic("sentiment") { initMod(name) }
         println(model.scores("This is terrible"))
 
-        repeat(3) { ortLimited("recent", 2) { initMod(name) } }
+        repeat(3) { val recent by ortLimited("recent", 2) { initMod(name) } }
 
         val later by ortAsync("background") { initMod(name).predict("What a great day") }
         println(later)
@@ -107,20 +107,20 @@ closed: 3`}</Code>
         <Entry name={<>importFromHub(hub, "sst2")</>}>
           <p>Downloads the model (65 MB) into <code>AMP/models/onnx/sst2</code> the first time and returns its name. Later runs find it there and download nothing.</p>
         </Entry>
-        <Entry name={<><code>ortClosable("once") {'{'} ... {'}'}</code></>}>
+        <Entry name={<><code>val label by ortClosable("once") {'{'} ... {'}'}</code></>}>
           <p>What the block opens is closed when the block ends, however it ends. For a model you need for a moment.</p>
         </Entry>
-        <Entry name={<><code>ortStatic("sentiment") {'{'} ... {'}'}</code></>}>
+        <Entry name={<><code>val model by ortStatic("sentiment") {'{'} ... {'}'}</code></>}>
           <p>What the block opens stays open after the block, and after the run, until <code>ortScopes.free("sentiment")</code> or the end of the program. Keep the model it returns and ask it later; running the block again opens another one.</p>
           <p><code>val model by</code> takes the model from the block, open at that line. With <code>.lazy</code>, <code>val model by ortStatic("sentiment").lazy {'{'} initMod(name) {'}'}</code>, the block runs at the first use of <code>model</code>, once, and never if nothing uses it. <code>ortClosable</code>, <code>ortRequired</code> and <code>ortLimited</code> have <code>.lazy</code> too, for a value of any type; <code>val label by ortAsync {'{'} … {'}'}</code> starts at once and waits for the answer where <code>label</code> is read.</p>
         </Entry>
-        <Entry name={<><code>ortLimited("recent", 2) {'{'} ... {'}'}</code></>}>
+        <Entry name={<><code>val recent by ortLimited("recent", 2) {'{'} ... {'}'}</code></>}>
           <p>Keeps at most 2 under the name: opening a third closes the oldest. That is the output's <code>recent: … (limited, 2 of 2)</code>.</p>
         </Entry>
-        <Entry name={<><code>ortRequired("name") {'{'} ... {'}'}</code></>}>
+        <Entry name={<><code>val model by ortRequired("name") {'{'} ... {'}'}</code></>}>
           <p>Not in the program: keeps what it opens only while another open model needs it, such as a group over a model the block opened.</p>
         </Entry>
-        <Entry name={<><code>ortAsync("background") {'{'} ... {'}'}</code></>}>
+        <Entry name={<><code>val later by ortAsync("background") {'{'} ... {'}'}</code></>}>
           <p>Runs the block on a thread of its own and returns an <code>OrtJob</code> at once; <code>await()</code> waits and gives the block's value. What the block opened is closed when it ends.</p>
         </Entry>
         <Entry name={<><code>ortScopes.print()</code>, <code>ortScopes.freeAll()</code></>}>
@@ -158,7 +158,7 @@ closed: 3`}</Code>
         <p>From its first use of Vektor, a program answers the interpreter on a socket of its own, as <code>vektor run</code> and the prompt do. So <code>vektor session list</code>, typed in any terminal, shows what every program using the same AMP folder holds right now, and <code>vektor session terminate</code> closes a session inside a program, which keeps running. Nothing needs to stop to be looked at.</p>
         <p>A program opens a model and keeps it (<code>ortStatic</code>), then checks every second whether it is still open:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`vektor.script().ortStatic("held") { vektor.script().initMod("sst2") }
+          <Code lang="kotlin">{`val held by vektor.script().ortStatic("held") { vektor.script().initMod("sst2") }
 for (second in 1..40) {
     Thread.sleep(1000)
     if (vektor.sessions().isEmpty()) { println("closed from outside after \${second}s, and this program is still running"); break }
