@@ -104,7 +104,7 @@ listOf("turn the lights on", "what's the weather", "hi").forEach { text ->
 
       <Section>
         <h2 id="scope-functions">Scope functions</h2>
-        <p>A script can say how long what it opens should live, instead of closing each session by hand. The four block functions take a name and a block, run the block and return its value, so <code>val label: String = ortClosable {'{'} ... {'}'}</code> works. A bare <code>initMod</code> outside any block behaves exactly as the rest of this page says, so scripts without them don't change.</p>
+        <p>A script can say how long what it opens should live, instead of closing each session by hand. The four block functions take a name and a block, run the block and return its value, so <code>val label by ortClosable {'{'} ... {'}'}</code> has it. A bare <code>initMod</code> outside any block behaves exactly as the rest of this page says, so scripts without them don't change.</p>
         <Entry name={<><code>ortClosable(name) {'{'} {'}'}</code></>}>
           <p>What the block opens is for that block alone. It is closed when the block ends, by a return or an exception, the last opened first. A handle kept past the block fails with <code>is closed</code>, which is what one-time use means</p>
           <p><Label>A session that was already open:</Label> Used and left open, with a console line saying so: the block frees only what it opened itself</p>

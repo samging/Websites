@@ -850,7 +850,7 @@ An open model holds memory until it is closed.
 | `ortAsync("name") { }` | when its block, on a thread of its own, ends |
 
 - `ortStatic` keeps the model; it doesn't look it up. Keep the model the block returns and ask that. Running the block again opens another one.
-- By delegation: `val model by ortStatic("sentiment") { initMod("sst2") }`, a model, open at that line (`ortRequired` and `ortLimited` too). `val model by ortStatic("sentiment").lazy { initMod("sst2") }` runs the block at the first use, once; `.lazy` is on `ortClosable` too and takes a value of any type. `val label by ortAsync { ... }` starts at once and waits where `label` is read.
+- Take what a block gives by delegation: `val model by ortStatic("sentiment") { initMod("sst2") }`, `val label by ortClosable("once") { initMod("sst2").predict(text) }`. The block runs at that line. It works for a model, a text, a list, a number, a Boolean and a FloatArray or LongArray; for any other type use `.lazy` or `=`. `val model by ortStatic("sentiment").lazy { initMod("sst2") }` runs the block at the first use, once; `.lazy` is on every one of them but `ortAsync` and takes a value of any type. `val label by ortAsync { ... }` starts at once and waits where `label` is read.
 - `ortScopes.print()` lists what is kept, a line each. `free` and `freeAll` return how many were closed.
 - `quietly { ... }` leaves out the console line of each answer. Use it around thousands of questions.
 - `sessions.print()` shows every ONNX Runtime session: its inputs, its runs and whether it is busy.
@@ -883,13 +883,13 @@ Other work goes between the two lines. It prints `[NEGATIVE:0.9998086, POSITIVE:
 A whole block in the background:
 
 ```kotlin
-val work = ortAsync("label") { initMod("sst2").predict("What a great day") }
-println(work.await())
+val label by ortAsync("label") { initMod("sst2").predict("What a great day") }
+println(label)
 ```
 
-It prints `POSITIVE`. The model the block opened is closed by then.
+It prints `POSITIVE`: the block starts at once, and reading `label` waits for its value. The model the block opened is closed by then.
 
-- `await()` rethrows what failed. `await(5_000)` waits that many milliseconds and gives `null` if it hasn't ended. `done` says whether it has, `cancel()` stops it.
+- For the job itself, write `val job = ortAsync("label") { ... }`. `await()` rethrows what failed. `await(5_000)` waits that many milliseconds and gives `null` if it hasn't ended. `done` says whether it has, `cancel()` stops it.
 - Close the model after its jobs have ended: closing it ends the jobs still on it.
 - One open model answers from several threads at once. Open it once and share it; don't open a copy for each thread.
 - From coroutines, ask it on `Dispatchers.IO`: a question blocks its thread.
