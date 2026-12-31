@@ -42,7 +42,6 @@ export default function Home() {
         </div>
         <p className="links">
           <a className="button button-first" href={docs("firstRun")}>Getting started</a>
-          <a className="button" href={docs("install#troubleshooting")}>Troubleshooting install</a>
           <a className="button button-claude" href={docs("claudePrompt")}><Icon name="claude" />Build with Claude</a>
         </p>
       </section>
