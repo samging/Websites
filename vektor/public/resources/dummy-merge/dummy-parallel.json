@@ -38,7 +38,18 @@
                     "name": "features",
                     "type": "float[1, 3]"
                 }
-            }
+            },
+            "debugParams": {
+                "one": [
+                    [
+                        1,
+                        2,
+                        3,
+                        4
+                    ]
+                ]
+            },
+            "checkRules": {}
         },
         "right": {
             "file": "/tmp/dummy-merge/right.onnx",
@@ -62,7 +73,11 @@
                     "name": "m2_scores",
                     "type": "float[1, 2]"
                 }
-            }
+            },
+            "debugParams": {
+                "one": []
+            },
+            "checkRules": {}
         }
     }
 }

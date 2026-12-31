@@ -73,21 +73,21 @@ import vektor.withInterpreter
 
 fun main() {
     val report = withInterpreter {
-        val data = source(File("intents.csv").absolutePath)
+        val data = readFile(File("intents.csv"))
         check(checkData(data)) { "intents.csv can't be trained on: AMP/logs.txt says why" }
         modelBuilder("home", data)
         validateMetrics("home")
     }
     println("accuracy %.2f, macro F1 %.2f on the rows held out".format(report.accuracy, report.macroF1))
 
-    vektor.open("home").use { model ->
+    vektor.initMod("home").use { model ->
         for (text in listOf("turn the lamp off", "is it going to be cold tonight", "play some rock")) {
             println("$text -> \${model.predict(text)}")
         }
     }
 }`}</Code>
         </CodeBox>
-        <Entry name="source(path)">
+        <Entry name="readFile(file)">
           <p>Reads the CSV file and finds which column is the text and which the label, from the header.</p>
         </Entry>
         <Entry name="checkData(data)">
@@ -99,7 +99,7 @@ fun main() {
         <Entry name={<>validateMetrics("home")</>}>
           <p>The scores the build stored: accuracy, and macro F1, the F1 score averaged over the labels.</p>
         </Entry>
-        <Entry name={<><code>vektor.open("home").use {'{'} ... {'}'}</code></>}>
+        <Entry name={<><code>vektor.initMod("home").use {'{'} ... {'}'}</code></>}>
           <p>Opens the new model by its name, and closes it at the end of the block. <code>predict</code> gives the one best label.</p>
         </Entry>
       </Section>

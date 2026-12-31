@@ -43,9 +43,9 @@ vektor hf import onnx-community/whisper-tiny.en --model-name whisper-tiny`}</Cod
         <CodeBox label="Vektor">
           <Code lang="prompt">{`>>> val whisper = initMod("whisper-tiny")
 >>> huggingFace.search("bert", format = "onnx")
->>> val m = huggingFace("owner/repo")`}</Code>
+>>> val m = importFromHub("owner/repo")`}</Code>
         </CodeBox>
-        <p>The tasks narrow a search: text-classification, ner, tts, asr, embeddings and more; <code>info</code> says which files run here, each with its whole size (its external data, <code>.onnx_data</code>, included), and which one an import takes. A repo with several files that run here (a full <code>model.onnx</code> beside quantized and fp16 ones, say) is picked at the terminal with the arrow keys: the same list, the one import takes under the cursor, up and down move it, Enter imports, <code>n</code> leaves. <code>--take 3</code> picks for a pipe or a script. A gated repo needs <a href="hfToken.html"><code>HF_TOKEN</code></a> in the environment. An ONNX, TorchScript or TensorFlow model already on disk is opened by its path with <code>importModel("/path/model.onnx")</code>.</p>
+        <p>The tasks narrow a search: text-classification, ner, tts, asr, embeddings and more; <code>info</code> says which files run here, each with its whole size (its external data, <code>.onnx_data</code>, included), and which one an import takes. A repo with several files that run here (a full <code>model.onnx</code> beside quantized and fp16 ones, say) is picked at the terminal with the arrow keys: the same list, the one import takes under the cursor, up and down move it, Enter imports, <code>n</code> leaves. <code>--take 3</code> picks for a pipe or a script. A gated repo needs <a href="hfToken.html"><code>HF_TOKEN</code></a> in the environment. An ONNX, TorchScript or TensorFlow model already on disk is opened by its path with <code>importModel(File("/path/model.onnx"))</code>.</p>
         <p>The first <code>initMod</code> of a model checks it, as <code>vektor model check {'<'}name{'>'}</code> does again: an encoder (BERT, RoBERTa, DeBERTa, XLM-RoBERTa, ModernBERT) answers a text, a pair encodes an input of its kind and takes a decoder step, a model on tensors runs zeros in its shapes. Very roughly 5,000 ONNX models of the Hub answer this way, 7,000 with those that only run on tensors; an ONNX Runtime GenAI build (a <code>genai_config.json</code>) chats in <code>AMP/models/text</code>, and so does a decoder-only export (<code>onnx/model.onnx</code> with <code>position_ids</code> and a KV cache, as onnx-community and Xenova publish them): <code>initMod</code> runs it a token at a time, its keys and values fed back, with the chat template, end tokens and tokenizer of its repo.</p>
         <CodeBox label="Vektor">
           <Code lang="prompt">{`>>> val q = initMod("qwen2.5-0.5b-instruct")
@@ -53,7 +53,7 @@ vektor hf import onnx-community/whisper-tiny.en --model-name whisper-tiny`}</Cod
 [Three colors are red, blue, and yellow.]`}</Code>
         </CodeBox>
         <p>This model was imported with <code>vektor hf import onnx-community/Qwen2.5-0.5B-Instruct</code>.</p>
-        <p>Feeds take the type the graph declares, float16 and bfloat16 among them (a q4f16 export, Phi-3's GenAI builds). A base model with no chat template (distilgpt2, llama2.c) continues the text it is given. A model whose single file is an encoder and a decoder at once (long-t5) answers a text too, one greedy token a run. A <code>tokenizer.json</code> written by a newer <code>tokenizers</code> than the app's (Kokoro, MMS-TTS, Supertonic, M2M100) is read in the older forms it knows. A model that takes token ids but came without a <code>tokenizer.json</code> says so, and names the model its <code>config.json</code> says it was trained from, whose <code>tokenizer.json</code> to put beside it. The estimate by architecture and the list to check are <code>amie/ONNX_MODELS.txt</code> in the repository; the 178 of 200 tested models that pass are listed, with a search, on <a href="validModels.html">Valid models</a>. From Java, without a script, <code>vektor.open(name)</code> opens a model the same way (<a href="furtherApi-teach-a-model.html#from-java">From Java</a>).</p>
+        <p>Feeds take the type the graph declares, float16 and bfloat16 among them (a q4f16 export, Phi-3's GenAI builds). A base model with no chat template (distilgpt2, llama2.c) continues the text it is given. A model whose single file is an encoder and a decoder at once (long-t5) answers a text too, one greedy token a run. A <code>tokenizer.json</code> written by a newer <code>tokenizers</code> than the app's (Kokoro, MMS-TTS, Supertonic, M2M100) is read in the older forms it knows. A model that takes token ids but came without a <code>tokenizer.json</code> says so, and names the model its <code>config.json</code> says it was trained from, whose <code>tokenizer.json</code> to put beside it. The estimate by architecture and the list to check are <code>amie/ONNX_MODELS.txt</code> in the repository; the 178 of 200 tested models that pass are listed, with a search, on <a href="validModels.html">Valid models</a>. From Java, without a script, <code>vektor.initMod(name)</code> opens a model the same way (<a href="furtherApi-teach-a-model.html#from-java">From Java</a>).</p>
       </Section>
 
       <Section>
@@ -87,7 +87,7 @@ google-t5/t5-small is an encoder and decoder pair; the import takes the files ma
 Take 1 3 7, 568.3 MB
 up and down move, space takes or leaves a file, Enter imports, n leaves`}</Code>
         </CodeBox>
-        <p>The marked files are the default: the full variant, with the merged decoder left out when the plain and the with-past ones are there. Space takes or leaves the file under the cursor, the quantized ones here, at least one encoder and one decoder; the size line follows. <code>--take "2 6 8"</code> picks for a pipe or a script's <code>huggingFace("…")</code>, which otherwise take the marked files without asking.</p>
+        <p>The marked files are the default: the full variant, with the merged decoder left out when the plain and the with-past ones are there. Space takes or leaves the file under the cursor, the quantized ones here, at least one encoder and one decoder; the size line follows. <code>--take "2 6 8"</code> picks for a pipe or a script's <code>importFromHub("…")</code>, which otherwise take the marked files without asking.</p>
         <p><code>initMod("opus-mt-en-de")</code> then opens both sessions (its check encodes a text, a second of silence or a white image, as the encoder takes, and runs one decoder step), and the script wires them. <code>.inference</code>, <code>.predict</code> and <code>.answer</code> refuse on a pair, saying how.</p>
         <Entry name="m.encoder">
           <p>The encoder session, run with tensors: <code>.inputs</code>, <code>.outputs</code>, <code>.run(mapOf(…))</code></p>
@@ -173,12 +173,12 @@ Das Haus ist wunderbar.`}</Code>
           <Code lang="prompt">{`>>> val e = initModOptim("mmbert-embed-32k-2d-matryoshka")
 >>> val q = initModOptim("qwen3-0.6b")
 >>> val t = initModOptim("tinyllama", from = "TinyLlama/TinyLlama-1.1B-Chat-v1.0")
->>> convertMod("mmbert-embed-32k-2d-matryoshka", "mlpackage")`}</Code>
+>>> convertMod("mmbert-embed-32k-2d-matryoshka", vektor.convert.MLPACKAGE)`}</Code>
         </CodeBox>
         <ul>
           <li>The first line opens an ONNX model, converted once</li>
           <li>The second opens a text model the app knows; the third names the weights with <code>from</code></li>
-          <li><code>convertMod</code> converts by hand, to <code>pt2</code>, <code>pte</code>, <code>mlpackage</code> or <code>aoti</code></li>
+          <li><code>convertMod</code> converts by hand, to <code>vektor.convert.PT2</code>, <code>PTE</code>, <code>MLPACKAGE</code> or <code>AOTI</code></li>
         </ul>
         <p id="eight-bit"><strong>8-bit models stay on ONNX Runtime.</strong> An ONNX model that computes in 8-bit integers (<code>model_quantized.onnx</code>, <code>model_int8.onnx</code>) isn't converted: on 45 image models ExecuTorch took 4 to 290 times as long, 33 times at the median. For ExecuTorch, import the full model, <code>vektor hf import owner/repo --take onnx/model.onnx</code>. <code>convertMod</code> still converts an 8-bit one by hand.</p>
         <p>The converters are AmieConversion, with Python environments of their own: <a href="install.html#converters">The converters</a> says how to set them up.</p>
@@ -247,7 +247,11 @@ vektor onnx merge a.onnx b.onnx -o both.onnx --parallel`}</Code>
             <li>The merged file and each model in it still have the SHA-256 of the record</li>
             <li>Each model's Hugging Face repo and revision, whether the Hub has a newer file, and whether its tags or name say it is a fine-tune, which fails the check unless <code>--allow-finetuned</code> is given; <code>--offline</code> skips the Hub</li>
             <li>The models and the merged graph, run on the same input, give the same outputs</li>
+            <li>Your own rules, from <code>checkRules</code> in the record: <a href="libraryMergedGraphs.html#check-rules">Your own rules</a></li>
           </ul>
+        </Entry>
+        <Entry name="group debug">
+          <p><code>vektor group debug --on both --paramsFrom one</code> runs the models one by one on inputs you wrote into the record and shows what goes over each wire: <a href="libraryMergedGraphs.html#debug-params">See what goes over each wire</a></p>
         </Entry>
         <Entry name={<><code>group import</code>, <code>group rename</code>, <code>group remove</code></>}>
           <p><code>vektor group import both.onnx</code> brings in a merge made elsewhere, with the <code>both.json</code> beside it. <code>vektor group rename both pair</code> gives it another name. <code>vektor group remove both</code> removes the merged graph, never the models in it</p>

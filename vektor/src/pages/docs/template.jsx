@@ -69,8 +69,8 @@ export default function Template() {
         <Entry name={<><code>log</code>, <code>info</code>, <code>error</code>, <code>data</code></>}>
           <p>A console line at that level; lists, maps and answers printed as such</p>
         </Entry>
-        <Entry name={<><code>source</code>, <code>relate</code></>}>
-          <p>A labeled csv; a test file for it. <code>log(source("x.csv"))</code> or <code>.info()</code> says what it holds, as pandas' <code>df.info()</code>: columns, their types and roles, labels and their rows</p>
+        <Entry name={<><code>readFile</code>, <code>relate</code></>}>
+          <p>A labeled csv; a test file for it. <code>log(readFile(File("x.csv")))</code> or <code>.info()</code> says what it holds, as pandas' <code>df.info()</code>: columns, their types and roles, labels and their rows</p>
         </Entry>
         <Entry name={<><code>modelBuilder</code>, <code>buildOptions</code></>}>
           <p>Trains and exports an intent model, with options</p>
@@ -93,8 +93,8 @@ export default function Template() {
         <Entry name="packages">
           <p>The package jars: what the repositories offer, a download, a jar's check, metadata and tests; <code>packages.config</code> and <code>packages.setConfig</code> read and set its config files</p>
         </Entry>
-        <Entry name={<><code>huggingFace</code>, <code>importModel</code></>}>
-          <p>A model of the Hub; one by its path. An encoder and decoder pair opens as <code>.encoder</code> and <code>.decoder</code> (<a href="gettingStarted-serve-a-model.html#encoder-decoder">pairs</a>)</p>
+        <Entry name={<><code>importFromHub</code>, <code>importModel</code></>}>
+          <p>A model of the Hub; one from a <code>File</code>. An encoder and decoder pair opens as <code>.encoder</code> and <code>.decoder</code> (<a href="gettingStarted-serve-a-model.html#encoder-decoder">pairs</a>)</p>
         </Entry>
         <Entry name={<><code>serve</code>, <code>stopServing</code></>}>
           <p>A model over HTTP</p>

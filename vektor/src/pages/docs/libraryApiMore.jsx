@@ -60,6 +60,8 @@ export default function LibraryApiMore() {
         <Entry id="call-adapter" name="adapter">
           <Signature>adapter(name: String, modelName: String, port: Int? = null, optim: Boolean = false, path: String? = null, fields: Map{'<'}String, String{'>'} = emptyMap()): Adapter</Signature>
           <p>One local address for whichever model answers now: <code>.url</code> takes POST <code>{'{'}"text"{'}'}</code>, <code>{'{'}"image": base64{'}'}</code>, <code>{'{'}"audio": base64{'}'}</code>, <code>{'{'}"inputs"{'}'}</code> or a file's bytes, and gives the model what it takes. <code>.use("other")</code> changes the model while it answers, <code>.use(model)</code> takes one that is open, and <code>keep = true</code> leaves the one before in memory. Also <code>.model</code>, <code>.takes</code>, <code>.loaded</code> and <code>.close()</code>. The requests and answers are on <a href="servingModels.html#adapters">Adapters: one URL, any model</a></p>
+          <Signature>adapter(name: String, model: File, port: Int? = null, optim: Boolean = false, path: String? = null, fields: Map{'<'}String, String{'>'} = emptyMap()): Adapter</Signature>
+          <p>The same with a model file or folder behind it</p>
         </Entry>
       </Section>
 
@@ -84,16 +86,18 @@ export default function LibraryApiMore() {
         <h2 id="the-system">The system</h2>
         <p className="group-intro">The machine around the run: <code>shell</code> and <code>shellScript</code> run its commands, and <code>exportJvm</code> exports a script as a bundle that runs without the app.</p>
         <Entry id="call-shell" name="shell">
-          <Signature>shell(command: String, dir: String? = null, timeoutSeconds: Int = 120, env: Map{'<'}String, String{'>'} = emptyMap()): ShellResult</Signature>
+          <Signature>shell(command: String, dir: File? = null, timeoutSeconds: Int = 120, env: Map{'<'}String, String{'>'} = emptyMap()): ShellResult</Signature>
           <p>Runs a command through your login shell and waits for it; the console shows it and what it prints at the internal level, stderr as error lines. A non-zero exit is no exception: .ok, .exit, .out, .err, .lines, .timedOut, .cancelled. dir is where it runs (your home folder unless given, ~/ works), timeoutSeconds 0 means no limit</p>
         </Entry>
         <Entry id="call-shellscript" name="shellScript">
-          <Signature>shellScript(path: String, args: List{'<'}String{'>'} = emptyList(), dir: String? = null, timeoutSeconds: Int = 120, env: Map{'<'}String, String{'>'} = emptyMap()): ShellResult</Signature>
+          <Signature>shellScript(file: File, args: List{'<'}String{'>'} = emptyList(), dir: File? = null, timeoutSeconds: Int = 120, env: Map{'<'}String, String{'>'} = emptyMap()): ShellResult</Signature>
           <p>Runs a script file (~/ works) with its arguments passed one by one, never joined into a command line: directly when it is executable, through your shell otherwise. Returns what shell returns</p>
         </Entry>
         <Entry id="call-exportjvm" name="exportJvm">
-          <Signature>exportJvm(script: String = "kts", to: String = "", anyway: Boolean = false, planOnly: Boolean = false, compiled: Boolean = true): String?</Signature>
-          <p>Exports a script as a bundle that runs without the app, as Export… does: main.kts, a template's name or id, or a file, into a new or empty folder (the first free one under ~/amie-bundles when empty). What can't be included stops it unless anyway = true; planOnly only says what would go in; compiled = false carries the text and the compiler. Returns the bundle's folder, null when nothing was written</p>
+          <Signature>exportJvm(script: String = "main.kts", to: File? = null, anyway: Boolean = false, planOnly: Boolean = false, compiled: Boolean = true): File?</Signature>
+          <p>Exports a script as a bundle that runs without the app, as Export… does: main.kts, a template's name or id, or a File, into a new or empty folder (the first free one under ~/amie-bundles when none is given). What can't be included stops it unless anyway = true; planOnly only says what would go in; compiled = false carries the text and the compiler. Returns the bundle's folder, null when nothing was written</p>
+          <Signature>exportJvm(script: File, to: File? = null, anyway: Boolean = false, planOnly: Boolean = false, compiled: Boolean = true): File?</Signature>
+          <p>The same for a script file</p>
         </Entry>
       </Section>
 
@@ -112,7 +116,7 @@ export default function LibraryApiMore() {
         </Entry>
         <Entry id="call-importmodeltensorflow" name="importModelTensorflow">
           <Signature>importModelTensorflow(it: Path): InteractionModel?</Signature>
-          <p>The old name of importModel(path); it still runs and says its new name.</p>
+          <p>The old name of importModel(File(path)); it still runs and says its new name.</p>
         </Entry>
       </Section>
 

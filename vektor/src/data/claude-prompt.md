@@ -125,7 +125,7 @@ The first prints a line such as `vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit 
 
 ## The converters, for ExecuTorch and GGUF
 
-`vektor.openOptim`, `initModOptim` and `convertMod` need converters: Python programs with environments of their own. Nothing goes into the system's Python. They need [uv](https://docs.astral.sh/uv/) and about 1.3 GB of disk, 1.9 GB on a Mac.
+`initModOptim` and `convertMod` need converters: Python programs with environments of their own. Nothing goes into the system's Python. They need [uv](https://docs.astral.sh/uv/) and about 1.3 GB of disk, 1.9 GB on a Mac.
 
 Vektor and the converters for ONNX models:
 
@@ -366,10 +366,12 @@ java --enable-native-access=ALL-UNNAMED -cp "target/classes;$(vektor lib classpa
 
 | Class | Import |
 | --- | --- |
-| `withInterpreter` | `vektor.withInterpreter`; in Java `import static vektor.Vektor.withInterpreter` |
-| `vektor.open` and the others of section 7 | None in Kotlin: `vektor` is the package, so write `vektor.open(...)` as it stands. In Java `import vektor.Vektor`, then `Vektor.open(...)`, with a capital V |
-| `InteractionModel` | `org.example.project.components.terminal.integrations.amiePilot.InteractionModel` |
-| `Tensor` | `org.example.project.components.terminal.integrations.amiePilot.Tensor` |
+| `withInterpreter` | `vektor.withInterpreter`; in Java `import static vektor.vektor.withInterpreter` |
+| `vektor.initMod` and the others of section 7 | None in Kotlin: `vektor` is the package, so write `vektor.initMod(...)` as it stands. In Java `import vektor.vektor`, then the same. Always lowercase |
+| `InteractionModel` | `vektor.InteractionModel` |
+| `OnnxTensor`, what `run` gives and takes | `ai.onnxruntime.OnnxTensor`, ONNX Runtime's own |
+| `tensorOf`, `shape`, `floats`, `longs` | `vektor.tensorOf`, `vektor.shape`, `vektor.floats`, `vektor.longs`; in Java `import static vektor.Tensors.*`. A `main.kts` needs no import for them, nor for `java.io.File` |
+| `vektor.convert.PTE` and the others | None in Kotlin; in Java `import vektor.convert`, then `convert.PTE` |
 | `ModelJob` | `org.example.project.components.terminal.window.controller.modules.ModelJob` |
 | `SessionMod` | `org.example.project.components.terminal.window.controller.modules.SessionMod` |
 | `TemplateDelegate` | `org.example.project.components.terminal.window.controller.script.TemplateDelegate` |
@@ -386,7 +388,7 @@ package demo
 fun main() {
     val name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
 
-    vektor.open(name).use { m ->
+    vektor.initMod(name).use { m ->
         println(m.predict("I love this"))
         println(m.scores("This is terrible"))
     }
@@ -400,27 +402,30 @@ The functions. Only `withInterpreter` needs an import in Kotlin:
 | Function | What it does |
 | --- | --- |
 | `withInterpreter(options...) { ... }` | A block with the whole script API, cleaned up when it ends. Returns the block's value |
-| `vektor.open(name, options...): InteractionModel` | Opens a model by its name, or an ONNX file by its path. It stays open until `close()`. Takes `--gpu`, `--threads N`, `--amp DIR` |
-| `vektor.openOptim(name, options...): InteractionModel` | The same on ExecuTorch when it can be, else on ONNX Runtime |
+| `vektor.initMod(name, options...): InteractionModel` | Opens a model by its name; `vektor.initMod(File("model.onnx"))` opens a file. A path as a string is refused. It stays open until `close()`. Takes `--gpu`, `--threads N`, `--amp DIR` |
+| `vektor.openMod(name, options...): InteractionModel` | The same without its tests: opens only a model `initMod` marked as checked in this AMP folder, else throws `ModelNotCheckedException` |
+| `vektor.initModForce(name, options...): InteractionModel` | The same with no check at all; marks nothing. Only for a model whose test failed or crashed though it is known to be fine |
+| `vektor.initModOptim(name, options...): InteractionModel` | The same on ExecuTorch when it can be, else on ONNX Runtime. `vektor.openModOptim`, `vektor.initModOptimForce` go with it as above |
 | `vektor.importFromHub(repo, name): String` | Downloads a model the first time, finds it after. Without a name, the repo's own. Returns the name to open it by |
+| `vektor.importFromHub(models: File): List<String>` | The models a JSON file lists: `{"models": [{"repo": "owner/name", "name": "mine"}, "owner/other"]}`. Returns their names, in the file's order. A `repo` may be the address of one file. Those that can't be had are named in the exception, once the rest are in |
 | `vektor.useAmp(folder: File)` | Chooses the AMP folder. Before anything else, or it is refused |
 | `vektor.amp(): File` | The AMP folder in use |
 | `vektor.home(): File?` | The install the classes came from |
 | `vektor.script(): ScriptLogger` | The same API with nothing managed: what it opens stays open |
 | `vektor.onLog(lines: Consumer<String>?)` | Vektor's console lines, `null` to stop |
 | `vektor.sessions(): List<String>` | What is open in this process, a line each |
-| `vektor.terminate(what: String): Int` | Closes by `"#3"`, by name, or `"all"`. Returns how many |
+| `vektor.terminate(what: String): Int` | Closes the model of a name (`"sst2"`), a session by `"#3"`, or `"all"`. Returns how many |
 
-## vektor.open, or withInterpreter?
+## vektor.initMod, or withInterpreter?
 
-- `vektor.open(name)` for a program that keeps a model: a server, a desktop app, a loop. Open it once, share it, close it at the end.
+- `vektor.initMod(name)` for a program that keeps a model: a server, a desktop app, a loop. Open it once, share it, close it at the end.
 - `withInterpreter { ... }` for a piece of work with a beginning and an end, and for everything else: training, groups, serving, conversions, templates.
 
 Inside the block, the API is its receiver, so the calls need no prefix:
 
 ```kotlin
 val label = withInterpreter {
-    val name = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    val name = importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
     initMod(name).predict("I love this library")
 }
 println(label)
@@ -431,7 +436,7 @@ It prints `POSITIVE`, then `[]`, since the model was closed when the block ended
 
 - What the block opened is closed when it ends, however it ends, also when it throws. So are the templates and jobs it started.
 - The value of the block's last line is what `withInterpreter` returns.
-- `initMod(name)` inside the block is `vektor.open(name)` outside, and `huggingFace(repo, name)` is `vektor.importFromHub(repo, name)`.
+- The calls have one name in both places: `initMod(name)` inside the block, `vektor.initMod(name)` outside; so `openMod`, `importFromHub` and the rest.
 - `error("...")` inside the block is Vektor's: it logs an error line and goes on. To stop, use `throw IllegalStateException("...")` or `check(...) { }`.
 
 ## The interpreter's options
@@ -508,7 +513,7 @@ println(if (sure) best else "not sure")
 An embedding model hands its vector to the block. Two texts that mean the same have vectors that point the same way.
 
 ```kotlin
-val mini = initMod(huggingFace("Xenova/all-MiniLM-L6-v2", "minilm"))
+val mini = initMod(importFromHub("Xenova/all-MiniLM-L6-v2", "minilm"))
 
 val vectors = mutableListOf<FloatArray>()
 listOf("a cat", "a kitten").forEach { text -> mini.answer(text) { v -> vectors += v } }
@@ -541,7 +546,7 @@ fun alike(a: FloatArray, b: FloatArray): Double {
 ## Questions about a text
 
 ```kotlin
-val qa = initMod(huggingFace("onnx-community/tinyroberta-squad2-ONNX", "qa"))
+val qa = initMod(importFromHub("onnx-community/tinyroberta-squad2-ONNX", "qa"))
 println(qa.answer("Where does Anna live?", about = "Anna lives in Berlin with her two dogs."))
 ```
 
@@ -555,7 +560,7 @@ It prints `Berlin:0.99`.
 A reranker scores a passage for a query. Ask it for each passage and sort:
 
 ```kotlin
-val reranker = initMod(huggingFace("christianengel/rerank-mini-32m", "rerank-mini"))
+val reranker = initMod(importFromHub("christianengel/rerank-mini-32m", "rerank-mini"))
 val passages = listOf("The invoice is due on Friday", "Our cat sleeps all day")
 val ranked = passages.sortedByDescending { reranker.answer("When do I have to pay?", about = it)!!.substringAfterLast(':').toFloat() }
 println(ranked.first())
@@ -564,7 +569,7 @@ println(ranked.first())
 ## Masked words
 
 ```kotlin
-val fill = initMod(huggingFace("Xenova/distilroberta-base", "fill"))
+val fill = initMod(importFromHub("Xenova/distilroberta-base", "fill"))
 println(fill.answer("Paris is the <mask> of France."))
 ```
 
@@ -575,7 +580,7 @@ It prints `capital:0.87`.
 ## Named entities
 
 ```kotlin
-val ner = initMod(huggingFace("Xenova/bert-base-NER", "ner"))
+val ner = initMod(importFromHub("Xenova/bert-base-NER", "ner"))
 ner.run("Ada Lovelace worked in London.").forEach(::println)
 ```
 
@@ -590,7 +595,7 @@ Each line is a piece and its tag: `Ada:B-PER`, `Love:I-PER`, `##lace:I-PER`, `wo
 A model with one image input takes the path of a jpg, png, gif or bmp:
 
 ```kotlin
-val vit = initMod(huggingFace("Xenova/vit-base-patch16-224", "vit"))
+val vit = initMod(importFromHub("Xenova/vit-base-patch16-224", "vit"))
 println(vit.predict("bear.jpg"))
 println(vit.inference("bear.jpg").take(3))
 ```
@@ -602,9 +607,9 @@ The photo is resized, cropped and normalized as the model's `preprocessor_config
 A model that is no classifier (a detector, a mask, a depth map, an embedding) gives tensors:
 
 ```kotlin
-val eyes = initMod(huggingFace("Qdrant/clip-ViT-B-32-vision", "clip-vision"))
+val eyes = initMod(importFromHub("Qdrant/clip-ViT-B-32-vision", "clip-vision"))
 val seen = eyes.see(File("bear.jpg")) ?: throw IllegalStateException("this model takes no photo")
-seen.outputs.forEach { (name, tensor) -> println("$name ${tensor.type} ${tensor.shape}") }
+seen.outputs.forEach { (name, tensor) -> println("$name ${tensor.shape}") }
 val vector: FloatArray = seen.outputs.getValue("image_embeds").floats()
 println(vector.size)
 ```
@@ -624,7 +629,7 @@ T5, Marian, BART, NLLB, Whisper and TrOCR come as two files. `predict`, `answer`
 | `endToken` | The id that ends the text |
 | `text(ids)`, `tokens(text)` | Ids to words, words to ids |
 
-This one function writes the text of every such model:
+This one function writes the text of every such model (a program imports `vektor.InteractionModel`, `vektor.floats` and `vektor.shape`):
 
 ```kotlin
 fun write(m: InteractionModel, input: Any, vararg names: String, most: Int = 60): String {
@@ -656,7 +661,7 @@ From `from` on are the scores at the last place, the ones that say the next toke
 A model with `can("chat")` takes a plain text, or a chat as JSON. Use the JSON:
 
 ```kotlin
-val smol = initMod(huggingFace("onnx-community/SmolLM2-135M-Instruct-ONNX-MHA", "smol"))
+val smol = initMod(importFromHub("onnx-community/SmolLM2-135M-Instruct-ONNX-MHA", "smol"))
 val answer = smol.run("""{"messages":[{"role":"user","content":"Name three colors."}],"temperature":0,"max_tokens":20}""").first()
 println(answer)
 ```
@@ -701,32 +706,32 @@ val out = m.run(mapOf(
     "attention_mask" to longArrayOf(1, 1, 1, 1, 1, 1),
 ))
 val logits = out.getValue("logits")
-println(logits)
-val values: FloatArray = logits.floats()
+println(logits.shape)
+println(logits.floats().toList())
 ```
 
-It prints `logits float32 [1, 2]: -4.3560143, 4.690282`.
+It prints `[1, 2]`, then `[-4.3560143, 4.690282]`. In a program import `vektor.shape` and `vektor.floats`.
 
-- A value is a `FloatArray`, `LongArray`, `IntArray`, `DoubleArray` or a `Tensor`. A plain array takes the shape the input declares: the last open size fills up, the others are 1.
+- A value is a `FloatArray`, `LongArray`, `IntArray`, `DoubleArray` or an `OnnxTensor`. A plain array takes the shape the input declares: the last open size fills up, the others are 1.
 - A model with one input takes the array alone: `m.run(floatArrayOf(1f, 2f))`.
-- For a shape of your own, make a `Tensor`:
+- For a shape of your own, use `tensorOf`:
 
 ```kotlin
-val ids = Tensor.of(longArrayOf(101, 102))
-val image = Tensor.of(FloatArray(3 * 224 * 224), 1, 3, 224, 224)
-println("${ids.shape} ${image.size}")
+val ids = tensorOf(longArrayOf(101, 102))
+val image = tensorOf(FloatArray(3 * 224 * 224), 1, 3, 224, 224)
+println("${ids.shape} ${image.shape}")
 ```
 
 The first has the shape `[1, 2]`.
 
-| Member of `Tensor` | What it is |
+| Of an `OnnxTensor` | What it is |
 | --- | --- |
-| `name`, `shape`, `type` | `logits`, `[1, 2]`, `float32` |
+| `shape` | `[1, 2]`, a `List<Long>` |
 | `floats()`, `longs()` | The values, flat, in row-major order |
-| `size` | How many |
+| `close()` | Frees it at once; without it Java's collector does. A tensor is good after its model is closed |
 
 - The value at `[i, j]` of a shape `[a, b]` is `floats()[i * b + j]`.
-- `float16` and `bfloat16` outputs come back as `float32`. An 8-bit input takes whole numbers from 0 to 255.
+- `floats()` reads `float16` and `bfloat16` too. An 8-bit input takes whole numbers from 0 to 255.
 - A missing input, or one the model doesn't have, is refused, and the message lists the inputs it takes. Print `m.inputs` first.
 - Turn logits into probabilities with a softmax of your own; `scores(text)` has already done it.
 
@@ -736,8 +741,8 @@ An output goes into the next model as it is, or as a plain array:
 
 ```kotlin
 val feeds = mapOf("x" to floatArrayOf(1f, 2f, 3f, 4f))
-val features = initMod("left.onnx").use { it.run(feeds).getValue("features") }
-val scores = initMod("right.onnx").use { it.run(mapOf("features" to features)).getValue("scores") }
+val features = initMod(File("left.onnx")).use { it.run(feeds).getValue("features") }
+val scores = initMod(File("right.onnx")).use { it.run(mapOf("features" to features)).getValue("scores") }
 println(scores.floats().toList())
 ```
 
@@ -746,12 +751,12 @@ println(scores.floats().toList())
 # 12. Hugging Face
 
 ```kotlin
-val name = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+val name = importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
 val ids: List<String> = huggingFace.search("sentiment", format = "onnx", limit = 5, task = "text-classification")
 println("$name $ids")
 ```
 
-- `huggingFace(repo, name)` downloads the file an import would pick, with its config and tokenizer, into `AMP/models/<type>/<name>`. Later calls find the folder and use no network.
+- `importFromHub(repo, name)` downloads the file an import would pick, with its config and tokenizer, into `AMP/models/<type>/<name>`. Later calls find the folder and use no network.
 - `search(text, format, limit, task, size)`: `format` is `supported`, `onnx`, `gguf`, `torchscript`, `tensorflow` or `all`; `task` is the Hub's tag or a word such as `ner`, `tts`, `asr`, `embeddings`; `size` is `"1B"`, `"100M-1B"` or `"1B-"`.
 - From a terminal: `vektor hf search <words> --format onnx`, `vektor hf info <repo>` (its files, sizes, labels and which one an import takes), `vektor hf import <repo> --model-name <name>`. `--take <number or file>` takes another file.
 - Pick repos that hold an ONNX export: those of `Xenova` and `onnx-community` do, and many others have an `onnx/` folder. A repo with safetensors alone doesn't open, except the text generation families of section 13.
@@ -770,7 +775,7 @@ Only a gated repo (Llama, Google's own Gemma) or a private one needs a token. Ve
 
 # 13. ExecuTorch, GGUF and conversions
 
-`initModOptim(name)`, or `vektor.openOptim(name)`, opens a model on ExecuTorch. It is converted once, checked against its source and kept in `AMP/models/ptdPte/<name>`. It answers as the same model of `initMod` does. It needs the converters of section 3.
+`initModOptim(name)`, outside a run `vektor.initModOptim(name)`, opens a model on ExecuTorch. It is converted once, checked against its source and kept in `AMP/models/ptdPte/<name>`. It answers as the same model of `initMod` does. It needs the converters of section 3.
 
 ```kotlin
 val fast = initModOptim("my-model")
@@ -788,26 +793,26 @@ The first is an imported ONNX model, the second is made from its weights on the 
 ## GGUF
 
 ```kotlin
-val gemma = initModOptim(huggingFace("unsloth/gemma-3-270m-it-GGUF"))
+val gemma = initModOptim(importFromHub("unsloth/gemma-3-270m-it-GGUF"))
 println(gemma.answer("What is the capital of France?"))
 ```
 
 It prints `The capital of France is Paris.` The conversions, to `.pt2` and from there to `.pte`, are done for you, once.
 
 - Use `initModOptim`: `initMod` doesn't open a GGUF.
-- A `.gguf` already on disk opens by its path. The import takes the 8-bit file.
+- A `.gguf` already on disk opens as a file: `initModOptim(File("gemma.gguf"))`. The import takes the 8-bit file.
 - Families that run: Gemma 2 and 3, Llama 3 and its likes (SmolLM, TinyLlama, Falcon 3, MiniCPM5), Qwen 2, 2.5 and 3, Phi 4 mini, GPT-2, StableLM, StarCoder 2. Up to 8B on a computer with 16 GB.
 - It is checked against the file's own weights before you get it.
 - It may fail for: too little memory (Llama 3.2 1B took 5.3 GB, an 8B 10.2 GB) or disk (free: about 5.5 bytes a parameter and 5 GB, so 48 GB for an 8B), an embedding model, a reranker or a LoRA adapter (refused), one part of a split file, a drafter (dflash, EAGLE), and a K2 Horizon with a mixture of experts. New and little tested, with files that passed: Qwen 3.5, LFM2, Granite 4 (Granite and Llama mixtures of experts too), Hunyuan, MiniCPM 4, ERNIE 4.5, EXAONE 4, OLMo, Falcon H1, Granite 4 H, Mamba, Pythia, K2 Horizon and T5; some files of Falcon H1, Granite 4 H, Hunyuan and Mamba answer but missed at least one text of nine. BLOOM opens, but neither of two files passed.
-- Text from pictures: `initModOptim(huggingFace("ggml-org/granite-docling-258M-GGUF")).answer("page.png")` gives a page's text, tables too; `ggml-org/SmolVLM-500M-Instruct-GGUF` answers `"photo.jpg What is this?"`. Another model that also sees opens as text only.
+- Text from pictures: `initModOptim(importFromHub("ggml-org/granite-docling-258M-GGUF")).answer("page.png")` gives a page's text, tables too; `ggml-org/SmolVLM-500M-Instruct-GGUF` answers `"photo.jpg What is this?"`. Another model that also sees opens as text only.
 
 ## convertMod
 
 `convertMod` only makes the file, to keep or to take elsewhere:
 
 ```kotlin
-val made = convertMod("head.onnx", "pte", output = "out/")
-println(made.path)
+val made = convertMod(File("head.onnx"), vektor.convert.PTE, output = File("out"))
+println(made.file)
 println(made.files.map { it.name })
 println(made.checks)
 ```
@@ -818,12 +823,16 @@ It prints the path of the model's file, then `[head.pte, head.ptd, head.meta.jso
 
 | `to` | What it is | From | Opens with |
 | --- | --- | --- | --- |
-| `"pte"` | ExecuTorch, its weights in `.ptd` files beside it | ONNX, `.pt2`, GGUF | `initModOptim` |
-| `"pt2"` | A PyTorch ExportedProgram, the step on the way | ONNX, GGUF | nothing: convert it on |
-| `"mlpackage"` | CoreML, on a Mac | ONNX, `.pt2` | `initMod` |
-| `"aoti"` | AOTInductor, compiled for this machine | ONNX | `initMod` |
+| `vektor.convert.PTE` | ExecuTorch, its weights in `.ptd` files beside it | ONNX, `.pt2`, `.pt` (TorchScript), GGUF | `initModOptim` |
+| `vektor.convert.PT2` | A PyTorch ExportedProgram, the step on the way | ONNX, `.pt`, GGUF | nothing: convert it on |
+| `vektor.convert.MLPACKAGE` | CoreML, on a Mac | ONNX, `.pt2`, `.pt`, GGUF | `initMod` |
+| `vektor.convert.AOTI` | AOTInductor, compiled for this machine | ONNX, `.pt2`, `.pt`, GGUF | `initMod` |
 
 - Keep a `.pte` and its `.ptd` files (`name.ptd`, `name.1.ptd`, ...) together.
+- A converted text generator chats: `initMod(made.file).answer("...")`, or `initModOptim(made.file)` for a `.pte`. Its `tokenizer.json` and `config.json` stay beside it.
+- Prefer the GGUF as the source of a text generator, and `PTE` as its target: 8-bit weights, a cache inside, the smallest and fastest. From an ONNX file `MLPACKAGE` is the fastest, on a Mac. From a GGUF, `MLPACKAGE` and `AOTI` are for models up to 1.5B parameters.
+- An ONNX text generator (one with `past_key_values` inputs) converts without its cache: it reads the whole text again for each token, and has 512 tokens unless `sequenceLength` says otherwise. `initModOptim` leaves it on ONNX Runtime, which is faster. Its 4-bit files (`model_q4.onnx`) don't convert.
+- A `.pt` of a text generator has 128 tokens unless `sequenceLength` says more. What it converts to chats; the `.pt` itself only writes a text on.
 - `dtype = "float16"` halves the weights.
 - When it can't, it throws with the reason and leaves no file that failed its check.
 
@@ -841,6 +850,7 @@ An open model holds memory until it is closed.
 | `ortAsync("name") { }` | when its block, on a thread of its own, ends |
 
 - `ortStatic` keeps the model; it doesn't look it up. Keep the model the block returns and ask that. Running the block again opens another one.
+- By delegation: `val model by ortStatic("sentiment") { initMod("sst2") }`, a model, open at that line (`ortRequired` and `ortLimited` too). `val model by ortStatic("sentiment").lazy { initMod("sst2") }` runs the block at the first use, once; `.lazy` is on `ortClosable` too and takes a value of any type. `val label by ortAsync { ... }` starts at once and waits where `label` is read.
 - `ortScopes.print()` lists what is kept, a line each. `free` and `freeAll` return how many were closed.
 - `quietly { ... }` leaves out the console line of each answer. Use it around thousands of questions.
 - `sessions.print()` shows every ONNX Runtime session: its inputs, its runs and whether it is busy.
@@ -849,7 +859,7 @@ Keep a model for the whole program, asked by several runs:
 
 ```kotlin
 val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
-val model = withInterpreter { ortStatic("sentiment") { initMod(huggingFace(hub, "sst2")) } }
+val model = withInterpreter { ortStatic("sentiment") { initMod(importFromHub(hub, "sst2")) } }
 
 withInterpreter { println(model.predict("I love this")) }
 withInterpreter { println(ortScopes.free("sentiment")) }
@@ -857,7 +867,7 @@ withInterpreter { println(ortScopes.free("sentiment")) }
 
 The first prints `POSITIVE` without opening the model again, the second `1`.
 
-Outside a run, `vektor.open(name)` is the simpler way to do the same.
+Outside a run, `vektor.initMod(name)` is the simpler way to do the same.
 
 # 15. Background work and threads
 
@@ -915,7 +925,7 @@ play some jazz,music
 - Add a label such as `other` with texts that belong nowhere, or every text gets one of your labels.
 
 ```kotlin
-val data = source(File("intents.csv").absolutePath)
+val data = readFile(File("intents.csv"))
 check(checkData(data)) { "intents.csv can't be trained on: AMP/logs.txt says why" }
 modelBuilder("home", data)
 val report = validateMetrics("home")
@@ -924,14 +934,14 @@ println("accuracy ${report.accuracy}, macro F1 ${report.macroF1}")
 
 | Call | What it does |
 | --- | --- |
-| `source(path): DataSource?` | Reads the file: `.rows`, `.headers`, `.labels`, `.info()` |
-| `relate(train, "test.csv")` | Validates on a file of its own instead of a held-out share |
+| `readFile(File("intents.csv")): DataSource?` | Reads the file: `.rows`, `.headers`, `.labels`, `.info()` |
+| `relate(train, File("test.csv"))` | Validates on a file of its own instead of a held-out share |
 | `checkData(data): Boolean` | Says what would be cleaned, dropped or refused. Trains nothing |
 | `modelBuilder(name, data)` | Trains, picks the best head and writes the model |
 | `modelBuilder(name, data, options)` | The same with your `buildOptions` |
 | `hasModel(name): Boolean` | Whether there is a model of that name |
 
-After that it opens by its name as any other: `vektor.open("home").use { it.predict("turn the lamp off") }`. Building again under the same name makes the next version and keeps the one before.
+After that it opens by its name as any other: `vektor.initMod("home").use { it.predict("turn the lamp off") }`. Building again under the same name makes the next version and keeps the one before.
 
 ## Options
 
@@ -948,7 +958,7 @@ val options = buildOptions(
     calibrate = true,
     seed = 42,
 )
-modelBuilder("home", source(File("intents.csv").absolutePath), options)
+modelBuilder("home", readFile(File("intents.csv")), options)
 ```
 
 An empty `hidden` is a linear head. `folds` cross-validates, which is steadier on little data. With `calibrate`, a score of 0.8 is right about 80% of the time.
@@ -982,9 +992,9 @@ An empty `hidden` is a linear head. `folds` cross-validates, which is steadier o
 `fineTune` teaches a trained model more without starting over. It replays the earlier rows, so the model keeps what it knew. A label it doesn't know is added when it has three rows or more.
 
 ```kotlin
-val plan = planFineTune("home", source(File("more.csv").absolutePath))
+val plan = planFineTune("home", readFile(File("more.csv")))
 println("${plan.ok} ${plan.newLabels} ${plan.problems}")
-if (plan.ok) fineTune("home", source(File("more.csv").absolutePath))
+if (plan.ok) fineTune("home", readFile(File("more.csv")))
 versions("home").forEach { println("v${it.number} ${it.kind} ${it.accuracy}${if (it.current) " (now)" else ""}") }
 rollback("home", 1)
 ```
@@ -999,13 +1009,13 @@ Each model has a queue of texts to label, `AMP/<name>-to-label.csv`:
 
 ```kotlin
 teach("home", "lamp please", "lights")
-textsToLabel("home", "log.txt", limit = 50)
+textsToLabel("home", File("log.txt"), limit = 50)
 queue("home").forEach { println("${it.text} -> ${it.label.ifEmpty { "?" }} (it says ${it.guess} ${it.score})") }
 ```
 
 `teach` takes a text with the label it should have had. `textsToLabel` picks the texts of a file the model is least sure about.
 
-`planFineTune("home")` without data plans on the labeled rows of the queue; `fineTune("home", source(queueFile))` learns them, where `queueFile` is the path that `teach` returned.
+`planFineTune("home")` without data plans on the labeled rows of the queue; `fineTune("home", readFile(queueFile))` learns them, where `queueFile` is the `File` that `teach` returned.
 
 `sessionMod("home")` is a read-only snapshot: it answers from the version it was taken on, also while the model is trained again.
 
@@ -1130,6 +1140,7 @@ vektor onnx merge left.onnx right.onnx -o out/chain.onnx --map features=features
 vektor onnx merge left.onnx right.onnx -o out/both.onnx --parallel
 vektor onnx view out/chain.onnx
 vektor group check chain
+vektor group debug --on chain --paramsFrom one
 ```
 
 The first joins what `left` gives to what `right` takes, the second names the wire, and `--parallel` puts them side by side. `onnx view` shows the graph in the browser, and `group check` says whether the merged file is still right.
@@ -1137,6 +1148,8 @@ The first joins what `left` gives to what `right` takes, the second names the wi
 - The merged graph is a model as any other: `initMod("chain")`.
 - Names of the second model get the prefix `m2_`, of the third `m3_`: its output `scores` is `m2_scores`.
 - `chain.json` beside it records each model, its file's SHA-256, its inputs, outputs and wires. A `null` name there means it was wired inside.
+- Each model in `chain.json` has `debugParams`, sets of input: `"debugParams": { "one": [[1, 2, 3, 4]] }`, a list in the order of its inputs or an object by their names. `vektor group debug --on chain --paramsFrom one` runs the models one by one and prints what goes in and out of each. An input not given comes over its wire, else it is made up.
+- Each has `checkRules` too, your own rules for `vektor group check`: `"checkRules": { "a probability": { "output": "scores", "min": 0, "max": 1, "sum": 1 } }`. Conditions: `min`, `max`, `sum`, `argmax`, `shape`, `equals`; `params` names the set of debugParams to run on, `tolerance` is 0.001.
 - "Not merged: ... their shapes differ" means the output can't feed the input. Print `outputs` of one and `inputs` of the other.
 
 # 23. Templates, state, shell
@@ -1165,7 +1178,7 @@ The template starts on the first call and ends with the run. It prints `HELLO!`.
 
 - `coroutineTemplate("shout")` starts one in the background: `send(text)`, `receive()`, `closeInput()`, `await()`, `cancel()`.
 - `saveState("name", json)`, `loadState("name")`, `listStates()` keep a small JSON text in `AMP/states`.
-- `shell("ls -la", dir = "~", timeoutSeconds = 60)` runs a command and gives `.ok`, `.exit`, `.out`, `.err`, `.lines`. A failing command doesn't throw: check `.ok`. Never build a command from text a user typed.
+- `shell("ls -la", dir = File("~"), timeoutSeconds = 60)` runs a command and gives `.ok`, `.exit`, `.out`, `.err`, `.lines`. A failing command doesn't throw: check `.ok`. Never build a command from text a user typed.
 - In a program, prefer your own code to templates and `shell`: they are there for scripts.
 
 # 24. Errors in a run
@@ -1190,7 +1203,7 @@ println(safe)
 ```
 
 - `errorLog(20)` gives the last error lines.
-- `importModel(path)` gives `null` and an error line when it can't open a file; `initMod(path)` throws.
+- `importModel(File(path))` gives `null` and an error line when it can't open a file; `initMod(path)` throws.
 - `source`, `serve` and `loadState` give `null` when they fail. Handle it; don't write `!!` without a message.
 
 # 25. The console and logs
@@ -1216,11 +1229,11 @@ The first prints the programs and what they hold, the second closes one session 
 
 ```text
 pid 59380 · library MainKt · since 00:12:40
-  #1  onnx:model_quantized · ONNX session · static held
+  #1  onnx:sst2 · ONNX session · static held
 ```
 
 - `<pid>#<id>` closes one session, `<pid>:<name>` by name, `<pid>:all` all of a process. The program goes on.
-- From inside: `vektor.sessions()` and `vektor.terminate("#1")`.
+- From inside: `vektor.sessions()` and `vektor.terminate("sst2")`, or `"#1"`.
 - Both must use the same AMP folder.
 
 # 27. The vektor command
@@ -1291,7 +1304,7 @@ fun main() {
         .map { it.substringBefore(',') to it.substringAfter(',') }
 
     val counts = withInterpreter {
-        val model = initMod(huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"))
+        val model = initMod(importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"))
         val counts = mutableMapOf<String, Int>()
         output.printWriter().use { out ->
             out.println("id,label,score")
@@ -1318,7 +1331,7 @@ package demo
 
 fun main() {
     val name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-    vektor.open(name).use { model ->
+    vektor.initMod(name).use { model ->
         println("Type a sentence, an empty line ends")
         while (true) {
             val text = readlnOrNull()?.trim().orEmpty()
@@ -1336,7 +1349,7 @@ fun main() {
 package demo
 
 import kotlin.math.sqrt
-import org.example.project.components.terminal.integrations.amiePilot.InteractionModel
+import vektor.InteractionModel
 
 val notes = listOf("The invoice is due on Friday", "Our cat sleeps all day", "The server ran out of memory", "Paris is lovely in spring")
 
@@ -1354,7 +1367,7 @@ fun alike(a: FloatArray, b: FloatArray): Double {
 
 fun main() {
     val name = vektor.importFromHub("Xenova/all-MiniLM-L6-v2", "minilm")
-    vektor.open(name).use { model ->
+    vektor.initMod(name).use { model ->
         val vectors = notes.associateWith { vector(model, it) }
         val asked = vector(model, "When do I have to pay?")
         vectors.entries.map { (note, v) -> alike(asked, v) to note }.sortedByDescending { it.first }.take(2)
@@ -1397,7 +1410,7 @@ fun names(lines: List<String>): List<Pair<String, String>> {
 
 fun main() {
     val lines = withInterpreter {
-        initMod(huggingFace("Xenova/bert-base-NER", "ner")).run("Ada Lovelace worked with Charles Babbage in London.")
+        initMod(importFromHub("Xenova/bert-base-NER", "ner")).run("Ada Lovelace worked with Charles Babbage in London.")
     }
     names(lines).forEach { (kind, name) -> println("$kind $name") }
 }
@@ -1417,7 +1430,7 @@ The first model names what is in a photo, the second turns that name into number
 package demo
 
 import kotlin.math.sqrt
-import org.example.project.components.terminal.integrations.amiePilot.InteractionModel
+import vektor.InteractionModel
 import vektor.withInterpreter
 
 val shelves = listOf("wild animals", "kitchen and food", "cars and roads", "music")
@@ -1435,8 +1448,8 @@ fun alike(a: FloatArray, b: FloatArray): Double {
 }
 
 fun main() = withInterpreter {
-    val seen = initMod(huggingFace("Xenova/vit-base-patch16-224", "vit")).use { it.predict("bear.jpg") }
-    initMod(huggingFace("Xenova/all-MiniLM-L6-v2", "minilm")).use { model ->
+    val seen = initMod(importFromHub("Xenova/vit-base-patch16-224", "vit")).use { it.predict("bear.jpg") }
+    initMod(importFromHub("Xenova/all-MiniLM-L6-v2", "minilm")).use { model ->
         val name = vector(model, seen)
         println("$seen -> ${shelves.maxBy { alike(name, vector(model, it)) }}")
     }
@@ -1466,7 +1479,7 @@ fun chat(turns: List<Pair<String, String>>): String = buildJsonObject {
 
 fun main() {
     val name = vektor.importFromHub("onnx-community/Qwen2.5-0.5B-Instruct", "qwen")
-    vektor.open(name).use { model ->
+    vektor.initMod(name).use { model ->
         val system = "system" to "You answer in one short sentence."
         val turns = mutableListOf<Pair<String, String>>()
         while (true) {
@@ -1489,7 +1502,9 @@ fun main() {
 package demo
 
 import java.io.File
-import org.example.project.components.terminal.integrations.amiePilot.InteractionModel
+import vektor.InteractionModel
+import vektor.floats
+import vektor.shape
 
 fun write(m: InteractionModel, input: Any, vararg names: String, most: Int = 60): String {
     val encoded = if (input is File) m.encode(input) else m.encode(input.toString())
@@ -1509,7 +1524,7 @@ fun write(m: InteractionModel, input: Any, vararg names: String, most: Int = 60)
 
 fun main() {
     val name = vektor.importFromHub("google-t5/t5-small", "t5-small")
-    vektor.open(name).use { t5 ->
+    vektor.initMod(name).use { t5 ->
         println(write(t5, "translate English to German: The house is wonderful."))
     }
 }
@@ -1533,14 +1548,14 @@ import vektor.withInterpreter
 
 fun main() {
     withInterpreter {
-        val data = source(File("intents.csv").absolutePath)
+        val data = readFile(File("intents.csv"))
         check(checkData(data)) { "intents.csv can't be trained on: AMP/logs.txt says why" }
         modelBuilder("home", data)
         val report = validateMetrics("home")
         println("accuracy %.2f, macro F1 %.2f on the rows held out".format(report.accuracy, report.macroF1))
     }
 
-    vektor.open("home").use { model ->
+    vektor.initMod("home").use { model ->
         for (text in listOf("turn the lamp off", "is it going to be cold tonight", "play some rock")) {
             println("$text -> ${model.predict(text)}")
         }
@@ -1550,7 +1565,7 @@ fun main() {
         val queue = teach("home", "lamp please", "lights") ?: throw IllegalStateException("the queue wasn't written")
         val plan = planFineTune("home")
         println("rows to learn: ${plan.rows}, may start: ${plan.ok}")
-        if (plan.ok) fineTune("home", source(queue))
+        if (plan.ok) fineTune("home", readFile(queue))
         versions("home").forEach { println("v${it.number} ${it.kind}${if (it.current) " (now)" else ""}") }
     }
 }
@@ -1583,7 +1598,7 @@ import kotlinx.coroutines.*
 
 fun main() = runBlocking {
     val name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-    vektor.open(name).use { model ->
+    vektor.initMod(name).use { model ->
         val texts = List(40) { if (it % 2 == 0) "I love it, number $it" else "I hate it, number $it" }
         val labels = texts.map { text -> async(Dispatchers.IO) { model.predict(text) } }.awaitAll()
         println(labels.groupingBy { it }.eachCount())
@@ -1605,7 +1620,7 @@ import vektor.withInterpreter
 
 fun main() {
     withInterpreter {
-        val sst2 = huggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+        val sst2 = importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
         adapter("mood", sst2, port = 8791).use { mood ->
             val http = HttpClient.newHttpClient()
             val request = HttpRequest.newBuilder(URI(mood.url))
@@ -1623,11 +1638,11 @@ fun main() {
 The API is the same. What differs:
 
 - `withInterpreter(amie -> { ... })`, with options after the block: `withInterpreter(amie -> { ... }, "--gpu")`. The API is the argument, so every call is `amie.something(...)`. The lambda must return a value, `null` is fine. It throws `Exception`.
-- Java has no default values: pass every argument. `amie.huggingFace(repo, name)`, `amie.ortClosable("name", () -> ...)`.
-- Properties are getters: `model.getInputs()`, `tensor.getShape()`, `amie.getOrtScopes()`, `amie.getSessions()`.
-- `Tensor.Companion.of(...)` in place of `Tensor.of(...)`.
-- `Vektor.open(name)`, with `import vektor.Vektor`, where Kotlin writes `vektor.open(name)`, and so for the others of section 7.
-- `try (InteractionModel m = Vektor.open(name)) { }` in place of `use { }`.
+- Java has no default values: pass every argument. `amie.importFromHub(repo, name)`, `amie.ortClosable("name", () -> ...)`.
+- Properties are getters: `model.getInputs()`, `amie.getOrtScopes()`, `amie.getSessions()`.
+- `import static vektor.Tensors.*`, then `tensorOf(values, 1, 512)`, `floats(tensor)`, `longs(tensor)` and `getShape(tensor)`.
+- `vektor.initMod(name)` and the others of section 7 are written as in Kotlin, but need `import vektor.vektor`.
+- `try (InteractionModel m = vektor.initMod(name)) { }` in place of `use { }`.
 - The full `answer` takes four arguments, `null` for those not used: `m.answer(question, about, null, null)`.
 - A Kotlin lambda that returns nothing must return `kotlin.Unit.INSTANCE`.
 - For training, options with many defaults are awkward from Java: write that file in Kotlin, or train with `vektor model build` and open the model from Java.
@@ -1636,27 +1651,28 @@ The API is the same. What differs:
 package demo;
 
 import kotlin.Unit;
-import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
-import org.example.project.components.terminal.integrations.amiePilot.Tensor;
+import vektor.InteractionModel;
+import ai.onnxruntime.OnnxTensor;
 
 import java.util.List;
 import java.util.Map;
 
-import vektor.Vektor;
-import static vektor.Vektor.withInterpreter;
+import vektor.vektor;
+import static vektor.Tensors.getShape;
+import static vektor.vektor.withInterpreter;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        String name = Vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+        String name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
 
-        try (InteractionModel m = Vektor.open(name)) {
+        try (InteractionModel m = vektor.initMod(name)) {
             System.out.println(m.predict("I love this"));
             System.out.println(m.scores("This is terrible"));
 
-            Map<String, Tensor> out = m.run(Map.of(
+            Map<String, OnnxTensor> out = m.run(Map.of(
                     "input_ids", new long[]{101, 1045, 2293, 2023, 3075, 102},
                     "attention_mask", new long[]{1, 1, 1, 1, 1, 1}));
-            System.out.println(out.get("logits").getShape());
+            System.out.println(getShape(out.get("logits")));
 
             var job = m.inBackground("what a waste of time");
             List<String> answers = job.await();
@@ -1667,7 +1683,7 @@ public class Main {
         System.out.println(label);
 
         withInterpreter(amie -> {
-            InteractionModel mini = amie.initMod(amie.huggingFace("Xenova/all-MiniLM-L6-v2", "minilm"));
+            InteractionModel mini = amie.initMod(amie.importFromHub("Xenova/all-MiniLM-L6-v2", "minilm"));
             mini.answer("a cat", null, null, v -> {
                 System.out.println(v.length + " numbers");
                 return Unit.INSTANCE;
@@ -1699,7 +1715,7 @@ It prints `POSITIVE`. The model the block opened is closed by then.
 | `Unsupported class file major version` | Gradle itself runs on a Java newer than it knows. Set `JAVA_HOME`, or the Gradle JVM in IntelliJ |
 | `Unresolved reference 'mainClass'` | The `application` plugin is missing in `plugins { }` |
 | `A problem occurred starting process 'command 'vektor''` | The build runs `vektor`. Take the library from its repository instead |
-| `Unresolved reference 'vektor'`, `'open'` or `'withInterpreter'`; in Java `cannot find symbol` at `Vektor.open` | The installed Vektor is an older one: run the installer again, which updates it |
+| `Unresolved reference 'vektor'`, `'initMod'` or `'withInterpreter'`; in Java `cannot find symbol` at `vektor.initMod` | The installed Vektor is an older one: run the installer again, which updates it |
 | `... can't be opened on the GPU here` | No usable GPU: leave `--gpu` out |
 | `vektor: command not found` | `~/.local/bin` isn't on the `PATH` of this terminal |
 | Maven: `Could not find artifact ... runtime-1.2.0.jar` | The jar has another version now: `ls "$(vektor lib)"` |
@@ -1713,7 +1729,7 @@ It prints `POSITIVE`. The model the block opened is closed by then.
 | `this model is one session, not an encoder and decoder pair` | `encode` and `decoder` are for pairs only |
 | `this model has no tokenizer beside it` | Give the ids yourself: `answer(text, tokens = { t -> ids })`, or import a repo with a `tokenizer.json` |
 | An input is missing, or not the model's | Print `m.inputs`. The message lists them too |
-| A model used after its block fails as closed | Return the answer, not the model, or keep it with `ortStatic` or `vektor.open` |
+| A model used after its block fails as closed | Return the answer, not the model, or keep it with `ortStatic` or `vektor.initMod` |
 | `error("...")` in a block doesn't stop it | It is Vektor's, and logs. Use `throw` |
 | `port ... taken`, or `serve` gives `null` | Another program listens there: pick another port, or `vektor served list` |
 | A conversion says a converter is missing | Section 3, the converters |

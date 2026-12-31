@@ -136,7 +136,7 @@ import org.springframework.stereotype.Service
 
 @Service
 class ReviewService {
-    private val model = vektor.open(
+    private val model = vektor.initMod(
         vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
     )
     private val reviews = CopyOnWriteArrayList<Review>()
@@ -157,14 +157,14 @@ class ReviewService {
 import jakarta.annotation.PreDestroy;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
-import org.example.project.components.terminal.integrations.amiePilot.InteractionModel;
+import vektor.InteractionModel;
 import org.springframework.stereotype.Service;
-import vektor.Vektor;
+import vektor.vektor;
 
 @Service
 public class ReviewService {
     private final InteractionModel model =
-            Vektor.open(Vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"));
+            vektor.initMod(vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"));
     private final List<Review> reviews = new CopyOnWriteArrayList<>();
 
     public List<Review> all() {
