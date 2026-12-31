@@ -103,17 +103,14 @@ try (InteractionModel m = vektor.initMod(name)) {
           <p>Run in the background</p>
         </Entry>
         <CodeBox label="Vektor">
-          <Code lang="prompt">{`>>> fun labels(texts: List<String>): List<String> {
-...     val answers by ortClosable {
-...         val m = initMod("intents")
-...         texts.map { m.predict(it) }
-...     }
-...     return answers
+          <Code lang="prompt">{`>>> fun labels(texts: List<String>) = ortClosable {
+...     val m = initMod("intents")
+...     texts.map { m.predict(it) }
 ... }
 >>> labels(listOf("hi", "lights off"))
 [greeting, lights]`}</Code>
         </CodeBox>
-        <p>A scope goes inside a function, as here, and <code>val … by</code> takes what its block gives: each call opens the model and closes it when it returns. A model a script only asks needs no block: <code>val m by sessionMod("intents")</code>.</p>
+        <p>A function that is one scope is written with <code>=</code>, as here: each call opens the model and closes it when it returns. A model a script only asks needs no block: <code>val m by sessionMod("intents")</code>.</p>
         <p>Every answer a model gives is a console line of its own, which is what you want for a few questions and too much when a script asks thousands to measure a model. <code>quietly {'{'} {'}'}</code> runs its block without those lines; the script's own <code>log</code> lines show as always, and the session logs still record every answer:</p>
         <CodeBox label="Vektor">
           <Code lang="prompt">{`>>> val m by sessionMod("intents")
