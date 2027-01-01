@@ -13,7 +13,7 @@ export default function AppData() {
     <>
       <Section>
         <h1 id="app-data">App Data</h1>
-        <p>The app's Kotlin is under <code>amieApplication/desktopApp/src/main/kotlin/org/example/project/</code>, the tests in <code>src/test/kotlin/</code> under the same folders. Most of it is in <code>components/terminal/window/controller/</code>, whose folders say what a file is:</p>
+        <p>The app's Kotlin is under <code>runtime/src/main/kotlin/org/example/project/</code>, the tests in <code>runtime/src/test/kotlin/</code> under the same folders. Most of it is in <code>components/terminal/window/controller/</code>, whose folders say what a file is:</p>
         <Entry title="(the folder itself)">
           <p>The window: <code>TerminalWindow</code> (and <code>LogLevel</code>), <code>ToolWindows</code>, <code>CommandPalette</code>, <code>ConfigurationPanel</code>, <code>ConnectionPanel</code></p>
         </Entry>

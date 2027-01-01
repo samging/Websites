@@ -28,7 +28,7 @@ fun alike(a: FloatArray, b: FloatArray): Double {
 }
 
 withInterpreter {
-    initMod(importFromHub("Xenova/all-MiniLM-L6-v2", "minilm")).use { model ->
+    initModel(importFromHuggingFace("Xenova/all-MiniLM-L6-v2", "minilm")).use { model ->
         fun vector(text: String): FloatArray { lateinit var out: FloatArray; model.answer(text) { v -> out = v }; return out }
         val vectors = notes.map(::vector)
         val asked = vector("When do I have to pay?")

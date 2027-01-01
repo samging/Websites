@@ -120,7 +120,7 @@ vektor project list`}</Code>
         <h3 id="template-in-background">A template in the background</h3>
         <p>A script can start a template beside itself and talk to it. The template reads its caller's lines with <code>input()</code> and answers with <code>output(...)</code>; the caller sends and receives.</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val model = initMod("intents")
+          <Code lang="kotlin">{`val model = initModel("intents")
 while (true) {
     val text = input() ?: break
     output(model.predict(text))

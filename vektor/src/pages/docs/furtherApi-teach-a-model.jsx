@@ -30,7 +30,7 @@ export default function FurtherApiTeachAModel() {
 val tuned = fineTune("intents", music)
 tuned.modelStatus()
 
-val m = initMod("intents")
+val m = initModel("intents")
 log(m.predict("play something relaxing"))
 log(m.predict("switch off the kitchen light"))
 
@@ -39,7 +39,7 @@ versions("intents").forEach { log(it.describe()) }`}</Code>
         <ul>
           <li><code>fineTune</code> replays <code>sample-intents.csv</code>, so the old labels stay</li>
           <li><code>modelStatus()</code> shows the metrics after, and those of the head before on the same rows</li>
-          <li><code>initMod("intents")</code> opens on the new head: “play something relaxing” is <code>music</code>, and “switch off the kitchen light” is still <code>lights</code></li>
+          <li><code>initModel("intents")</code> opens on the new head: “play something relaxing” is <code>music</code>, and “switch off the kitchen light” is still <code>lights</code></li>
           <li><code>versions</code> prints <code>v2 · fine-tune of v1 …</code> and <code>v1 · build …</code></li>
         </ul>
         <p>A correction is a row it gets wrong with the right label; the new row wins over the one it learned. The model it replaced is one call away:</p>
@@ -47,7 +47,7 @@ versions("intents").forEach { log(it.describe()) }`}</Code>
           <Code lang="kotlin">{`fineTune("intents", listOf("is it bright outside" to "weather"), fineTuneOptions(epochs = 60))
 
 if (!rollback("intents", 1)) error("no v1 to go back to")
-log(initMod("intents").predict("play some jazz"))`}</Code>
+log(initModel("intents").predict("play some jazz"))`}</Code>
         </CodeBox>
         <p><code>rollback</code> makes v1's head the next version, so “play some jazz” is not <code>music</code> any more: v1 never learned it.</p>
       </Section>
@@ -78,7 +78,7 @@ trainingCurves("intents-checked")`}</Code>
         <p>The reports are <strong>internal</strong> lines: turn that level on in the console, or start <code>vektor</code> with <code>-v</code>. Calibration needs at least 10 validation rows. The 45 rows of <code>sample-intents.csv</code> leave 9, so there the console says it was skipped; a file of your own with 50 rows or more has enough.</p>
         <p>Below the gate, let the script say so instead of guessing:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val m = initMod("intents-checked")
+          <Code lang="kotlin">{`val m = initModel("intents-checked")
 val (label, score) = m.scores("dim the lights a bit").entries.first()
 log(if (score >= 0.8) label else "not sure ($label \${"%.2f".format(score)})")`}</Code>
         </CodeBox>
@@ -118,24 +118,24 @@ if (plan.ok && queued != null) {
         <ul>
           <li>A script that throws stops with <code>Error: …</code> in red and <code>failed after 3s</code> on the console strip; the error level turns itself on. The tooltip of the status keeps the last error.</li>
           <li>
-            A model that is not there: <code>initMod("nope")</code> throws <code>Module 'nope' not found in …/AMP/models/intents</code>. Wrap it when the script should go on:
+            A model that is not there: <code>initModel("nope")</code> throws <code>Module 'nope' not found in …/AMP/models/intents</code>. Wrap it when the script should go on:
             <CodeBox label="Kotlin">
-              <Code lang="kotlin">{`val m = runCatching { initMod("intents") }.getOrElse { e ->
+              <Code lang="kotlin">{`val m = runCatching { initModel("intents") }.getOrElse { e ->
     error("no 'intents' model yet (\${e.message}); building one")
     modelBuilder("intents", readFile(File("sample-intents.csv")))
-    initMod("intents")
+    initModel("intents")
 }`}</Code>
             </CodeBox>
           </li>
-          <li>A terminated session: an <code>inference</code> on a session terminated from the Models page throws <code>Model intents (#2) is closed</code>; call <code>initMod</code> again to get a fresh one.</li>
+          <li>A terminated session: an <code>inference</code> on a session terminated from the Models page throws <code>Model intents (#2) is closed</code>; call <code>initModel</code> again to get a fresh one.</li>
           <li>A second <strong>Run</strong> while a script runs only logs "Script is already running"; there is no stop. A script that loops forever is stopped by terminating the session it uses, or by closing the app.</li>
-          <li><code>importPlugin</code>, <code>saveState</code>, <code>loadState</code>, <code>listStates</code>, <code>packages.fetch</code> and <code>importModelOnnx</code> never throw: they log one Error line and return nothing (<code>null</code>, an empty list). Database calls and <code>initMod</code> do throw, so that the script does not go on with no data; the examples above show the <code>try</code>.</li>
+          <li><code>importPlugin</code>, <code>saveState</code>, <code>loadState</code>, <code>listStates</code>, <code>packages.fetch</code> and <code>importModelOnnx</code> never throw: they log one Error line and return nothing (<code>null</code>, an empty list). Database calls and <code>initModel</code> do throw, so that the script does not go on with no data; the examples above show the <code>try</code>.</li>
         </ul>
       </Section>
 
       <Section>
-        <h2 id="from-java">From Java: vektor.initMod</h2>
-        <p>A Java or Kotlin program asks the same models with no script around it, through <code>vektor.initMod(name)</code>. The build file, the imports and a whole example in both languages: <a href="gettingStarted-use-it-as.html">Use it as a library</a>. The full guide: <a href="library.html">Vektor as a library</a>.</p>
+        <h2 id="from-java">From Java: vektor.initModel</h2>
+        <p>A Java or Kotlin program asks the same models with no script around it, through <code>vektor.initModel(name)</code>. The build file, the imports and a whole example in both languages: <a href="gettingStarted-use-it-as.html">Use it as a library</a>. The full guide: <a href="library.html">Vektor as a library</a>.</p>
       </Section>
 
       <Section>

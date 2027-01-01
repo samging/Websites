@@ -33,17 +33,17 @@ fun main() {
     val hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english"
 
     withInterpreter {
-        val name = importFromHub(hub, "sst2")
+        val name = importFromHuggingFace(hub, "sst2")
 
-        val label by ortClosable("once") { initMod(name).predict("I love this library") }
+        val label by ortClosable("once") { initModel(name).predict("I love this library") }
         println(label)
 
-        val model by ortStatic("sentiment") { initMod(name) }
+        val model by ortStatic("sentiment") { initModel(name) }
         println(model.scores("This is terrible"))
 
-        repeat(3) { val recent by ortLimited("recent", 2) { initMod(name) } }
+        repeat(3) { val recent by ortLimited("recent", 2) { initModel(name) } }
 
-        val later by ortAsync("background") { initMod(name).predict("What a great day") }
+        val later by ortAsync("background") { initModel(name).predict("What a great day") }
         println(later)
 
         ortScopes.print().forEach(::println)
@@ -62,22 +62,22 @@ public class Main {
     public static void main(String[] args) throws Exception {
         String hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english";
 
-        withInterpreter(amie -> {
-            String name = amie.importFromHub(hub, "sst2");
+        withInterpreter(vektor -> {
+            String name = vektor.importFromHuggingFace(hub, "sst2");
 
-            String label = amie.ortClosable("once", () -> amie.initMod(name).predict("I love this library"));
+            String label = vektor.ortClosable("once", () -> vektor.initModel(name).predict("I love this library"));
             System.out.println(label);
 
-            InteractionModel model = amie.ortStatic("sentiment", () -> amie.initMod(name));
+            InteractionModel model = vektor.ortStatic("sentiment", () -> vektor.initModel(name));
             System.out.println(model.scores("This is terrible"));
 
-            for (int i = 0; i < 3; i++) amie.ortLimited("recent", 2, () -> amie.initMod(name));
+            for (int i = 0; i < 3; i++) vektor.ortLimited("recent", 2, () -> vektor.initModel(name));
 
-            var job = amie.ortAsync("background", () -> amie.initMod(name).predict("What a great day"));
+            var job = vektor.ortAsync("background", () -> vektor.initModel(name).predict("What a great day"));
             System.out.println(job.await());
 
-            amie.getOrtScopes().print().forEach(System.out::println);
-            System.out.println("closed: " + amie.getOrtScopes().freeAll());
+            vektor.getOrtScopes().print().forEach(System.out::println);
+            System.out.println("closed: " + vektor.getOrtScopes().freeAll());
             return null;
         });
     }
@@ -85,7 +85,7 @@ public class Main {
           </When>
         </CodeBox>
         <ul>
-          <li><code>importFromHub</code> downloads the model into <code>AMP/models/onnx/sst2</code> once, and finds it there after</li>
+          <li><code>importFromHuggingFace</code> downloads the model into <code>AMP/models/onnx/sst2</code> once, and finds it there after</li>
           <li><code>ortClosable</code>: what the block opens is closed when the block ends</li>
           <li><code>ortStatic</code>: kept open after the block, and after the run, until it is freed</li>
           <li><code>ortLimited</code>: at most 2 are kept, and opening a third closes the oldest</li>
@@ -102,9 +102,9 @@ recent: ONNX model_quantized, ONNX model_quantized (limited, 2 of 2)
 closed: 3`}</Code>
         </CodeBox>
         <Entry name={<><code>withInterpreter {'{'} ... {'}'}</code></>}>
-          <p>A run: inside it the whole script API is there. What the block opens outside the keeping blocks below is closed when the run ends. In Java the block is a lambda given the API as <code>amie</code>, and it returns a value, here <code>null</code>.</p>
+          <p>A run: inside it the whole script API is there. What the block opens outside the keeping blocks below is closed when the run ends. In Java the block is a lambda given the API as <code>vektor</code>, and it returns a value, here <code>null</code>.</p>
         </Entry>
-        <Entry name={<>importFromHub(hub, "sst2")</>}>
+        <Entry name={<>importFromHuggingFace(hub, "sst2")</>}>
           <p>Downloads the model (65 MB) into <code>AMP/models/onnx/sst2</code> the first time and returns its name. Later runs find it there and download nothing.</p>
         </Entry>
         <Entry name={<><code>val label by ortClosable("once") {'{'} ... {'}'}</code></>}>
@@ -112,7 +112,7 @@ closed: 3`}</Code>
         </Entry>
         <Entry name={<><code>val model by ortStatic("sentiment") {'{'} ... {'}'}</code></>}>
           <p>What the block opens stays open after the block, and after the run, until <code>ortScopes.free("sentiment")</code> or the end of the program. Keep the model it returns and ask it later; running the block again opens another one.</p>
-          <p><code>val model by</code> takes the model from the block, open at that line. With <code>.lazy</code>, <code>val model by ortStatic("sentiment").lazy {'{'} initMod(name) {'}'}</code>, the block runs at the first use of <code>model</code>, once, and never if nothing uses it. <code>ortClosable</code>, <code>ortRequired</code> and <code>ortLimited</code> have <code>.lazy</code> too, for a value of any type; <code>val label by ortAsync {'{'} … {'}'}</code> starts at once and waits for the answer where <code>label</code> is read.</p>
+          <p><code>val model by</code> takes the model from the block, open at that line. With <code>.lazy</code>, <code>val model by ortStatic("sentiment").lazy {'{'} initModel(name) {'}'}</code>, the block runs at the first use of <code>model</code>, once, and never if nothing uses it. <code>ortClosable</code>, <code>ortRequired</code> and <code>ortLimited</code> have <code>.lazy</code> too, for a value of any type; <code>val label by ortAsync {'{'} … {'}'}</code> starts at once and waits for the answer where <code>label</code> is read.</p>
         </Entry>
         <Entry name={<><code>val recent by ortLimited("recent", 2) {'{'} ... {'}'}</code></>}>
           <p>Keeps at most 2 under the name: opening a third closes the oldest. That is the output's <code>recent: … (limited, 2 of 2)</code>.</p>
@@ -124,7 +124,7 @@ closed: 3`}</Code>
           <p>Runs the block on a thread of its own and returns an <code>OrtJob</code> at once; <code>await()</code> waits and gives the block's value. What the block opened is closed when it ends.</p>
         </Entry>
         <Entry name={<><code>ortScopes.print()</code>, <code>ortScopes.freeAll()</code></>}>
-          <p>What the keeping blocks hold, by name, then all of it closed: 3, the static model and the two limited ones. In Java, <code>amie.getOrtScopes()</code>.</p>
+          <p>What the keeping blocks hold, by name, then all of it closed: 3, the static model and the two limited ones. In Java, <code>vektor.getOrtScopes()</code>.</p>
         </Entry>
         <p>Every block, with its signature: <a href="libraryApiSessions.html#sessions-scopes-and-resources">API: sessions and errors</a>.</p>
       </Section>
@@ -134,11 +134,11 @@ closed: 3`}</Code>
         <p>Two calls return a value a Kotlin <code>val … by</code> can hold. Each works inside a block as in a script:</p>
         <Entry name={<><code>val shout by template("shout")</code><br /><code>shout("hello")</code></>}>
           <p>A saved template (<code>AMP/templates</code>) running in the background. Each call sends it one input and returns its next output. It starts on the first call and ends with the block.</p>
-          <p><Label>From Java:</Label> <code>try (TemplateDelegate shout = amie.template("shout")) {'{'} shout.invoke("hello"); {'}'}</code></p>
+          <p><Label>From Java:</Label> <code>try (TemplateDelegate shout = vektor.template("shout")) {'{'} shout.invoke("hello"); {'}'}</code></p>
         </Entry>
         <Entry name={<>val m by sessionMod("intents")</>}>
           <p>A snapshot of a model Vektor trained (<code>AMP/models/intents</code>), shared and read-only. It goes when the block's run ends.</p>
-          <p><Label>From Java:</Label> <code>try (SessionMod m = amie.sessionMod("intents")) {'{'} m.predict(text); {'}'}</code></p>
+          <p><Label>From Java:</Label> <code>try (SessionMod m = vektor.sessionMod("intents")) {'{'} m.predict(text); {'}'}</code></p>
         </Entry>
         <p>Save the template once, from a file, with the <code>vektor</code> command:</p>
         <CodeBox label="Shell">
@@ -158,7 +158,7 @@ closed: 3`}</Code>
         <p>From its first use of Vektor, a program answers the interpreter on a socket of its own, as <code>vektor run</code> and the prompt do. So <code>vektor session list</code>, typed in any terminal, shows what every program using the same AMP folder holds right now, and <code>vektor session terminate</code> closes a session inside a program, which keeps running. Nothing needs to stop to be looked at.</p>
         <p>A program opens a model and keeps it (<code>ortStatic</code>), then checks every second whether it is still open:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val held by vektor.script().ortStatic("held") { vektor.script().initMod("sst2") }
+          <Code lang="kotlin">{`val held by vektor.script().ortStatic("held") { vektor.script().initModel("sst2") }
 for (second in 1..40) {
     Thread.sleep(1000)
     if (vektor.sessions().isEmpty()) { println("closed from outside after \${second}s, and this program is still running"); break }
@@ -199,7 +199,7 @@ int closed = vektor.terminate("sst2");`}</Code>
           </When>
         </CodeBox>
         <p><code>vektor.onLog</code> hands you the console's lines, <code>vektor.sessions</code> lists this process's sessions, and <code>vektor.terminate</code> closes a model by its name, one session by its number as <code>"#3"</code>, or <code>"all"</code>.</p>
-        <p>Inside a block, <code>amie.getSessions()</code>, <code>amie.ortSessions()</code> and <code>amie.getOrtScopes()</code> give them as objects, with their scopes.</p>
+        <p>Inside a block, <code>vektor.getSessions()</code>, <code>vektor.ortSessions()</code> and <code>vektor.getOrtScopes()</code> give them as objects, with their scopes.</p>
         <p>How it works: each process opens a Unix domain socket, <code>AMP/live/{'<'}pid{'>'}.sock</code>. When the AMP folder's path is too long for a socket, it goes in a short folder under <code>/tmp</code> named after the AMP folder instead. The folder is yours alone (mode 700). A socket answers two requests and nothing else: <code>list</code> and <code>terminate</code>. No code runs through it. It costs one idle thread per process, and nothing is loaded or kept in memory for it. A process that ends removes its socket, and one left by a process that died is removed the next time anyone lists.</p>
       </Section>
 
@@ -213,7 +213,7 @@ int closed = vektor.terminate("sst2");`}</Code>
           <p>It adds the package to the env, for the scripts and templates that run in it. Your program's own classpath comes from your build: add the dependency there.</p>
         </Entry>
         <Entry title="Every call needs no prefix">
-          <p>Java calls them on the block's argument (<code>amie.initMod(...)</code>) and passes every argument, since Java has no default values. Kotlin calls them bare inside the block.</p>
+          <p>Java calls them on the block's argument (<code>vektor.initModel(...)</code>) and passes every argument, since Java has no default values. Kotlin calls them bare inside the block.</p>
         </Entry>
         <Entry name={<><code>error("…")</code> logs an error line</>}>
           <p>The same inside a Kotlin block: <code>error</code> there is the interpreter's, not Kotlin's <code>error()</code>, so it doesn't throw. Use <code>throw</code> to stop the block.</p>
@@ -227,7 +227,7 @@ int closed = vektor.terminate("sst2");`}</Code>
         <h2 id="errors-and-pitfalls">Errors and pitfalls</h2>
         <p>Errors of the build, before a program runs, are on <a href="firstRun-the-first-prediction.html">If it fails</a>.</p>
         <Entry name="IllegalArgumentException: no model 'x' in …/models">
-          <p>The name isn't in the AMP folder in use. <code>vektor model list</code> shows what is there; <code>vektor.importFromHub</code> brings it.</p>
+          <p>The name isn't in the AMP folder in use. <code>vektor model list</code> shows what is there; <code>vektor.importFromHuggingFace</code> brings it.</p>
         </Entry>
         <Entry title="A model refused with its reason">
           <p>It failed its check on its first open, and stays refused until it passes. The reason says what went wrong. <code>vektor model check {'<'}name{'>'}</code> checks it again.</p>
@@ -236,10 +236,10 @@ int closed = vektor.terminate("sst2");`}</Code>
           <p>Something already used the AMP folder. Call <code>vektor.useAmp</code> first in <code>main</code>.</p>
         </Entry>
         <Entry name={<><code>vektor session list</code> doesn't show a running program</>}>
-          <p>The program uses another AMP folder (give both the same <code>AMIE_AMP_DIR</code>), or it hasn't used Vektor yet: it answers from its first call on.</p>
+          <p>The program uses another AMP folder (give both the same <code>VEKTOR_AMP_DIR</code>), or it hasn't used Vektor yet: it answers from its first call on.</p>
         </Entry>
         <Entry title="A model used after its block fails as closed">
-          <p>The block closed it when it ended. Return the answer, not the model, or open the model with <code>vektor.initMod</code> and close it yourself.</p>
+          <p>The block closed it when it ended. Return the answer, not the model, or open the model with <code>vektor.initModel</code> and close it yourself.</p>
         </Entry>
         <Entry name={<><code>error("…")</code> in a Kotlin block doesn't stop it</>}>
           <p>It is the interpreter's <code>error</code>, which logs. Use <code>throw</code>.</p>

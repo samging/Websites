@@ -81,10 +81,10 @@ export default function Template() {
         <Entry name={<><code>validateMetrics</code>, <code>confusionMatrix</code>, <code>mistakes</code>, <code>suspects</code></>}>
           <p>The stored validation as tables</p>
         </Entry>
-        <Entry name={<><code>initMod</code>, <code>sessionMod</code></>}>
+        <Entry name={<><code>initModel</code>, <code>sessionMod</code></>}>
           <p>A session of a model, a package or an imported model; one for a block</p>
         </Entry>
-        <Entry name={<><code>initModOptim</code>, <code>convertMod</code></>}>
+        <Entry name={<><code>initModelOptimized</code>, <code>convertModel</code></>}>
           <p>A model on ExecuTorch, converted once and kept in <code>AMP/models/ptdPte</code>; <a href="modelsFurther-using-a-model.html#gguf">a GGUF</a> too; a text model with <code>from = "owner/repo"</code> (<a href="tcVersions.html#executorch-text">supported families</a>); a model that computes in 8-bit stays on ONNX Runtime. A conversion by hand to pt2, pte, mlpackage or aoti</p>
         </Entry>
         <Entry name="group">
@@ -93,7 +93,7 @@ export default function Template() {
         <Entry name="packages">
           <p>The package jars: what the repositories offer, a download, a jar's check, metadata and tests; <code>packages.config</code> and <code>packages.setConfig</code> read and set its config files</p>
         </Entry>
-        <Entry name={<><code>importFromHub</code>, <code>importModel</code></>}>
+        <Entry name={<><code>importFromHuggingFace</code>, <code>importModel</code></>}>
           <p>A model of the Hub; one from a <code>File</code>. An encoder and decoder pair opens as <code>.encoder</code> and <code>.decoder</code> (<a href="gettingStarted-serve-a-model.html#encoder-decoder">pairs</a>)</p>
         </Entry>
         <Entry name={<><code>serve</code>, <code>stopServing</code></>}>
@@ -139,7 +139,7 @@ export default function Template() {
 
       <Section id="internal-jdk-redirect">
         <h2 id="internal-jdk-interpreter">Internal jdk interpreter</h2>
-        <p>Vektor is a Gradle module, <code>amie</code>, and reimplements nothing: the script engine, the model groups, the packages, the envs, the templates, the Hub imports and the model server live in the engine module it depends on, <code>runtime</code>, reached through one facade there, <code>HeadlessAmie</code>, the script runtime for a program with no window. No UI toolkit is on its class path.</p>
+        <p>Vektor is a Gradle module, <code>vektor</code>, and reimplements nothing: the script engine, the model groups, the packages, the envs, the templates, the Hub imports and the model server live in the engine module it depends on, <code>runtime</code>, reached through one facade there, <code>HeadlessVektor</code>, the script runtime for a program with no window. No UI toolkit is on its class path.</p>
         <p>The sources are short. <code>Main.kt</code> is the entry point and the exit codes, <code>CommandLine.kt</code> reads the command line, <code>Repl.kt</code> is the prompt, <code>ScriptRun.kt</code> runs a file as <code>main.kts</code>, and <code>Commands.kt</code>, <code>ModelCommands.kt</code> and <code>Learn.kt</code> are the commands. <code>jdk.sh</code> is the JDK 25 lookup, spliced into the built <code>bin/vektor</code> and sourced by the launcher, and <code>install.sh</code> the install onto the PATH. The tests run against a folder of their own, never your AMP.</p>
         <p>Vektor is open source: you can redistribute it and modify it under the Apache License 2.0. Its text is the LICENSE file at the root of the repository.</p>
       </Section>

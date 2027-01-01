@@ -30,7 +30,7 @@ export default function ModelsFurther() {
     <>
       <Section>
         <h1 id="models-and-metrics">Models and metrics</h1>
-        <p>A model is an intent classifier: a small dense network trained on BERT embeddings of your texts. Everything about a model lives in <code>AMP/models/intents/{'<'}name{'>'}/</code>, so building, inspecting and serving one needs no account; only publishing does. A fresh checkout starts with a fixed <strong>dummy</strong> model (labels <code>greeting</code>, <code>lights</code>, <code>weather</code>) that is written when <code>AMP/models/intents</code> is empty, so <code>initMod("dummy")</code> and the Models page work before any training.</p>
+        <p>A model is an intent classifier: a small dense network trained on BERT embeddings of your texts. Everything about a model lives in <code>AMP/models/intents/{'<'}name{'>'}/</code>, so building, inspecting and serving one needs no account; only publishing does. A fresh checkout starts with a fixed <strong>dummy</strong> model (labels <code>greeting</code>, <code>lights</code>, <code>weather</code>) that is written when <code>AMP/models/intents</code> is empty, so <code>initModel("dummy")</code> and the Models page work before any training.</p>
       </Section>
 
       <Section>
@@ -238,7 +238,7 @@ val built = modelBuilder("intents", train, options)`}</Code>
       <Section>
         <h3 id="scores-you-can-trust-calibration">Scores you can trust: calibration</h3>
         <p>A softmax head trained to fit is usually surer than it is right: a score of 0.95 may be right 80% of the time. Every run measures this. The <strong>expected calibration error</strong> (ECE) is the gap between how sure the answers are and how often they are right, averaged over ten bins of the top score. Every score gate from 0 to 0.95 is measured too: how many rows it keeps and how many of those are right. <code>calibrationChart("intents")</code> prints both, and the console names a gate worth using (<code>a gate at 0.95 keeps 20% of the rows and 100% of what it keeps is right</code>).</p>
-        <p><code>buildOptions(calibrate = true)</code> fits one <strong>temperature</strong> on the validation rows (the scores become the softmax of the logits divided by it) and folds it into the last layer. The exported model, <code>initMod</code> and the HTTP server then give the calibrated scores without knowing about it. The answers stay the same: dividing every logit by the same positive number keeps their order. A model that is built already is calibrated on rows it has not seen:</p>
+        <p><code>buildOptions(calibrate = true)</code> fits one <strong>temperature</strong> on the validation rows (the scores become the softmax of the logits divided by it) and folds it into the last layer. The exported model, <code>initModel</code> and the HTTP server then give the calibrated scores without knowing about it. The answers stay the same: dividing every logit by the same positive number keeps their order. A model that is built already is calibrated on rows it has not seen:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`calibrate("intents", readFile(File("intents-holdout.csv")))`}</Code>
         </CodeBox>

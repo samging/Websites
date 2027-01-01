@@ -28,8 +28,8 @@ fun alike(a: FloatArray, b: FloatArray): Double {
 }
 
 withInterpreter {
-    val seen = initMod(importFromHub("Xenova/vit-base-patch16-224", "vit")).use { it.predict("bear.jpg") }
-    initMod(importFromHub("Xenova/all-MiniLM-L6-v2", "minilm")).use { model ->
+    val seen = initModel(importFromHuggingFace("Xenova/vit-base-patch16-224", "vit")).use { it.predict("bear.jpg") }
+    initModel(importFromHuggingFace("Xenova/all-MiniLM-L6-v2", "minilm")).use { model ->
         fun vector(text: String): FloatArray { lateinit var out: FloatArray; model.answer(text) { v -> out = v }; return out }
         val name = vector(seen)
         println("$seen -> \${shelves.maxBy { alike(name, vector(it)) }}")

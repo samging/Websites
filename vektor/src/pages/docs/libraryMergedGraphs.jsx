@@ -149,13 +149,13 @@ vektor onnx merge left.onnx right.onnx -o out/dummy-parallel.onnx --parallel`}</
         <p>Vektor first runs each model on ExecuTorch, then the merged one, and writes nothing if one fails. The chain ends with:</p>
         <CodeBox label="Output">
           <Code>{`  features -> features of right.onnx
-…/out/dummy-chain.onnx: 4 operators, runs on ExecuTorch with initModOptim
+…/out/dummy-chain.onnx: 4 operators, runs on ExecuTorch with initModelOptimized
   inputs   x float[1, 4]
   outputs  m2_scores float[1, 2]
   record   …/out/dummy-chain.json: left, right
-  model    'dummy-chain' in model list and group list; initMod("dummy-chain") opens it, group check dummy-chain checks it`}</Code>
+  model    'dummy-chain' in model list and group list; initModel("dummy-chain") opens it, group check dummy-chain checks it`}</Code>
         </CodeBox>
-        <p>The first line is the wire. The last says the graph was put into Models as well, where <code>initMod</code> finds it by name.</p>
+        <p>The first line is the wire. The last says the graph was put into Models as well, where <code>initModel</code> finds it by name.</p>
       </Section>
 
       <Section id="view-redirect">
@@ -182,7 +182,7 @@ vektor group graph dummy-chain`}</Code>
     "file": "/tmp/dummy-merge/right.onnx",
     "sha256": "3047b1c5d1311297d12a7937beec220023e1e38b4d85ab2a46781dcb59d2bbda",
     "bytes": 238,
-    "initModOptim": "executorch",
+    "initModelOptimized": "executorch",
     "order": 2,
     "prefix": "m2_",
     "nodes": { "first": 2, "count": 2 },
@@ -206,7 +206,7 @@ vektor group graph dummy-chain`}</Code>
             <tr><td><code>nodes</code></td><td>Where its operators are: 2 of them, from number 2 on, counting from 0</td></tr>
             <tr><td><code>name</code></td><td>What the input or output is called in the merged graph. <code>null</code>: it was wired inside, and can't be fed or read from outside</td></tr>
             <tr><td><code>from</code>, <code>to</code></td><td>The other end of the wire. <code>left</code>'s <code>features</code> has the <code>to</code> that matches this <code>from</code></td></tr>
-            <tr><td><code>initModOptim</code></td><td>What it ran on when it was merged</td></tr>
+            <tr><td><code>initModelOptimized</code></td><td>What it ran on when it was merged</td></tr>
             <tr><td><code>debugParams</code></td><td>Inputs you write, for <a href="#debug-params">group debug</a></td></tr>
             <tr><td><code>checkRules</code></td><td>Rules you write, for <a href="#check-rules">group check</a></td></tr>
           </tbody>
@@ -238,15 +238,15 @@ fun main() {
     val x = floatArrayOf(1f, 2f, 3f, 4f)
 
     val whole = withInterpreter {
-        val merged = initMod("dummy-chain")
+        val merged = initModel("dummy-chain")
         println("takes \${merged.inputs}, gives \${merged.outputs}")
         merged.run(mapOf("x" to x))["m2_scores"]
     }
 
     val apart = withInterpreter {
-        val features = initMod(File("left.onnx")).run(mapOf("x" to x)).getValue("features")
+        val features = initModel(File("left.onnx")).run(mapOf("x" to x)).getValue("features")
         println(features)
-        initMod(File("right.onnx")).run(mapOf("features" to features))["scores"]
+        initModel(File("right.onnx")).run(mapOf("features" to features))["scores"]
     }
 
     println(whole)

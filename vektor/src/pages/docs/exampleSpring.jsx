@@ -43,13 +43,13 @@ export default function ExampleSpring() {
 }
 
 repositories {
-    maven(uri(File(System.getProperty("user.home"), ".local/lib/amie/repo")))
+    maven(uri(File(System.getProperty("user.home"), ".local/lib/vektor/repo")))
     mavenCentral()
 }
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
-    implementation("org.amie:amie-runtime:1.2.0")
+    implementation("org.vektor:vektor-runtime:1.2.0")
 }
 
 kotlin { jvmToolchain(25) }
@@ -63,13 +63,13 @@ tasks.bootRun { jvmArgs("--enable-native-access=ALL-UNNAMED") }`}</Code>
 }
 
 repositories {
-    maven(uri(File(System.getProperty("user.home"), ".local/lib/amie/repo")))
+    maven(uri(File(System.getProperty("user.home"), ".local/lib/vektor/repo")))
     mavenCentral()
 }
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
-    implementation("org.amie:amie-runtime:1.2.0")
+    implementation("org.vektor:vektor-runtime:1.2.0")
 }
 
 java { toolchain { languageVersion.set(JavaLanguageVersion.of(25)) } }
@@ -136,8 +136,8 @@ import org.springframework.stereotype.Service
 
 @Service
 class ReviewService {
-    private val model = vektor.initMod(
-        vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    private val model = vektor.initModel(
+        vektor.importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
     )
     private val reviews = CopyOnWriteArrayList<Review>()
 
@@ -164,7 +164,7 @@ import vektor.vektor;
 @Service
 public class ReviewService {
     private final InteractionModel model =
-            vektor.initMod(vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"));
+            vektor.initModel(vektor.importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"));
     private final List<Review> reviews = new CopyOnWriteArrayList<>();
 
     public List<Review> all() {
@@ -182,7 +182,7 @@ public class ReviewService {
 }`}</Code>
           </When>
         </CodeBox>
-        <Entry name="vektor.importFromHub(repo, name)">
+        <Entry name="vektor.importFromHuggingFace(repo, name)">
           <p>Downloads the model (65 MB) on the first start, and finds it there after.</p>
         </Entry>
         <Entry name="model.predict(text)">

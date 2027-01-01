@@ -4085,9 +4085,9 @@
     {
       "id": "onnx-redirect",
       "short": "ONNX models",
-      "title": "ONNX models (initMod): 178 tested",
+      "title": "ONNX models (initModel): 178 tested",
       "intro": [
-        "Each imported with vektor hf import, opened with initMod (its check) and asked one thing of its kind."
+        "Each imported with vektor hf import, opened with initModel (its check) and asked one thing of its kind."
       ],
       "groups": [
         {
@@ -4843,7 +4843,7 @@
     {
       "id": "text-models",
       "short": "Text models",
-      "title": "Text models (initMod): 529 tested",
+      "title": "Text models (initModel): 529 tested",
       "intro": [
         "Each answer was compared with Python's on the same file: the token ids, the numbers, and the label, vector or word that comes out."
       ],
@@ -6994,10 +6994,10 @@
     {
       "id": "image-models",
       "short": "Image models",
-      "title": "Image models: 149 tested with initMod, 130 of them on ExecuTorch",
+      "title": "Image models: 149 tested with initModel, 130 of them on ExecuTorch",
       "intro": [
-        "149 open and answer with initMod on ONNX Runtime. 130 ran on ExecuTorch in at least one file. Peak memory of the first 100 was 2.2 GB at the median and 6.6 GB at the highest.",
-        "Each was given the same four photos (macOS arm64, 16 GB, December 2026). Full-precision files took 1.5 times as long on ExecuTorch as on ONNX Runtime at the median, and 8 of 49 were faster there. 8-bit files took 33 times as long, so initModOptim now leaves them on ONNX Runtime.",
+        "149 open and answer with initModel on ONNX Runtime. 130 ran on ExecuTorch in at least one file. Peak memory of the first 100 was 2.2 GB at the median and 6.6 GB at the highest.",
+        "Each was given the same four photos (macOS arm64, 16 GB, December 2026). Full-precision files took 1.5 times as long on ExecuTorch as on ONNX Runtime at the median, and 8 of 49 were faster there. 8-bit files took 33 times as long, so initModelOptimized now leaves them on ONNX Runtime.",
         "A run was stopped at 6 GB of RAM. BEN2 converts and answers correctly by hand, but its check needs more than that."
       ],
       "groups": [

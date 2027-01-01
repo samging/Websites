@@ -5,7 +5,7 @@ export const title = "Getting Started";
 /** The sections the side menu lists under the page */
 export const sections = [
   ["getting-started", "CLI commands"],
-  ["what-is-amie", "What is Vektor"],
+  ["what-is-vektor", "What is Vektor"],
   ["install-dry-run", "Install and Run"],
   ["amp-data-folder", "App Data folder"],
   ["first-run", "First run"],
@@ -26,40 +26,41 @@ export default function GettingStarted() {
       </Section>
 
       <Section>
-        <h3 id="what-is-amie">What Vektor is</h3>
-        <p>Vektor trains small intent models on your own labeled text, runs them, groups them, serves them over HTTP and scripts all of it in Kotlin. A script is <code>main.kts</code>, and the functions it calls (<code>initMod</code>, <code>modelBuilder</code>, <code>group</code>, <code>database</code>, <code>log</code> and the rest) are in scope with nothing to import.</p>
+        <h3 id="what-is-vektor">What Vektor is</h3>
+        <p>Vektor trains small intent models on your own labeled text, runs them, groups them, serves them over HTTP and scripts all of it in Kotlin. A script is <code>main.kts</code>, and the functions it calls (<code>initModel</code>, <code>modelBuilder</code>, <code>group</code>, <code>database</code>, <code>log</code> and the rest) are in scope with nothing to import.</p>
         <p>It works the way the Python interpreter does: a prompt where each line runs as you type it, script files, <code>-c</code> for a line of code, and a command for every feature. Everything a script makes lives in one folder, the AMP, so a model built by one script is there for the next, and a package added at the command line opens in a script.</p>
-        <p>It is a library too. The runtime under the interpreter is published as <code>org.amie:amie-runtime</code>, and a Java or any JVM program opens the same models through <code>vektor.withInterpreter</code>, with no script and no prompt: see <a href="gettingStarted-use-it-as.html#use-as-library">Use it as a library</a>.</p>
+        <p>It is a library too. The runtime under the interpreter is published as <code>org.vektor:vektor-runtime</code>, and a Java or any JVM program opens the same models through <code>vektor.withInterpreter</code>, with no script and no prompt: see <a href="gettingStarted-use-it-as.html#use-as-library">Use it as a library</a>.</p>
         <p>Vektor is open source under the Apache License 2.0, so a program that uses it can be closed source. The full text is the LICENSE file at the root of the repository; <code>vektor --version</code> says so too.</p>
       </Section>
 
       <Section>
         <h3 id="install-dry-run">Install and the first run</h3>
-        <p>The install script builds the interpreter and puts it on the PATH: the distribution under <code>~/.local/lib/amie</code>, and <code>~/.local/bin/vektor</code> linked to it. The command was <code>amie</code> before; that name still runs it. It runs on a Mac and on Linux; on Windows, install a JDK 25 and the Gradle wrapper builds Vektor, as the Windows tab shows.</p>
+        <p>The install script builds the interpreter and puts it on the PATH: the distribution under <code>~/.local/lib/vektor</code>, and <code>~/.local/bin/vektor</code> linked to it. An install of an earlier version is replaced. It runs on a Mac and on Linux; on Windows, install a JDK 25 and the Gradle wrapper builds Vektor, as the Windows tab shows.</p>
         <CodeBox label="Shell" by={["os"]}>
           <When os="mac">
-            <Code lang="shell" out={[2, 3]}>{`curl -sSf https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/amie/install.sh | bash
+            <Code lang="shell" out={[2, 3]}>{`curl -sSf https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/vektor/install.sh | bash
 Building vektor...
 Installed vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Mac OS X aarch64 at /Users/me/.local/bin/vektor`}</Code>
           </When>
           <When os="linux">
-            <Code lang="shell" out={[2, 3]}>{`curl -sSf https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/amie/install.sh | bash
+            <Code lang="shell" out={[2, 3]}>{`curl -sSf https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/vektor/install.sh | bash
 Building vektor...
 Installed vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Linux amd64 at /home/me/.local/bin/vektor`}</Code>
           </When>
           <When os="windows">
             <Code lang="shell">{`git clone https://github.com/samging/AmieCli.git
-cd AmieCli
-git submodule update --init amie/AmieConversion
-cd amie\\AmieConversion\\kotlin
+git clone https://github.com/samging/AmieConversion.git
+cd AmieConversion
+git checkout (Get-Content ..\\AmieCli\\vektor\\AmieConversion.commit)
+cd kotlin
 .\\gradlew.bat publishToMavenLocal
-cd ..\\..\\..
-.\\gradlew.bat :amie:installDist`}</Code>
+cd ..\\..\\AmieCli
+.\\gradlew.bat :vektor:installDist`}</Code>
           </When>
         </CodeBox>
-        <p><code>--prefix /usr/local</code> installs it for every user (build as yourself first, then <code>sudo</code> it with <code>--no-build</code>); <code>--uninstall</code> takes it out again. A JDK 25 is needed, to run as well as to build, and <code>vektor</code> finds one on its own: <code>AMIE_JAVA_HOME</code>, <code>JAVA_HOME</code> when it is one, the Mac's <code>java_home</code>, Homebrew's <code>openjdk@25</code>, sdkman's, <code>/usr/lib/jvm</code>, or one Gradle downloaded.</p>
+        <p><code>--prefix /usr/local</code> installs it for every user (build as yourself first, then <code>sudo</code> it with <code>--no-build</code>); <code>--uninstall</code> takes it out again. A JDK 25 is needed, to run as well as to build, and <code>vektor</code> finds one on its own: <code>VEKTOR_JAVA_HOME</code>, <code>JAVA_HOME</code> when it is one, the Mac's <code>java_home</code>, Homebrew's <code>openjdk@25</code>, sdkman's, <code>/usr/lib/jvm</code>, or one Gradle downloaded.</p>
         <p>On Windows there is no install script: <a href="install.html">Install</a> has the steps, and everything else about installing.</p>
-        <p>The script also fetches the converters <code>initModOptim</code> uses. <code>--envs</code> installs them too, about 1.3 GB (1.9 GB on a Mac): <a href="install.html#converters">The converters</a>.</p>
+        <p>The script also fetches the converters <code>initModelOptimized</code> uses. <code>--envs</code> installs them too, about 1.3 GB (1.9 GB on a Mac): <a href="install.html#converters">The converters</a>.</p>
         <p>From the checkout, the launcher at the root of the repository runs it without installing (on a Mac and Linux; on Windows, <code>vektor.bat</code> of the build), building it the first time and again whenever the sources changed:</p>
         <CodeBox label="Shell" by={["os"]}>
           <When os="mac">
@@ -73,12 +74,12 @@ vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Linux amd64
 License Apache-2.0: Apache License, Version 2.0 <https://www.apache.org/licenses/LICENSE-2.0>. There is no warranty.`}</Code>
           </When>
           <When os="windows">
-            <Code lang="shell" out={[2, 3]}>{`amie\\build\\install\\amie\\bin\\vektor.bat --version
+            <Code lang="shell" out={[2, 3]}>{`vektor\\build\\install\\vektor\\bin\\vektor.bat --version
 vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Windows 11 amd64
 License Apache-2.0: Apache License, Version 2.0 <https://www.apache.org/licenses/LICENSE-2.0>. There is no warranty.`}</Code>
           </When>
         </CodeBox>
-        <p>Built by hand, <code>./gradlew :amie:installDist</code> at the repository root leaves it in <code>amie/build/install/amie</code>, the folder the install script copies. The rest of this book writes <code>vektor</code> for any of these.</p>
+        <p>Built by hand, <code>./gradlew :vektor:installDist</code> at the repository root leaves it in <code>vektor/build/install/vektor</code>, the folder the install script copies. The rest of this book writes <code>vektor</code> for any of these.</p>
       </Section>
 
       <Section>
@@ -89,13 +90,13 @@ License Apache-2.0: Apache License, Version 2.0 <https://www.apache.org/licenses
             <tr><th>Where</th><th>Folder</th></tr>
           </thead>
           <tbody>
-            <tr><td>macOS</td><td><code>~/Library/Application Support/amie pilot/AMP</code></td></tr>
-            <tr><td>Windows</td><td><code>%APPDATA%\amie pilot\AMP</code></td></tr>
-            <tr><td>Elsewhere</td><td><code>~/.local/share/amie-pilot/AMP</code></td></tr>
+            <tr><td>macOS</td><td><code>~/Library/Application Support/Vektor/AMP</code></td></tr>
+            <tr><td>Windows</td><td><code>%APPDATA%\Vektor\AMP</code></td></tr>
+            <tr><td>Elsewhere</td><td><code>~/.local/share/vektor/AMP</code></td></tr>
           </tbody>
         </Table>
-        <p>Another folder is one option away: <code>vektor --amp ~/scratch/amp</code>, or the environment variable <code>AMIE_AMP_DIR</code>. A folder that doesn't exist yet is made, empty, which is a fine way to try things without touching the default one. The main menu says which AMP is in use.</p>
-        <p>Intent models train on a BERT encoder, read from <code>AMP/models/bert</code>, or from the folder <code>AMIE_MODELS_DIR</code> names. A scratch AMP needs one or the other before its first build.</p>
+        <p>Another folder is one option away: <code>vektor --amp ~/scratch/amp</code>, or the environment variable <code>VEKTOR_AMP_DIR</code>. A folder that doesn't exist yet is made, empty, which is a fine way to try things without touching the default one. The main menu says which AMP is in use.</p>
+        <p>Intent models train on a BERT encoder, read from <code>AMP/models/bert</code>, or from the folder <code>VEKTOR_MODELS_DIR</code> names. A scratch AMP needs one or the other before its first build.</p>
       </Section>
 
       <Section>
@@ -130,7 +131,7 @@ TURN THE LIGHTS ON!`}</Code>
 18
 13`}</Code>
         </CodeBox>
-        <p>Lines are edited and recalled with the arrow keys, and the history lives in <code>~/.amie_history</code> between runs. Ctrl-C stops the line that is running, or drops the block being typed. Ctrl-D leaves, as <code>:quit</code> does.</p>
+        <p>Lines are edited and recalled with the arrow keys, and the history lives in <code>~/.vektor_history</code> between runs. Ctrl-C stops the line that is running, or drops the block being typed. Ctrl-D leaves, as <code>:quit</code> does.</p>
       </Section>
 
       <Section>
@@ -202,9 +203,9 @@ how a problem looks`}</Code>
 
       <Section>
         <h3 id="ask-model">Ask a model</h3>
-        <p>A model is opened by name with <code>initMod</code>, which gives a session: one per model, kept open until it is closed. Every session answers through the same three calls.</p>
+        <p>A model is opened by name with <code>initModel</code>, which gives a session: one per model, kept open until it is closed. Every session answers through the same three calls.</p>
         <CodeBox label="Vektor">
-          <Code lang="prompt">{`>>> val m = initMod("intents")
+          <Code lang="prompt">{`>>> val m = initModel("intents")
 >>> m.predict("switch off the kitchen light") lights
 >>> m.scores("is it going to rain")
 {weather=0.93, lights=0.04, greeting=0.03}

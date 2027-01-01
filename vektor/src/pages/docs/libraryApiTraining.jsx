@@ -132,7 +132,7 @@ export default function LibraryApiTraining() {
         <Field><code>val text: String</code> The text.</Field>
         <Field><code>val label: String</code> Its label.</Field>
         <h3 id="type-modelcreationalinterface">ModelCreationalInterface <span className="type-kind">class</span></h3>
-        <p>What <code>modelBuilder</code>, <code>fineTune</code> and <code>calibrate</code> give back: the model they wrote. <code>modelStatus()</code> and <code>modelChart()</code> print it; open it with <code>initMod(name)</code>.</p>
+        <p>What <code>modelBuilder</code>, <code>fineTune</code> and <code>calibrate</code> give back: the model they wrote. <code>modelStatus()</code> and <code>modelChart()</code> print it; open it with <code>initModel(name)</code>.</p>
         <Field><code>val modelName: String?</code> Set when modelBuilder exported a module; its status is the last stored validation</Field>
         <Entry name="modelStatus">
           <Signature>fun modelStatus(): Unit</Signature>

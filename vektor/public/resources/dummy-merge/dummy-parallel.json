@@ -13,14 +13,14 @@
             "features float[1, 3]",
             "m2_scores float[1, 2]"
         ],
-        "initModOptim": "executorch"
+        "initModelOptimized": "executorch"
     },
     "models": {
         "left": {
             "file": "/tmp/dummy-merge/left.onnx",
             "sha256": "8060d0d4453a744cb553e40659e6ccb2f6e4d5da1259863a1d0727e53e382f07",
             "bytes": 247,
-            "initModOptim": "executorch",
+            "initModelOptimized": "executorch",
             "order": 1,
             "prefix": "",
             "nodes": {
@@ -55,7 +55,7 @@
             "file": "/tmp/dummy-merge/right.onnx",
             "sha256": "3047b1c5d1311297d12a7937beec220023e1e38b4d85ab2a46781dcb59d2bbda",
             "bytes": 238,
-            "initModOptim": "executorch",
+            "initModelOptimized": "executorch",
             "order": 2,
             "prefix": "m2_",
             "nodes": {

@@ -82,18 +82,18 @@ vektor package setup spotify.jar
         </CodeBox>
         <p>A jar's settings are files in <code>AMP/pluginDir/config/{'<'}jar{'>'}/</code>. <code>vektor package setup</code> asks for each key with the hint the file gives, Enter keeping a value, and offers the values another jar already has, so one Google client fills every Google package. <code>vektor package config spotify.jar clientId=abc</code> sets a key from a script, <code>--all-jars</code> sets it for every jar with that file, and <code>vektor package config</code> alone shows every jar's files and whether each is filled in.</p>
         <CodeBox label="Vektor">
-          <Code lang="prompt">{`>>> val greeter = initMod("greeter.jar")
+          <Code lang="prompt">{`>>> val greeter = initModel("greeter.jar")
 >>> greeter.answer("hello")
 Hello to you`}</Code>
         </CodeBox>
-        <p><code>add</code> checks that the jar has a package class before copying it in. <code>test</code> runs the tests the jar declares in <code>META-INF/amie/package.json</code>, or one call with "hello" when it declares none. <code>info</code> says what the jar is, where it came from, whether it opens here and how its last test went.</p>
+        <p><code>add</code> checks that the jar has a package class before copying it in. <code>test</code> runs the tests the jar declares in <code>META-INF/vektor/package.json</code>, or one call with "hello" when it declares none. <code>info</code> says what the jar is, where it came from, whether it opens here and how its last test went.</p>
       </Section>
 
       <Section>
         <h3 id="writing-own-extension">Writing a package: run and close</h3>
-        <p>A package class fulfils the <code>AmiePackage</code> interface: <code>List{'<'}String{'>'} run(String)</code> and <code>close()</code>, both required, and a public no-arg constructor. Implementing the interface is the easiest way, but any class with the same methods qualifies, so a jar needs no Vektor library to compile against:</p>
+        <p>A package class fulfils the <code>VektorPackage</code> interface: <code>List{'<'}String{'>'} run(String)</code> and <code>close()</code>, both required, and a public no-arg constructor. Implementing the interface is the easiest way, but any class with the same methods qualifies, so a jar needs no Vektor library to compile against:</p>
         <Entry title="The no-arg constructor">
-          <p>Every <code>initMod("x.jar")</code> makes a new instance, in a class loader of its own</p>
+          <p>Every <code>initModel("x.jar")</code> makes a new instance, in a class loader of its own</p>
         </Entry>
         <Entry name={<><code>configure(File dir)</code>, if there</>}>
           <p>Called after the constructor with <code>AMP/pluginDir/config/{'<'}jar{'>'}/</code>; <code>Path</code>, <code>String</code> and <code>Map</code> work too</p>
@@ -122,7 +122,7 @@ Hello to you`}</Code>
 }`}</Code>
           </When>
         </CodeBox>
-        <p>Two sessions of one jar never share an instance or a static field. <code>run</code> runs on Vektor's <code>amie-package-call</code> thread while the script waits; Ctrl-C interrupts it, and an exception it throws becomes the script's error. The classes must be compiled for Java 25 or older, and a Kotlin package can rely on Vektor's own standard library. When a jar has several classes that fit, <code>"entry"</code> in its <code>META-INF/amie/package.json</code> names the one.</p>
+        <p>Two sessions of one jar never share an instance or a static field. <code>run</code> runs on Vektor's <code>vektor-package-call</code> thread while the script waits; Ctrl-C interrupts it, and an exception it throws becomes the script's error. The classes must be compiled for Java 25 or older, and a Kotlin package can rely on Vektor's own standard library. When a jar has several classes that fit, <code>"entry"</code> in its <code>META-INF/vektor/package.json</code> names the one.</p>
       </Section>
 
       <Section>

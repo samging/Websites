@@ -29,12 +29,13 @@ export default function Install() {
             <Code lang="shell">{`winget install EclipseAdoptium.Temurin.25.JDK
 winget install Git.Git
 git clone https://github.com/samging/AmieCli.git
-cd AmieCli
-git submodule update --init amie/AmieConversion
-cd amie\\AmieConversion\\kotlin
+git clone https://github.com/samging/AmieConversion.git
+cd AmieConversion
+git checkout (Get-Content ..\\AmieCli\\vektor\\AmieConversion.commit)
+cd kotlin
 .\\gradlew.bat publishToMavenLocal
-cd ..\\..\\..
-.\\gradlew.bat :amie:installDist`}</Code>
+cd ..\\..\\AmieCli
+.\\gradlew.bat :vektor:installDist`}</Code>
           </When>
         </CodeBox>
         <When os="mac">
@@ -44,9 +45,9 @@ cd ..\\..\\..
           <p>It fetches Vektor's source, builds it and installs it under <code>~/.local</code>. It needs <code>git</code>, and installs a JDK 25 when it finds none.</p>
         </When>
         <When os="windows">
-          <p>There is no install script for Windows, so you build it. After the two <code>winget</code> commands, go on in a new PowerShell window. <code>publishToMavenLocal</code> makes the library Vektor is built with, and the last command builds Vektor. Vektor is then in <code>amie\build\install\amie</code>. Add its <code>bin</code> folder to your <code>Path</code>, from the same window:</p>
+          <p>There is no install script for Windows, so you build it. After the two <code>winget</code> commands, go on in a new PowerShell window. <code>publishToMavenLocal</code> makes the library Vektor is built with, and the last command builds Vektor. Vektor is then in <code>vektor\build\install\vektor</code>. Add its <code>bin</code> folder to your <code>Path</code>, from the same window:</p>
           <CodeBox label="Shell">
-            <Code lang="shell">{`$bin = "$PWD\\amie\\build\\install\\amie\\bin"
+            <Code lang="shell">{`$bin = "$PWD\\vektor\\build\\install\\vektor\\bin"
 [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$bin", "User")`}</Code>
           </CodeBox>
         </When>
@@ -60,19 +61,19 @@ cd ..\\..\\..
             <Code lang="shell" out={[2, 4]}>{`vektor --version
 vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Mac OS X aarch64
 vektor lib repo
-/Users/you/.local/lib/amie/repo`}</Code>
+/Users/you/.local/lib/vektor/repo`}</Code>
           </When>
           <When os="linux">
             <Code lang="shell" out={[2, 4]}>{`vektor --version
 vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Linux amd64
 vektor lib repo
-/home/you/.local/lib/amie/repo`}</Code>
+/home/you/.local/lib/vektor/repo`}</Code>
           </When>
           <When os="windows">
             <Code lang="shell" out={[2, 4]}>{`vektor --version
 vektor 1.2.0 (Kotlin 2.3.21) on OpenJDK 64-Bit Server VM 25.0.2, Windows 11 amd64
 vektor lib repo
-C:\\Users\\you\\AmieCli\\amie\\build\\install\\amie\\repo`}</Code>
+C:\\Users\\you\\AmieCli\\vektor\\build\\install\\vektor\\repo`}</Code>
           </When>
         </CodeBox>
         <p><code>vektor lib repo</code> prints the folder your programs take the library from. Next: <a href="firstRun.html">your first program</a>.</p>
@@ -80,11 +81,11 @@ C:\\Users\\you\\AmieCli\\amie\\build\\install\\amie\\repo`}</Code>
 
       <Section id="converters">
         <h2>The converters</h2>
-        <p>Optional. ONNX models run without them. You need them to run a GGUF, or to run a model on ExecuTorch with <code>initModOptim</code>. They are Python programs in environments of their own, so nothing goes into your system's Python, and they need <a href="https://docs.astral.sh/uv/">uv</a>. On macOS and Linux:</p>
+        <p>Optional. ONNX models run without them. You need them to run a GGUF, or to run a model on ExecuTorch with <code>initModelOptimized</code>. They are Python programs in environments of their own, so nothing goes into your system's Python, and they need <a href="https://docs.astral.sh/uv/">uv</a>. On macOS and Linux:</p>
         <CodeBox label="Shell">
-          <Code lang="shell">{`curl -sSf https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/amie/install.sh | bash -s -- --envs
+          <Code lang="shell">{`curl -sSf https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/vektor/install.sh | bash -s -- --envs
 
-cd ~/.local/share/amie/addOn/amieConvertor
+cd ~/.local/share/vektor/addOn/converters
 ./setupEnvs.sh llm2pte
 ./setupEnvs.sh --check`}</Code>
         </CodeBox>
@@ -102,14 +103,14 @@ cd ~/.local/share/amie/addOn/amieConvertor
             <tr><td><code>llm2pte</code></td><td>A GGUF or a text model's weights to ExecuTorch</td><td><code>setupEnvs.sh llm2pte</code></td></tr>
           </tbody>
         </Table>
-        <p>When the check says <code>libpte_runtime</code> is missing, <code>runtime/build.sh</code> in the same folder builds it. Then delete <code>~/.m2/repository/modelrt</code> and run the install command again, so that Vektor is built with it. Until everything is there, <code>initModOptim</code> runs ONNX models on ONNX Runtime and says why. On Windows the converters aren't set up.</p>
+        <p>When the check says <code>libpte_runtime</code> is missing, <code>runtime/build.sh</code> in the same folder builds it. Then delete <code>~/.m2/repository/modelrt</code> and run the install command again, so that Vektor is built with it. Until everything is there, <code>initModelOptimized</code> runs ONNX models on ONNX Runtime and says why. On Windows the converters aren't set up.</p>
       </Section>
 
       <Section id="read-first">
         <h2>Read the script before you run it</h2>
         <p>Download it, read it, then run the copy you read:</p>
         <CodeBox label="Shell">
-          <Code lang="shell">{`curl -sSf -o install.sh https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/amie/install.sh
+          <Code lang="shell">{`curl -sSf -o install.sh https://raw.githubusercontent.com/samging/AmieCli/refs/heads/main/vektor/install.sh
 less install.sh
 shasum -a 256 install.sh
 bash install.sh`}</Code>
@@ -136,7 +137,7 @@ bash install.sh`}</Code>
               <Code lang="shell">{`echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc`}</Code>
             </When>
             <When os="windows">
-              <Code lang="shell">{`$bin = "$PWD\\amie\\build\\install\\amie\\bin"
+              <Code lang="shell">{`$bin = "$PWD\\vektor\\build\\install\\vektor\\bin"
 [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$bin", "User")`}</Code>
             </When>
           </CodeBox>
@@ -145,19 +146,19 @@ bash install.sh`}</Code>
           <p>Install git: <code>xcode-select --install</code> on a Mac, <code>sudo apt install git</code> on Debian and Ubuntu.</p>
         </Entry>
         <Entry title="A JDK 25 was installed but still isn't found">
-          <p>Set <code>AMIE_JAVA_HOME</code> to the JDK's folder.</p>
+          <p>Set <code>VEKTOR_JAVA_HOME</code> to the JDK's folder.</p>
         </Entry>
         <Entry title="~/.local/bin/vektor exists and isn't this vektor">
           <p>Another program has that name. Move it away, or install somewhere else: end the command with <code>| bash -s -- --prefix ~/vektor</code>.</p>
         </Entry>
         <Entry title="The source couldn't be brought to main">
-          <p>Files in <code>~/.local/share/amie/source</code> were changed by hand. Move that folder away, and the install fetches a new one.</p>
+          <p>Files in <code>~/.local/share/vektor/source</code> were changed by hand. Move that folder away, and the install fetches a new one.</p>
         </Entry>
         <Entry title="Could not find modelrt:modelrt">
           <p>On Windows: the step that builds AmieConversion's library was left out. Run it, then build again.</p>
         </Entry>
         <Entry title="The converters aren't complete">
-          <p>Vektor is installed and works; <code>initModOptim</code> runs models on ONNX Runtime until the converters are there. See <a href="#converters">The converters</a>.</p>
+          <p>Vektor is installed and works; <code>initModelOptimized</code> runs models on ONNX Runtime until the converters are there. See <a href="#converters">The converters</a>.</p>
         </Entry>
         <Entry title="A session that was open fails after an update">
           <p>Leave it with <code>:quit</code> and start <code>vektor</code> again.</p>

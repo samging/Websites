@@ -95,7 +95,7 @@ export default function LibraryApiMore() {
         </Entry>
         <Entry id="call-exportjvm" name="exportJvm">
           <Signature>exportJvm(script: String = "main.kts", to: File? = null, anyway: Boolean = false, planOnly: Boolean = false, compiled: Boolean = true): File?</Signature>
-          <p>Exports a script as a bundle that runs without the app, as Export… does: main.kts, a template's name or id, or a File, into a new or empty folder (the first free one under ~/amie-bundles when none is given). What can't be included stops it unless anyway = true; planOnly only says what would go in; compiled = false carries the text and the compiler. Returns the bundle's folder, null when nothing was written</p>
+          <p>Exports a script as a bundle that runs without the app, as Export… does: main.kts, a template's name or id, or a File, into a new or empty folder (the first free one under ~/vektor-bundles when none is given). What can't be included stops it unless anyway = true; planOnly only says what would go in; compiled = false carries the text and the compiler. Returns the bundle's folder, null when nothing was written</p>
           <Signature>exportJvm(script: File, to: File? = null, anyway: Boolean = false, planOnly: Boolean = false, compiled: Boolean = true): File?</Signature>
           <p>The same for a script file</p>
         </Entry>

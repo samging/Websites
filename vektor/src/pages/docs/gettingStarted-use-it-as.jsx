@@ -16,10 +16,10 @@ export default function GettingStartedUseItAs() {
         <p>Everything a script calls, a program calls too: the runtime is a library for Java, Kotlin or any JVM language, with the same AMP folder, the same check on a model's first open and the same answers, and no script, prompt or app around it. The library comes with the interpreter, so install Vektor first; <code>vektor lib repo</code> says where it is. <a href="firstRun.html">First program</a> walks through it in Kotlin, with Gradle or Maven and a Hub import. In a <code>build.gradle.kts</code> (Java 25, Gradle 9):</p>
         <CodeBox label="build.gradle.kts">
           <Code lang="kotlin">{`repositories {
-    maven(uri(File(System.getProperty("user.home"), ".local/lib/amie/repo")))
+    maven(uri(File(System.getProperty("user.home"), ".local/lib/vektor/repo")))
     mavenCentral()
 }
-dependencies { implementation("org.amie:amie-runtime:1.2.0") }`}</Code>
+dependencies { implementation("org.vektor:vektor-runtime:1.2.0") }`}</Code>
         </CodeBox>
         <p>The first repository is Vektor's library, from its install. On Windows, name the folder that <code>vektor lib repo</code> prints.</p>
         <p>Its functions are in the package <code>vektor</code>, and all start with <code>withInterpreter</code>. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code> and <code>inputs</code>.</p>
@@ -28,8 +28,8 @@ dependencies { implementation("org.amie:amie-runtime:1.2.0") }`}</Code>
             <Code lang="kotlin">{`import java.io.File
 
 vektor.useAmp(File("/path/to/AMP"))
-val name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-vektor.initMod(name).use { m ->
+val name = vektor.importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+vektor.initModel(name).use { m ->
     println(m.predict("I love this library"))
     println(m.scores("This is terrible"))
 }`}</Code>
@@ -42,33 +42,33 @@ import java.io.File;
 import vektor.vektor;
 
 vektor.useAmp(new File("/path/to/AMP"));
-String name = vektor.importFromHub("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
-try (InteractionModel m = vektor.initMod(name)) {
+String name = vektor.importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+try (InteractionModel m = vektor.initModel(name)) {
     System.out.println(m.predict("I love this library"));
     System.out.println(m.scores("This is terrible"));
 }`}</Code>
           </When>
         </CodeBox>
-        <p><code>vektor.useAmp</code> is optional and comes first; without it, the app's AMP folder is used. <code>vektor.initMod</code> checks the model on its first open, as <code>initMod</code> does. The program prints <code>POSITIVE</code>, then <code>{'{'}NEGATIVE=0.9997, POSITIVE=0.0003{'}'}</code>.</p>
+        <p><code>vektor.useAmp</code> is optional and comes first; without it, the app's AMP folder is used. <code>vektor.initModel</code> checks the model on its first open, as <code>initModel</code> does. The program prints <code>POSITIVE</code>, then <code>{'{'}NEGATIVE=0.9997, POSITIVE=0.0003{'}'}</code>.</p>
         <Entry name="vektor.useAmp(File)">
           <p>The AMP folder, before anything else; one per process</p>
         </Entry>
         <Entry name="vektor.amp()">
-          <p>The AMP folder in use: the one <code>vektor.useAmp</code> gave, else <code>AMIE_AMP_DIR</code>, else the app's</p>
+          <p>The AMP folder in use: the one <code>vektor.useAmp</code> gave, else <code>VEKTOR_AMP_DIR</code>, else the app's</p>
         </Entry>
-        <Entry name="vektor.initMod(name)">
-          <p>A model of <code>AMP/models</code>, or a model file as a <code>File</code>, as <code>initMod</code> opens it</p>
+        <Entry name="vektor.initModel(name)">
+          <p>A model of <code>AMP/models</code>, or a model file as a <code>File</code>, as <code>initModel</code> opens it</p>
         </Entry>
-        <Entry name="vektor.openMod(name)">
-          <p>The same without the tests, for a model already marked as checked; any other is refused. <code>vektor.openModOptim(name)</code> does it on ExecuTorch, and <code>vektor.initModForce(name)</code> opens with no check at all: <a href="withInterpreter.html#amp-redirect">each of them</a></p>
+        <Entry name="vektor.openModel(name)">
+          <p>The same without the tests, for a model already marked as checked; any other is refused. <code>vektor.openModelOptimized(name)</code> does it on ExecuTorch, and <code>vektor.initModelForce(name)</code> opens with no check at all: <a href="withInterpreter.html#amp-redirect">each of them</a></p>
         </Entry>
-        <Entry name="vektor.initModOptim(name)">
-          <p>The same on ExecuTorch when it converts, kept converted; else on ONNX Runtime, as <code>initModOptim</code></p>
+        <Entry name="vektor.initModelOptimized(name)">
+          <p>The same on ExecuTorch when it converts, kept converted; else on ONNX Runtime, as <code>initModelOptimized</code></p>
         </Entry>
-        <Entry name="vektor.importFromHub(repo, name)">
+        <Entry name="vektor.importFromHuggingFace(repo, name)">
           <p>A Hub repo into <code>AMP/models</code> (its default files), nothing downloaded when it is there already; answers the name to open it by</p>
         </Entry>
-        <Entry name={<>vektor.importFromHub(File("models.json"))</>}>
+        <Entry name={<>vektor.importFromHuggingFace(File("models.json"))</>}>
           <p>The models a JSON file lists; answers their names. See <a href="libraryModels.html#from-a-file">the file</a></p>
         </Entry>
         <p>A model that failed its check is refused here as at the prompt, with the reason. ExecuTorch needs <code>--enable-native-access=ALL-UNNAMED</code> on the <code>java</code> command line. The whole of it, with setup, text generation, tensors and the pitfalls: <a href="library.html">Vektor as a library</a>.</p>
@@ -104,7 +104,7 @@ try (InteractionModel m = vektor.initMod(name)) {
         </Entry>
         <CodeBox label="Vektor">
           <Code lang="prompt">{`>>> fun labels(texts: List<String>) = ortClosable {
-...     val m = initMod("intents")
+...     val m = initModel("intents")
 ...     texts.map { m.predict(it) }
 ... }
 >>> labels(listOf("hi", "lights off"))
@@ -124,12 +124,12 @@ try (InteractionModel m = vektor.initMod(name)) {
 
       <Section>
         <h2 id="troubleshooting">When something goes wrong</h2>
-        <p><code>initMod</code> and <code>database</code> throw when what they name isn't there, so a script doesn't go on without data. Wrap what may be missing:</p>
+        <p><code>initModel</code> and <code>database</code> throw when what they name isn't there, so a script doesn't go on without data. Wrap what may be missing:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val m = runCatching { initMod("intents") }.getOrElse { e ->
+          <Code lang="kotlin">{`val m = runCatching { initModel("intents") }.getOrElse { e ->
     error("no intents model yet (\${e.message}); building one")
     modelBuilder("intents", readFile(File("intents.csv")))
-    initMod("intents")
+    initModel("intents")
 }`}</Code>
         </CodeBox>
         <p><code>importModel</code>, <code>importPlugin</code> and the save and load of states never throw: they log one error line and return nothing, so test their value.</p>

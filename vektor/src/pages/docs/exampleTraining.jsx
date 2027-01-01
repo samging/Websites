@@ -60,7 +60,7 @@ stop the song,music
 play the radio,music
 shuffle my favorites,music`}</Code>
         </CodeBox>
-        <p>Training needs the BERT encoder the models are built on, BAAI/bge-base-en as ONNX (about 420 MB), in <code>AMP/models/bert/bge</code>. The amie pilot app's AMP folder has it; <code>AMIE_MODELS_DIR</code> names another folder that holds it.</p>
+        <p>Training needs the BERT encoder the models are built on, BAAI/bge-base-en as ONNX (about 420 MB), in <code>AMP/models/bert/bge</code>. <code>VEKTOR_MODELS_DIR</code> names another folder that holds it.</p>
       </Section>
 
       <Section id="train-program-redirect">
@@ -80,7 +80,7 @@ fun main() {
     }
     println("accuracy %.2f, macro F1 %.2f on the rows held out".format(report.accuracy, report.macroF1))
 
-    vektor.initMod("home").use { model ->
+    vektor.initModel("home").use { model ->
         for (text in listOf("turn the lamp off", "is it going to be cold tonight", "play some rock")) {
             println("$text -> \${model.predict(text)}")
         }
@@ -99,14 +99,14 @@ fun main() {
         <Entry name={<>validateMetrics("home")</>}>
           <p>The scores the build stored: accuracy, and macro F1, the F1 score averaged over the labels.</p>
         </Entry>
-        <Entry name={<><code>vektor.initMod("home").use {'{'} ... {'}'}</code></>}>
+        <Entry name={<><code>vektor.initModel("home").use {'{'} ... {'}'}</code></>}>
           <p>Opens the new model by its name, and closes it at the end of the block. <code>predict</code> gives the one best label.</p>
         </Entry>
       </Section>
 
       <Section id="train-run-redirect">
         <h2 id="run-it">Run it</h2>
-        <p>It uses the app's own AMP folder, the one the <code>vektor</code> command uses; <code>AMIE_AMP_DIR=/path/to/AMP</code> in the environment names another.</p>
+        <p>It uses the app's own AMP folder, the one the <code>vektor</code> command uses; <code>VEKTOR_AMP_DIR=/path/to/AMP</code> in the environment names another.</p>
         <CodeBox label="Shell">
           <Code lang="shell" out={[2, 3, 4, 5]}>{`gradle run -q
 accuracy 1.00, macro F1 1.00 on the rows held out
