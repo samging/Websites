@@ -1,5 +1,6 @@
 // `npm run check`, after a build: every link, image and #anchor of dist/ leads somewhere, the menu lists every docs page, and
-// an ort block is a function (fun ask(…) = ortClosable { … }) or is taken by delegation (val label by ortClosable { … }). The name the program had before is in no page, but for its repositories' addresses
+// an ort block is a function (fun ask(…) = ortClosable { … }) or is taken by delegation (val label by ortClosable { … }). The name the program had before is in no page, but for its repositories' addresses. A function of the
+// library is imported and called bare: initModel(…), not vektor.initModel(…)
 import { access, readdir, readFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,10 +32,11 @@ const text = (html) => html.replace(/<\/?(?:span|code|a|strong|em)\b[^>]*>/g, ""
 const prompt = join(dirname(fileURLToPath(import.meta.url)), "../src/data/claude-prompt.md");
 for (const [name, words] of [...[...pages].map(([file, html]) => [relative(dist, file), text(html)]), ["claude-prompt.md", await readFile(prompt, "utf8")]]) {
   for (const m of words.replace(/Amie(?:Cli|Conversion)\b/g, "").matchAll(/.{0,30}amie.{0,30}/gi)) problems.push(`${name}: the program is called Vektor, not as in "${m[0].trim()}"`);
+  for (const m of words.matchAll(/(?<![\w./"])vektor\.(?:initModel|openModel|importFrom|useAmp|sessions|terminate|onLog|script|home|amp|ort|convert\.)\w*(?: *[({]|(?<=convert\.\w+))/g)) problems.push(`${name}: import the function and call it bare, not ${m[0]}`);
   for (const m of words.matchAll(/\bort(?:Closable|Static|Required|Limited|Async)\b *(?:\([^()\n]*\))?(?:\.lazy)? *\{/g)) {
     if (!/\bfun (?:<\w+> )?\w+\(.*\)(?:: [\w<>?, ]+)? = $|\bval \w+(?:: [\w<>?, ]+)? by (?:[\w.]+(?:\(\))?\.)?$/.test(words.slice(0, m.index))) problems.push(`${name}: write val <name> by ${m[0]} or fun <name>(…) = ${m[0]}, not ${words.slice(Math.max(0, m.index - 30), m.index + m[0].length).replace(/\s+/g, " ")}`);
   }
 }
 
-console.log(problems.length ? problems.join("\n") : `${files.length} pages: every link and anchor leads somewhere, every ort block is a function or taken by delegation, the name is Vektor`);
+console.log(problems.length ? problems.join("\n") : `${files.length} pages: every link and anchor leads somewhere, every ort block is a function or taken by delegation, the name is Vektor, no call has the prefix`);
 process.exitCode = problems.length ? 1 : 0;

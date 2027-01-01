@@ -133,11 +133,13 @@ public record Review(String text, String label) {}`}</Code>
 import jakarta.annotation.PreDestroy
 import java.util.concurrent.CopyOnWriteArrayList
 import org.springframework.stereotype.Service
+import vektor.importFromHuggingFace
+import vektor.initModel
 
 @Service
 class ReviewService {
-    private val model = vektor.initModel(
-        vektor.importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    private val model = initModel(
+        importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
     )
     private val reviews = CopyOnWriteArrayList<Review>()
 
@@ -154,17 +156,19 @@ class ReviewService {
           <When lang="java">
             <Code lang="java">{`package demo;
 
+import static vektor.vektor.importFromHuggingFace;
+import static vektor.vektor.initModel;
+
 import jakarta.annotation.PreDestroy;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
-import vektor.InteractionModel;
 import org.springframework.stereotype.Service;
-import vektor.vektor;
+import vektor.InteractionModel;
 
 @Service
 public class ReviewService {
     private final InteractionModel model =
-            vektor.initModel(vektor.importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"));
+            initModel(importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2"));
     private final List<Review> reviews = new CopyOnWriteArrayList<>();
 
     public List<Review> all() {
@@ -182,7 +186,7 @@ public class ReviewService {
 }`}</Code>
           </When>
         </CodeBox>
-        <Entry name="vektor.importFromHuggingFace(repo, name)">
+        <Entry name="importFromHuggingFace(repo, name)">
           <p>Downloads the model (65 MB) on the first start, and finds it there after.</p>
         </Entry>
         <Entry name="model.predict(text)">

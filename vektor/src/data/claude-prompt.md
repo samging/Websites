@@ -167,7 +167,7 @@ Models, their checks, logs, groups and templates live in one folder, called AMP.
 
 - The `vektor` command and every program share it, so a model imported at the prompt opens in the program and the other way round.
 - `VEKTOR_AMP_DIR=/path/to/AMP` in the environment names another, for the program and the command alike.
-- `vektor.useAmp(File("..."))` does the same from code. It must be the first call of the library: once a folder is in use, another is refused with an `IllegalStateException`. There is one per process.
+- `useAmp(File("..."))` does the same from code. It must be the first call of the library: once a folder is in use, another is refused with an `IllegalStateException`. There is one per process.
 - Don't read the AMP folder from the program's arguments, and don't copy files into it by hand: import them.
 
 What is in it:
@@ -368,16 +368,16 @@ java --enable-native-access=ALL-UNNAMED -cp "target/classes;$(vektor lib classpa
 | Class | Import |
 | --- | --- |
 | `withInterpreter` | `vektor.withInterpreter`; in Java `import static vektor.vektor.withInterpreter` |
-| `vektor.initModel` and the others of section 7 | None in Kotlin: `vektor` is the package, so write `vektor.initModel(...)` as it stands. In Java `import vektor.vektor`, then the same. Always lowercase |
+| `initModel` and the others of section 7 | Each by its name: `vektor.initModel`, `vektor.importFromHuggingFace`, `vektor.sessions`. In Java `import static vektor.vektor.initModel`. Then call it bare, `initModel(...)`, never with `vektor.` before it |
 | `InteractionModel` | `vektor.InteractionModel` |
 | `OnnxTensor`, what `run` gives and takes | `ai.onnxruntime.OnnxTensor`, ONNX Runtime's own |
 | `tensorOf`, `shape`, `floats`, `longs` | `vektor.tensorOf`, `vektor.shape`, `vektor.floats`, `vektor.longs`; in Java `import static vektor.Tensors.*`. A `main.kts` needs no import for them, nor for `java.io.File` |
-| `vektor.convert.PTE` and the others | None in Kotlin; in Java `import vektor.convert`, then `convert.PTE` |
+| `convert.PTE` and the others | `vektor.convert`, in Java too. A `main.kts` needs no import for it |
 | `ModelJob` | `org.example.project.components.terminal.window.controller.modules.ModelJob` |
 | `SessionMod` | `org.example.project.components.terminal.window.controller.modules.SessionMod` |
 | `TemplateDelegate` | `org.example.project.components.terminal.window.controller.script.TemplateDelegate` |
 
-In Kotlin, most programs need `import vektor.withInterpreter` or nothing at all: the types of the rest are inferred. Don't name a variable `vektor`: it would hide the package.
+Import each function you call, and nothing for the types of the rest: they are inferred. Inside a `withInterpreter` block the whole API is there without imports.
 
 # 7. withInterpreter, the entry point
 
@@ -386,58 +386,65 @@ The smallest program that is known to work:
 ```kotlin
 package demo
 
-fun main() {
-    val name = vektor.importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+import vektor.importFromHuggingFace
+import vektor.initModel
 
-    vektor.initModel(name).use { m ->
+fun main() {
+    val name = importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+
+    initModel(name).use { m ->
         println(m.predict("I love this"))
         println(m.scores("This is terrible"))
     }
 }
 ```
 
-`vektor.importFromHuggingFace` downloads the model into `AMP/models/onnx/sst2` once, and finds it there after. It prints `POSITIVE`, then `{NEGATIVE=0.9996912, POSITIVE=3.088138E-4}`.
+`importFromHuggingFace` downloads the model into `AMP/models/onnx/sst2` once, and finds it there after. It prints `POSITIVE`, then `{NEGATIVE=0.9996912, POSITIVE=3.088138E-4}`.
 
-The functions. Only `withInterpreter` needs an import in Kotlin:
+The functions, each imported by its name from `vektor`:
 
 | Function | What it does |
 | --- | --- |
 | `withInterpreter(options...) { ... }` | A block with the whole script API, cleaned up when it ends. Returns the block's value |
-| `vektor.initModel(name, options...): InteractionModel` | Opens a model by its name; `vektor.initModel(File("model.onnx"))` opens a file. A path as a string is refused. It stays open until `close()`. Takes `--gpu`, `--threads N`, `--amp DIR` |
-| `vektor.openModel(name, options...): InteractionModel` | The same without its tests: opens only a model `initModel` marked as checked in this AMP folder, else throws `ModelNotCheckedException` |
-| `vektor.initModelForce(name, options...): InteractionModel` | The same with no check at all; marks nothing. Only for a model whose test failed or crashed though it is known to be fine |
-| `vektor.initModelOptimized(name, options...): InteractionModel` | The same on ExecuTorch when it can be, else on ONNX Runtime. `vektor.openModelOptimized`, `vektor.initModelOptimizedForce` go with it as above |
-| `vektor.importFromHuggingFace(repo, name): String` | Downloads a model the first time, finds it after. Without a name, the repo's own. Returns the name to open it by |
-| `vektor.importFromHuggingFace(models: File): List<String>` | The models a JSON file lists: `{"models": [{"repo": "owner/name", "name": "mine"}, "owner/other"]}`. Returns their names, in the file's order. A `repo` may be the address of one file. Those that can't be had are named in the exception, once the rest are in |
-| `vektor.useAmp(folder: File)` | Chooses the AMP folder. Before anything else, or it is refused |
-| `vektor.amp(): File` | The AMP folder in use |
-| `vektor.home(): File?` | The install the classes came from |
-| `vektor.script(): ScriptLogger` | The same API with nothing managed: what it opens stays open |
-| `vektor.onLog(lines: Consumer<String>?)` | Vektor's console lines, `null` to stop |
-| `vektor.sessions(): List<String>` | What is open in this process, a line each |
-| `vektor.terminate(what: String): Int` | Closes the model of a name (`"sst2"`), a session by `"#3"`, or `"all"`. Returns how many |
+| `initModel(name, options...): InteractionModel` | Opens a model by its name; `initModel(File("model.onnx"))` opens a file. A path as a string is refused. It stays open until `close()`. Takes `--gpu`, `--threads N`, `--amp DIR` |
+| `openModel(name, options...): InteractionModel` | The same without its tests: opens only a model `initModel` marked as checked in this AMP folder, else throws `ModelNotCheckedException` |
+| `initModelForce(name, options...): InteractionModel` | The same with no check at all; marks nothing. Only for a model whose test failed or crashed though it is known to be fine |
+| `initModelOptimized(name, options...): InteractionModel` | The same on ExecuTorch when it can be, else on ONNX Runtime. `openModelOptimized`, `initModelOptimizedForce` go with it as above |
+| `initModelBounded(name, options...): InteractionModel` | `initModelOptimized` with the weights mapped from a file, not in memory: for a model big for the machine. Same answers; refuses a model that runs on ONNX Runtime only. `openModelBounded`, `initModelBoundedForce` go with it as above |
+| `importFromHuggingFace(repo, name): String` | Downloads a model the first time, finds it after. Without a name, the repo's own. Returns the name to open it by |
+| `importFromHuggingFace(models: File): List<String>` | The models a JSON file lists: `{"models": [{"repo": "owner/name", "name": "mine"}, "owner/other"]}`. Returns their names, in the file's order. A `repo` may be the address of one file. Those that can't be had are named in the exception, once the rest are in |
+| `useAmp(folder: File)` | Chooses the AMP folder. Before anything else, or it is refused |
+| `amp(): File` | The AMP folder in use |
+| `home(): File?` | The install the classes came from |
+| `script(): ScriptLogger` | The same API with nothing managed: what it opens stays open |
+| `onLog(lines: Consumer<String>?)` | Vektor's console lines, `null` to stop |
+| `sessions(): List<String>` | What is open in this process, a line each |
+| `terminate(what: String): Int` | Closes the model of a name (`"sst2"`), a session by `"#3"`, or `"all"`. Returns how many |
 
-## vektor.initModel, or withInterpreter?
+## initModel, or withInterpreter?
 
-- `vektor.initModel(name)` for a program that keeps a model: a server, a desktop app, a loop. Open it once, share it, close it at the end.
+- `initModel(name)` for a program that keeps a model: a server, a desktop app, a loop. Open it once, share it, close it at the end.
 - `withInterpreter { ... }` for a piece of work with a beginning and an end, and for everything else: training, groups, serving, conversions, templates.
 
 Inside the block, the API is its receiver, so the calls need no prefix:
 
 ```kotlin
+import vektor.sessions
+import vektor.withInterpreter
+
 val label = withInterpreter {
     val name = importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
     initModel(name).predict("I love this library")
 }
 println(label)
-println(vektor.sessions())
+println(sessions())
 ```
 
 It prints `POSITIVE`, then `[]`, since the model was closed when the block ended.
 
 - What the block opened is closed when it ends, however it ends, also when it throws. So are the templates and jobs it started.
 - The value of the block's last line is what `withInterpreter` returns.
-- The calls have one name in both places: `initModel(name)` inside the block, `vektor.initModel(name)` outside; so `openModel`, `importFromHuggingFace` and the rest.
+- The calls are written the same in both places: `initModel(name)` inside the block, where it needs no import, and outside; so `openModel`, `importFromHuggingFace` and the rest.
 - `error("...")` inside the block is Vektor's: it logs an error line and goes on. To stop, use `throw IllegalStateException("...")` or `check(...) { }`.
 
 ## The interpreter's options
@@ -447,7 +454,7 @@ All optional; without them the block runs on the CPU in the default env. `withIn
 | Option | What it does |
 | --- | --- |
 | `--gpu` | The ONNX models the block opens run on the GPU, or opening them fails. Faster for full-precision files (`--take onnx/model.onnx` at import), slower for 8-bit ones. `initModelOptimized` stays on the CPU |
-| `--threads N` | CPU threads for each ONNX model |
+| `--threads N` | CPU threads for each model, on ONNX Runtime and on ExecuTorch (`initModelOptimized`, `initModelBounded`) |
 | `--env NAME` | The env, with its groups and packages |
 | `--amp DIR` | The AMP folder; only before anything else uses Vektor |
 | `--name NAME` | What `vektor session list` calls the run |
@@ -778,7 +785,7 @@ Only a gated repo (Llama, Google's own Gemma) or a private one needs a token. Ve
 
 # 13. ExecuTorch, GGUF and conversions
 
-`initModelOptimized(name)`, outside a run `vektor.initModelOptimized(name)`, opens a model on ExecuTorch. It is converted once, checked against its source and kept in `AMP/models/ptdPte/<name>`. It answers as the same model of `initModel` does. It needs the converters of section 3.
+`initModelOptimized(name)`, in a run or outside one, opens a model on ExecuTorch. It is converted once, checked against its source and kept in `AMP/models/ptdPte/<name>`. It answers as the same model of `initModel` does. It needs the converters of section 3.
 
 ```kotlin
 val fast = initModelOptimized("my-model")
@@ -814,7 +821,9 @@ It prints `The capital of France is Paris.` The conversions, to `.pt2` and from 
 `convertModel` only makes the file, to keep or to take elsewhere:
 
 ```kotlin
-val made = convertModel(File("head.onnx"), vektor.convert.PTE, output = File("out"))
+import vektor.convert
+
+val made = convertModel(File("head.onnx"), convert.PTE, output = File("out"))
 println(made.file)
 println(made.files.map { it.name })
 println(made.checks)
@@ -826,10 +835,10 @@ It prints the path of the model's file, then `[head.pte, head.ptd, head.meta.jso
 
 | `to` | What it is | From | Opens with |
 | --- | --- | --- | --- |
-| `vektor.convert.PTE` | ExecuTorch, its weights in `.ptd` files beside it | ONNX, `.pt2`, `.pt` (TorchScript), GGUF | `initModelOptimized` |
-| `vektor.convert.PT2` | A PyTorch ExportedProgram, the step on the way | ONNX, `.pt`, GGUF | nothing: convert it on |
-| `vektor.convert.MLPACKAGE` | CoreML, on a Mac | ONNX, `.pt2`, `.pt`, GGUF | `initModel` |
-| `vektor.convert.AOTI` | AOTInductor, compiled for this machine | ONNX, `.pt2`, `.pt`, GGUF | `initModel` |
+| `convert.PTE` | ExecuTorch, its weights in `.ptd` files beside it | ONNX, `.pt2`, `.pt` (TorchScript), GGUF | `initModelOptimized` |
+| `convert.PT2` | A PyTorch ExportedProgram, the step on the way | ONNX, `.pt`, GGUF | nothing: convert it on |
+| `convert.MLPACKAGE` | CoreML, on a Mac | ONNX, `.pt2`, `.pt`, GGUF | `initModel` |
+| `convert.AOTI` | AOTInductor, compiled for this machine | ONNX, `.pt2`, `.pt`, GGUF | `initModel` |
 
 - Keep a `.pte` and its `.ptd` files (`name.ptd`, `name.1.ptd`, ...) together.
 - A converted text generator chats: `initModel(made.file).answer("...")`, or `initModelOptimized(made.file)` for a `.pte`. Its `tokenizer.json` and `config.json` stay beside it.
@@ -873,7 +882,7 @@ withInterpreter { println(ortScopes.free("sentiment")) }
 
 The first prints `POSITIVE` without opening the model again, the second `1`.
 
-Outside a run, `vektor.initModel(name)` is the simpler way to do the same.
+Outside a run, `initModel(name)` is the simpler way to do the same.
 
 # 15. Background work and threads
 
@@ -947,7 +956,7 @@ println("accuracy ${report.accuracy}, macro F1 ${report.macroF1}")
 | `modelBuilder(name, data, options)` | The same with your `buildOptions` |
 | `hasModel(name): Boolean` | Whether there is a model of that name |
 
-After that it opens by its name as any other: `vektor.initModel("home").use { it.predict("turn the lamp off") }`. Building again under the same name makes the next version and keeps the one before.
+After that it opens by its name as any other: `initModel("home").use { it.predict("turn the lamp off") }`. Building again under the same name makes the next version and keeps the one before.
 
 ## Options
 
@@ -1215,11 +1224,13 @@ println(safe)
 # 25. The console and logs
 
 - `log`, `info`, `error` and `data` write a line to Vektor's console, which is `AMP/logs.txt`. Lists print a line for each element.
-- `vektor.onLog { line -> ... }` hands you those lines as they come. It is the first thing to switch on when something is unclear.
+- `onLog { line -> ... }` hands you those lines as they come. It is the first thing to switch on when something is unclear.
 - The library prints nothing of its own on stdout. ONNX Runtime and the tokenizer may write some lines on stderr.
 
 ```kotlin
-vektor.onLog { line -> System.err.println("[vektor] $line") }
+import vektor.onLog
+
+onLog { line -> System.err.println("[vektor] $line") }
 ```
 
 # 26. Sessions from outside
@@ -1239,7 +1250,7 @@ pid 59380 · library MainKt · since 00:12:40
 ```
 
 - `<pid>#<id>` closes one session, `<pid>:<name>` by name, `<pid>:all` all of a process. The program goes on.
-- From inside: `vektor.sessions()` and `vektor.terminate("sst2")`, or `"#1"`.
+- From inside: `sessions()` and `terminate("sst2")`, or `"#1"`.
 - Both must use the same AMP folder.
 
 # 27. The vektor command
@@ -1335,9 +1346,12 @@ It needs the `standardInput` line of section 5 in the build.
 ```kotlin
 package demo
 
+import vektor.importFromHuggingFace
+import vektor.initModel
+
 fun main() {
-    val name = vektor.importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-    vektor.initModel(name).use { model ->
+    val name = importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    initModel(name).use { model ->
         println("Type a sentence, an empty line ends")
         while (true) {
             val text = readlnOrNull()?.trim().orEmpty()
@@ -1356,6 +1370,8 @@ package demo
 
 import kotlin.math.sqrt
 import vektor.InteractionModel
+import vektor.importFromHuggingFace
+import vektor.initModel
 
 val notes = listOf("The invoice is due on Friday", "Our cat sleeps all day", "The server ran out of memory", "Paris is lovely in spring")
 
@@ -1372,8 +1388,8 @@ fun alike(a: FloatArray, b: FloatArray): Double {
 }
 
 fun main() {
-    val name = vektor.importFromHuggingFace("Xenova/all-MiniLM-L6-v2", "minilm")
-    vektor.initModel(name).use { model ->
+    val name = importFromHuggingFace("Xenova/all-MiniLM-L6-v2", "minilm")
+    initModel(name).use { model ->
         val vectors = notes.associateWith { vector(model, it) }
         val asked = vector(model, "When do I have to pay?")
         vectors.entries.map { (note, v) -> alike(asked, v) to note }.sortedByDescending { it.first }.take(2)
@@ -1474,6 +1490,8 @@ It sends all the turns each time, since the model remembers nothing. It needs `s
 package demo
 
 import kotlinx.serialization.json.*
+import vektor.importFromHuggingFace
+import vektor.initModel
 
 fun chat(turns: List<Pair<String, String>>): String = buildJsonObject {
     putJsonArray("messages") {
@@ -1484,8 +1502,8 @@ fun chat(turns: List<Pair<String, String>>): String = buildJsonObject {
 }.toString()
 
 fun main() {
-    val name = vektor.importFromHuggingFace("onnx-community/Qwen2.5-0.5B-Instruct", "qwen")
-    vektor.initModel(name).use { model ->
+    val name = importFromHuggingFace("onnx-community/Qwen2.5-0.5B-Instruct", "qwen")
+    initModel(name).use { model ->
         val system = "system" to "You answer in one short sentence."
         val turns = mutableListOf<Pair<String, String>>()
         while (true) {
@@ -1510,6 +1528,8 @@ package demo
 import java.io.File
 import vektor.InteractionModel
 import vektor.floats
+import vektor.importFromHuggingFace
+import vektor.initModel
 import vektor.shape
 
 fun write(m: InteractionModel, input: Any, vararg names: String, most: Int = 60): String {
@@ -1529,8 +1549,8 @@ fun write(m: InteractionModel, input: Any, vararg names: String, most: Int = 60)
 }
 
 fun main() {
-    val name = vektor.importFromHuggingFace("google-t5/t5-small", "t5-small")
-    vektor.initModel(name).use { t5 ->
+    val name = importFromHuggingFace("google-t5/t5-small", "t5-small")
+    initModel(name).use { t5 ->
         println(write(t5, "translate English to German: The house is wonderful."))
     }
 }
@@ -1550,6 +1570,7 @@ The same `write` hears a recording: `write(whisper, File("speech.wav"))` with `X
 package demo
 
 import java.io.File
+import vektor.initModel
 import vektor.withInterpreter
 
 fun main() {
@@ -1561,7 +1582,7 @@ fun main() {
         println("accuracy %.2f, macro F1 %.2f on the rows held out".format(report.accuracy, report.macroF1))
     }
 
-    vektor.initModel("home").use { model ->
+    initModel("home").use { model ->
         for (text in listOf("turn the lamp off", "is it going to be cold tonight", "play some rock")) {
             println("$text -> ${model.predict(text)}")
         }
@@ -1601,10 +1622,12 @@ Those scores come from 6 rows, too few to trust much.
 package demo
 
 import kotlinx.coroutines.*
+import vektor.importFromHuggingFace
+import vektor.initModel
 
 fun main() = runBlocking {
-    val name = vektor.importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-    vektor.initModel(name).use { model ->
+    val name = importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    initModel(name).use { model ->
         val texts = List(40) { if (it % 2 == 0) "I love it, number $it" else "I hate it, number $it" }
         val labels = texts.map { text -> async(Dispatchers.IO) { model.predict(text) } }.awaitAll()
         println(labels.groupingBy { it }.eachCount())
@@ -1643,13 +1666,13 @@ fun main() {
 
 The API is the same. What differs:
 
-- `withInterpreter(vektor -> { ... })`, with options after the block: `withInterpreter(vektor -> { ... }, "--gpu")`. The API is the argument, so every call is `vektor.something(...)`. The lambda must return a value, `null` is fine. It throws `Exception`.
-- Java has no default values: pass every argument. `vektor.importFromHuggingFace(repo, name)`, `vektor.ortClosable("name", () -> ...)`.
-- Properties are getters: `model.getInputs()`, `vektor.getOrtScopes()`, `vektor.getSessions()`.
-- Inside the block `vektor` is that argument, not the package: `import vektor.convert`, then `convert.PTE`.
+- `withInterpreter(api -> { ... })`, with options after the block: `withInterpreter(api -> { ... }, "--gpu")`. Call the imported functions bare in it, as outside: what they open belongs to the block. The rest of the API is on the argument: `api.ortStatic(...)`, `api.template(...)`. The lambda must return a value, `null` is fine. It throws `Exception`.
+- Java has no default values: pass every argument. `importFromHuggingFace(repo, name)`, `api.ortClosable("name", () -> ...)`.
+- Properties are getters: `model.getInputs()`, `api.getOrtScopes()`, `api.getSessions()`.
+- What a model is converted to: `import vektor.convert;`, then `api.convertModel(...)` with `convert.PTE`.
 - `import static vektor.Tensors.*`, then `tensorOf(values, 1, 512)`, `floats(tensor)`, `longs(tensor)` and `getShape(tensor)`.
-- `vektor.initModel(name)` and the others of section 7 are written as in Kotlin, but need `import vektor.vektor`.
-- `try (InteractionModel m = vektor.initModel(name)) { }` in place of `use { }`.
+- `initModel(name)` and the others of section 7 are written as in Kotlin, each with its `import static vektor.vektor.initModel;`.
+- `try (InteractionModel m = initModel(name)) { }` in place of `use { }`.
 - The full `answer` takes four arguments, `null` for those not used: `m.answer(question, about, null, null)`.
 - A Kotlin lambda that returns nothing must return `kotlin.Unit.INSTANCE`.
 - For training, options with many defaults are awkward from Java: write that file in Kotlin, or train with `vektor model build` and open the model from Java.
@@ -1657,22 +1680,22 @@ The API is the same. What differs:
 ```java
 package demo;
 
-import kotlin.Unit;
-import vektor.InteractionModel;
-import ai.onnxruntime.OnnxTensor;
+import static vektor.Tensors.getShape;
+import static vektor.vektor.importFromHuggingFace;
+import static vektor.vektor.initModel;
+import static vektor.vektor.withInterpreter;
 
+import ai.onnxruntime.OnnxTensor;
 import java.util.List;
 import java.util.Map;
-
-import vektor.vektor;
-import static vektor.Tensors.getShape;
-import static vektor.vektor.withInterpreter;
+import kotlin.Unit;
+import vektor.InteractionModel;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        String name = vektor.importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+        String name = importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
 
-        try (InteractionModel m = vektor.initModel(name)) {
+        try (InteractionModel m = initModel(name)) {
             System.out.println(m.predict("I love this"));
             System.out.println(m.scores("This is terrible"));
 
@@ -1686,11 +1709,11 @@ public class Main {
             System.out.println(answers.getFirst());
         }
 
-        String label = withInterpreter(vektor -> vektor.initModel(name).predict("What a great day"));
+        String label = withInterpreter(api -> initModel(name).predict("What a great day"));
         System.out.println(label);
 
-        withInterpreter(vektor -> {
-            InteractionModel mini = vektor.initModel(vektor.importFromHuggingFace("Xenova/all-MiniLM-L6-v2", "minilm"));
+        withInterpreter(api -> {
+            InteractionModel mini = initModel(importFromHuggingFace("Xenova/all-MiniLM-L6-v2", "minilm"));
             mini.answer("a cat", null, null, v -> {
                 System.out.println(v.length + " numbers");
                 return Unit.INSTANCE;
@@ -1698,12 +1721,12 @@ public class Main {
             return null;
         });
 
-        withInterpreter(vektor -> {
-            InteractionModel kept = vektor.ortStatic("sentiment", () -> vektor.initModel(name));
+        withInterpreter(api -> {
+            InteractionModel kept = api.ortStatic("sentiment", () -> initModel(name));
             System.out.println(kept.predict("Works well"));
-            var work = vektor.ortAsync("background", () -> vektor.initModel(name).predict("I hate this"));
+            var work = api.ortAsync("background", () -> initModel(name).predict("I hate this"));
             System.out.println(work.await());
-            System.out.println("closed: " + vektor.getOrtScopes().freeAll());
+            System.out.println("closed: " + api.getOrtScopes().freeAll());
             return null;
         });
     }
@@ -1722,12 +1745,12 @@ It prints `POSITIVE`. The model the block opened is closed by then.
 | `Unsupported class file major version` | Gradle itself runs on a Java newer than it knows. Set `JAVA_HOME`, or the Gradle JVM in IntelliJ |
 | `Unresolved reference 'mainClass'` | The `application` plugin is missing in `plugins { }` |
 | `A problem occurred starting process 'command 'vektor''` | The build runs `vektor`. Take the library from its repository instead |
-| `Unresolved reference 'vektor'`, `'initModel'` or `'withInterpreter'`; in Java `cannot find symbol` at `vektor.initModel` | The installed Vektor is an older one: run the installer again, which updates it |
+| `Unresolved reference 'initModel'` or `'withInterpreter'`; in Java `cannot find symbol` at `initModel` | The import is missing: `import vektor.initModel`, in Java `import static vektor.vektor.initModel`. If the import itself is unresolved, the installed Vektor is an older one: run the installer again, which updates it |
 | `... can't be opened on the GPU here` | No usable GPU: leave `--gpu` out |
 | `vektor: command not found` | `~/.local/bin` isn't on the `PATH` of this terminal |
 | Maven: `Could not find artifact ... runtime-1.2.0.jar` | The jar has another version now: `ls "$(vektor lib)"` |
 | `no model 'x' in .../models` | It isn't in this AMP folder: import it, or give both the same `VEKTOR_AMP_DIR` |
-| `IllegalStateException` from `vektor.useAmp` | An AMP folder was in use already. Call it first in `main` |
+| `IllegalStateException` from `useAmp` | An AMP folder was in use already. Call it first in `main` |
 | `... is gated: accept its terms ...` | Section 12, HF_TOKEN |
 | A model refused with a reason | It failed its check. Try another export of it, then `vektor model check <name>` |
 | `the model answered nothing` | The text was blank, or the model gives no label. The console says which |
@@ -1736,7 +1759,7 @@ It prints `POSITIVE`. The model the block opened is closed by then.
 | `this model is one session, not an encoder and decoder pair` | `encode` and `decoder` are for pairs only |
 | `this model has no tokenizer beside it` | Give the ids yourself: `answer(text, tokens = { t -> ids })`, or import a repo with a `tokenizer.json` |
 | An input is missing, or not the model's | Print `m.inputs`. The message lists them too |
-| A model used after its block fails as closed | Return the answer, not the model, or keep it with `ortStatic` or `vektor.initModel` |
+| A model used after its block fails as closed | Return the answer, not the model, or keep it with `ortStatic` or `initModel` |
 | `error("...")` in a block doesn't stop it | It is Vektor's, and logs. Use `throw` |
 | `port ... taken`, or `serve` gives `null` | Another program listens there: pick another port, or `vektor served list` |
 | A conversion says a converter is missing | Section 3, the converters |
@@ -1746,7 +1769,7 @@ It prints `POSITIVE`. The model the block opened is closed by then.
 
 When the message isn't enough:
 
-1. Switch on `vektor.onLog { System.err.println(it) }`, or read the end of `AMP/logs.txt`.
+1. Switch on `onLog { System.err.println(it) }`, or read the end of `AMP/logs.txt`.
 2. Try the model without the program: `vektor -c 'log(initModel("name").run("some text"))'`.
 3. Check it again: `vektor model check name`, and its files: `vektor hf verify name`.
 4. Show me the message as it is. Don't hide an exception to make a program look as if it worked.

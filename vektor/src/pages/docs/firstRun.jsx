@@ -158,12 +158,14 @@ application {
           <When lang="kotlin">
             <Code lang="kotlin">{`package demo
 
+import vektor.importFromHuggingFace
+import vektor.initModel
 import vektor.withInterpreter
 
 fun main() {
-    val name = vektor.importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+    val name = importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
 
-    vektor.initModel(name).use { m ->
+    initModel(name).use { m ->
         println(m.predict("I love this"))
         println(m.scores("This is terrible"))
     }
@@ -175,29 +177,30 @@ fun main() {
           <When lang="java">
             <Code lang="java">{`package demo;
 
-import vektor.InteractionModel;
-
-import vektor.vektor;
+import static vektor.vektor.importFromHuggingFace;
+import static vektor.vektor.initModel;
 import static vektor.vektor.withInterpreter;
+
+import vektor.InteractionModel;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        String name = vektor.importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+        String name = importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
 
-        try (InteractionModel m = vektor.initModel(name)) {
+        try (InteractionModel m = initModel(name)) {
             System.out.println(m.predict("I love this"));
             System.out.println(m.scores("This is terrible"));
         }
 
-        String label = withInterpreter(vektor -> vektor.initModel("sst2").predict("What a great day"));
+        String label = withInterpreter(api -> initModel("sst2").predict("What a great day"));
         System.out.println(label);
     }
 }`}</Code>
           </When>
         </CodeBox>
         <ul>
-          <li><code>vektor.importFromHuggingFace</code> downloads the model into <code>AMP/models/onnx/sst2</code> once, and finds it there after</li>
-          <li><code>vektor.initModel</code> opens it for the first prediction, and it is closed at the end of its block</li>
+          <li><code>importFromHuggingFace</code> downloads the model into <code>AMP/models/onnx/sst2</code> once, and finds it there after</li>
+          <li><code>initModel</code> opens it for the first prediction, and it is closed at the end of its block</li>
           <li><code>withInterpreter</code> does the same in a run, which closes what it opened</li>
         </ul>
       </Section>
