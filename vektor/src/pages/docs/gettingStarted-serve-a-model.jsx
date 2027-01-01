@@ -53,7 +53,7 @@ vektor hf import onnx-community/whisper-tiny.en --model-name whisper-tiny`}</Cod
 [Three colors are red, blue, and yellow.]`}</Code>
         </CodeBox>
         <p>This model was imported with <code>vektor hf import onnx-community/Qwen2.5-0.5B-Instruct</code>.</p>
-        <p>Feeds take the type the graph declares, float16 and bfloat16 among them (a q4f16 export, Phi-3's GenAI builds). A base model with no chat template (distilgpt2, llama2.c) continues the text it is given. A model whose single file is an encoder and a decoder at once (long-t5) answers a text too, one greedy token a run. A <code>tokenizer.json</code> written by a newer <code>tokenizers</code> than the app's (Kokoro, MMS-TTS, Supertonic, M2M100) is read in the older forms it knows. A model that takes token ids but came without a <code>tokenizer.json</code> says so, and names the model its <code>config.json</code> says it was trained from, whose <code>tokenizer.json</code> to put beside it. The estimate by architecture and the list to check are <code>vektor/ONNX_MODELS.txt</code> in the repository; the 178 of 200 tested models that pass are listed, with a search, on <a href="validModels.html">Valid models</a>. From Java, without a script, <code>vektor.initModel(name)</code> opens a model the same way (<a href="furtherApi-teach-a-model.html#from-java">From Java</a>).</p>
+        <p>Feeds take the type the graph declares, float16 and bfloat16 among them (a q4f16 export, Phi-3's GenAI builds). A base model with no chat template (distilgpt2, llama2.c) continues the text it is given. A model whose single file is an encoder and a decoder at once (long-t5) answers a text too, one greedy token a run. A <code>tokenizer.json</code> written by a newer <code>tokenizers</code> than the app's (Kokoro, MMS-TTS, Supertonic, M2M100) is read in the older forms it knows. A model that takes token ids but came without a <code>tokenizer.json</code> says so, and names the model its <code>config.json</code> says it was trained from, whose <code>tokenizer.json</code> to put beside it. The estimate by architecture and the list to check are <code>vektor/ONNX_MODELS.txt</code> in the repository; the 178 of 200 tested models that pass are listed, with a search, on <a href="validModels.html">Valid models</a>. From Java, without a script, <code>initModel(name)</code> opens a model the same way (<a href="furtherApi-teach-a-model.html#from-java">From Java</a>).</p>
       </Section>
 
       <Section>
@@ -173,12 +173,12 @@ Das Haus ist wunderbar.`}</Code>
           <Code lang="prompt">{`>>> val e = initModelOptimized("mmbert-embed-32k-2d-matryoshka")
 >>> val q = initModelOptimized("qwen3-0.6b")
 >>> val t = initModelOptimized("tinyllama", from = "TinyLlama/TinyLlama-1.1B-Chat-v1.0")
->>> convertModel("mmbert-embed-32k-2d-matryoshka", vektor.convert.MLPACKAGE)`}</Code>
+>>> convertModel("mmbert-embed-32k-2d-matryoshka", convert.MLPACKAGE)`}</Code>
         </CodeBox>
         <ul>
           <li>The first line opens an ONNX model, converted once</li>
           <li>The second opens a text model the app knows; the third names the weights with <code>from</code></li>
-          <li><code>convertModel</code> converts by hand, to <code>vektor.convert.PT2</code>, <code>PTE</code>, <code>MLPACKAGE</code> or <code>AOTI</code></li>
+          <li><code>convertModel</code> converts by hand, to <code>convert.PT2</code>, <code>PTE</code>, <code>MLPACKAGE</code> or <code>AOTI</code></li>
         </ul>
         <p id="eight-bit"><strong>8-bit models stay on ONNX Runtime.</strong> An ONNX model that computes in 8-bit integers (<code>model_quantized.onnx</code>, <code>model_int8.onnx</code>) isn't converted: on 45 image models ExecuTorch took 4 to 290 times as long, 33 times at the median. For ExecuTorch, import the full model, <code>vektor hf import owner/repo --take onnx/model.onnx</code>. <code>convertModel</code> still converts an 8-bit one by hand.</p>
         <p>The converters are AmieConversion, with Python environments of their own: <a href="install.html#converters">The converters</a> says how to set them up.</p>

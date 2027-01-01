@@ -1,7 +1,7 @@
 import { Entry, Field, Section, Signature } from "../../components/index.js";
 
 export const title = "API: console and models";
-export const description = "Every call of the interpreter's API, as the block of withInterpreter and vektor.script() have it.";
+export const description = "Every call of the interpreter's API, as the block of withInterpreter and script() have it.";
 
 /** The sections the side menu lists under the page */
 export const sections = [
@@ -17,12 +17,12 @@ export default function LibraryApiConsole() {
       <Section id="libraryApiConsole-top">
         <h1 id="page-api-console-and-models">API: console and models</h1>
         <span id="reference-redirect"></span>
-        <p>Every call of the interpreter's API, as the block of <code>withInterpreter</code> and <code>vektor.script()</code> have it. The signatures are Kotlin's: <code>= …</code> is a default value, which Java must pass itself. <code>T</code> is what a block returns, and <code>() -{'>'} T</code> a block, a lambda in Java too. The descriptions are the interpreter's own, the ones <code>:api</code> at the prompt shows.</p>
+        <p>Every call of the interpreter's API, as the block of <code>withInterpreter</code> and <code>script()</code> have it. The signatures are Kotlin's: <code>= …</code> is a default value, which Java must pass itself. <code>T</code> is what a block returns, and <code>() -{'>'} T</code> a block, a lambda in Java too. The descriptions are the interpreter's own, the ones <code>:api</code> at the prompt shows.</p>
       </Section>
 
       <Section id="ref-the-console">
         <h2 id="the-console">The console</h2>
-        <p className="group-intro">What a program prints and reads. <code>log</code> writes a line at a level, and <code>info</code>, <code>error</code> and <code>data</code> are the same at one level each. <code>output</code> and <code>input</code> are how a template and <code>main.kts</code> pass lines to each other. <code>logInfo</code> lays out a data file. In a program these lines go to Vektor's console: <code>vektor.onLog</code> hands them to you.</p>
+        <p className="group-intro">What a program prints and reads. <code>log</code> writes a line at a level, and <code>info</code>, <code>error</code> and <code>data</code> are the same at one level each. <code>output</code> and <code>input</code> are how a template and <code>main.kts</code> pass lines to each other. <code>logInfo</code> lays out a data file. In a program these lines go to Vektor's console: <code>onLog</code> hands them to you.</p>
         <Entry id="call-log" name="log">
           <Signature>log(message: String, level: LogLevel = LogLevel.INFO)</Signature>
           <p>Prints a line in the console at the given level</p>
@@ -104,11 +104,29 @@ export default function LibraryApiConsole() {
           <Signature>initModelOptimizedForce(model: File, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128): InteractionModel</Signature>
           <p>The same for a model file or folder: <code>initModelOptimizedForce(File("model.onnx"))</code></p>
         </Entry>
+        <Entry id="call-initmodelbounded" name="initModelBounded">
+          <Signature>initModelBounded(modelName: String, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128, from: String? = null): InteractionModel</Signature>
+          <p>The model on ExecuTorch as <code>initModelOptimized</code> opens it, with its weights mapped from a file beside the program and not kept in memory. It answers the same, and takes what initModelOptimized converted and checked. One that runs on ONNX Runtime only, or whose file has no room on the disk, is refused with the reason. <a href="libraryConversions.html#conversions-bounded">When to use it</a></p>
+          <Signature>initModelBounded(model: File, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128, from: String? = null): InteractionModel</Signature>
+          <p>The same for a model file or folder: <code>initModelBounded(File("model.onnx"))</code></p>
+        </Entry>
+        <Entry id="call-openmodelbounded" name="openModelBounded">
+          <Signature>openModelBounded(modelName: String, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128, from: String? = null): InteractionModel</Signature>
+          <p>What initModelBounded or initModelOptimized made of the model with the same options, opened bounded without the tests; refused when AMP/models/checks.json doesn't mark it as checked, or it has changed since</p>
+          <Signature>openModelBounded(model: File, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128, from: String? = null): InteractionModel</Signature>
+          <p>The same for a model file or folder: <code>openModelBounded(File("model.onnx"))</code></p>
+        </Entry>
+        <Entry id="call-initmodelboundedforce" name="initModelBoundedForce">
+          <Signature>initModelBoundedForce(modelName: String, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128, from: String? = null): InteractionModel</Signature>
+          <p>initModelBounded with no check at all: the program is neither compared with its source nor tested; it marks nothing</p>
+          <Signature>initModelBoundedForce(model: File, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128, from: String? = null): InteractionModel</Signature>
+          <p>The same for a model file or folder: <code>initModelBoundedForce(File("model.onnx"))</code></p>
+        </Entry>
         <Entry id="call-convertmodel" name="convertModel">
-          <Signature>convertModel(what: String, to: vektor.convert, output: File? = null, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128): ConvertedModel</Signature>
-          <p>A model (ONNX, a .pt2, a TorchScript .pt or a GGUF) converted by hand with AmieConversion to vektor.convert.PT2 (ExportedProgram), PTE (ExecuTorch + .ptd), MLPACKAGE (CoreML) or AOTI (AOTInductor), written to output (a file or folder) or kept in AMP/models/{'<'}type{'>'}/{'<'}name{'>'} (converted again only when its source really changed, every change in AMP/models/changes.log), and checked: .file, .files</p>
-          <Signature>convertModel(what: File, to: vektor.convert, output: File? = null, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128): ConvertedModel</Signature>
-          <p>The same for a model file: <code>convertModel(File("ok.onnx"), vektor.convert.PTE, output = File("out"))</code></p>
+          <Signature>convertModel(what: String, to: convert, output: File? = null, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128): ConvertedModel</Signature>
+          <p>A model (ONNX, a .pt2, a TorchScript .pt or a GGUF) converted by hand with AmieConversion to convert.PT2 (ExportedProgram), PTE (ExecuTorch + .ptd), MLPACKAGE (CoreML) or AOTI (AOTInductor), written to output (a file or folder) or kept in AMP/models/{'<'}type{'>'}/{'<'}name{'>'} (converted again only when its source really changed, every change in AMP/models/changes.log), and checked: .file, .files</p>
+          <Signature>convertModel(what: File, to: convert, output: File? = null, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128): ConvertedModel</Signature>
+          <p>The same for a model file: <code>convertModel(File("ok.onnx"), convert.PTE, output = File("out"))</code></p>
         </Entry>
         <Entry id="call-hasmodel" name="hasModel">
           <Signature>hasModel(modelName: String): Boolean</Signature>

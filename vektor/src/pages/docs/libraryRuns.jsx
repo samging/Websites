@@ -54,30 +54,32 @@ fun main() {
           <When lang="java">
             <Code lang="java">{`package demo;
 
-import vektor.InteractionModel;
-
+import static vektor.vektor.importFromHuggingFace;
+import static vektor.vektor.initModel;
 import static vektor.vektor.withInterpreter;
+
+import vektor.InteractionModel;
 
 public class Main {
     public static void main(String[] args) throws Exception {
         String hub = "Xenova/distilbert-base-uncased-finetuned-sst-2-english";
 
-        withInterpreter(vektor -> {
-            String name = vektor.importFromHuggingFace(hub, "sst2");
+        withInterpreter(api -> {
+            String name = importFromHuggingFace(hub, "sst2");
 
-            String label = vektor.ortClosable("once", () -> vektor.initModel(name).predict("I love this library"));
+            String label = api.ortClosable("once", () -> initModel(name).predict("I love this library"));
             System.out.println(label);
 
-            InteractionModel model = vektor.ortStatic("sentiment", () -> vektor.initModel(name));
+            InteractionModel model = api.ortStatic("sentiment", () -> initModel(name));
             System.out.println(model.scores("This is terrible"));
 
-            for (int i = 0; i < 3; i++) vektor.ortLimited("recent", 2, () -> vektor.initModel(name));
+            for (int i = 0; i < 3; i++) api.ortLimited("recent", 2, () -> initModel(name));
 
-            var job = vektor.ortAsync("background", () -> vektor.initModel(name).predict("What a great day"));
+            var job = api.ortAsync("background", () -> initModel(name).predict("What a great day"));
             System.out.println(job.await());
 
-            vektor.getOrtScopes().print().forEach(System.out::println);
-            System.out.println("closed: " + vektor.getOrtScopes().freeAll());
+            api.getOrtScopes().print().forEach(System.out::println);
+            System.out.println("closed: " + api.getOrtScopes().freeAll());
             return null;
         });
     }
@@ -124,7 +126,7 @@ closed: 3`}</Code>
           <p>Runs the block on a thread of its own and returns an <code>OrtJob</code> at once; <code>await()</code> waits and gives the block's value. What the block opened is closed when it ends.</p>
         </Entry>
         <Entry name={<><code>ortScopes.print()</code>, <code>ortScopes.freeAll()</code></>}>
-          <p>What the keeping blocks hold, by name, then all of it closed: 3, the static model and the two limited ones. In Java, <code>vektor.getOrtScopes()</code>.</p>
+          <p>What the keeping blocks hold, by name, then all of it closed: 3, the static model and the two limited ones. In Java, <code>api.getOrtScopes()</code>.</p>
         </Entry>
         <p>Every block, with its signature: <a href="libraryApiSessions.html#sessions-scopes-and-resources">API: sessions and errors</a>.</p>
       </Section>
@@ -134,11 +136,11 @@ closed: 3`}</Code>
         <p>Two calls return a value a Kotlin <code>val … by</code> can hold. Each works inside a block as in a script:</p>
         <Entry name={<><code>val shout by template("shout")</code><br /><code>shout("hello")</code></>}>
           <p>A saved template (<code>AMP/templates</code>) running in the background. Each call sends it one input and returns its next output. It starts on the first call and ends with the block.</p>
-          <p><Label>From Java:</Label> <code>try (TemplateDelegate shout = vektor.template("shout")) {'{'} shout.invoke("hello"); {'}'}</code></p>
+          <p><Label>From Java:</Label> <code>try (TemplateDelegate shout = api.template("shout")) {'{'} shout.invoke("hello"); {'}'}</code></p>
         </Entry>
         <Entry name={<>val m by sessionMod("intents")</>}>
           <p>A snapshot of a model Vektor trained (<code>AMP/models/intents</code>), shared and read-only. It goes when the block's run ends.</p>
-          <p><Label>From Java:</Label> <code>try (SessionMod m = vektor.sessionMod("intents")) {'{'} m.predict(text); {'}'}</code></p>
+          <p><Label>From Java:</Label> <code>try (SessionMod m = api.sessionMod("intents")) {'{'} m.predict(text); {'}'}</code></p>
         </Entry>
         <p>Save the template once, from a file, with the <code>vektor</code> command:</p>
         <CodeBox label="Shell">
@@ -158,10 +160,13 @@ closed: 3`}</Code>
         <p>From its first use of Vektor, a program answers the interpreter on a socket of its own, as <code>vektor run</code> and the prompt do. So <code>vektor session list</code>, typed in any terminal, shows what every program using the same AMP folder holds right now, and <code>vektor session terminate</code> closes a session inside a program, which keeps running. Nothing needs to stop to be looked at.</p>
         <p>A program opens a model and keeps it (<code>ortStatic</code>), then checks every second whether it is still open:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`val held by vektor.script().ortStatic("held") { vektor.script().initModel("sst2") }
+          <Code lang="kotlin">{`import vektor.script
+import vektor.sessions
+
+val held by script().ortStatic("held") { script().initModel("sst2") }
 for (second in 1..40) {
     Thread.sleep(1000)
-    if (vektor.sessions().isEmpty()) { println("closed from outside after \${second}s, and this program is still running"); break }
+    if (sessions().isEmpty()) { println("closed from outside after \${second}s, and this program is still running"); break }
 }`}</Code>
         </CodeBox>
         <p>While it runs, in another terminal:</p>
@@ -188,18 +193,26 @@ vektor session terminate 59380#1
         <p>From inside the program, the same views:</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
-            <Code lang="kotlin">{`vektor.onLog { line -> println("[vektor] $line") }
-val open = vektor.sessions()
-val closed = vektor.terminate("sst2")`}</Code>
+            <Code lang="kotlin">{`import vektor.onLog
+import vektor.sessions
+import vektor.terminate
+
+onLog { line -> println("[vektor] $line") }
+val open = sessions()
+val closed = terminate("sst2")`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`vektor.onLog(line -> System.out.println("[vektor] " + line));
-List<String> open = vektor.sessions();
-int closed = vektor.terminate("sst2");`}</Code>
+            <Code lang="java">{`import static vektor.vektor.onLog;
+import static vektor.vektor.sessions;
+import static vektor.vektor.terminate;
+
+onLog(line -> System.out.println("[vektor] " + line));
+List<String> open = sessions();
+int closed = terminate("sst2");`}</Code>
           </When>
         </CodeBox>
-        <p><code>vektor.onLog</code> hands you the console's lines, <code>vektor.sessions</code> lists this process's sessions, and <code>vektor.terminate</code> closes a model by its name, one session by its number as <code>"#3"</code>, or <code>"all"</code>.</p>
-        <p>Inside a block, <code>vektor.getSessions()</code>, <code>vektor.ortSessions()</code> and <code>vektor.getOrtScopes()</code> give them as objects, with their scopes.</p>
+        <p><code>onLog</code> hands you the console's lines, <code>sessions</code> lists this process's sessions, and <code>terminate</code> closes a model by its name, one session by its number as <code>"#3"</code>, or <code>"all"</code>.</p>
+        <p>Inside a Java block, <code>api.getSessions()</code>, <code>api.ortSessions()</code> and <code>api.getOrtScopes()</code> give them as objects, with their scopes.</p>
         <p>How it works: each process opens a Unix domain socket, <code>AMP/live/{'<'}pid{'>'}.sock</code>. When the AMP folder's path is too long for a socket, it goes in a short folder under <code>/tmp</code> named after the AMP folder instead. The folder is yours alone (mode 700). A socket answers two requests and nothing else: <code>list</code> and <code>terminate</code>. No code runs through it. It costs one idle thread per process, and nothing is loaded or kept in memory for it. A process that ends removes its socket, and one left by a process that died is removed the next time anyone lists.</p>
       </Section>
 
@@ -212,8 +225,8 @@ int closed = vektor.terminate("sst2");`}</Code>
         <Entry name={<><code>implementation("g:m:v")</code> puts a package on the script's classpath</>}>
           <p>It adds the package to the env, for the scripts and templates that run in it. Your program's own classpath comes from your build: add the dependency there.</p>
         </Entry>
-        <Entry title="Every call needs no prefix">
-          <p>Java calls them on the block's argument (<code>vektor.initModel(...)</code>) and passes every argument, since Java has no default values. Kotlin calls them bare inside the block.</p>
+        <Entry title="No call needs a prefix in Kotlin">
+          <p>Kotlin calls them bare inside the block. Java calls the ones it imported bare too, and the rest on the block's argument (<code>api.ortStatic(...)</code>); it passes every argument, since Java has no default values.</p>
         </Entry>
         <Entry name={<><code>error("…")</code> logs an error line</>}>
           <p>The same inside a Kotlin block: <code>error</code> there is the interpreter's, not Kotlin's <code>error()</code>, so it doesn't throw. Use <code>throw</code> to stop the block.</p>
@@ -227,19 +240,19 @@ int closed = vektor.terminate("sst2");`}</Code>
         <h2 id="errors-and-pitfalls">Errors and pitfalls</h2>
         <p>Errors of the build, before a program runs, are on <a href="firstRun-the-first-prediction.html">If it fails</a>.</p>
         <Entry name="IllegalArgumentException: no model 'x' in …/models">
-          <p>The name isn't in the AMP folder in use. <code>vektor model list</code> shows what is there; <code>vektor.importFromHuggingFace</code> brings it.</p>
+          <p>The name isn't in the AMP folder in use. <code>vektor model list</code> shows what is there; <code>importFromHuggingFace</code> brings it.</p>
         </Entry>
         <Entry title="A model refused with its reason">
           <p>It failed its check on its first open, and stays refused until it passes. The reason says what went wrong. <code>vektor model check {'<'}name{'>'}</code> checks it again.</p>
         </Entry>
-        <Entry name={<><code>IllegalStateException</code> from <code>vektor.useAmp</code></>}>
-          <p>Something already used the AMP folder. Call <code>vektor.useAmp</code> first in <code>main</code>.</p>
+        <Entry name={<><code>IllegalStateException</code> from <code>useAmp</code></>}>
+          <p>Something already used the AMP folder. Call <code>useAmp</code> first in <code>main</code>.</p>
         </Entry>
         <Entry name={<><code>vektor session list</code> doesn't show a running program</>}>
           <p>The program uses another AMP folder (give both the same <code>VEKTOR_AMP_DIR</code>), or it hasn't used Vektor yet: it answers from its first call on.</p>
         </Entry>
         <Entry title="A model used after its block fails as closed">
-          <p>The block closed it when it ended. Return the answer, not the model, or open the model with <code>vektor.initModel</code> and close it yourself.</p>
+          <p>The block closed it when it ended. Return the answer, not the model, or open the model with <code>initModel</code> and close it yourself.</p>
         </Entry>
         <Entry name={<><code>error("…")</code> in a Kotlin block doesn't stop it</>}>
           <p>It is the interpreter's <code>error</code>, which logs. Use <code>throw</code>.</p>

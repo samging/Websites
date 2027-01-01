@@ -6,7 +6,7 @@ export const title = "Further API reading";
 export const sections = [
   ["scores-you-can-trust-cross-validation-calibration-mistakes", "Scores you can trust: cross-validation, calibration, mistakes"],
   ["when-something-goes-wrong", "When something goes wrong"],
-  ["from-java", "From Java: vektor.open"],
+  ["from-java", "From Java: initModel"],
   ["shell-commands-look-something-up-on-the-computer", "Shell commands: look something up on the computer"],
 ];
 
@@ -134,8 +134,8 @@ if (plan.ok && queued != null) {
       </Section>
 
       <Section>
-        <h2 id="from-java">From Java: vektor.initModel</h2>
-        <p>A Java or Kotlin program asks the same models with no script around it, through <code>vektor.initModel(name)</code>. The build file, the imports and a whole example in both languages: <a href="gettingStarted-use-it-as.html">Use it as a library</a>. The full guide: <a href="library.html">Vektor as a library</a>.</p>
+        <h2 id="from-java">From Java: initModel</h2>
+        <p>A Java or Kotlin program asks the same models with no script around it, through <code>initModel(name)</code>. The build file, the imports and a whole example in both languages: <a href="gettingStarted-use-it-as.html">Use it as a library</a>. The full guide: <a href="library.html">Vektor as a library</a>.</p>
       </Section>
 
       <Section>

@@ -22,53 +22,58 @@ export default function GettingStartedUseItAs() {
 dependencies { implementation("org.vektor:vektor-runtime:1.2.0") }`}</Code>
         </CodeBox>
         <p>The first repository is Vektor's library, from its install. On Windows, name the folder that <code>vektor lib repo</code> prints.</p>
-        <p>Its functions are in the package <code>vektor</code>, and all start with <code>withInterpreter</code>. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code> and <code>inputs</code>.</p>
+        <p>Its functions are in the package <code>vektor</code>: import each one you call, <code>import vektor.initModel</code>, in Java <code>import static vektor.vektor.initModel</code>. A model is an <code>InteractionModel</code>, <code>AutoCloseable</code>, asked as a script asks it: <code>predict(text)</code>, <code>scores(text)</code>, <code>run(text)</code>, <code>run(feeds)</code> and <code>inputs</code>.</p>
         <CodeBox by={["lang"]}>
           <When lang="kotlin">
             <Code lang="kotlin">{`import java.io.File
+import vektor.importFromHuggingFace
+import vektor.initModel
+import vektor.useAmp
 
-vektor.useAmp(File("/path/to/AMP"))
-val name = vektor.importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
-vektor.initModel(name).use { m ->
+useAmp(File("/path/to/AMP"))
+val name = importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2")
+initModel(name).use { m ->
     println(m.predict("I love this library"))
     println(m.scores("This is terrible"))
 }`}</Code>
           </When>
           <When lang="java">
-            <Code lang="java">{`import vektor.InteractionModel;
+            <Code lang="java">{`import static vektor.vektor.importFromHuggingFace;
+import static vektor.vektor.initModel;
+import static vektor.vektor.useAmp;
 
 import java.io.File;
+import vektor.InteractionModel;
 
-import vektor.vektor;
 
-vektor.useAmp(new File("/path/to/AMP"));
-String name = vektor.importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
-try (InteractionModel m = vektor.initModel(name)) {
+useAmp(new File("/path/to/AMP"));
+String name = importFromHuggingFace("Xenova/distilbert-base-uncased-finetuned-sst-2-english", "sst2");
+try (InteractionModel m = initModel(name)) {
     System.out.println(m.predict("I love this library"));
     System.out.println(m.scores("This is terrible"));
 }`}</Code>
           </When>
         </CodeBox>
-        <p><code>vektor.useAmp</code> is optional and comes first; without it, the app's AMP folder is used. <code>vektor.initModel</code> checks the model on its first open, as <code>initModel</code> does. The program prints <code>POSITIVE</code>, then <code>{'{'}NEGATIVE=0.9997, POSITIVE=0.0003{'}'}</code>.</p>
-        <Entry name="vektor.useAmp(File)">
+        <p><code>useAmp</code> is optional and comes first; without it, the app's AMP folder is used. <code>initModel</code> checks the model on its first open, as in a script. The program prints <code>POSITIVE</code>, then <code>{'{'}NEGATIVE=0.9997, POSITIVE=0.0003{'}'}</code>.</p>
+        <Entry name="useAmp(File)">
           <p>The AMP folder, before anything else; one per process</p>
         </Entry>
-        <Entry name="vektor.amp()">
-          <p>The AMP folder in use: the one <code>vektor.useAmp</code> gave, else <code>VEKTOR_AMP_DIR</code>, else the app's</p>
+        <Entry name="amp()">
+          <p>The AMP folder in use: the one <code>useAmp</code> gave, else <code>VEKTOR_AMP_DIR</code>, else the app's</p>
         </Entry>
-        <Entry name="vektor.initModel(name)">
+        <Entry name="initModel(name)">
           <p>A model of <code>AMP/models</code>, or a model file as a <code>File</code>, as <code>initModel</code> opens it</p>
         </Entry>
-        <Entry name="vektor.openModel(name)">
-          <p>The same without the tests, for a model already marked as checked; any other is refused. <code>vektor.openModelOptimized(name)</code> does it on ExecuTorch, and <code>vektor.initModelForce(name)</code> opens with no check at all: <a href="withInterpreter.html#amp-redirect">each of them</a></p>
+        <Entry name="openModel(name)">
+          <p>The same without the tests, for a model already marked as checked; any other is refused. <code>openModelOptimized(name)</code> does it on ExecuTorch, and <code>initModelForce(name)</code> opens with no check at all: <a href="withInterpreter.html#amp-redirect">each of them</a></p>
         </Entry>
-        <Entry name="vektor.initModelOptimized(name)">
+        <Entry name="initModelOptimized(name)">
           <p>The same on ExecuTorch when it converts, kept converted; else on ONNX Runtime, as <code>initModelOptimized</code></p>
         </Entry>
-        <Entry name="vektor.importFromHuggingFace(repo, name)">
+        <Entry name="importFromHuggingFace(repo, name)">
           <p>A Hub repo into <code>AMP/models</code> (its default files), nothing downloaded when it is there already; answers the name to open it by</p>
         </Entry>
-        <Entry name={<>vektor.importFromHuggingFace(File("models.json"))</>}>
+        <Entry name={<>importFromHuggingFace(File("models.json"))</>}>
           <p>The models a JSON file lists; answers their names. See <a href="libraryModels.html#from-a-file">the file</a></p>
         </Entry>
         <p>A model that failed its check is refused here as at the prompt, with the reason. ExecuTorch needs <code>--enable-native-access=ALL-UNNAMED</code> on the <code>java</code> command line. The whole of it, with setup, text generation, tensors and the pitfalls: <a href="library.html">Vektor as a library</a>.</p>

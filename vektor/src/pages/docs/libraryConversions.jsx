@@ -10,6 +10,7 @@ export const sections = [
   ["conversions-gguf", "GGUF to .pte"],
   ["conversions-text", "Text from ONNX and .pt"],
   ["conversions-memory", "Memory"],
+  ["conversions-bounded", "A big model, bounded"],
   ["conversions-result", "Result and options"],
 ];
 
@@ -22,13 +23,14 @@ export default function LibraryConversions() {
         <p>The first conversion makes a <code>.pte</code> for ExecuTorch, with its weights in a <code>.ptd</code>. The second makes a CoreML model, on a Mac.</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`import java.io.File
+import vektor.convert
 import vektor.floats
 import vektor.withInterpreter
 
 withInterpreter {
-    val pte = convertModel(File("head.onnx"), vektor.convert.PTE, output = File("out"))
+    val pte = convertModel(File("head.onnx"), convert.PTE, output = File("out"))
     println(pte.files.map { it.name })
-    val coreml = convertModel(File("head.onnx"), vektor.convert.MLPACKAGE, output = File("out"))
+    val coreml = convertModel(File("head.onnx"), convert.MLPACKAGE, output = File("out"))
 
     initModelOptimized(pte.file).use { println(it.run(FloatArray(512) { i -> i / 512f }).values.first().floats().toList()) }
     initModel(coreml.file).use { println(it.run(FloatArray(512) { i -> i / 512f }).values.first().floats().toList()) }
@@ -46,14 +48,14 @@ withInterpreter {
         <Table>
           <thead><tr><th><code>to</code></th><th>What it is</th><th>From</th><th>Opens with</th></tr></thead>
           <tbody>
-            <tr><td><code>vektor.convert.PTE</code></td><td>ExecuTorch, its weights in <code>.ptd</code> files beside it</td><td>ONNX, <code>.pt2</code>, <code>.pt</code>, GGUF</td><td><code>initModelOptimized</code></td></tr>
-            <tr><td><code>vektor.convert.PT2</code></td><td>A PyTorch ExportedProgram, the step on the way</td><td>ONNX, <code>.pt</code>, GGUF</td><td>nothing: convert it on</td></tr>
-            <tr><td><code>vektor.convert.MLPACKAGE</code></td><td>CoreML, on a Mac</td><td>ONNX, <code>.pt2</code>, <code>.pt</code>, GGUF</td><td><code>initModel</code></td></tr>
-            <tr><td><code>vektor.convert.AOTI</code></td><td>AOTInductor, compiled for this machine</td><td>ONNX, <code>.pt2</code>, <code>.pt</code>, GGUF</td><td><code>initModel</code></td></tr>
+            <tr><td><code>convert.PTE</code></td><td>ExecuTorch, its weights in <code>.ptd</code> files beside it</td><td>ONNX, <code>.pt2</code>, <code>.pt</code>, GGUF</td><td><code>initModelOptimized</code></td></tr>
+            <tr><td><code>convert.PT2</code></td><td>A PyTorch ExportedProgram, the step on the way</td><td>ONNX, <code>.pt</code>, GGUF</td><td>nothing: convert it on</td></tr>
+            <tr><td><code>convert.MLPACKAGE</code></td><td>CoreML, on a Mac</td><td>ONNX, <code>.pt2</code>, <code>.pt</code>, GGUF</td><td><code>initModel</code></td></tr>
+            <tr><td><code>convert.AOTI</code></td><td>AOTInductor, compiled for this machine</td><td>ONNX, <code>.pt2</code>, <code>.pt</code>, GGUF</td><td><code>initModel</code></td></tr>
           </tbody>
         </Table>
         <p>A <code>.pt</code> is TorchScript, from <code>torch.jit.save</code>. It says no image size: give <code>inputShape</code>, else it is 224. One from <code>torch.save</code> has only weights and is refused.</p>
-        <p>They need no import in Kotlin. In Java, <code>import vektor.convert</code>, then <code>convert.PTE</code>.</p>
+        <p>A program imports them with <code>import vektor.convert</code>, in Java too; a <code>main.kts</code> needs no import.</p>
         <p>Without <code>output</code> the file is kept in <code>AMP/models/&lt;type&gt;/&lt;name&gt;</code> and made again only when its source changed. The first conversion needs the converters: <a href="install.html#converters">Install</a> says how to get them.</p>
       </Section>
 
@@ -66,10 +68,13 @@ withInterpreter {
 }`}</Code>
         </CodeBox>
         <p>It prints <code>The capital of France is Paris.</code> The two conversions, to <code>.pt2</code> and from there to <code>.pte</code>, are done for you, once.</p>
-        <p><code>convertModel("name", vektor.convert.PTE)</code> or <code>vektor.convert.PT2</code> makes the file only. <code>MLPACKAGE</code> and <code>AOTI</code> make a text model that <code>initModel</code> opens:</p>
+        <p><code>convertModel("name", convert.PTE)</code> or <code>convert.PT2</code> makes the file only. <code>MLPACKAGE</code> and <code>AOTI</code> make a text model that <code>initModel</code> opens:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`withInterpreter {
-    val smol = convertModel(File("SmolLM2-135M-Instruct-Q8_0.gguf"), vektor.convert.MLPACKAGE, output = File("out"))
+          <Code lang="kotlin">{`import vektor.convert
+import vektor.withInterpreter
+
+withInterpreter {
+    val smol = convertModel(File("SmolLM2-135M-Instruct-Q8_0.gguf"), convert.MLPACKAGE, output = File("out"))
     println(initModel(smol.file).answer("What is the capital of France?"))
 }`}</Code>
         </CodeBox>
@@ -81,9 +86,12 @@ withInterpreter {
       <Section id="conversions-text">
         <h2>A text generator from ONNX or .pt</h2>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`withInterpreter {
+          <Code lang="kotlin">{`import vektor.convert
+import vektor.withInterpreter
+
+withInterpreter {
     importFromHuggingFace("HuggingFaceTB/SmolLM2-135M-Instruct", "smol")
-    val coreml = convertModel("smol", vektor.convert.MLPACKAGE)
+    val coreml = convertModel("smol", convert.MLPACKAGE)
     println(initModel(coreml.file).answer("What is the capital of France?"))
 }`}</Code>
         </CodeBox>
@@ -104,7 +112,33 @@ withInterpreter {
             <tr><td>To <code>.pte</code></td><td>4.0 GB</td><td>1.7 GB</td></tr>
           </tbody>
         </Table>
-        <p>When it runs, the <code>.ptd</code> files are mapped too, not read whole. ExecuTorch still repacks the large layers into memory of its own, so a running model takes about the size of those.</p>
+        <p>When it runs, ExecuTorch packs the large layers once more, in memory, so a running model takes about the size of those. <code>initModelBounded</code> keeps them in a file instead.</p>
+      </Section>
+
+      <Section id="conversions-bounded">
+        <h2>A model that is big for the machine</h2>
+        <p><code>initModelBounded</code> opens a model as <code>initModelOptimized</code> does, and maps its packed weights from a file. The system drops them when another program needs the memory and reads them again. The answers are the same.</p>
+        <CodeBox label="Kotlin">
+          <Code lang="kotlin">{`import vektor.initModelBounded
+
+fun main() {
+    initModelBounded("qwen3-8b").use { println(it.answer("What is a tide?")) }
+}`}</Code>
+        </CodeBox>
+        <Table>
+          <thead><tr><th>Qwen3 8B, 4 bits, M5 with 16 GB</th><th>Memory of its own while it answers</th><th>100 tokens</th></tr></thead>
+          <tbody>
+            <tr><td><code>initModelOptimized</code></td><td>5.4 GB</td><td>5.4 s</td></tr>
+            <tr><td><code>initModelBounded</code></td><td>0.7 GB</td><td>5.3 s</td></tr>
+          </tbody>
+        </Table>
+        <ul>
+          <li>The first open writes the file, about as big as the program, hidden beside it in <code>AMP/models/ptdPte/name</code>. Later opens use it. It is made again when the program changes; deleting it only makes the next open slower.</li>
+          <li>It shares its programs and checks with <code>initModelOptimized</code>: a model converted by one is not converted again by the other.</li>
+          <li>What it returns is always bounded. A model that runs on ONNX Runtime only, or a disk without room for the file, is refused with the reason.</li>
+          <li>On a machine without memory for the weights, they are read from the disk for every token, which is slow.</li>
+          <li>Converting a model the first time takes the memory in the table above. macOS and Linux.</li>
+        </ul>
       </Section>
 
       <Section id="conversions-result">

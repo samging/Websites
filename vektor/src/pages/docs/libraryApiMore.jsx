@@ -1,7 +1,7 @@
 import { Entry, Field, Section, Signature } from "../../components/index.js";
 
 export const title = "API: state, serving, templates, system";
-export const description = "Calls of the interpreter's API, as the block of withInterpreter and vektor.script() have them; the signatures are Kotlin's.";
+export const description = "Calls of the interpreter's API, as the block of withInterpreter and script() have them; the signatures are Kotlin's.";
 
 /** The sections the side menu lists under the page */
 export const sections = [
@@ -18,7 +18,7 @@ export default function LibraryApiMore() {
     <>
       <Section id="libraryApiMore-top">
         <h1 id="page-api-state-serving-templates-system">API: state, serving, templates, system</h1>
-        <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> and <code>vektor.script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
+        <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> and <code>script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
       </Section>
 
       <Section id="ref-state">
