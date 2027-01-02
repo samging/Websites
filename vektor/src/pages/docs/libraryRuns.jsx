@@ -54,11 +54,16 @@ fun main() {
           <When lang="java">
             <Code lang="java">{`package demo;
 
+import static vektor.ortScopes.ortAsync;
+import static vektor.ortScopes.ortClosable;
+import static vektor.ortScopes.ortLimited;
+import static vektor.ortScopes.ortStatic;
 import static vektor.vektor.importFromHuggingFace;
 import static vektor.vektor.initModel;
 import static vektor.vektor.withInterpreter;
 
 import vektor.InteractionModel;
+import vektor.ortScopes;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -67,19 +72,19 @@ public class Main {
         withInterpreter(api -> {
             String name = importFromHuggingFace(hub, "sst2");
 
-            String label = api.ortClosable("once", () -> initModel(name).predict("I love this library"));
+            String label = ortClosable("once", () -> initModel(name).predict("I love this library"));
             System.out.println(label);
 
-            InteractionModel model = api.ortStatic("sentiment", () -> initModel(name));
+            InteractionModel model = ortStatic("sentiment", () -> initModel(name));
             System.out.println(model.scores("This is terrible"));
 
-            for (int i = 0; i < 3; i++) api.ortLimited("recent", 2, () -> initModel(name));
+            for (int i = 0; i < 3; i++) ortLimited("recent", 2, () -> initModel(name));
 
-            var job = api.ortAsync("background", () -> initModel(name).predict("What a great day"));
+            var job = ortAsync("background", () -> initModel(name).predict("What a great day"));
             System.out.println(job.await());
 
-            api.getOrtScopes().print().forEach(System.out::println);
-            System.out.println("closed: " + api.getOrtScopes().freeAll());
+            ortScopes.print().forEach(System.out::println);
+            System.out.println("closed: " + ortScopes.freeAll());
             return null;
         });
     }
@@ -114,7 +119,7 @@ closed: 3`}</Code>
         </Entry>
         <Entry name={<><code>val model by ortStatic("sentiment") {'{'} ... {'}'}</code></>}>
           <p>What the block opens stays open after the block, and after the run, until <code>ortScopes.free("sentiment")</code> or the end of the program. Keep the model it returns and ask it later; running the block again opens another one.</p>
-          <p><code>val model by</code> takes the model from the block, open at that line. With <code>.lazy</code>, <code>val model by ortStatic("sentiment").lazy {'{'} initModel(name) {'}'}</code>, the block runs at the first use of <code>model</code>, once, and never if nothing uses it. <code>ortClosable</code>, <code>ortRequired</code> and <code>ortLimited</code> have <code>.lazy</code> too, for a value of any type; <code>val label by ortAsync {'{'} … {'}'}</code> starts at once and waits for the answer where <code>label</code> is read.</p>
+          <p><code>val model by</code> takes the model from the block, open at that line. With <a href="#lazy"><code>.lazy</code></a> it opens at the first use of <code>model</code> instead. <code>val label by ortAsync {'{'} … {'}'}</code> starts at once and waits for the answer where <code>label</code> is read.</p>
         </Entry>
         <Entry name={<><code>val recent by ortLimited("recent", 2) {'{'} ... {'}'}</code></>}>
           <p>Keeps at most 2 under the name: opening a third closes the oldest. That is the output's <code>recent: … (limited, 2 of 2)</code>.</p>
@@ -126,8 +131,96 @@ closed: 3`}</Code>
           <p>Runs the block on a thread of its own and returns an <code>OrtJob</code> at once; <code>await()</code> waits and gives the block's value. What the block opened is closed when it ends.</p>
         </Entry>
         <Entry name={<><code>ortScopes.print()</code>, <code>ortScopes.freeAll()</code></>}>
-          <p>What the keeping blocks hold, by name, then all of it closed: 3, the static model and the two limited ones. In Java, <code>api.getOrtScopes()</code>.</p>
+          <p>What the keeping blocks hold, by name, then all of it closed: 3, the static model and the two limited ones. In Java, <code>import vektor.ortScopes</code>.</p>
         </Entry>
+        <h3 id="lazy">Open at the first use: .lazy</h3>
+        <p>An ort block runs at its line. With <code>.lazy</code> it runs when its value is first used, and never if nothing uses it. That suits a model kept in a class: the program starts at once, and a model nobody asks takes no memory.</p>
+        <CodeBox by={["lang"]} names={{"kotlin": "Main.kt", "java": "Main.java"}}>
+          <When lang="kotlin">
+            <Code lang="kotlin">{`import vektor.initModel
+import vektor.ortScopes
+import vektor.ortScopes.ortStatic
+
+class Reviews {
+    private val sentiment by ortStatic("sentiment").lazy {
+        println("opening sst2")
+        initModel("sst2")
+    }
+
+    fun check(text: String) = if (text.isBlank()) "nothing to check" else sentiment.predict(text)
+}
+
+fun main() {
+    val reviews = Reviews()
+    println(reviews.check(""))
+    println("kept: \${ortScopes.print()}")
+    println(reviews.check("I love this library"))
+    println(reviews.check("This is terrible"))
+    println("kept: \${ortScopes.print()}")
+}`}</Code>
+          </When>
+          <When lang="java">
+            <Code lang="java">{`import static vektor.ortScopes.ortStatic;
+import static vektor.vektor.initModel;
+
+import kotlin.Lazy;
+import vektor.InteractionModel;
+import vektor.ortScopes;
+
+class Reviews {
+    private final Lazy<InteractionModel> sentiment = ortStatic("sentiment").lazy(() -> {
+        System.out.println("opening sst2");
+        return initModel("sst2");
+    });
+
+    String check(String text) {
+        return text.isBlank() ? "nothing to check" : sentiment.getValue().predict(text);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Reviews reviews = new Reviews();
+        System.out.println(reviews.check(""));
+        System.out.println("kept: " + ortScopes.print());
+        System.out.println(reviews.check("I love this library"));
+        System.out.println(reviews.check("This is terrible"));
+        System.out.println("kept: " + ortScopes.print());
+    }
+}`}</Code>
+          </When>
+        </CodeBox>
+        <CodeBox label="Output">
+          <Code>{`nothing to check
+kept: []
+opening sst2
+POSITIVE
+NEGATIVE
+kept: [sentiment: ONNX model_quantized]`}</Code>
+        </CodeBox>
+        <ul>
+          <li>The name goes before <code>.lazy</code>, the block after it: <code>val model by ortStatic("sentiment").lazy {'{'} ... {'}'}</code>. <code>ortRequired("name")</code>, <code>ortLimited("name", 3)</code> and <code>ortClosable("name")</code> have it too</li>
+          <li>The block runs once, also when several threads ask at the same time: the others wait for it. If it throws, the next use runs it again</li>
+          <li>The first use is the slow one, for it opens the model. To have that at the start, leave <code>.lazy</code> out</li>
+          <li>It takes a value of any type. Without it, <code>by</code> takes a model, a text, a list, a number, a Boolean, a <code>FloatArray</code> or a <code>LongArray</code></li>
+          <li><code>val label by ortClosable("once").lazy {'{'} ... {'}'}</code> closes what it opened when the block ends, so have it give the answer, not the model</li>
+          <li>Don't use the value once its scope is freed: the block doesn't run again. An imported model then opens itself again outside the scope, and one of <code>modelBuilder</code> throws an <code>IllegalStateException</code></li>
+          <li><code>ortAsync</code> has no <code>.lazy</code>: it starts at once and waits where its value is read</li>
+        </ul>
+        <p>Without a <code>withInterpreter</code> block, import each one you call from <code>vektor.ortScopes</code>, and <code>vektor.ortScopes</code> itself for what they keep:</p>
+        <CodeBox label="Kotlin">
+          <Code lang="kotlin">{`import vektor.initModel
+import vektor.ortScopes
+import vektor.ortScopes.ortStatic
+
+fun main() {
+    val model by ortStatic("sentiment") { initModel("sst2") }
+    println(model.predict("I love this library"))
+    ortScopes.print().forEach(::println)
+    ortScopes.freeAll()
+}`}</Code>
+        </CodeBox>
+        <p>To take a text, a list or a number with <code>by</code> there, as in <code>val label by ortClosable {'{'} ... {'}'}</code>, also write <code>import vektor.ortScopes.getValue</code>. A model needs no such import, and inside a block or a script nothing does.</p>
         <p>Every block, with its signature: <a href="libraryApiSessions.html#sessions-scopes-and-resources">API: sessions and errors</a>.</p>
       </Section>
 
@@ -144,7 +237,7 @@ closed: 3`}</Code>
         </Entry>
         <p>Save the template once, from a file, with the <code>vektor</code> command:</p>
         <CodeBox label="Shell">
-          <Code lang="shell">{`vektor template save shout shout.kts`}</Code>
+          <Code lang="shell">{`vektor template save --name shout --path shout.kts`}</Code>
         </CodeBox>
         <CodeBox label="Kotlin">
           <Code lang="kotlin" file="shout.kts">{`while (true) {
@@ -160,10 +253,11 @@ closed: 3`}</Code>
         <p>From its first use of Vektor, a program answers the interpreter on a socket of its own, as <code>vektor run</code> and the prompt do. So <code>vektor session list</code>, typed in any terminal, shows what every program using the same AMP folder holds right now, and <code>vektor session terminate</code> closes a session inside a program, which keeps running. Nothing needs to stop to be looked at.</p>
         <p>A program opens a model and keeps it (<code>ortStatic</code>), then checks every second whether it is still open:</p>
         <CodeBox label="Kotlin">
-          <Code lang="kotlin">{`import vektor.script
+          <Code lang="kotlin">{`import vektor.initModel
+import vektor.ortScopes.ortStatic
 import vektor.sessions
 
-val held by script().ortStatic("held") { script().initModel("sst2") }
+val held by ortStatic("held") { initModel("sst2") }
 for (second in 1..40) {
     Thread.sleep(1000)
     if (sessions().isEmpty()) { println("closed from outside after \${second}s, and this program is still running"); break }
@@ -212,7 +306,7 @@ int closed = terminate("sst2");`}</Code>
           </When>
         </CodeBox>
         <p><code>onLog</code> hands you the console's lines, <code>sessions</code> lists this process's sessions, and <code>terminate</code> closes a model by its name, one session by its number as <code>"#3"</code>, or <code>"all"</code>.</p>
-        <p>Inside a Java block, <code>api.getSessions()</code>, <code>api.ortSessions()</code> and <code>api.getOrtScopes()</code> give them as objects, with their scopes.</p>
+        <p>Inside a Java block, <code>api.getSessions()</code> and <code>api.ortSessions()</code> give them as objects, with their scopes.</p>
         <p>How it works: each process opens a Unix domain socket, <code>AMP/live/{'<'}pid{'>'}.sock</code>. When the AMP folder's path is too long for a socket, it goes in a short folder under <code>/tmp</code> named after the AMP folder instead. The folder is yours alone (mode 700). A socket answers two requests and nothing else: <code>list</code> and <code>terminate</code>. No code runs through it. It costs one idle thread per process, and nothing is loaded or kept in memory for it. A process that ends removes its socket, and one left by a process that died is removed the next time anyone lists.</p>
       </Section>
 
@@ -226,7 +320,7 @@ int closed = terminate("sst2");`}</Code>
           <p>It adds the package to the env, for the scripts and templates that run in it. Your program's own classpath comes from your build: add the dependency there.</p>
         </Entry>
         <Entry title="No call needs a prefix in Kotlin">
-          <p>Kotlin calls them bare inside the block. Java calls the ones it imported bare too, and the rest on the block's argument (<code>api.ortStatic(...)</code>); it passes every argument, since Java has no default values.</p>
+          <p>Kotlin calls them bare inside the block. Java calls the ones it imported bare too, and the rest on the block's argument (<code>api.template(...)</code>); it passes every argument, since Java has no default values.</p>
         </Entry>
         <Entry name={<><code>error("…")</code> logs an error line</>}>
           <p>The same inside a Kotlin block: <code>error</code> there is the interpreter's, not Kotlin's <code>error()</code>, so it doesn't throw. Use <code>throw</code> to stop the block.</p>

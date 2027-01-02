@@ -105,7 +105,25 @@ println(answer)`}</Code>
 answer: POSITIVE / HELLO!`}</Code>
         </CodeBox>
         <p>Blocks nest as they do in a script: an <code>ortClosable</code>, <code>ortStatic</code> or <code>ortLimited</code> block inside keeps its own rules, and an inner <code>ortClosable</code> closes what it opened when it ends, before the outer block does. Return answers from the block, not the models it opened: those are closed by the time <code>withInterpreter</code> returns. To keep a model open across blocks, open it with <code>initModel</code>, or in an <code>ortStatic</code> block, and close it yourself.</p>
-        <p><code>script()</code> is the same API with none of this: no run, no env change, no cleanup. It is the prompt's way of working, where what is opened stays open until it is closed or terminated.</p>
+        <h3 id="by-import">Without a block</h3>
+        <p>Every call is also there by import, with none of this: no run, no env change, no cleanup. What is opened stays open until it is closed or terminated. Here a model is built from a csv and kept, at its first use, which is what <a href="libraryRuns.html#lazy"><code>.lazy</code></a> is for:</p>
+        <CodeBox label="Kotlin">
+          <Code lang="kotlin">{`import vektor.initModelBounded
+import vektor.modelBuilder
+import vektor.ortScopes.ortStatic
+import vektor.readFile
+import java.io.File
+
+class Chats {
+    private val router by ortStatic("router").lazy {
+        modelBuilder("chat-router", readFile(File("data/chats.csv")))
+        initModelBounded("chat-router")
+    }
+
+    fun kindOf(text: String) = router.predict(text)
+}`}</Code>
+        </CodeBox>
+        <p>In Java they are static: <code>import static vektor.vektor.modelBuilder;</code>. A script's console (<code>log</code>, <code>input</code>, <code>output</code>) and its env (<code>import</code>, <code>implementation</code>) have no import; a program has its own. <code>script()</code>, which gave all of them as one object, still works and is deprecated.</p>
       </Section>
 
       <Section id="options-redirect">
@@ -198,6 +216,15 @@ public class Main {
           </When>
         </CodeBox>
         <p>Import each one you call: <code>import vektor.initModel</code>, in Java <code>import static vektor.vektor.initModel</code>. Inside a block, Kotlin needs no import for them.</p>
+        <p>A model opens in three ways, each with its own <code>init</code>, <code>open</code> and <code>Force</code> call:</p>
+        <Table>
+          <thead><tr><th>How it runs</th><th>Checked once, then marked</th><th>Only if marked, no tests</th><th>No check at all</th></tr></thead>
+          <tbody>
+            <tr><td>As it is</td><td><code>initModel</code></td><td><code>openModel</code></td><td><code>initModelForce</code></td></tr>
+            <tr><td>On ExecuTorch</td><td><code>initModelOptimized</code></td><td><code>openModelOptimized</code></td><td><code>initModelOptimizedForce</code></td></tr>
+            <tr><td>Memory bounded: on ExecuTorch, or a model of <code>modelBuilder</code></td><td><code>initModelBounded</code></td><td><code>openModelBounded</code></td><td><code>initModelBoundedForce</code></td></tr>
+          </tbody>
+        </Table>
         <Entry name="initModel(name, options...)">
           <p>Opens a model as a script's <code>initModel</code> does: by its name in <code>AMP/models</code>, or a model file as a <code>File</code>. It is checked on its first open, and that is marked, so the next open tests nothing. It takes the options that say how a model runs, <code>--gpu</code>, <code>--threads N</code> and <code>--amp DIR</code>: <code>initModel("sst2", "--gpu")</code>.</p>
         </Entry>
@@ -205,12 +232,18 @@ public class Main {
           <p>Opens it without its tests. It reads the mark <code>initModel</code> left in <code>AMP/models/checks.json</code> and opens only a model marked as checked; one that was never checked, failed, or has changed since is refused with a <code>ModelNotCheckedException</code> that says so. The marks belong to an AMP folder: another machine or folder checks once with <code>initModel</code>.</p>
         </Entry>
         <Entry name="initModelOptimized(name, options...)">
-          <p>Opens it as <code>initModelOptimized</code> does: on ExecuTorch when it converts, converted once and kept in <code>AMP/models/ptdPte</code>, and otherwise on ONNX Runtime. <code>openModelOptimized(name)</code> opens what it made and checked, without the tests.</p>
+          <p>Opens the model on ExecuTorch when it converts, converted once and kept in <code>AMP/models/ptdPte</code>, and otherwise on ONNX Runtime. It is checked and marked as <code>initModel</code> does it.</p>
+        </Entry>
+        <Entry name="openModelOptimized(name, options...)">
+          <p>Opens what <code>initModelOptimized</code> made, without converting or testing anything. It opens only what is marked as checked, as <code>openModel</code> does; anything else is refused with a <code>ModelNotCheckedException</code>.</p>
         </Entry>
         <Entry name="initModelBounded(name, options...)">
-          <p>Opens it as <code>initModelOptimized</code> does, with its memory bounded: the weights are mapped from a file, not kept in memory. For a model that is big for the machine; one that can't be bounded is refused. <code>openModelBounded(name)</code> opens it without the tests, <code>initModelBoundedForce(name)</code> with no check. <a href="libraryConversions.html#conversions-bounded">More</a></p>
+          <p>Opens it as <code>initModelOptimized</code> does, with its memory bounded: the weights are mapped from a file, not kept in memory. For a model that is big for the machine; one that can't be bounded is refused. <a href="libraryConversions.html#conversions-bounded">More</a></p>
         </Entry>
-        <Entry name="initModelForce(name), initModelOptimizedForce(name)">
+        <Entry name="openModelBounded(name, options...)">
+          <p>Opens what <code>initModelBounded</code> or <code>initModelOptimized</code> made, with its memory bounded and without the tests. It too opens only what is marked as checked.</p>
+        </Entry>
+        <Entry name="initModelForce(name), initModelOptimizedForce(name), initModelBoundedForce(name)">
           <p>Open it with no check at all: nothing is tested, no mark is read and none is written, and nothing is asked. For a model that should never be tested, or one whose check failed or crashed although you know it is fine.</p>
         </Entry>
         <Entry name="importFromHuggingFace(repo, name)">
@@ -222,8 +255,8 @@ public class Main {
         <Entry name="amp()">
           <p>The AMP folder in use: the one <code>useAmp</code> or <code>--amp</code> gave, else the <code>VEKTOR_AMP_DIR</code> environment variable, else the app's own, the folder the <code>vektor</code> command uses.</p>
         </Entry>
-        <Entry name="script()">
-          <p>The API of the block with nothing managed: what it opens stays open until it is closed or terminated, as at the prompt.</p>
+        <Entry name="modelBuilder, readFile, fineTune, serve, template, shell, ...">
+          <p>Every other call of the block, each imported by its name. See <a href="#by-import">Without a block</a>, and the <a href="libraryApiTraining.html">pages of the API</a> for what each takes.</p>
         </Entry>
         <Entry name="onLog(lines)">
           <p>Where the lines the API logs go, besides <code>AMP/logs.txt</code>; <code>null</code> stops it.</p>

@@ -135,7 +135,8 @@ fun main() {
         <ul>
           <li>The first open writes the file, about as big as the program, hidden beside it in <code>AMP/models/ptdPte/name</code>. Later opens use it. It is made again when the program changes; deleting it only makes the next open slower.</li>
           <li>It shares its programs and checks with <code>initModelOptimized</code>: a model converted by one is not converted again by the other.</li>
-          <li>What it returns is always bounded. A model that runs on ONNX Runtime only, or a disk without room for the file, is refused with the reason.</li>
+          <li>A model of <code>modelBuilder</code> is opened bounded too, on ONNX Runtime. Its BERT encoder, nearly all of it, is mapped: a program with one took 141 MB in place of about 650, with the same scores. The file, 776 MB in <code>AMP/models/.packed</code>, serves every model on that encoder. Writing it the first time takes about 1 GB of memory for a few seconds.</li>
+          <li>What it returns is always bounded. An imported model that runs on ONNX Runtime only, or a disk without room for the file, is refused with the reason.</li>
           <li>On a machine without memory for the weights, they are read from the disk for every token, which is slow.</li>
           <li>Converting a model the first time takes the memory in the table above. macOS and Linux.</li>
         </ul>
