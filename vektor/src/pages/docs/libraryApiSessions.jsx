@@ -1,7 +1,7 @@
 import { Code, CodeBox, Entry, Field, Section, Signature } from "../../components/index.js";
 
 export const title = "API: sessions and errors";
-export const description = "Calls of the interpreter's API, as the block of withInterpreter and script() have them; the signatures are Kotlin's.";
+export const description = "Calls of the interpreter's API, as the block of withInterpreter has them; the signatures are Kotlin's.";
 
 /** The sections the side menu lists under the page */
 export const sections = [
@@ -15,7 +15,7 @@ export default function LibraryApiSessions() {
     <>
       <Section id="libraryApiSessions-top">
         <h1 id="page-api-sessions-and-errors">API: sessions and errors</h1>
-        <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> and <code>script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
+        <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> has them, and as a program imports them by name (<code>import vektor.modelBuilder</code>); the signatures are Kotlin's. The types they hand you follow the calls.</p>
       </Section>
 
       <Section id="ref-sessions-scopes-and-resources">

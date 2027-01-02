@@ -410,13 +410,13 @@ The functions, each imported by its name from `vektor`:
 | `openModel(name, options...): InteractionModel` | The same without its tests: opens only a model `initModel` marked as checked in this AMP folder, else throws `ModelNotCheckedException` |
 | `initModelForce(name, options...): InteractionModel` | The same with no check at all; marks nothing. Only for a model whose test failed or crashed though it is known to be fine |
 | `initModelOptimized(name, options...): InteractionModel` | The same on ExecuTorch when it can be, else on ONNX Runtime. `openModelOptimized`, `initModelOptimizedForce` go with it as above |
-| `initModelBounded(name, options...): InteractionModel` | `initModelOptimized` with the weights mapped from a file, not in memory: for a model big for the machine. Same answers; refuses a model that runs on ONNX Runtime only. `openModelBounded`, `initModelBoundedForce` go with it as above |
+| `initModelBounded(name, options...): InteractionModel` | `initModelOptimized` with the weights mapped from a file, not in memory: for a model big for the machine. Same answers; takes a model of `modelBuilder` too, its encoder mapped; refuses an imported model that runs on ONNX Runtime only. `openModelBounded`, `initModelBoundedForce` go with it as above |
 | `importFromHuggingFace(repo, name): String` | Downloads a model the first time, finds it after. Without a name, the repo's own. Returns the name to open it by |
 | `importFromHuggingFace(models: File): List<String>` | The models a JSON file lists: `{"models": [{"repo": "owner/name", "name": "mine"}, "owner/other"]}`. Returns their names, in the file's order. A `repo` may be the address of one file. Those that can't be had are named in the exception, once the rest are in |
 | `useAmp(folder: File)` | Chooses the AMP folder. Before anything else, or it is refused |
 | `amp(): File` | The AMP folder in use |
 | `home(): File?` | The install the classes came from |
-| `script(): ScriptLogger` | The same API with nothing managed: what it opens stays open |
+| `modelBuilder`, `readFile`, `relate`, `fineTune`, `serve`, `template`, `shell`, ... | Every other call of a script, each by `import vektor.<name>` and called bare; what it opens stays open. Not `log`, `input`, `output`, `import`, `implementation`, which are a script's. Never write `script()`: it is deprecated |
 | `onLog(lines: Consumer<String>?)` | Vektor's console lines, `null` to stop |
 | `sessions(): List<String>` | What is open in this process, a line each |
 | `terminate(what: String): Int` | Closes the model of a name (`"sst2"`), a session by `"#3"`, or `"all"`. Returns how many |

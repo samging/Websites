@@ -1,7 +1,7 @@
 import { Entry, Field, Section, Signature } from "../../components/index.js";
 
 export const title = "API: groups and envs";
-export const description = "Calls of the interpreter's API, as the block of withInterpreter and script() have them; the signatures are Kotlin's.";
+export const description = "Calls of the interpreter's API, as the block of withInterpreter has them; the signatures are Kotlin's.";
 
 /** The sections the side menu lists under the page */
 export const sections = [
@@ -13,7 +13,7 @@ export default function LibraryApiGroups() {
     <>
       <Section id="libraryApiGroups-top">
         <h1 id="page-api-groups-and-envs">API: groups and envs</h1>
-        <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> and <code>script()</code> have them; the signatures are Kotlin's. The types they hand you follow the calls.</p>
+        <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> has them, and as a program imports them by name (<code>import vektor.modelBuilder</code>); the signatures are Kotlin's. The types they hand you follow the calls.</p>
         <p id="groups-packages-and-envs" className="group-intro">Asking several models as one, and adding code to a run. <code>group</code> asks the models of a group together (the best label, or a vote). <code>packages</code> are jars with a <code>run(text)</code>. <code>implementation</code>, <code>import</code> and <code>dependency</code> add a library or pick an environment before a script compiles; in a program, name the env with <code>withInterpreter("--env", "ml")</code> instead.</p>
         <Entry id="call-group" name="group">
           <Signature>group(name: String): ModelSwarm</Signature>
