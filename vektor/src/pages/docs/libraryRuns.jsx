@@ -119,7 +119,7 @@ closed: 3`}</Code>
         </Entry>
         <Entry name={<><code>val model by ortStatic("sentiment") {'{'} ... {'}'}</code></>}>
           <p>What the block opens stays open after the block, and after the run, until <code>ortScopes.free("sentiment")</code> or the end of the program. Keep the model it returns and ask it later; running the block again opens another one.</p>
-          <p><code>val model by</code> takes the model from the block, open at that line. With <code>.lazy</code>, <code>val model by ortStatic("sentiment").lazy {'{'} initModel(name) {'}'}</code>, the block runs at the first use of <code>model</code>, once, and never if nothing uses it. <code>ortClosable</code>, <code>ortRequired</code> and <code>ortLimited</code> have <code>.lazy</code> too, for a value of any type; <code>val label by ortAsync {'{'} … {'}'}</code> starts at once and waits for the answer where <code>label</code> is read.</p>
+          <p><code>val model by</code> takes the model from the block, open at that line. With <a href="#lazy"><code>.lazy</code></a> it opens at the first use of <code>model</code> instead. <code>val label by ortAsync {'{'} … {'}'}</code> starts at once and waits for the answer where <code>label</code> is read.</p>
         </Entry>
         <Entry name={<><code>val recent by ortLimited("recent", 2) {'{'} ... {'}'}</code></>}>
           <p>Keeps at most 2 under the name: opening a third closes the oldest. That is the output's <code>recent: … (limited, 2 of 2)</code>.</p>
@@ -133,6 +133,80 @@ closed: 3`}</Code>
         <Entry name={<><code>ortScopes.print()</code>, <code>ortScopes.freeAll()</code></>}>
           <p>What the keeping blocks hold, by name, then all of it closed: 3, the static model and the two limited ones. In Java, <code>import vektor.ortScopes</code>.</p>
         </Entry>
+        <h3 id="lazy">Open at the first use: .lazy</h3>
+        <p>An ort block runs at its line. With <code>.lazy</code> it runs when its value is first used, and never if nothing uses it. That suits a model kept in a class: the program starts at once, and a model nobody asks takes no memory.</p>
+        <CodeBox by={["lang"]} names={{"kotlin": "Main.kt", "java": "Main.java"}}>
+          <When lang="kotlin">
+            <Code lang="kotlin">{`import vektor.initModel
+import vektor.ortScopes
+import vektor.ortScopes.ortStatic
+
+class Reviews {
+    private val sentiment by ortStatic("sentiment").lazy {
+        println("opening sst2")
+        initModel("sst2")
+    }
+
+    fun check(text: String) = if (text.isBlank()) "nothing to check" else sentiment.predict(text)
+}
+
+fun main() {
+    val reviews = Reviews()
+    println(reviews.check(""))
+    println("kept: \${ortScopes.print()}")
+    println(reviews.check("I love this library"))
+    println(reviews.check("This is terrible"))
+    println("kept: \${ortScopes.print()}")
+}`}</Code>
+          </When>
+          <When lang="java">
+            <Code lang="java">{`import static vektor.ortScopes.ortStatic;
+import static vektor.vektor.initModel;
+
+import kotlin.Lazy;
+import vektor.InteractionModel;
+import vektor.ortScopes;
+
+class Reviews {
+    private final Lazy<InteractionModel> sentiment = ortStatic("sentiment").lazy(() -> {
+        System.out.println("opening sst2");
+        return initModel("sst2");
+    });
+
+    String check(String text) {
+        return text.isBlank() ? "nothing to check" : sentiment.getValue().predict(text);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Reviews reviews = new Reviews();
+        System.out.println(reviews.check(""));
+        System.out.println("kept: " + ortScopes.print());
+        System.out.println(reviews.check("I love this library"));
+        System.out.println(reviews.check("This is terrible"));
+        System.out.println("kept: " + ortScopes.print());
+    }
+}`}</Code>
+          </When>
+        </CodeBox>
+        <CodeBox label="Output">
+          <Code>{`nothing to check
+kept: []
+opening sst2
+POSITIVE
+NEGATIVE
+kept: [sentiment: ONNX model_quantized]`}</Code>
+        </CodeBox>
+        <ul>
+          <li>The name goes before <code>.lazy</code>, the block after it: <code>val model by ortStatic("sentiment").lazy {'{'} ... {'}'}</code>. <code>ortRequired("name")</code>, <code>ortLimited("name", 3)</code> and <code>ortClosable("name")</code> have it too</li>
+          <li>The block runs once, also when several threads ask at the same time: the others wait for it. If it throws, the next use runs it again</li>
+          <li>The first use is the slow one, for it opens the model. To have that at the start, leave <code>.lazy</code> out</li>
+          <li>It takes a value of any type. Without it, <code>by</code> takes a model, a text, a list, a number, a Boolean, a <code>FloatArray</code> or a <code>LongArray</code></li>
+          <li><code>val label by ortClosable("once").lazy {'{'} ... {'}'}</code> closes what it opened when the block ends, so have it give the answer, not the model</li>
+          <li>Don't use the value once its scope is freed: the block doesn't run again. An imported model then opens itself again outside the scope, and one of <code>modelBuilder</code> throws an <code>IllegalStateException</code></li>
+          <li><code>ortAsync</code> has no <code>.lazy</code>: it starts at once and waits where its value is read</li>
+        </ul>
         <p>Without a <code>withInterpreter</code> block, import each one you call from <code>vektor.ortScopes</code>, and <code>vektor.ortScopes</code> itself for what they keep:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`import vektor.initModel

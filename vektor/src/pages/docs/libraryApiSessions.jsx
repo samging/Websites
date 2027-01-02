@@ -38,26 +38,26 @@ export default function LibraryApiSessions() {
           <p>What the block opens is for that block alone: closed when it ends, however it ends, the last opened first, so a handle kept past it fails as closed. A template started in the block works inside it and ends with it, and what it opened closes too. A session open before the block is used and left open. Returns the block's value</p>
           <p>By delegation too: <code>val label by ortClosable("one") {'{'} initModel("sst2").predict(text) {'}'}</code>. It takes a model, a text, a list, a number, a Boolean, a FloatArray or a LongArray; a value of another type goes by <code>.lazy</code>, below</p>
           <Signature>ortClosable(name: String = "closable"): OrtLater</Signature>
-          <p>By delegation, the block run at the first use, once: <code>val label by ortClosable("one").lazy {'{'} initModel("sst2").predict(text) {'}'}</code>. Nothing opens for a value that is never used</p>
+          <p>By delegation, the block run at the first use, once: <code>val label by ortClosable("one").lazy {'{'} initModel("sst2").predict(text) {'}'}</code>. Nothing opens for a value that is never used. See <a href="libraryRuns.html#lazy">Open at the first use</a></p>
         </Entry>
         <Entry id="call-ortstatic" name="ortStatic">
           <Signature>ortStatic(name: String = "static", block: () -{'>'} T): T</Signature>
           <p>What the block opens stays open across runs until it is terminated or freed, and a session open before the block is kept too. Returns the block's value</p>
           <p>By delegation too, open at that line: <code>val model by ortStatic("sentiment") {'{'} initModel("sst2") {'}'}</code>. So do ortRequired and ortLimited</p>
           <Signature>ortStatic(name: String = "static"): OrtLater</Signature>
-          <p>By delegation, the block run at the first use, once: <code>val model by ortStatic("sentiment").lazy {'{'} initModel("sst2") {'}'}</code>. Nothing opens for a value that is never used</p>
+          <p>By delegation, the block run at the first use, once: <code>val model by ortStatic("sentiment").lazy {'{'} initModel("sst2") {'}'}</code>. Nothing opens for a value that is never used. See <a href="libraryRuns.html#lazy">Open at the first use</a></p>
         </Entry>
         <Entry id="call-ortrequired" name="ortRequired">
           <Signature>ortRequired(name: String = "required", block: () -{'>'} T): T</Signature>
           <p>Kept like ortStatic while an open model outside the required scopes needs what it holds (a group over a model opened in the block, say); other sessions, such as a package, neither keep nor free it. Once no model needs it, it is freed and the block opens it again when next run; a model asked after what it needs is gone fails with an error naming it. Returns the block's value</p>
           <Signature>ortRequired(name: String = "required"): OrtLater</Signature>
-          <p>By delegation, the block run at the first use, once: <code>val model by ortRequired("shared").lazy {'{'} initModel("sst2") {'}'}</code>. Nothing opens for a value that is never used</p>
+          <p>By delegation, the block run at the first use, once: <code>val model by ortRequired("shared").lazy {'{'} initModel("sst2") {'}'}</code>. Nothing opens for a value that is never used. See <a href="libraryRuns.html#lazy">Open at the first use</a></p>
         </Entry>
         <Entry id="call-ortlimited" name="ortLimited">
           <Signature>ortLimited(name: String, max: Int, block: () -{'>'} T): T</Signature>
           <p>Kept like ortStatic, at most max sessions under the name: when one more is opened the oldest is closed first. Returns the block's value</p>
           <Signature>ortLimited(name: String, max: Int): OrtLater</Signature>
-          <p>By delegation, the block run at the first use, once: <code>val model by ortLimited("three", 3).lazy {'{'} initModel("sst2") {'}'}</code>. Nothing opens for a value that is never used</p>
+          <p>By delegation, the block run at the first use, once: <code>val model by ortLimited("three", 3).lazy {'{'} initModel("sst2") {'}'}</code>. Nothing opens for a value that is never used. See <a href="libraryRuns.html#lazy">Open at the first use</a></p>
         </Entry>
         <Entry id="call-ortasync" name="ortAsync">
           <Signature>ortAsync(name: String = "async", block: () -{'>'} T): OrtJob{'<'}T{'>'}</Signature>

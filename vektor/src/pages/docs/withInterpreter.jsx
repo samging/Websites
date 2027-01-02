@@ -106,7 +106,7 @@ answer: POSITIVE / HELLO!`}</Code>
         </CodeBox>
         <p>Blocks nest as they do in a script: an <code>ortClosable</code>, <code>ortStatic</code> or <code>ortLimited</code> block inside keeps its own rules, and an inner <code>ortClosable</code> closes what it opened when it ends, before the outer block does. Return answers from the block, not the models it opened: those are closed by the time <code>withInterpreter</code> returns. To keep a model open across blocks, open it with <code>initModel</code>, or in an <code>ortStatic</code> block, and close it yourself.</p>
         <h3 id="by-import">Without a block</h3>
-        <p>Every call is also there by import, with none of this: no run, no env change, no cleanup. What is opened stays open until it is closed or terminated. Here a model is built from a csv at its first use, and kept:</p>
+        <p>Every call is also there by import, with none of this: no run, no env change, no cleanup. What is opened stays open until it is closed or terminated. Here a model is built from a csv and kept, at its first use, which is what <a href="libraryRuns.html#lazy"><code>.lazy</code></a> is for:</p>
         <CodeBox label="Kotlin">
           <Code lang="kotlin">{`import vektor.initModelBounded
 import vektor.modelBuilder
