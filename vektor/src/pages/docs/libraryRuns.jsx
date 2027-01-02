@@ -124,6 +124,9 @@ closed: 3`}</Code>
         <Entry name={<><code>val recent by ortLimited("recent", 2) {'{'} ... {'}'}</code></>}>
           <p>Keeps at most 2 under the name: opening a third closes the oldest. That is the output's <code>recent: … (limited, 2 of 2)</code>.</p>
         </Entry>
+        <Entry name={<><code>val model by ortBounded("models", "4 GB") {'{'} ... {'}'}</code></>}>
+          <p>Not in the program: keeps as many as that much memory holds, and closes the one asked for longest ago when they take more. It counts what each took when it was loaded. The new one opens before the old one closes, so leave room for both. A model kept from an earlier block may be closed by now: run the block again each time you need it. On the GPU of a Mac a closed model’s memory is kept for the next one and not given back to macOS, so there it holds down the number of models more than the memory.</p>
+        </Entry>
         <Entry name={<><code>val model by ortRequired("name") {'{'} ... {'}'}</code></>}>
           <p>Not in the program: keeps what it opens only while another open model needs it, such as a group over a model the block opened.</p>
         </Entry>
@@ -199,7 +202,7 @@ NEGATIVE
 kept: [sentiment: ONNX model_quantized]`}</Code>
         </CodeBox>
         <ul>
-          <li>The name goes before <code>.lazy</code>, the block after it: <code>val model by ortStatic("sentiment").lazy {'{'} ... {'}'}</code>. <code>ortRequired("name")</code>, <code>ortLimited("name", 3)</code> and <code>ortClosable("name")</code> have it too</li>
+          <li>The name goes before <code>.lazy</code>, the block after it: <code>val model by ortStatic("sentiment").lazy {'{'} ... {'}'}</code>. <code>ortRequired("name")</code>, <code>ortLimited("name", 3)</code>, <code>ortBounded("name", "4 GB")</code> and <code>ortClosable("name")</code> have it too</li>
           <li>The block runs once, also when several threads ask at the same time: the others wait for it. If it throws, the next use runs it again</li>
           <li>The first use is the slow one, for it opens the model. To have that at the start, leave <code>.lazy</code> out</li>
           <li>It takes a value of any type. Without it, <code>by</code> takes a model, a text, a list, a number, a Boolean, a <code>FloatArray</code> or a <code>LongArray</code></li>

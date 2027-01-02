@@ -20,7 +20,7 @@ export default function LibraryApiSessions() {
 
       <Section id="ref-sessions-scopes-and-resources">
         <h2 id="sessions-scopes-and-resources">Sessions, scopes and resources</h2>
-        <p className="group-intro">An open model holds memory until it is closed. These blocks decide how long what they open stays open: <code>ortClosable</code> closes it when the block ends, <code>ortStatic</code> keeps it across runs, <code>ortLimited</code> keeps at most a number, and <code>ortAsync</code> runs the block in the background. <code>sessions</code> and <code>ortScopes</code> show what is open and close it; <code>quietly</code> leaves out the console line of each answer.</p>
+        <p className="group-intro">An open model holds memory until it is closed. These blocks decide how long what they open stays open: <code>ortClosable</code> closes it when the block ends, <code>ortStatic</code> keeps it across runs, <code>ortLimited</code> keeps at most a number, <code>ortBounded</code> at most an amount of memory, and <code>ortAsync</code> runs the block in the background. <code>sessions</code> and <code>ortScopes</code> show what is open and close it; <code>quietly</code> leaves out the console line of each answer.</p>
         <Entry id="call-terminate" name="terminate">
           <Signature>terminate(what: String): Int</Signature>
           <p>Closes every session open of a model by its name, or the one of a <code>#id</code>, or all for <code>"all"</code>; how many closed</p>
@@ -43,7 +43,7 @@ export default function LibraryApiSessions() {
         <Entry id="call-ortstatic" name="ortStatic">
           <Signature>ortStatic(name: String = "static", block: () -{'>'} T): T</Signature>
           <p>What the block opens stays open across runs until it is terminated or freed, and a session open before the block is kept too. Returns the block's value</p>
-          <p>By delegation too, open at that line: <code>val model by ortStatic("sentiment") {'{'} initModel("sst2") {'}'}</code>. So do ortRequired and ortLimited</p>
+          <p>By delegation too, open at that line: <code>val model by ortStatic("sentiment") {'{'} initModel("sst2") {'}'}</code>. So do ortRequired, ortLimited and ortBounded</p>
           <Signature>ortStatic(name: String = "static"): OrtLater</Signature>
           <p>By delegation, the block run at the first use, once: <code>val model by ortStatic("sentiment").lazy {'{'} initModel("sst2") {'}'}</code>. Nothing opens for a value that is never used. See <a href="libraryRuns.html#lazy">Open at the first use</a></p>
         </Entry>
@@ -58,6 +58,12 @@ export default function LibraryApiSessions() {
           <p>Kept like ortStatic, at most max sessions under the name: when one more is opened the oldest is closed first. Returns the block's value</p>
           <Signature>ortLimited(name: String, max: Int): OrtLater</Signature>
           <p>By delegation, the block run at the first use, once: <code>val model by ortLimited("three", 3).lazy {'{'} initModel("sst2") {'}'}</code>. Nothing opens for a value that is never used. See <a href="libraryRuns.html#lazy">Open at the first use</a></p>
+        </Entry>
+        <Entry id="call-ortbounded" name="ortBounded">
+          <Signature>ortBounded(name: String, max: String, block: () -{'>'} T): T</Signature>
+          <p>Kept like ortStatic while what the name holds takes <code>max</code> of memory at most, <code>"4 GB"</code> or <code>"512 MB"</code>: over that, the one asked for longest ago is closed. Counted is what each model took when it was loaded, its weights at least, a shared encoder once; the new one is open before the old one closes. One bigger than <code>max</code> is kept alone, and the console says so. Returns the block's value</p>
+          <Signature>ortBounded(name: String, max: String): OrtLater</Signature>
+          <p>By delegation, the block run at the first use, once: <code>val model by ortBounded("models", "4 GB").lazy {'{'} initModel("sst2") {'}'}</code>. Nothing opens for a value that is never used. See <a href="libraryRuns.html#lazy">Open at the first use</a></p>
         </Entry>
         <Entry id="call-ortasync" name="ortAsync">
           <Signature>ortAsync(name: String = "async", block: () -{'>'} T): OrtJob{'<'}T{'>'}</Signature>

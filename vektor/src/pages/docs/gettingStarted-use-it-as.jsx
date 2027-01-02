@@ -104,6 +104,9 @@ try (InteractionModel m = initModel(name)) {
         <Entry name={<><code>val model by ortLimited("name", 3) {'{'} {'}'}</code></>}>
           <p>Capped at that many</p>
         </Entry>
+        <Entry name={<><code>val model by ortBounded("name", "4 GB") {'{'} {'}'}</code></>}>
+          <p>Capped at that much memory: over it, the one asked for longest ago is closed</p>
+        </Entry>
         <Entry name={<><code>val label by ortAsync {'{'} {'}'}</code></>}>
           <p>Run in the background</p>
         </Entry>

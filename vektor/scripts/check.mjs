@@ -33,7 +33,7 @@ const prompt = join(dirname(fileURLToPath(import.meta.url)), "../src/data/claude
 for (const [name, words] of [...[...pages].map(([file, html]) => [relative(dist, file), text(html)]), ["claude-prompt.md", await readFile(prompt, "utf8")]]) {
   for (const m of words.replace(/Amie(?:Cli|Conversion)\b/g, "").matchAll(/.{0,30}amie.{0,30}/gi)) problems.push(`${name}: the program is called Vektor, not as in "${m[0].trim()}"`);
   for (const m of words.matchAll(/(?<![\w./"])vektor\.(?:initModel|openModel|importFrom|useAmp|sessions|terminate|onLog|script|home|amp|ort|convert\.)\w*(?: *[({]|(?<=convert\.\w+))/g)) problems.push(`${name}: import the function and call it bare, not ${m[0]}`);
-  for (const m of words.matchAll(/\bort(?:Closable|Static|Required|Limited|Async)\b *(?:\([^()\n]*\))?(?:\.lazy)? *\{/g)) {
+  for (const m of words.matchAll(/\bort(?:Closable|Static|Required|Limited|Bounded|Async)\b *(?:\([^()\n]*\))?(?:\.lazy)? *\{/g)) {
     if (!/\bfun (?:<\w+> )?\w+\(.*\)(?:: [\w<>?, ]+)? = $|\bval \w+(?:: [\w<>?, ]+)? by (?:[\w.]+(?:\(\))?\.)?$/.test(words.slice(0, m.index))) problems.push(`${name}: write val <name> by ${m[0]} or fun <name>(…) = ${m[0]}, not ${words.slice(Math.max(0, m.index - 30), m.index + m[0].length).replace(/\s+/g, " ")}`);
   }
 }

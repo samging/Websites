@@ -45,6 +45,7 @@ model.modelChart()`}</Code>
         </CodeBox>
         <ul>
           <li><code>readFile</code> reads the file; the header names the columns, such as text, label or intent</li>
+          <li>Without a file of your own, <code>dataset("house-commands")</code> in place of <code>readFile</code> downloads labeled texts people share in <a href="https://github.com/samging/VektorData">VektorData</a>, with their test rows related</li>
           <li><code>relate</code> is optional: it validates on that file instead of a 20% split</li>
           <li><code>modelStatus()</code> prints the validation table</li>
           <li><code>modelChart()</code> draws the bars, the history and the confusion matrix</li>

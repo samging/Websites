@@ -121,8 +121,12 @@ listOf("turn the lights on", "what's the weather", "hi").forEach { text ->
           <p>Kept like <code>ortStatic</code>, at most <code>max</code> sessions under the name: when one more is opened the oldest is closed first</p>
           <p><Label>A session that was already open:</Label> Adopted, and one of the <code>max</code></p>
         </Entry>
+        <Entry name={<><code>val model by ortBounded(name, "4 GB") {'{'} {'}'}</code></>}>
+          <p>Kept like <code>ortStatic</code> while all under the name take that much memory at most, <code>"4 GB"</code> or <code>"512 MB"</code>: over it, the one asked for longest ago is closed. Counted is what each took when it was loaded, its weights at least, a shared encoder once; a package counts nothing. What the running block opened is kept, even when it alone is more, and the console says so</p>
+          <p><Label>A session that was already open:</Label> Adopted, and counted</p>
+        </Entry>
         <Entry name="ortScopes.print()">
-          <p>Lists what each static, required and limited scope holds, a limited one with how full it is, and returns those lines</p>
+          <p>Lists what each static, required, limited and bounded scope holds, a limited or bounded one with how full it is, and returns those lines</p>
           <p><Label>A session that was already open:</Label> Listed once it is adopted; a session no scope holds isn't listed</p>
         </Entry>
         <Entry name={<>ortScopes.free("name")</>}>
@@ -289,13 +293,16 @@ head 9 KB · encoder 415.6 MB, shared by 3 · 12 ms a run · last used 3s ago`}<
           <p>what that block opened itself, the last opened first, after the templates it started have ended (<a href="#scope-functions">Scope functions</a>)</p>
         </Entry>
         <Entry name={<><code>ortScopes.free("name")</code>, <code>ortScopes.freeAll()</code></>}>
-          <p>what that static, required or limited scope holds, what every one of them holds</p>
+          <p>what that static, required, limited or bounded scope holds, what every one of them holds</p>
         </Entry>
         <Entry title={<>An <code>ortRequired</code> scope with nothing else in session</>}>
           <p>what it holds, once no other session is open</p>
         </Entry>
         <Entry title={<>One more than <code>max</code> opened in an <code>ortLimited</code> scope</>}>
           <p>the oldest it holds</p>
+        </Entry>
+        <Entry title={<>More memory than its amount in an <code>ortBounded</code> scope</>}>
+          <p>those asked for longest ago, until the rest fits</p>
         </Entry>
         <Entry name="packages.closeAll()">
           <p>every open package session (each package's <code>close()</code> is called, its class loader dropped)</p>

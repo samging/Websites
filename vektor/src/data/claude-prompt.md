@@ -858,12 +858,14 @@ An open model holds memory until it is closed.
 | `val label by ortClosable("name") { }` | when the block ends |
 | `val model by ortStatic("name") { }` | by `ortScopes.free("name")`, `ortScopes.freeAll()`, or the end of the program. Not by the run |
 | `val model by ortLimited("name", max) { }` | the oldest one, when one more than `max` is opened |
+| `val model by ortBounded("name", "4 GB") { }` | the one asked for longest ago, when all of them take more than that memory |
 | `val model by ortRequired("name") { }` | when no other open model needs it any more |
 | `val label by ortAsync("name") { }` | when its block, on a thread of its own, ends |
 
 - `ortStatic` keeps the model; it doesn't look it up. Keep the model the block returns and ask that. Running the block again opens another one.
 - A function that is one scope is written with `=`: `fun label(text: String) = ortClosable("once") { initModel("sst2").predict(text) }`. Everywhere else, also inside a function with a body of its own, take what a block gives by delegation, `val <name> by ort...`, never `val <name> = ort...`: `val model by ortStatic("sentiment") { initModel("sst2") }`, `val label by ortClosable("once") { initModel("sst2").predict(text) }`. The block runs at that line. It works for a model, a text, a list, a number, a Boolean and a FloatArray or LongArray; for any other type use `.lazy`. `val model by ortStatic("sentiment").lazy { initModel("sst2") }` runs the block at the first use, once; `.lazy` is on every one of them but `ortAsync` and takes a value of any type. Use it for a model held in a class or at the top of a file. It runs once for all threads, and again after a throw. In `val label by ortClosable("once").lazy { ... }` give the answer, not the model. Don't use the value after `ortScopes.free`: the block doesn't run again. In Java: `Lazy<InteractionModel> m = ortStatic("sentiment").lazy(() -> initModel("sst2"));`, then `m.getValue()`. `val label by ortAsync { ... }` starts at once and waits where `label` is read.
 - Outside a `withInterpreter` block, import each from `vektor.ortScopes` and call it bare: `import vektor.ortScopes.ortStatic`, and `import vektor.ortScopes` for `ortScopes.print()`. In Java `import static vektor.ortScopes.ortStatic`. To take a text, a list or a number with `by` there, add `import vektor.ortScopes.getValue`.
+- `ortBounded` takes `"4 GB"` or `"512 MB"`, as text. It counts what each model took when it was loaded, its weights at least. The new one opens before the old one closes, so leave room for both. One bigger than the amount is kept alone. Run the block each time a model is needed; one kept from an earlier block may be closed by now. On the GPU of a Mac a closed model's memory is kept for the next one and not given back to macOS, so there it holds down the number of models more than the memory.
 - `ortScopes.print()` lists what is kept, a line each. `free` and `freeAll` return how many were closed.
 - `quietly { ... }` leaves out the console line of each answer. Use it around thousands of questions.
 - `sessions.print()` shows every ONNX Runtime session: its inputs, its runs and whether it is busy.
@@ -951,6 +953,7 @@ println("accuracy ${report.accuracy}, macro F1 ${report.macroF1}")
 | Call | What it does |
 | --- | --- |
 | `readFile(File("intents.csv")): DataSource?` | Reads the file: `.rows`, `.headers`, `.labels`, `.info()` |
+| `dataset("house-commands"): DataSource` | Labeled texts shared in github.com/samging/VektorData, its test rows related. Downloaded once into `AMP/datasets`; `dataset(name, update = true)` downloads it again. An unknown name is an `IllegalArgumentException` that says which sets there are, and no network an `IOException` |
 | `relate(train, File("test.csv"))` | Validates on a file of its own instead of a held-out share |
 | `checkData(data): Boolean` | Says what would be cleaned, dropped or refused. Trains nothing |
 | `modelBuilder(name, data)` | Trains, picks the best head and writes the model |

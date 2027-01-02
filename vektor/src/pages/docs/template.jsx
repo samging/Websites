@@ -72,6 +72,9 @@ export default function Template() {
         <Entry name={<><code>readFile</code>, <code>relate</code></>}>
           <p>A labeled csv; a test file for it. <code>log(readFile(File("x.csv")))</code> or <code>.info()</code> says what it holds, as pandas' <code>df.info()</code>: columns, their types and roles, labels and their rows</p>
         </Entry>
+        <Entry name={<code>dataset</code>}>
+          <p>Labeled texts shared in <a href="https://github.com/samging/VektorData">VektorData</a>, by name: <code>modelBuilder("house-commands", dataset("house-commands"))</code></p>
+        </Entry>
         <Entry name={<><code>modelBuilder</code>, <code>buildOptions</code></>}>
           <p>Trains and exports an intent model, with options</p>
         </Entry>
@@ -102,7 +105,7 @@ export default function Template() {
         <Entry name="adapter">
           <p>One local URL whose model can be changed while it answers: <code>.url</code>, <code>.use("other")</code>, <code>.close()</code></p>
         </Entry>
-        <Entry name={<><code>ortClosable</code>, <code>ortStatic</code>, <code>ortRequired</code>, <code>ortLimited</code>, <code>ortAsync</code></>}>
+        <Entry name={<><code>ortClosable</code>, <code>ortStatic</code>, <code>ortRequired</code>, <code>ortLimited</code>, <code>ortBounded</code>, <code>ortAsync</code></>}>
           <p>How long what a block opens lives</p>
         </Entry>
         <Entry name="quietly">
