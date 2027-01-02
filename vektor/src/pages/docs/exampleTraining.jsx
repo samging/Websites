@@ -60,7 +60,7 @@ stop the song,music
 play the radio,music
 shuffle my favorites,music`}</Code>
         </CodeBox>
-        <p>Training needs the BERT encoder the models are built on, BAAI/bge-base-en as ONNX (about 420 MB), in <code>AMP/models/bert/bge</code>. <code>VEKTOR_MODELS_DIR</code> names another folder that holds it.</p>
+        <p>Training needs the BERT encoder the models are built on. The first training downloads it from Hugging Face into <code>AMP/models/bert/bge</code> (<a href="https://huggingface.co/BAAI/bge-base-en-v1.5">BAAI/bge-base-en-v1.5</a>, 416 MB, once). <code>VEKTOR_MODELS_DIR</code> names another folder that holds it.</p>
       </Section>
 
       <Section id="train-program-redirect">

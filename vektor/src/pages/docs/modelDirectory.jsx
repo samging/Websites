@@ -12,7 +12,7 @@ export default function ModelDirectory() {
       <Section>
         <h2 id="the-models-folder">The models folder</h2>
         <Entry name={<><code>models/bert/</code>, <code>models/bert/bge/</code></>}>
-          <p>The NER model and the bge encoder every intent model is trained on; <code>./scripts/setup.sh</code> puts them there</p>
+          <p>The NER model and the bge encoder every intent model is trained on; the encoder is downloaded there by the first intent model that needs it</p>
           <p><Label>Was, before November 2026:</Label> the same</p>
         </Entry>
         <Entry name={<><code>models/intents/{'<'}name{'>'}/</code></>}>

@@ -927,7 +927,7 @@ It prints `[POSITIVE, NEGATIVE, POSITIVE]`.
 
 Vektor trains a text classifier from labeled rows: intents, topics, moods, anything where one text has one label. It turns each text into a vector with a BERT encoder, trains a small head on the vectors, scores it on rows it held back and writes it to `AMP/models/intents/<name>`.
 
-It needs the encoder, BAAI/bge-base-en as ONNX (about 420 MB), in `AMP/models/bert/bge`. The environment variable `VEKTOR_MODELS_DIR` names another folder that holds it. If it is missing, tell me; don't put another model there.
+It needs the encoder, BAAI/bge-base-en-v1.5 as ONNX. The first intent model that is built or opened downloads it into `AMP/models/bert/bge` (416 MB, once), so the first run takes minutes and needs a network; a download that broke off goes on at the next run. The environment variable `VEKTOR_MODELS_DIR` names another folder that holds it in `bge/`, and `VEKTOR_ENCODER_DOWNLOAD=no` downloads nothing and says where to put it. Don't put another model there.
 
 The data is a CSV file with a header, a text column and a label column. The names of the columns are found for you:
 
