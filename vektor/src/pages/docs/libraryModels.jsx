@@ -217,7 +217,7 @@ OnnxTensor image = tensorOf(pixels, 1, 3, 224, 224);`}</Code>
           </When>
         </CodeBox>
         <p>The first has the shape <code>[1, 2]</code>. The second takes an array of floats in the shape you give.</p>
-        <p><strong>Vektor is not a tensor library and has no tensor type of its own.</strong> What a model takes and gives is ONNX Runtime's <a href="https://onnxruntime.ai/docs/api/java/ai/onnxruntime/OnnxTensor.html"><code>OnnxTensor</code></a>, on every runtime. An AOTInductor model computes on LibTorch's own tensors (ATen) inside, and its answers reach you as <code>OnnxTensor</code> too.</p>
+        <p><strong>Vektor is not a tensor library and has no tensor type of its own.</strong> What a model takes and gives is ONNX Runtime's <a href="https://onnxruntime.ai/docs/api/java/ai/onnxruntime/OnnxTensor.html"><code>OnnxTensor</code></a>, on every runtime. A model compiled by AOTInductor computes on LibTorch's own tensors (ATen) inside, and its answers reach you as <code>OnnxTensor</code> too.</p>
         <p>Four short functions save you ONNX Runtime's buffers: <code>tensorOf</code> makes one of its tensors from an array, and <code>shape</code>, <code>floats()</code> and <code>longs()</code> read one. In Kotlin they are imported from <code>vektor</code>, in Java they are functions of <code>vektor.Tensors</code>. There is no tensor math: do it in the model, or give the array to a library made for it. A tensor you got is yours: it can be read after its model is closed, and goes into another model as it is.</p>
       </Section>
 
