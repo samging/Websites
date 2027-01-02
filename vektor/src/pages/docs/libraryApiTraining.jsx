@@ -14,10 +14,14 @@ export default function LibraryApiTraining() {
       <Section id="libraryApiTraining-top">
         <h1 id="page-api-data-and-training">API: data and training</h1>
         <p>Calls of the interpreter's API, as the block of <code>withInterpreter</code> has them, and as a program imports them by name (<code>import vektor.modelBuilder</code>); the signatures are Kotlin's. The types they hand you follow the calls.</p>
-        <p id="data-and-training" className="group-intro">Building your own intent model from labeled text, and improving it. <code>readFile</code> reads a labeled file and <code>checkData</code> says what the preprocessor would do with it. <code>modelBuilder</code> trains the model and exports it; <code>buildOptions</code>, <code>architecture</code> and <code>searchSpace</code> choose the heads it compares. <code>fineTune</code> teaches a trained model more, <code>calibrate</code> makes its scores honest, and <code>versions</code> and <code>rollback</code> undo. <code>textsToLabel</code>, <code>teach</code>, <code>queue</code>, <code>planFineTune</code> and <code>regradeQueue</code> keep the queue of texts for the next fine-tune.</p>
+        <p id="data-and-training" className="group-intro">Building your own intent model from labeled text, and improving it. <code>readFile</code> reads a labeled file, <code>dataset</code> downloads one people share, and <code>checkData</code> says what the preprocessor would do with it. <code>modelBuilder</code> trains the model and exports it; <code>buildOptions</code>, <code>architecture</code> and <code>searchSpace</code> choose the heads it compares. <code>fineTune</code> teaches a trained model more, <code>calibrate</code> makes its scores honest, and <code>versions</code> and <code>rollback</code> undo. <code>textsToLabel</code>, <code>teach</code>, <code>queue</code>, <code>planFineTune</code> and <code>regradeQueue</code> keep the queue of texts for the next fine-tune.</p>
         <Entry id="call-readfile" name="readFile">
           <Signature>readFile(file: File): DataSource?</Signature>
           <p>Labeled data file with its text/label columns inferred; log(it) or it.info() lays it out as pandas' df.info() does, no !! needed</p>
+        </Entry>
+        <Entry id="call-dataset" name="dataset">
+          <Signature>dataset(name: String, update: Boolean = false): DataSource</Signature>
+          <p>Labeled texts people share in <a href="https://github.com/samging/VektorData">VektorData</a>, by the set's name, its test rows related to it: <code>modelBuilder("house-commands", dataset("house-commands"))</code>. Downloaded once into <code>AMP/datasets</code> and read from there after, also without a network; <code>update = true</code> downloads it as it is now. The console says who made it and its license. An unknown name is an <code>IllegalArgumentException</code> that says which sets there are, and GitHub out of reach an <code>IOException</code></p>
         </Entry>
         <Entry id="call-sourcefile" name="sourceFile">
           <Signature>sourceFile(file: File, column: String = ""): Pair{'<'}Int, Map{'<'}Int, List{'<'}String{'>'}{'>'}{'>'}</Signature>
