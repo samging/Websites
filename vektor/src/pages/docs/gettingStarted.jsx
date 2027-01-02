@@ -96,7 +96,7 @@ License Apache-2.0: Apache License, Version 2.0 <https://www.apache.org/licenses
           </tbody>
         </Table>
         <p>Another folder is one option away: <code>vektor --amp ~/scratch/amp</code>, or the environment variable <code>VEKTOR_AMP_DIR</code>. A folder that doesn't exist yet is made, empty, which is a fine way to try things without touching the default one. The main menu says which AMP is in use.</p>
-        <p>Intent models train on a BERT encoder, read from <code>AMP/models/bert</code>, or from the folder <code>VEKTOR_MODELS_DIR</code> names. A scratch AMP needs one or the other before its first build.</p>
+        <p>Intent models train on a BERT encoder, read from <code>AMP/models/bert</code>, or from the folder <code>VEKTOR_MODELS_DIR</code> names. When neither has it, the first intent model you build or open downloads it (<a href="https://huggingface.co/BAAI/bge-base-en-v1.5">BAAI/bge-base-en-v1.5</a>, 416 MB, once). <code>VEKTOR_ENCODER_DOWNLOAD=no</code> downloads nothing and says where to put it.</p>
       </Section>
 
       <Section>
