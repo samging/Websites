@@ -205,6 +205,7 @@ vektor group graph dummy-chain`}</Code>
             <tr><td><code>order</code>, <code>prefix</code></td><td>It came second, so its names start with <code>m2_</code>. The first model's prefix is empty</td></tr>
             <tr><td><code>nodes</code></td><td>Where its operators are: 2 of them, from number 2 on, counting from 0</td></tr>
             <tr><td><code>name</code></td><td>What the input or output is called in the merged graph. <code>null</code>: it was wired inside, and can't be fed or read from outside</td></tr>
+            <tr><td><code>type</code></td><td>What the model's ONNX file declares, noted when it was merged. Changing it here changes nothing: ONNX Runtime holds the model to its own file</td></tr>
             <tr><td><code>from</code>, <code>to</code></td><td>The other end of the wire. <code>left</code>'s <code>features</code> has the <code>to</code> that matches this <code>from</code></td></tr>
             <tr><td><code>initModelOptimized</code></td><td>What it ran on when it was merged</td></tr>
             <tr><td><code>debugParams</code></td><td>Inputs you write, for <a href="#debug-params">group debug</a></td></tr>
@@ -313,6 +314,34 @@ scores float32 [1, 2]: 0.26894143, 0.7310586`}</Code>
           <li>What a set leaves out comes over its wire, else it is made up. <code>[]</code>, as the merge writes it, makes up all of it</li>
           <li>Given to <code>right</code>, a set takes the place of what <code>left</code> gives, so you can try <code>right</code> alone</li>
           <li>Without <code>--paramsFrom</code> every set runs. NaN and infinite values are pointed out where they first show</li>
+        </ul>
+        <p>A matrix works too, a list of rows: <code>{`"one": [[[1, 2, 3, 4], [5, 6, 7, 8]]]`}</code>. A model that takes one row, such as <code>float[1, 4]</code>, is run on each of them, and the rows are shown under each other:</p>
+        <CodeBox label="Output">
+          <Code>{`dummy-chain on debugParams "one"
+  left
+    in   x float32 [2, 4]:  (debugParams one)
+           1.0, 2.0, 3.0, 4.0
+           5.0, 6.0, 7.0, 8.0
+    out  features float32 [2, 3]:
+           3.0, 0.0, 2.5
+           11.0, 0.0, 4.5`}</Code>
+        </CodeBox>
+        <h3 id="debug-library">Debug it from a program</h3>
+        <p><code>debug</code> gives the same as an object. In a script it needs no import:</p>
+        <CodeBox label="Kotlin">
+          <Code lang="kotlin">{`import vektor.debug
+
+fun main() {
+    val seen = debug(params = "one", groupedGraph = "dummy-chain")
+    println(seen)
+    check(seen.passed) { seen.problems }
+    println(seen["left"].gave.getValue("features"))
+}`}</Code>
+        </CodeBox>
+        <ul>
+          <li>Printed, it is what <code>group debug</code> shows. <code>problems</code> says what went wrong, a line each, and <code>["left"]</code> has what that model was <code>given</code> and <code>gave</code></li>
+          <li>The files are first held against the SHA-256 in the record. A model that moved is found in <code>AMP/models</code> by it; one that changed is an <code>IllegalStateException</code>. Merging again with <code>--overwrite</code> writes the new SHA-256</li>
+          <li>A merged file somewhere else goes as a <code>File</code>: <code>debug("one", File("out/dummy-chain.onnx"))</code></li>
         </ul>
         <h3 id="check-rules">Your own rules</h3>
         <p><code>group check</code> also holds a model's outputs to rules you write into the record. In <code>right</code>:</p>

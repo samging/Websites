@@ -65,8 +65,9 @@ export default function LibraryApiSessions() {
           <p>By delegation, <code>val label by ortAsync("label") {'{'} ... {'}'}</code>: the block starts at once, and reading <code>label</code> waits for its value</p>
         </Entry>
         <Entry id="call-ortscopes" name="ortScopes">
-          <Signature>ortScopes: OrtScopes</Signature>
+          <Signature>ortScopes: vektor.ortScopes</Signature>
           <p>What the static, timed and limited blocks keep: ortScopes.print(), ortScopes.free("name") closes what one holds, ortScopes.freeAll() what all of them hold; both return how many were closed</p>
+          <p>The blocks above are its functions too. A program without a <code>withInterpreter</code> block imports them from it: <code>import vektor.ortScopes.ortStatic</code>, in Java <code>import static vektor.ortScopes.ortStatic</code></p>
         </Entry>
         <Entry id="call-quietly" name="quietly">
           <Signature>quietly(block: () -{'>'} T): T</Signature>

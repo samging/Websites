@@ -25,17 +25,17 @@ vektor template run "Train a model from a csv"`}</Code>
         <p>Your own script becomes a template with <code>save</code>:</p>
         <CodeBox label="Shell" by={["os"]}>
           <When os="mac">
-            <Code lang="shell">{`vektor template save reader ~/reader.kts
+            <Code lang="shell">{`vektor template save --name reader --path ~/reader.kts
 vektor template edit reader
 vektor template delete reader`}</Code>
           </When>
           <When os="linux">
-            <Code lang="shell">{`vektor template save reader ~/reader.kts
+            <Code lang="shell">{`vektor template save --name reader --path ~/reader.kts
 vektor template edit reader
 vektor template delete reader`}</Code>
           </When>
           <When os="windows">
-            <Code lang="shell">{`vektor template save reader $HOME\\reader.kts
+            <Code lang="shell">{`vektor template save --name reader --path $HOME\\reader.kts
 vektor template edit reader
 vektor template delete reader`}</Code>
           </When>

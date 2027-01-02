@@ -19,6 +19,12 @@ export default function LibraryApiGroups() {
           <Signature>group(name: String): ModelSwarm</Signature>
           <p>The swarm of a model group of the env, the models asked together: .predict(text) the best label across them, .scores(text) each label's best score, .each(text) every model's label, .vote(text) the label most models give, .ask(text) every raw answer, .combined(text) each model's labels with the merge and the vote from one asking, .close()</p>
         </Entry>
+        <Entry id="call-debug" name="debug">
+          <Signature>debug(params: String, groupedGraph: String): GraphDebug</Signature>
+          <p>The models of a merged graph run one after another on a set of its record's debugParams, as <code>vektor group debug</code> does. See <a href="libraryMergedGraphs.html#debug-library">Debug it from a program</a></p>
+          <Signature>debug(params: String, groupedGraph: File): GraphDebug</Signature>
+          <p>The same for a merged <code>.onnx</code> file with its record beside it</p>
+        </Entry>
         <Entry id="call-groups" name="groups">
           <Signature>groups: ModelGroups</Signature>
           <p>The model groups of the envs: groups.print(), groups.names(), groups.create("name", listOf("a", "b")), groups.add("name", "model"), groups.remove("name", "model"), groups.delete("name"), groups.closeAll()</p>

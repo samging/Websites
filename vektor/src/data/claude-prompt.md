@@ -863,6 +863,7 @@ An open model holds memory until it is closed.
 
 - `ortStatic` keeps the model; it doesn't look it up. Keep the model the block returns and ask that. Running the block again opens another one.
 - A function that is one scope is written with `=`: `fun label(text: String) = ortClosable("once") { initModel("sst2").predict(text) }`. Everywhere else, also inside a function with a body of its own, take what a block gives by delegation, `val <name> by ort...`, never `val <name> = ort...`: `val model by ortStatic("sentiment") { initModel("sst2") }`, `val label by ortClosable("once") { initModel("sst2").predict(text) }`. The block runs at that line. It works for a model, a text, a list, a number, a Boolean and a FloatArray or LongArray; for any other type use `.lazy`. `val model by ortStatic("sentiment").lazy { initModel("sst2") }` runs the block at the first use, once; `.lazy` is on every one of them but `ortAsync` and takes a value of any type. `val label by ortAsync { ... }` starts at once and waits where `label` is read.
+- Outside a `withInterpreter` block, import each from `vektor.ortScopes` and call it bare: `import vektor.ortScopes.ortStatic`, and `import vektor.ortScopes` for `ortScopes.print()`. In Java `import static vektor.ortScopes.ortStatic`. To take a text, a list or a number with `by` there, add `import vektor.ortScopes.getValue`.
 - `ortScopes.print()` lists what is kept, a line each. `free` and `freeAll` return how many were closed.
 - `quietly { ... }` leaves out the console line of each answer. Use it around thousands of questions.
 - `sessions.print()` shows every ONNX Runtime session: its inputs, its runs and whether it is busy.
@@ -1163,7 +1164,7 @@ The first joins what `left` gives to what `right` takes, the second names the wi
 - The merged graph is a model as any other: `initModel("chain")`.
 - Names of the second model get the prefix `m2_`, of the third `m3_`: its output `scores` is `m2_scores`.
 - `chain.json` beside it records each model, its file's SHA-256, its inputs, outputs and wires. A `null` name there means it was wired inside.
-- Each model in `chain.json` has `debugParams`, sets of input: `"debugParams": { "one": [[1, 2, 3, 4]] }`, a list in the order of its inputs or an object by their names. `vektor group debug --on chain --paramsFrom one` runs the models one by one and prints what goes in and out of each. An input not given comes over its wire, else it is made up.
+- Each model in `chain.json` has `debugParams`, sets of input: `"debugParams": { "one": [[1, 2, 3, 4]] }`, a list in the order of its inputs or an object by their names. `vektor group debug --on chain --paramsFrom one` runs the models one by one and prints what goes in and out of each. An input not given comes over its wire, else it is made up. A matrix is a list of rows, `"one": [[[1, 2, 3, 4], [5, 6, 7, 8]]]`; a model that takes one row is run on each. In a program, `debug(params = "one", groupedGraph = "chain")` (`import vektor.debug`) gives the same: print it, or ask `passed`, `problems`, `["left"].gave`.
 - Each has `checkRules` too, your own rules for `vektor group check`: `"checkRules": { "a probability": { "output": "scores", "min": 0, "max": 1, "sum": 1 } }`. Conditions: `min`, `max`, `sum`, `argmax`, `shape`, `equals`; `params` names the set of debugParams to run on, `tolerance` is 0.001.
 - "Not merged: ... their shapes differ" means the output can't feed the input. Print `outputs` of one and `inputs` of the other.
 
@@ -1172,7 +1173,7 @@ The first joins what `left` gives to what `right` takes, the second names the wi
 A template is a saved script that runs beside the program and answers a line at a time:
 
 ```shell
-vektor template save shout shout.kts
+vektor template save --name shout --path shout.kts
 ```
 
 ```text
@@ -1666,9 +1667,9 @@ fun main() {
 
 The API is the same. What differs:
 
-- `withInterpreter(api -> { ... })`, with options after the block: `withInterpreter(api -> { ... }, "--gpu")`. Call the imported functions bare in it, as outside: what they open belongs to the block. The rest of the API is on the argument: `api.ortStatic(...)`, `api.template(...)`. The lambda must return a value, `null` is fine. It throws `Exception`.
-- Java has no default values: pass every argument. `importFromHuggingFace(repo, name)`, `api.ortClosable("name", () -> ...)`.
-- Properties are getters: `model.getInputs()`, `api.getOrtScopes()`, `api.getSessions()`.
+- `withInterpreter(api -> { ... })`, with options after the block: `withInterpreter(api -> { ... }, "--gpu")`. Call the imported functions bare in it, as outside: what they open belongs to the block. The `ort` blocks too, by `import static vektor.ortScopes.ortStatic`. The rest of the API is on the argument: `api.template(...)`, `api.log(...)`. The lambda must return a value, `null` is fine. It throws `Exception`.
+- Java has no default values: pass every argument: `importFromHuggingFace(repo, name)`. The name of an `ort` block can be left out, `ortClosable(() -> ...)`.
+- Properties are getters: `model.getInputs()`, `api.getSessions()`. What the `ort` blocks keep is `ortScopes.print()`, with `import vektor.ortScopes`.
 - What a model is converted to: `import vektor.convert;`, then `api.convertModel(...)` with `convert.PTE`.
 - `import static vektor.Tensors.*`, then `tensorOf(values, 1, 512)`, `floats(tensor)`, `longs(tensor)` and `getShape(tensor)`.
 - `initModel(name)` and the others of section 7 are written as in Kotlin, each with its `import static vektor.vektor.initModel;`.
@@ -1681,6 +1682,8 @@ The API is the same. What differs:
 package demo;
 
 import static vektor.Tensors.getShape;
+import static vektor.ortScopes.ortAsync;
+import static vektor.ortScopes.ortStatic;
 import static vektor.vektor.importFromHuggingFace;
 import static vektor.vektor.initModel;
 import static vektor.vektor.withInterpreter;
@@ -1690,6 +1693,7 @@ import java.util.List;
 import java.util.Map;
 import kotlin.Unit;
 import vektor.InteractionModel;
+import vektor.ortScopes;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -1722,11 +1726,11 @@ public class Main {
         });
 
         withInterpreter(api -> {
-            InteractionModel kept = api.ortStatic("sentiment", () -> initModel(name));
+            InteractionModel kept = ortStatic("sentiment", () -> initModel(name));
             System.out.println(kept.predict("Works well"));
-            var work = api.ortAsync("background", () -> initModel(name).predict("I hate this"));
+            var work = ortAsync("background", () -> initModel(name).predict("I hate this"));
             System.out.println(work.await());
-            System.out.println("closed: " + api.getOrtScopes().freeAll());
+            System.out.println("closed: " + ortScopes.freeAll());
             return null;
         });
     }
