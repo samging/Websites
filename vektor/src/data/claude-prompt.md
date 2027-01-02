@@ -38,7 +38,7 @@ Contents:
 
 Vektor runs machine-learning models on the local machine, from Kotlin and Java. Nothing is sent to a server: a model is downloaded once and answers offline after that.
 
-- It runs ONNX (ONNX Runtime), ExecuTorch `.pte`, CoreML `.mlpackage` on a Mac, AOTInductor, TorchScript and TensorFlow SavedModels, and GGUF files after a conversion.
+- It runs ONNX (ONNX Runtime), ExecuTorch `.pte`, CoreML `.mlpackage` on a Mac, `.pt2` packages compiled by AOTInductor (on LibTorch), TorchScript and TensorFlow SavedModels, and GGUF files after a conversion.
 - It imports models from Hugging Face, trains small text classifiers, fine-tunes them, measures them, serves models over HTTP and merges ONNX graphs.
 - Its command is `vektor`. Its packages are `vektor`, `org.vektor` and `org.example.project`: that is not a mistake, don't rename them.
 - The library is one dependency: `org.vektor:vektor-runtime:1.2.0`. It is **not on Maven Central**. It comes with the install, in a Maven repository on this machine.
@@ -708,7 +708,7 @@ println(chat(listOf("system" to "Answer in one word.", "user" to "The capital of
 
 `run(feeds)` runs a model on numbers: one value for each input it declares, by name. It returns every output by name.
 
-Vektor is not a tensor library and has no tensor type of its own: a tensor is ONNX Runtime's `OnnxTensor` on every runtime, AOTInductor (LibTorch) included. `tensorOf`, `shape`, `floats()` and `longs()` only make and read one. There is no tensor math in Vektor; don't write code that expects any.
+Vektor is not a tensor library and has no tensor type of its own: a tensor is ONNX Runtime's `OnnxTensor` on every runtime, LibTorch for models compiled by AOTInductor included. `tensorOf`, `shape`, `floats()` and `longs()` only make and read one. There is no tensor math in Vektor; don't write code that expects any.
 
 ```kotlin
 val out = m.run(mapOf(
@@ -838,7 +838,7 @@ It prints the path of the model's file, then `[head.pte, head.ptd, head.meta.jso
 | `convert.PTE` | ExecuTorch, its weights in `.ptd` files beside it | ONNX, `.pt2`, `.pt` (TorchScript), GGUF | `initModelOptimized` |
 | `convert.PT2` | A PyTorch ExportedProgram, the step on the way | ONNX, `.pt`, GGUF | nothing: convert it on |
 | `convert.MLPACKAGE` | CoreML, on a Mac | ONNX, `.pt2`, `.pt`, GGUF | `initModel` |
-| `convert.AOTI` | AOTInductor, compiled for this machine | ONNX, `.pt2`, `.pt`, GGUF | `initModel` |
+| `convert.AOTI` | A `.pt2` package compiled for this machine by AOTInductor, the ahead-of-time compiler of PyTorch's TorchInductor; runs on LibTorch | ONNX, `.pt2`, `.pt`, GGUF | `initModel` |
 
 - Keep a `.pte` and its `.ptd` files (`name.ptd`, `name.1.ptd`, ...) together.
 - A converted text generator chats: `initModel(made.file).answer("...")`, or `initModelOptimized(made.file)` for a `.pte`. Its `tokenizer.json` and `config.json` stay beside it.

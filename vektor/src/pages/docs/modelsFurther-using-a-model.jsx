@@ -36,7 +36,7 @@ gemma.answer("What is the capital of France?")`}</Code>
         <ul>
           <li>Converted once: <code>.gguf</code>, then <code>.pt2</code>, then <code>.pte</code>, kept in <code>AMP/models/ptdPte</code> and checked against the GGUF's own weights.</li>
           <li>The import takes the 8-bit file; a <code>.gguf</code> on disk opens with <code>initModelOptimized(File("gemma.gguf"))</code>.</li>
-          <li><code>convertModel("name", convert.PT2)</code> or <code>PTE</code> writes the file only. <a href="libraryConversions.html#conversions-gguf">CoreML and AOTInductor</a> take a small one too.</li>
+          <li><code>convertModel("name", convert.PT2)</code> or <code>PTE</code> writes the file only. <a href="libraryConversions.html#conversions-gguf">CoreML and <code>AOTI</code></a> (compiled by AOTInductor) take a small one too.</li>
           <li>It needs the converter once: <code>AmieConversion/setupEnvs.sh llm2pte</code>.</li>
           <li>Up to 8B parameters on a computer with 16 GB; an 8B needs 48 GB of free disk while it converts. <a href="validModels.html#gguf-support">Which run</a></li>
           <li>Granite Docling and SmolVLM read pictures: <code>docling.answer("page.png")</code>. <a href="validModels.html#pictures-support">Text from pictures</a></li>

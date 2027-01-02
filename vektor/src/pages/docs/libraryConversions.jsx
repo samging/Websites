@@ -1,7 +1,7 @@
 import { Code, CodeBox, Entry, Section, Table } from "../../components/index.js";
 
 export const title = "Converting a model";
-export const description = "convertModel and initModelOptimized: ONNX, .pt2, .pt and GGUF to ExecuTorch, CoreML and AOTInductor";
+export const description = "convertModel and initModelOptimized: ONNX, .pt2, .pt and GGUF to ExecuTorch and CoreML, or compiled by AOTInductor";
 
 /** The sections the side menu lists under the page */
 export const sections = [
@@ -51,7 +51,7 @@ withInterpreter {
             <tr><td><code>convert.PTE</code></td><td>ExecuTorch, its weights in <code>.ptd</code> files beside it</td><td>ONNX, <code>.pt2</code>, <code>.pt</code>, GGUF</td><td><code>initModelOptimized</code></td></tr>
             <tr><td><code>convert.PT2</code></td><td>A PyTorch ExportedProgram, the step on the way</td><td>ONNX, <code>.pt</code>, GGUF</td><td>nothing: convert it on</td></tr>
             <tr><td><code>convert.MLPACKAGE</code></td><td>CoreML, on a Mac</td><td>ONNX, <code>.pt2</code>, <code>.pt</code>, GGUF</td><td><code>initModel</code></td></tr>
-            <tr><td><code>convert.AOTI</code></td><td>AOTInductor, compiled for this machine</td><td>ONNX, <code>.pt2</code>, <code>.pt</code>, GGUF</td><td><code>initModel</code></td></tr>
+            <tr><td><code>convert.AOTI</code></td><td>A <code>.pt2</code> package compiled for this machine by <a href="https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/torch.compiler_aot_inductor.html">AOTInductor</a>, the ahead-of-time compiler of PyTorch's TorchInductor; it runs on LibTorch</td><td>ONNX, <code>.pt2</code>, <code>.pt</code>, GGUF</td><td><code>initModel</code></td></tr>
           </tbody>
         </Table>
         <p>A <code>.pt</code> is TorchScript, from <code>torch.jit.save</code>. It says no image size: give <code>inputShape</code>, else it is 224. One from <code>torch.save</code> has only weights and is refused.</p>

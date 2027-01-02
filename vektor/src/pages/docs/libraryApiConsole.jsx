@@ -124,7 +124,7 @@ export default function LibraryApiConsole() {
         </Entry>
         <Entry id="call-convertmodel" name="convertModel">
           <Signature>convertModel(what: String, to: convert, output: File? = null, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128): ConvertedModel</Signature>
-          <p>A model (ONNX, a .pt2, a TorchScript .pt or a GGUF) converted by hand with AmieConversion to convert.PT2 (ExportedProgram), PTE (ExecuTorch + .ptd), MLPACKAGE (CoreML) or AOTI (AOTInductor), written to output (a file or folder) or kept in AMP/models/{'<'}type{'>'}/{'<'}name{'>'} (converted again only when its source really changed, every change in AMP/models/changes.log), and checked: .file, .files</p>
+          <p>A model (ONNX, a .pt2, a TorchScript .pt or a GGUF) converted by hand with AmieConversion to convert.PT2 (ExportedProgram), PTE (ExecuTorch + .ptd), MLPACKAGE (CoreML) or AOTI (a .pt2 package compiled for this machine by PyTorch's AOTInductor), written to output (a file or folder) or kept in AMP/models/{'<'}type{'>'}/{'<'}name{'>'} (converted again only when its source really changed, every change in AMP/models/changes.log), and checked: .file, .files</p>
           <Signature>convertModel(what: File, to: convert, output: File? = null, inputShape: LongArray? = null, backend: String = "xnnpack", dtype: String = "float32", sequenceLength: Int = 128): ConvertedModel</Signature>
           <p>The same for a model file: <code>convertModel(File("ok.onnx"), convert.PTE, output = File("out"))</code></p>
         </Entry>
